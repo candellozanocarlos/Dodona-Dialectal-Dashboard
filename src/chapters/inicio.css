@@ -24,35 +24,38 @@
 
 /* La laminilla de plomo */
 .ini-lam-fig { margin: 0; }
-.ini-lam { --mx: 30%; --my: 20%; position: relative; padding: 30px 30px 34px; border-radius: 6px 14px 8px 18px / 12px 6px 16px 8px;
+/* Forma de la laminilla de I.Dodone DVC 3007A y 3008A (M1021), según el facsímil (clip-path), y tonos del plomo tomados de
+   su fotografía de la Eforía (media rgb(94, 91, 85); percentiles 15 y 85, rgb(57, 53, 49) y rgb(130, 127, 120)). */
+.ini-lam-sombra { position: relative; filter: drop-shadow(0 16px 22px rgba(50, 45, 30, 0.4)) drop-shadow(0 3px 5px rgba(50, 45, 30, 0.25)); }
+.ini-lam { --mx: 30%; --my: 20%; position: relative; width: 100%; container-type: inline-size; clip-path: url(#iniLamForma);
   background:
-    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 42%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .32 0 0 0 0 .33 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 20% 10%, #b3b8b9 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 90%, #6c7376 0%, transparent 60%),
-    linear-gradient(160deg, #a2a8aa 0%, #8b9295 45%, #757c80 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 -2px 6px rgba(0, 0, 0, 0.18) inset, 0 18px 40px -12px rgba(50, 45, 30, 0.45), 0 3px 8px rgba(50, 45, 30, 0.18);
+    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .21 0 0 0 0 .2 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 30% 25%, rgba(130, 127, 120, 0.9) 0%, transparent 50%),
+    radial-gradient(ellipse at 78% 70%, rgba(112, 108, 101, 0.8) 0%, transparent 45%),
+    radial-gradient(ellipse at 40% 90%, rgba(92, 62, 50, 0.55) 0%, transparent 35%),
+    radial-gradient(ellipse at 15% 85%, #3b3733 0%, transparent 40%),
+    linear-gradient(165deg, #6c6962 0%, #5e5b55 50%, #48443f 100%);
   transform-origin: 50% 50%; animation: iniDespliega 1.1s cubic-bezier(.2, .75, .25, 1) both; }
-.ini-lam-pliegue { position: absolute; left: 4%; right: 3%; top: 49%; height: 3px; border-radius: 2px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.25)); opacity: 0.55; }
-.ini-lam-texto { position: relative; margin: 0; font-family: var(--fg); font-size: clamp(15px, 1.85vw, 20px); line-height: 1.9; white-space: pre-wrap;
-  color: #33393c; letter-spacing: 0.04em; }
-.ini-l { display: inline-block; white-space: pre; color: #33393c;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38), 0 -1px 0 rgba(0, 0, 0, 0.35);
-  animation: iniGraba .42s ease-out both; }
-.ini-rasgo { position: relative; border-radius: 4px; padding: 0 1px; background-color: rgba(192, 57, 43, 0.26); box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.38);
-  animation: iniMarca .6s ease both; }
-.ini-num { font-family: var(--fb); font-size: 10px; font-weight: 700; color: #fff; background: #c0392b; border-radius: 8px; padding: 0 4px; margin-left: 1px;
-  vertical-align: super; line-height: 1; animation: iniAparece .4s ease both; }
-.ini-sello { position: absolute; right: 18px; bottom: -14px; padding: 6px 14px; border: 2px solid #c0392b; border-radius: 6px; color: #c0392b;
+/* Las letras del facsímil, como surcos con el reborde claro que deja el estilete; las de 3008A, en blanco. */
+.ini-lam-trazos { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ini-grieta { fill: #1e201f; fill-rule: evenodd; opacity: 0.8; }
+.ini-letra { fill: #191b1a; fill-rule: evenodd; filter: drop-shadow(2px 3px 0 rgba(200, 205, 200, 0.35));
+  animation: iniGraba .45s ease-out both; transform-box: fill-box; transform-origin: center; }
+.ini-letra-3008 { fill: #fbfaf5; filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)) drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.45)); }
+.ini-rasgo { fill: rgba(120, 200, 140, 0.1); stroke: rgba(140, 220, 160, 0.85); stroke-width: 4; animation: iniAparece .6s ease both; }
+.ini-num { position: absolute; transform: translate(-30%, -60%); font-family: var(--fb); font-size: 10px; font-weight: 700; color: #fff; background: #2e7d46;
+  border-radius: 8px; padding: 1px 4px; line-height: 1; animation: iniAparece .4s ease both; }
+.ini-sello { position: absolute; right: 18px; bottom: -6px; padding: 6px 14px; border: 2px solid #2e7d46; border-radius: 6px; color: #2e7d46;
   background: rgba(255, 250, 240, 0.92); font-family: var(--fh); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
   transform: rotate(-6deg); box-shadow: 0 4px 12px rgba(120, 40, 20, 0.18); animation: iniSello .55s cubic-bezier(.3, 1.6, .5, 1) both; }
 .ini-lam-pie { margin-top: 26px; font-size: 13px; color: var(--muted); }
 .ini-lam-ref { animation: iniAparece .6s ease 1.2s both; }
 .ini-rasgos { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 5px; }
 .ini-rasgos li { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--text); animation: iniSube .5s ease both; }
-.ini-rasgos-n { flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; background: #c0392b; color: #fff; font-size: 10.5px; font-weight: 700;
+.ini-rasgos-n { flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; background: #2e7d46; color: #fff; font-size: 10.5px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; }
+.ini-lam-bib { margin: 8px 0 0 23px; font-size: 11.5px; line-height: 1.45; color: var(--muted); animation: iniSube .5s ease both; }
 .ini-repetir { margin-top: 12px; font-size: 12px; color: var(--gold); background: none; border: none; padding: 0; cursor: pointer; animation: iniAparece .5s ease both; }
 .ini-repetir:hover { text-decoration: underline; }
 
@@ -135,7 +138,8 @@
   35% { opacity: 1; color: #fffbea; text-shadow: 0 0 8px rgba(255, 236, 190, 0.9); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes iniMarca { from { background-color: rgba(192, 57, 43, 0); box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); } 60% { box-shadow: 0 0 0 5px rgba(192, 57, 43, 0.25); } }
+@keyframes iniTraza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes iniMarca { from { background-color: rgba(46, 125, 70, 0); box-shadow: 0 0 0 0 rgba(46, 125, 70, 0); } 60% { box-shadow: 0 0 0 5px rgba(46, 125, 70, 0.25); } }
 @keyframes iniSello { from { opacity: 0; transform: rotate(-18deg) scale(2.4); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
 @keyframes iniDibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes iniPunto { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }

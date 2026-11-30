@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { C, DIALECT_COLORS, fade } from "../theme.js";
 import { MACROGRUPOS, TOTAL_CORPUS, TOTAL_DOR, TOTAL_DOR_NO, TOTAL_SEV, TOTAL_TES, TOTAL_BEOC, miles } from "../data/corpus.js";
 import { TOTAL_INSCRIPCIONES } from "../data/introduccion.js";
-import { getInscription, normGreekMarks, renderDesc } from "../lib/text.jsx";
+import { getInscription, renderDesc } from "../lib/text.jsx";
 import { Ref } from "../components/Inscriptions.jsx";
 import { Pie } from "../components/ui.jsx";
+import { LAMINILLA as LAM } from "../data/laminilla.js";
 import { JAK_LAND_PATH } from "../components/maps/coastlines.js";
 import { makeProj, star } from "../components/maps/geo.js";
 import { AUTOR, DOI, INSTITUCION, TESIS, TITULO_SITIO } from "../sitio.js";
@@ -32,37 +33,26 @@ function useVisto(margen = "0px") {
 }
 const sinMovimiento = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-// ── La laminilla: I.Dodone DVC 4, con el texto de la edición ─────────────
-// Rasgos de la inscripción según el dórico general (cap. 7.1.1): la ᾱ, -ντι sin asibilación, αἰ y α + ε > η.
-const LAMINILLA = "DVC 4";
+// ── La laminilla: I.Dodone DVC 3007A y 3008A (M1021), según el facsímil ───────────
+// Forma, grietas y letras de las dos inscripciones, vectorizadas del facsímil publicado en Candel Lozano (2026)
+// (scripts/datos_laminilla.py); 3008A, en blanco. Rasgos tesalios de 3008A según el cap. 7.2.1 (tesalio.js, RASGOS_TES):
+// λιμήν “mercado”, el infinitivo temático en -μεν y τυχαῖος.
 const RASGOS = [
-  { n: 1, forma: "τύχα", txt: <>ᾱ, frente a la η del jónico-ático</> },
-  { n: 2, forma: "-ντι", txt: <>-ντι sin asibilación, frente a -ουσι</> },
-  { n: 3, forma: "αἰ", txt: <>la conjunción αἰ, frente a εἰ</> },
-  { n: 4, forma: "νικῆν", txt: <>α + ε &gt; η, frente a νικᾶν</> },
+  { n: 1, forma: "λιμένι", txt: <>λιμήν con el valor de “mercado”, propio del tesalio y del chipriota</> },
+  { n: 2, forma: "χαλκοπο̅λε͂μεν", txt: <>infinitivo temático en -μεν, documentado en Pelasgiótide y Perrebia</> },
+  { n: 3, forma: "τυχαῖα", txt: <>τυχαῖος, “auspicioso”, propio de las consultas tesalias (Candel Lozano 2026: 103-105)</> },
 ];
-const rasgoDe = (w) => {
-  const p = w.replace(/[^\p{L}\p{M}]/gu, "");
-  if (p === "τύχα") return 1;
-  if (/ντι$/u.test(p)) return 2;
-  if (p === "αἰ") return 3;
-  if (p === "νικῆν") return 4;
-  return 0;
-};
-const PASO = 38;            // ms por letra
+const [VX, VY, VW, VH] = LAM.viewBox.split(" ").map(Number);
+const PASO = 45;            // ms por letra
 const INICIO_GRABADO = 1100;
 
 function Laminilla() {
-  const ins = getInscription(LAMINILLA);
+  const ins = getInscription("DVC 3008A");
+  // Lectura de Candel Lozano (2026: 101-102), la segunda de lecturas.js.
+  const texto = ins.text.split(/\n\[Candel Lozano[^\]]*\]\n/)[1] || ins.text;
   const [vuelta, setVuelta] = useState(0);
   const lam = useRef(null);
-  const lineas = normGreekMarks(ins.text).split("\n").map((l) => l.replace(/\s+$/, ""));
-  let k = 0;
-  const filas = lineas.map((l) => l.split(/(\s+)/).map((w) => {
-    const letras = (w.match(/\P{M}\p{M}*/gu) || []).map((g) => ({ g, d: INICIO_GRABADO + (k++) * PASO }));
-    return { w, r: /\S/.test(w) ? rasgoDe(w) : 0, letras };
-  }));
-  const fin = INICIO_GRABADO + k * PASO;
+  const fin = INICIO_GRABADO + LAM.letras.length * PASO;
   const dRasgo = (n) => fin + 350 + (n - 1) * 520;
   const dSello = dRasgo(RASGOS.length) + 500;
   // Brillo del plomo que sigue al cursor.
@@ -73,37 +63,52 @@ function Laminilla() {
     lam.current.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
   };
   return (
-    <figure key={vuelta} className="ini-lam-fig" aria-label={`Texto de I.Dodone DVC 4: ${ins.text}`}>
-      <div ref={lam} className="ini-lam" onPointerMove={mueve}>
-        <div className="ini-lam-pliegue" aria-hidden="true" />
-        <pre lang="grc" className="ini-lam-texto" aria-hidden="true">
-          {filas.map((ws, i) => (
-            <span key={i} className="ini-lam-linea">
-              {ws.map(({ r, letras }, j) => {
-                const cont = letras.map(({ g, d }, x) => <span key={x} className="ini-l" style={{ animationDelay: `${d}ms` }}>{g}</span>);
-                return r
-                  ? <span key={j} className="ini-rasgo" style={{ animationDelay: `${dRasgo(r)}ms` }}>
-                      {cont}<sup className="ini-num" style={{ animationDelay: `${dRasgo(r)}ms` }}>{r}</sup>
-                    </span>
-                  : <span key={j}>{cont}</span>;
-              })}
-              {"\n"}
-            </span>
-          ))}
-        </pre>
-        <div className="ini-sello" style={{ animationDelay: `${dSello}ms` }} aria-hidden="true">Dórico general</div>
+    <figure key={vuelta} className="ini-lam-fig" aria-label={`Texto de I.Dodone DVC 3008A: ${texto}`}>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <clipPath id="iniLamForma" clipPathUnits="objectBoundingBox"><path d={LAM.forma} /></clipPath>
+      </svg>
+      <div className="ini-lam-sombra">
+        <div ref={lam} className="ini-lam" onPointerMove={mueve} style={{ aspectRatio: VW / VH }}>
+          <svg className="ini-lam-trazos" viewBox={LAM.viewBox} aria-hidden="true">
+            <path className="ini-grieta" d={LAM.grietas} />
+            {RASGOS.map(({ n }) => {
+              const [x0, y0, x1, y1] = LAM.rasgos[n];
+              return <rect key={n} className="ini-rasgo" x={x0 - 8} y={y0 - 8} width={x1 - x0 + 16} height={y1 - y0 + 16} rx={10}
+                style={{ animationDelay: `${dRasgo(n)}ms` }} />;
+            })}
+            {LAM.letras.map(({ ins: id, d }, i) => (
+              <path key={i} d={d} className={id === "3008A" ? "ini-letra ini-letra-3008" : "ini-letra"}
+                style={{ animationDelay: `${INICIO_GRABADO + i * PASO}ms` }} />
+            ))}
+          </svg>
+          {RASGOS.map(({ n }) => {
+            const [, y0, x1] = LAM.rasgos[n];
+            return (
+              <span key={n} className="ini-num" style={{ left: `${((x1 - VX) / VW) * 100}%`, top: `${((y0 - VY) / VH) * 100}%`, animationDelay: `${dRasgo(n)}ms` }}>
+                {n}
+              </span>
+            );
+          })}
+        </div>
+        <div className="ini-sello" style={{ animationDelay: `${dSello}ms` }} aria-hidden="true">Tesalio</div>
       </div>
       <figcaption className="ini-lam-pie">
         <div className="ini-lam-ref">
-          <Ref src="DVC" id="4" /> <span style={{ color: C.dim }}>({ins.date}), texto de la edición</span>
+          <Ref src="DVC" id="3008A" /> <span style={{ color: C.dim }}>({ins.date}), en blanco sobre la laminilla, con <Ref src="DVC" id="3007A" />;
+          letras y forma según el facsímil de Candel Lozano (2026)</span>
         </div>
         <ol className="ini-rasgos">
           {RASGOS.map((x) => (
             <li key={x.n} style={{ animationDelay: `${dRasgo(x.n)}ms` }}>
-              <span className="ini-rasgos-n">{x.n}</span><span className="greek-run">{x.forma}</span>: {x.txt}
+              <span className="ini-rasgos-n">{x.n}</span><span><span className="greek-run">{x.forma}</span>: {x.txt}</span>
             </li>
           ))}
         </ol>
+        {/* Referencia como en la bibliografía de la Parte III. */}
+        <p className="ini-lam-bib" style={{ animationDelay: `${dRasgo(RASGOS.length)}ms` }}>
+          Candel Lozano, C. 2026. “An Oracular Inscription from Dodona Revisited: A New Reading of <i>I.Dodone Evangelidi</i> 3008A.”{" "}
+          <i>Zeitschrift für Papyrologie und Epigraphik</i> 238: 99–106.
+        </p>
         <button className="ini-repetir" style={{ animationDelay: `${dSello + 400}ms` }} onClick={() => setVuelta((v) => v + 1)}>
           ↻ Volver a grabarla
         </button>
