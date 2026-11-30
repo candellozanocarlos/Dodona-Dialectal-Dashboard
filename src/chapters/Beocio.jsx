@@ -171,8 +171,8 @@ export default function Beocio({ switcher, subnav }) {
         <Sec title="Temática de las consultas" sub="Temas de consulta de las inscripciones beocias">
           <Temas data={THEMES_BEOC} color={C.beocio} height={330} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8 }}>
-            No existe una categoría dominante: 3 de las 17 inscripciones (el 18 %) no han podido clasificarse, proporción comparable
-            a la del corpus tesalio (23 %), y ninguna temática supera los tres testimonios. La ausencia de un tema predominante refleja,
+            No existe una categoría dominante: 3 de las 16 inscripciones (el 19 %) no han podido clasificarse, proporción comparable
+            a la del corpus tesalio (21 %), y ninguna temática supera los tres testimonios. La ausencia de un tema predominante refleja,
             más que una característica del grupo dialectal, las limitaciones de un corpus reducido.
           </p>
         </Sec>

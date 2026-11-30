@@ -306,7 +306,7 @@ assert len(RASGOS_ANEXO) == len(anexo) and all(a[5] for a in anexo), [a[0] for a
 # Dialectos: D dórico, B beocio, T tesalio, H tesalio de Histiótide, L lesbio, A arcadio-chipriota.
 TODOS = frozenset("DBTHLA")
 AMBITO = {"ᾱ": TODOS, "περ' elidido": TODOS, "κα": set("DBH"), "πέρ": set("DTH"), "α + ε > η": set("DB"),
-          "τουτ-": set("DB"), "αἰ": set("DBTHL"), "digamma": set("DBTHA"), "ἱαρός": set("DBTH"),
+          "τουτ-": set("D"), "αἰ": set("DBTHL"), "digamma": set("DBTHA"), "ἱαρός": set("DBTH"),
           "apócope o ποτί": set("DBTH"), "-μεν": set("DBTH"), "ἴκατι": set("DBTH"),
           "digamma inicial": set("DBTHA"), "πέρ, escrito ΠΡΕ por metátesis": set("DTH")}   # 2755A y 2132A
 FILA = ["DBTHLA", "DBH", "DTH", "DB", "DBTHL", "DBTHA", "DBTH", "DH"]   # mismo orden que NJA.COMPATIBLES
@@ -341,7 +341,7 @@ def fila_compat(ras):
         return 9
     rs &= set(AMBITO)
     if not rs:
-        return 8 if ras == "rasgo que solo excluye el ático" else 10
+        return 8 if ras.startswith("rasgo que solo excluye el ático") else 10   # 2817B: “(τουτ- en ττοῦτα)”
     amb = set(TODOS)
     for x in rs:
         amb &= AMBITO[x]

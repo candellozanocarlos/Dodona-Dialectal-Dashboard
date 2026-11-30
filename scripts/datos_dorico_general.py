@@ -24,7 +24,7 @@ INSC = Path(os.environ.get("INSC_DOR", DATOS / "inscriptions.json"))
 ex = Excel()
 EX, LH2DVC, col = ex.filas, ex.lh2dvc, ex.col
 CAP = {k: r for k, r in EX.items() if col(r, "DIALECTO_SUB") in ("Doris mitior", "Dórico Magna Grecia")}
-assert len(CAP) == 185, len(CAP)   # 185 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 186 desde el 20/11/2026 (fila 205: entran diez con παμπασία legible); 176 desde el 3/11/2026 (fila 186: entran 257A y 574A); 176 hasta el 27/10/2026 (fila 173: 1673B, 3612B y 3871 pasan a no jónico-áticas); 174 desde el 2/11/2026 (fila 182: entra 1993A)
+assert len(CAP) == 188, len(CAP)   # 188 desde el 30/11/2026 (filas 216-217: entran 558B, 1616B y 2229A); 185 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 186 desde el 20/11/2026 (fila 205: entran diez con παμπασία legible); 176 desde el 3/11/2026 (fila 186: entran 257A y 574A); 176 hasta el 27/10/2026 (fila 173: 1673B, 3612B y 3871 pasan a no jónico-áticas); 174 desde el 2/11/2026 (fila 182: entra 1993A)
 
 
 def etiqueta(r):

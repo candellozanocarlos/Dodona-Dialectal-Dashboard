@@ -619,7 +619,7 @@ function NoJonAt({ switcher, subnav }) {
         <Stat label="Inscripciones" value={String(TOTAL_NJA)} sub="ss. VI–II a.C." accent={NJA_INK} />
         <Stat label="Corpus dialectal" value={`${pct(TOTAL_NJA)} %`} sub={`${TOTAL_NJA} de ${miles(TOTAL_CORPUS)}`} accent={C.terra} />
         <Stat label="Seguras" value={`${pct(CERTEZA_NJA.seguras, TOTAL_NJA)} %`} sub="excluyen el jónico-ático" accent={C.blue} />
-        <Stat label="Dórico probable" value="343-509" sub="con el dórico demostrado (276)" accent={DIALECT_COLORS.dorico} />
+        <Stat label="Dórico probable" value="343-509" sub="con el dórico demostrado (279)" accent={DIALECT_COLORS.dorico} />
       </>}
       tabs={[
         { id: "context", l: "Por qué hay tantas", i: "📜" },
@@ -724,12 +724,14 @@ function NoJonAt({ switcher, subnav }) {
                 <span><b style={{ color: NJA_INK }}>{d.n}</b> <span style={{ color: C.dim, fontSize: 11 }}>({pct(d.n, TOTAL_NJA)} %)</span></span>])} />
             <Card style={{ marginTop: 14 }}>
               <p style={PROSE}>
-                La mayor parte del grupo procede con toda verosimilitud de consultantes dóricos, pero solo una parte puede delimitarse con
-                argumentos lingüísticos: 67 inscripciones excluyen todo el tesalio y el lesbio y apuntan al dórico o al beocio, y otras 166, con
-                κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 276 del dórico demostrado
-                pueden sumarse esas 67 y, con más reservas, las 166, de modo que se sitúa entre 343 y 509 inscripciones. Las cuatro en que πέρ
+                La mayor parte del grupo procede con toda verosimilitud de consultantes dorios, pero solo una parte puede delimitarse con
+                argumentos lingüísticos: 64 inscripciones excluyen todo el tesalio y el lesbio y apuntan al dórico o al beocio, y otras 166, con
+                κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 279 del dórico demostrado
+                pueden sumarse esas 64 y, con más reservas, las 166, de modo que se sitúa entre 343 y 509 inscripciones. Las cuatro en que πέρ
                 aparece junto a κα, como <Ref src="DVC" id="315A" /> (s. V a.C.) o <Ref src="DVC" id="2667A" /> (mediados del s. V a.C.), son
-                compatibles con el dórico, pero también con el tesalio de Histiótide.
+                compatibles con el dórico, pero también con el tesalio de Histiótide. Las 95 que solo presentan πέρ pueden ser, en buena
+                parte, tesalias: en el corpus clasificado, πέρ aparece en quince de las veinte consultas tesalias que conservan la preposición
+                y solo en seis de las treinta y cuatro dóricas.
               </p>
             </Card>
             <div style={{ marginTop: 14 }}><Secciones items={COMPATIBLES_TXT_NJA} color={NJA_INK} /></div>

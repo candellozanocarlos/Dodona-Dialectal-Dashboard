@@ -77,7 +77,7 @@ export const REGION_INSCRIPTIONS_TES = {
 export const CHRONO_DETAIL_TES = [
   { period: "Princ. s. V", n: 1 },
   { period: "1ª mit. s. V", n: 8 },
-  { period: "Med. s. V", n: 5 },
+  { period: "Med. s. V", n: 6 },   // + 1060A (30/11/2026, fila 216)
   { period: "2ª mit. s. V", n: 4 },
   { period: "Finales s. V", n: 10 },
   { period: "s. V (gen.)", n: 3 },
@@ -98,7 +98,7 @@ export const THEMES_TES = [
   { name: "Oficio / Comercio", value: 12 },
   { name: "Amor / Familia / Matrimonio", value: 12 },
   { name: "Vida / Salud", value: 10 },
-  { name: "Dinero / Patrimonio", value: 6 },
+  { name: "Dinero / Patrimonio", value: 7 },   // + 1060A
   { name: "Otros", value: 4 },
   { name: "Viaje / Migración", value: 2 },
   { name: "Amigos / Enemigos", value: 2 },

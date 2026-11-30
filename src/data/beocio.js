@@ -7,7 +7,7 @@ import { TOTAL_BEOC, TOTAL_TES } from "./corpus.js";
 // 4 del s. IV e I.Dodone Lhôte 10 (ss. III-II a.C.).
 export const CHRONO_DETAIL_BEOC = [
   { period: "1ª mit. s. V", n: 1 },
-  { period: "Med. s. V", n: 2 },
+  { period: "Med. s. V", n: 1 },   // − 1060A (al tesalio, 30/11/2026, fila 216)
   { period: "2ª mit. s. V", n: 4 },
   { period: "Finales s. V", n: 1 },
   { period: "s. V (gen.)", n: 2 },
@@ -20,10 +20,10 @@ export const CHRONO_DETAIL_BEOC = [
 
 // Cronología comparada tesalio/beocio sobre periodos comunes: agrupa los tramos de
 // ambas cronologías (princ. + 1ª mit.; 2ª mit. + finales) para hacerlos comparables.
-// Cada serie suma su total (tesalio: CHRONO_DETAIL_TES = 79; beocio: 17).
+// Cada serie suma su total (tesalio: TOTAL_TES = 81; beocio: TOTAL_BEOC = 16).
 export const CHRONO_COMPARE_TES_BEOC = [
   { period: "1ª mit. s. V",   tes: 9,  beoc: 1 },
-  { period: "Med. s. V",      tes: 5,  beoc: 2 },
+  { period: "Med. s. V",      tes: 6,  beoc: 1 },
   { period: "2ª mit. s. V",   tes: 14, beoc: 5 },
   { period: "s. V (gen.)",    tes: 3,  beoc: 2 },
   { period: "Trans. V–IV",    tes: 7,  beoc: 2 },
@@ -44,7 +44,7 @@ export const THEMES_BEOC = [
   { name: "Amor / Familia / Matrimonio", value: 3 },
   { name: "Viaje / Migración", value: 2 },
   { name: "Oficio / Comercio", value: 2 },
-  { name: "Dinero / Patrimonio", value: 2 },
+  { name: "Dinero / Patrimonio", value: 1 },   // − 1060A
   { name: "Honores / Deporte", value: 1 },
   { name: "Vida / Salud", value: 1 },
   { name: "Justicia / Derecho", value: 1 },
