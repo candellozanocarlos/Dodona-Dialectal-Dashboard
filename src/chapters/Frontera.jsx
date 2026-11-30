@@ -284,7 +284,7 @@ function ConceptoMez() {
           <>Los rasgos comunes a los dos dialectos, como las contracciones que el noroccidental comparte con la koiné.</>,
         ]} />
         <Lista titulo="Entran con su calificación" color={MEZ_INK} items={[
-          <>La fórmula de apertura o el nombre de Dione como único elemento ajeno: dudosas, porque pudieron copiarse como un bloque.</>,
+          <>La fórmula de apertura o el nombre de Dione como único elemento ajeno: seguras si las dos formas se leen con seguridad, porque copiarlos como un bloque explica la mezcla, pero no la pone en duda.</>,
           <>Un nombre propio en la forma de otro dialecto: de solo nombre, porque su forma no depende de la lengua del texto.</>,
           <>Una palabra aislada, solo si el dialecto del texto tiene forma propia, como {g("γᾶν")} en un texto ático, que diría {g("γῆν")}.</>,
         ]} />
@@ -360,9 +360,9 @@ export function Mezcla({ switcher, subnav = null }) {
         <Sec title="La mezcla dialectal en el corpus de Dodona">
           <Cifras total={TOTAL_MEZ} cert={CERTEZA_MEZ} color={MEZ_INK} />
           <p style={{ ...PROSE, fontSize: 12.5, marginTop: 10, color: C.muted }}>
-            Casi dos de cada tres son dudosas o descansan en un nombre, la proporción más alta del corpus después de la de otros
+            Más de la mitad son dudosas o descansan en un nombre, la proporción más alta del corpus después de la de otros
             dialectos. Es inherente a la categoría: una mezcla exige dos rasgos, y basta con que uno esté restituido, sea de lectura
-            incierta o admita otra interpretación, o con que el único elemento ajeno sea la fórmula o el nombre de Dione.
+            incierta o admita otra interpretación.
           </p>
         </Sec>
 
