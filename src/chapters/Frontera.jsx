@@ -7,10 +7,10 @@ import { MACROGRUPOS, TOTAL_CORPUS, miles, pct } from "../data/corpus.js";
 import { MOSTRAR_AUTOPSIAS } from "../sitio.js";
 import {
   ADSCRIPCION_MEZ, ADSCRIPCION_MIN, ADSCRIPCION_NJA, ALFA_COMPAT_NJA, ALF_MEZ_PIE, ALF_NJA_PIE, ANEXO_MEZ, APARENTES_MEZ, APARTADOS_MIN, BIBLIO_MEZ, CERTEZA_MEZ, CERTEZA_MIN,
-  CERTEZA_NJA, CHRONO_MEZ, CHRONO_MIN, CHRONO_NJA, COMBINACIONES_MEZ, COMPATIBLES_NJA, COMPATIBLES_TXT_NJA, CONCEPTO_MEZ, DIALECTOS_MIN, DIVERGENCIAS_MEZ,
-  EXPLICACIONES_MEZ, GRUPO_CYG_MEZ, GRUPO_OTRAS_MEZ, INSCRIPCIONES_MIN, NO_RECOGIDAS_MEZ, NUMEROS_MEZ, ORDEN_CYG_MEZ, ORDEN_OTRAS_MEZ, ORDEN_TIPOS_MEZ, OTRAS_MEZ,
+  CERTEZA_NJA, CHRONO_MEZ, CHRONO_MIN, CHRONO_NJA, COMBINACIONES_MEZ, COMPATIBLES_NJA, COMPATIBLES_TXT_NJA, DIALECTOS_MIN, DIVERGENCIAS_MEZ,
+  GRUPO_CYG_MEZ, GRUPO_OTRAS_MEZ, INSCRIPCIONES_MIN, NO_RECOGIDAS_MEZ, ORDEN_CYG_MEZ, ORDEN_OTRAS_MEZ, ORDEN_TIPOS_MEZ, OTRAS_MEZ,
   PALABRAS_NJA, POR_QUE_NJA, RASGOS_NJA, RASGOS_TXT_NJA, THEMES_MEZ, THEMES_MIN, THEMES_NJA, TIPO_MEZ,
-  TIPOLOGIA_MEZ, TIPOS_MEZ, TOTAL_MEZ, TOTAL_MIN, TOTAL_NJA,
+  TIPOS_MEZ, TOTAL_MEZ, TOTAL_MIN, TOTAL_NJA,
 } from "../data/frontera.js";
 import { renderDesc, renderGreekText } from "../lib/text.jsx";
 import { Bars, ChartTip, DonutLegend, Temas } from "../components/charts.jsx";
@@ -158,7 +158,6 @@ function MezclasAparentes() {
     return a.dvcs.map((_, i) => t.length === a.dvcs.length ? t[i] : t[0]);
   });
   const porClase = Object.entries(contar(clases, (x) => x)).sort((a, b) => b[1] - a[1]);
-  const s4 = TIPOLOGIA_MEZ.filter((x) => x.sec.startsWith("§4"));
   return <>
     <Sec title="Mezclas que solo lo son en apariencia" sub={`${n} inscripciones que la bibliografía o los editores presentan como mezclas y que la tesis clasifica de otro modo (tablas 1-5 del capítulo)`}>
       <Card>
@@ -190,7 +189,7 @@ function MezclasAparentes() {
       })}
     </Sec>
     {import.meta.env.MODE !== "publico" && AUTOPSIAS_MEZ.length > 0 && <Sec title="Lo que mostró la autopsia"
-      sub={`Las ${nAut} mezclas del capítulo examinadas en Ioánina, por el resultado principal de la autopsia (tabla 34 del capítulo)`}>
+      sub={`Las ${nAut} mezclas del capítulo examinadas en Ioánina, por el resultado principal de la autopsia (tabla 43 de las conclusiones)`}>
       <Bars horizontal data={AUTOPSIAS_MEZ.map((g) => ({ name: g.grupo, value: g.items.length, color: MEZ }))}
         height={60 + 38 * AUTOPSIAS_MEZ.length} left={330} unit="inscripciones" />
       <div style={{ marginTop: 14 }}>
@@ -223,10 +222,113 @@ function MezclasAparentes() {
         lecturas confirmadas no puede extrapolarse a las demás.
       </p>
     </Sec>}
-    {s4.length > 0 && <Sec title="El apartado del capítulo" sub="Pulsa para desplegar el texto completo">
-      <Secciones items={s4} color={MEZ_INK} />
-    </Sec>}
   </>;
+}
+
+// ── Resúmenes del capítulo (MEZCLA_1_Redaccion_v129): la vista no reproduce el texto, lo sintetiza (Carlos, 28 nov. 2026).
+const Tarjetas = ({ items, min = 300 }) => (
+  <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}px), 1fr))`, gap: 12 }}>
+    {items.map(([t, d]) => (
+      <Card key={t} accent={MEZ}>
+        <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: MEZ_INK, marginBottom: 6 }}>{t}</div>
+        <p style={PROSE}>{d}</p>
+      </Card>
+    ))}
+  </div>
+);
+const Lista = ({ titulo, items, color }) => (
+  <Card accent={color}>
+    <div style={{ fontFamily: "var(--fh)", fontSize: 14, fontWeight: 700, color, marginBottom: 8 }}>{titulo}</div>
+    <ul style={{ ...PROSE, margin: 0, paddingLeft: 18 }}>
+      {items.map((x, i) => <li key={i} style={{ marginBottom: 5 }}>{x}</li>)}
+    </ul>
+  </Card>
+);
+
+// §1-§2: el fenómeno, la bibliografía y el criterio de la tesis.
+function ConceptoMez() {
+  return <>
+    <Sec title="La mezcla dialectal en Dodona" sub="§1 del capítulo">
+      <Card style={{ padding: "18px 22px" }}>
+        <p style={BIG}>
+          El corpus reúne {TOTAL_MEZ} inscripciones con rasgos de dos dialectos, el {pct(TOTAL_MEZ)} % de las que tienen alguna
+          característica dialectal, una proporción sin paralelo en la epigrafía oficial. Los editores y Lhôte (2006) ya las
+          señalaron, y Crespo y Giannakis (2019) y Giannakis (2024a) reunieron la primera relación completa. La tesis las cuenta con
+          un criterio más estricto: de las {BIBLIO_MEZ.length} inscripciones de esas listas, {coincidenBiblio().length} son también
+          mezclas, {DIVERGENCIAS_MEZ.length} se clasifican de otro modo y {NO_RECOGIDAS_MEZ.length} mezclas de la tesis no figuran en
+          ellas.
+        </p>
+      </Card>
+    </Sec>
+    <Sec title="Tres explicaciones en la bibliografía" sub="§2.2: no se excluyen entre sí">
+      <Tarjetas items={[
+        ["La escritura de la consulta", <>El influjo de la teonimia local (Lhôte 2006: 377) y causas propias del procedimiento escrito: respuestas en otro dialecto, un dominio imperfecto del alfabeto milesio, la reutilización de la laminilla o la forma dialectal de los nombres propios (Crespo y Giannakis 2019).</>],
+        ["Quien redactaba el texto", <>Un letrado del oráculo al que los consultantes iletrados dictaban la pregunta (Méndez Dosuna 2018a: 276) o un escriba que podía equivocarse o editar el texto (Giannakis 2024a: 56).</>],
+        ["El contacto entre hablantes", <>La acomodación entre los consultantes y el personal del santuario (Crespo y Giannakis 2019), que Giannakis (2024a) convierte en la primera fase de una convergencia hacia la koiné.</>],
+      ]} />
+    </Sec>
+    <Sec title="El criterio de la tesis" sub="§2.3">
+      <Card style={{ padding: "18px 22px", marginBottom: 12 }}>
+        <p style={BIG}>
+          Hay mezcla cuando una inscripción presenta rasgos visibles de dos grupos que no pueden convivir en un mismo dialecto,
+          como {g("κα")} junto a {g("εἰ")} o {g("τύχα ἀγαθά")} junto a {g("ἐπερωτᾶι")}. El rasgo no puede descansar en lo
+          restituido, y cada texto se clasifica por sus propios rasgos aunque comparta laminilla con otro.
+        </p>
+      </Card>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: 12 }}>
+        <Lista titulo="Quedan fuera" color={C.terra} items={[
+          <>La vacilación gráfica dentro de un dialecto, como ΕΙ y ΟΥ junto a Η y Ω en las consultas tesalias.</>,
+          <>Una pregunta y una respuesta en caras o de manos distintas, que se clasifican por separado.</>,
+          <>La alternancia de alfabetos, como en <Ref src="DVC" id="135A" />.</>,
+          <>Las variedades de un mismo grupo, como el jónico y la koiné.</>,
+          <>Los rasgos comunes a los dos dialectos, como las contracciones que el noroccidental comparte con la koiné.</>,
+        ]} />
+        <Lista titulo="Entran con su calificación" color={MEZ_INK} items={[
+          <>La fórmula de apertura o el nombre de Dione como único elemento ajeno: dudosas, porque pudieron copiarse como un bloque.</>,
+          <>Un nombre propio en la forma de otro dialecto: de solo nombre, porque su forma no depende de la lengua del texto.</>,
+          <>Una palabra aislada, solo si el dialecto del texto tiene forma propia, como {g("γᾶν")} en un texto ático, que diría {g("γῆν")}.</>,
+        ]} />
+      </div>
+      <p style={{ ...PROSE, fontSize: 12.5, marginTop: 12, color: C.muted }}>
+        El componente que la bibliografía llama koiné se denomina aquí jónico-ático, salvo que tenga un rasgo propio de la koiné o
+        se feche desde finales del s. IV a.C.; la diferencia es más de nombre que de fondo. La bibliografía cuenta, además, casos de
+        mezcla (102 y 103), y la tesis, inscripciones.
+      </p>
+    </Sec>
+  </>;
+}
+
+// §5: un resumen por tipo, con las cifras de la tabla de tipos (TIPOS_MEZ).
+const TEXTO_TIPOS = {
+  "5.1": <>El único elemento no jónico-ático es la fórmula de apertura o {g("Διώνα")} con ᾱ, y el cuerpo de la pregunta sigue el dialecto del texto, desde la consulta de Exacón (<Ref src="Lhôte" id="130A" />, primer cuarto del s. IV a.C.) hasta las de época helenística, como la del mercenario Argeo (<Ref src="Lhôte" id="128" />, s. II a.C.). La explicación que mejor se ajusta es la reproducción de un formulario, la parte más fija de la consulta, que pudo copiarse o aprenderse sin adaptarla; la acomodación al santuario forma parte de ese mismo proceso.</>,
+  "5.2": <>Rasgos de los dos grupos en el cuerpo de la pregunta, casi siempre un texto dórico con unos pocos rasgos jónico-áticos que se repiten: {g("εἰ")}, la contracción de {g("ἐπερωτᾶι")} y la η de {g("τήν")} o {g("ταύτην")}. Se documenta ya a finales del s. V a.C., como en <Ref src="DVC" id="1410" />. Lo explica la penetración de una norma escrita de prestigio, primero el ático y después la koiné, en comunidades de lengua dórica; la koineización es la última fase de ese proceso.</>,
+  "5.3": <>Una sola palabra del otro grupo, con equivalente propio en el dialecto del texto. En los textos jónico-áticos son términos dóricos del vocabulario del santuario, como {g("γᾶ")} en {g("κατὰ γᾶν")} (<Ref src="DVC" id="2751B" />), {g("ὀνάσιμος")} o {g("παμπασία")}, que se explican como préstamos; en los dóricos, {g("ἱεροῖς")} (<Ref src="DVC" id="2982A" />) o {g("γεωργῶ")} (<Ref src="DVC" id="2291A" />), por la misma norma de prestigio que en §5.2.</>,
+  "5.4": <>Una forma que cruza los dos dialectos. La única segura es {g("ἱερομνάμονι")} en <Ref src="DVC" id="984A" />, forma habitual del título en el Epiro y fuera de él, que supone una convivencia prolongada de las dos normas y no un contacto ocasional; {g("πράσσοι")} y {g("πράξοντι")} admiten otras explicaciones.</>,
+  "5.5": <>Un nombre propio conserva la forma de su dialecto en un texto de otro, en las dos direcciones, como Heraclidas en una consulta jónico-ática (<Ref src="Lhôte" id="46A" />) o {g("Χ̣ιόνη")} en una dórica (<Ref src="DVC" id="33B" />). El nombre cambia a otro ritmo que la lengua, de modo que estas mezclas informan sobre la onomástica más que sobre el dialecto del texto.</>,
+  "5.6": <>El tesalio (<Ref src="DVC" id="224A" />), quizá el eleo (<Ref src="DVC" id="3022A" />) o la <i>Doris severior</i> (<Ref src="DVC" id="2546A" />) se combinan con el jónico-ático, por el mismo mecanismo que en §5.2, y <Ref src="DVC" id="1025A+B" /> une la <i>Doris severior</i> y la <i>mitior</i>, quizá solo por la grafía. Su escasez muestra que los dialectos no jónico-áticos apenas se mezclan entre sí.</>,
+};
+const TITULO_TIPOS = {
+  "5.1": "La fórmula de apertura y el nombre de la diosa", "5.2": "Rasgos de los dos grupos en el cuerpo de la consulta",
+  "5.3": "Una palabra del otro grupo", "5.4": "Formas híbridas", "5.5": "Los nombres propios",
+  "5.6": <>La <i>Doris severior</i>, el eleo y el tesalio</>,
+};
+function TiposMez() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))", gap: 12 }}>
+      {TIPOS_MEZ.map((t) => {
+        const n = t.seguras + t.dudosas;
+        return (
+          <Card key={t.sec} accent={MEZ}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
+              <span style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: MEZ_INK }}>§{t.sec} · {TITULO_TIPOS[t.sec]}</span>
+              <span style={{ fontSize: 11.5, color: C.dim }}>{n} {n === 1 ? "consulta" : "consultas"}{t.seguras ? `, ${t.seguras} ${t.seguras === 1 ? "segura" : "seguras"}` : ""}</span>
+            </div>
+            <p style={PROSE}>{TEXTO_TIPOS[t.sec]}</p>
+          </Card>
+        );
+      })}
+    </div>
+  );
 }
 
 export function Mezcla({ switcher, subnav = null }) {
@@ -251,19 +353,17 @@ export function Mezcla({ switcher, subnav = null }) {
         { id: "anexo", l: "Las inscripciones", i: "Ψ" },
       ]} tab={tab} onTab={setTab}>
 
-      {/* Una pestaña por apartado del capítulo: §1-§2, §3, §4, §5 con la recapitulación (§6) y los anexos (§7). */}
-      {tab === "context" && <>
-        <Sec title="Introducción" sub="§1 del capítulo">
-          <Secciones items={CONCEPTO_MEZ.filter((x) => x.sec === "§1")} color={MEZ_INK} abierto />
-        </Sec>
-        <Sec title="El concepto de mezcla dialectal" sub="§2 del capítulo: el marco teórico, la bibliografía y el criterio de la tesis; pulsa para desplegar cada apartado">
-          <Secciones items={CONCEPTO_MEZ.filter((x) => x.sec !== "§1")} color={MEZ_INK} />
-        </Sec>
-      </>}
+      {/* Una pestaña por apartado del capítulo (§1-§2, §3, §4, §5-§6 y los anexos del §7), con un resumen y no con su texto. */}
+      {tab === "context" && <ConceptoMez />}
 
       {tab === "numeros" && <>
         <Sec title="La mezcla dialectal en el corpus de Dodona">
           <Cifras total={TOTAL_MEZ} cert={CERTEZA_MEZ} color={MEZ_INK} />
+          <p style={{ ...PROSE, fontSize: 12.5, marginTop: 10, color: C.muted }}>
+            Casi dos de cada tres son dudosas o descansan en un nombre, la proporción más alta del corpus después de la de otros
+            dialectos. Es inherente a la categoría: una mezcla exige dos rasgos, y basta con que uno esté restituido, sea de lectura
+            incierta o admita otra interpretación, o con que el único elemento ajeno sea la fórmula o el nombre de Dione.
+          </p>
         </Sec>
 
           <Sec title="Adscripción de las consultas" sub="Bases de la adscripción, grado de certeza y consultas que la bibliografía cuenta como mezclas">
@@ -290,9 +390,6 @@ export function Mezcla({ switcher, subnav = null }) {
           <Sec title="Alfabeto" note="Todas emplean el alfabeto jónico reformado o uno que no puede identificarse salvo 135A, en alfabeto corintio salvo sus dos primeras palabras, cuya mezcla descansa solo en el étnico; las demás consultas epicóricas que parecían mezclas eran ejemplos de alternancia de alfabetos.">
             <DonutLegend data={ALF_MEZ_PIE} height={220} valueColor={MEZ_INK} />
           </Sec>
-        <Sec title="El apartado del capítulo" sub="§3: pulsa para desplegar el texto completo">
-          <Secciones items={NUMEROS_MEZ} color={MEZ_INK} />
-        </Sec>
       </>}
 
       {tab === "sinmezcla" && <>
@@ -310,37 +407,31 @@ export function Mezcla({ switcher, subnav = null }) {
             <Bars horizontal data={TIPOS_MEZ.map((t) => ({ name: t.tipo, segura: t.seguras, dudosa: t.dudosas }))} keys={["segura", "dudosa"]}
               colors={{ segura: MEZ_INK, dudosa: ORO }} labels={{ segura: "segura", dudosa: "dudosa o de solo nombre" }} height={300} left={260} />
           </Sec>
-          <Sec title="Las mezclas, tipo a tipo" sub="Los apartados de §5 del capítulo, con sus inscripciones y la explicación de cada tipo: pulsa para desplegar cada uno">
-            <Secciones items={TIPOLOGIA_MEZ.filter((x) => !x.sec.startsWith("§4"))} color={MEZ_INK} />
+          <Sec title="Los seis tipos" sub="§5 del capítulo: qué reúne cada tipo y la explicación que mejor se le ajusta">
+            <TiposMez />
           </Sec>
 
         {/* Recapitulación (§6), al final de la tipología. */}
-        <Sec title="Explicaciones de la mezcla e implicaciones para el oráculo">
+        <Sec title="Tres explicaciones para 93 de las 95 mezclas" sub="§6 del capítulo">
           <Card style={{ padding: "18px 22px" }}>
             <p style={BIG}>
-              La tipología permite reunir las 95 mezclas según la explicación que mejor se ajusta a cada una. Más de la mitad, 54, se
-              explican por la convivencia del dórico con una norma escrita de prestigio, el jónico-ático, en comunidades bidialectales; 26
-              reproducen los elementos más fijos de la consulta, la fórmula de apertura, el nombre de los dioses y algunas palabras del
-              vocabulario del santuario; 13 se deben a un nombre propio, que conserva su forma con independencia de la lengua del texto, y
-              las dos restantes no son seguras como mezclas de dialectos. La acomodación al personal del santuario y la intervención de un
-              tercero, que la bibliografía propone como explicaciones de conjunto, solo dan cuenta de unos pocos casos.
+              La convivencia del dórico con una norma escrita de prestigio, el jónico-ático, explica 54 consultas (§5.2, las dos
+              palabras jónico-áticas del §5.3, las formas híbridas y tres del §5.6). La reproducción de los elementos más fijos de la
+              consulta, la fórmula, el nombre de los dioses y algunas palabras del vocabulario del santuario, explica 26 (§5.1 y siete
+              del §5.3), y los nombres propios, 13 (§5.5). Las dos restantes, <Ref src="DVC" id="1025A+B" /> y <Ref src="DVC" id="354" />,
+              no son seguras como mezclas. Las explicaciones de conjunto de la bibliografía ocupan un lugar menor: la acomodación al
+              personal del santuario no explica que el elemento ajeno sea casi siempre el jónico-ático, y una segunda mano solo se
+              sugiere en <Ref src="DVC" id="2169A" />.
             </p>
           </Card>
         </Sec>
-        <Sec title="Tres conclusiones para el conocimiento del oráculo">
-          {[
-            ["Casi siempre, con el jónico-ático", <>94 de las 95 mezclas tienen un componente jónico-ático, sea jónico, ático o de koiné: en 90 el otro componente es el dórico, y en las cuatro restantes, la <i>Doris severior</i>, el eleo o el tesalio. Que la norma sea el ático o la koiné no cambia el mecanismo, porque es en esencia el mismo dialecto en distintas fases de su evolución. La única excepción, <Ref src="DVC" id="1025A+B" />, puede no ser siquiera una mezcla de dialectos.</>],
-            ["La mezcla llegó con los consultantes", <>Refleja el contacto entre un dialecto y la norma jónico-ática que se daba ya en las comunidades de origen, como las colonias de población mixta del Occidente, y en el propio Epiro. Las consultas públicas de los caones (<Ref src="Lhôte" id="11" />, último cuarto del s. IV a.C.) y de los heracleotas (<Ref src="Lhôte" id="6A" />, último cuarto del s. V a.C.) muestran la mezcla en la lengua de una comunidad. Dodona fue menos el lugar en que los dialectos se mezclaron que el lugar en que la mezcla quedó por escrito.</>],
-            ["El santuario aporta lo más fijo de la consulta", <>La fórmula, el nombre de los dioses y algunas palabras de su vocabulario se reproducían sin adaptarlos al dialecto del texto, de modo que informan sobre las convenciones de la consulta antes que sobre la lengua del consultante. Una segunda mano solo se sugiere en <Ref src="DVC" id="2169A" />.</>],
-          ].map(([t, d]) => (
-            <Card key={t} accent={MEZ}>
-              <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: MEZ_INK, marginBottom: 6 }}>{t}</div>
-              <p style={PROSE}>{d}</p>
-            </Card>
-          ))}
-        </Sec>
-        <Sec title="Recapitulación" sub="El §6 del capítulo">
-          <Secciones items={EXPLICACIONES_MEZ} color={MEZ_INK} abierto />
+        <Sec title="Lo que muestra la tipología">
+          <Tarjetas items={[
+            ["Casi siempre, con el jónico-ático", <>94 de las 95 mezclas tienen un componente jónico-ático, jónico, ático o de koiné, y en 90 el otro es el dórico. Que la norma sea el ático o la koiné no cambia el mecanismo, porque son fases de un mismo dialecto. La excepción, <Ref src="DVC" id="1025A+B" />, puede no ser siquiera una mezcla de dialectos.</>],
+            ["Una dirección casi constante", <>En los textos dóricos, lo jónico-ático se reduce a unos pocos rasgos que se repiten; en los jónico-áticos, lo dórico se limita a la fórmula, al nombre de los dioses y a algunas palabras de la consulta. {g("εἰ")}, {g("ἱερός")} y {g("οἱ")} son los primeros en introducirse, y {g("κα")}, el artículo, la fórmula y los teónimos, los más resistentes.</>],
+            ["La mezcla pudo llegar con quienes visitaban el santuario", <>Refleja el contacto con la norma jónico-ática en las comunidades de origen, como las colonias del Occidente, y en el propio Epiro, como muestran las consultas públicas de los caones (<Ref src="Lhôte" id="11" />) y de los heracleotas (<Ref src="Lhôte" id="6A" />). Una acomodación al dórico del personal habría dejado formas dóricas también en las consultas tesalias y beocias.</>],
+            ["El santuario aporta lo más fijo de la consulta", <>La fórmula, el nombre de los dioses y algunas palabras de su vocabulario se reproducían sin adaptarlos, de modo que informan sobre las convenciones de la consulta antes que sobre la lengua del consultante. La mezcla no permite decidir si las formas ajenas son del consultante o de un redactor (cap. 9.3).</>],
+          ]} />
         </Sec>
       </>}
 
@@ -646,11 +737,16 @@ function NoJonAt({ switcher, subnav }) {
         </>}
       </>}
 
-      {tab === "anexo" && (
+      {tab === "anexo" && <>
         <Sec title="Las inscripciones no jónico-áticas" sub="Agrupadas por siglos, con el texto de la edición, la datación y la certeza (en las dudosas, el motivo); pulsa en cada grupo para desplegarlo">
           <Anexo load={cargarAnexoNJA} color={NJA_INK} tint={NJA} />
         </Sec>
-      )}
+        <Sec title="Las inscripciones según los dialectos compatibles"
+          sub="Agrupadas por las filas de la tabla de dialectos compatibles (§4 del capítulo): cada inscripción figura en la que resulta de cruzar los ámbitos de todos sus rasgos visibles; pulsa en cada grupo para desplegarlo">
+          <Anexo load={cargarAnexoNJA} color={NJA_INK} tint={NJA} grupo={(r) => COMPATIBLES_NJA[r[6]].dialectos}
+            orden={COMPATIBLES_NJA.map((d) => d.dialectos)} />
+        </Sec>
+      </>}
     </ChapterLayout>
   );
 }

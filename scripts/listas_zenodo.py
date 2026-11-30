@@ -51,7 +51,7 @@ total += escribir("mezcla_dialectal", CAB + ["combinacion"],
                   [[ref(k), d, t, CERTEZA[c], m] for k, d, t, c, m in constante("frontera.js", "ANEXO_MEZ")])
 nja = json.loads((DATOS / "anexoNoJonAt.json").read_text(encoding="utf-8"))
 total += escribir("no_jonico_aticas", CAB + ["motivo_de_la_duda", "rasgos"],
-                  [[ref(k), d, t, CERTEZA[c], m, r] for k, d, t, c, m, r in nja])
+                  [[ref(k), d, t, CERTEZA[c], m, r] for k, d, t, c, m, r, _ in nja])
 esperado = int(re.search(r"export const TOTAL_CORPUS = (\d+)", (DATOS / "corpus.js").read_text(encoding="utf-8")).group(1))
 assert total == esperado, f"Las listas suman {total} y el corpus clasificado tiene {esperado}"
 

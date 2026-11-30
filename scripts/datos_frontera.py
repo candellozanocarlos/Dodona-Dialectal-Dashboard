@@ -235,13 +235,14 @@ BIBLIO_MEZ = COINCIDEN_MEZ + [{k_: d[k_] for k_ in ("ref", "date", "autores", "p
 assert len(BIBLIO_MEZ) == 113 and not any(d["tesis"].startswith("Mezcla de") for d in DIVERGENCIAS_MEZ)
 assert {clave_cap(d["ref"]) for d in DIVERGENCIAS_MEZ} <= {a["dvcs"][0] for a in APARENTES_MEZ}
 
-# Tabla 34 (§4.6, imágenes mez_14b): las 25 mezclas examinadas en autopsia, por su resultado principal.
+# Tabla 43 de las conclusiones (cap. 10.3; hasta la mezcla v125, tabla 33 del §4.6), imágenes mez_14b: las 25 mezclas
+# examinadas en autopsia, por su resultado principal.
 AUTOPSIAS_MEZ = [{"grupo": r, "items": [{"id": "LOD " + s_.split()[1] if s_.startswith("Lhôte") else s_,
                                         "obs": unicodedata.normalize("NFC", o), "anio": a} for s_, o, a in filas]} for r, filas in MEZ.T_AUT]
 assert sum(len(g["items"]) for g in AUTOPSIAS_MEZ) == 25   # 25 nov. 2026: entra 135A
 # Las autopsias no se publican: van a un archivo aparte, fuera del repositorio (.gitignore), que solo usa la versión local.
 (SALIDA.parent / "autopsiasMezcla.js").write_text(
-    "// Tabla 34 (§4.6): las mezclas examinadas en autopsia, por resultado. Solo para la versión local del atlas.\n"
+    "// Tabla 43 de las conclusiones: las mezclas examinadas en autopsia, por resultado. Solo para la versión local del atlas.\n"
     f"export const AUTOPSIAS_MEZ = {J(AUTOPSIAS_MEZ)};\n", encoding="utf-8")
 
 # ── Cap. 14: los dialectos minoritarios ───────────────────────────
@@ -266,16 +267,19 @@ ALF_PIE += [f'  {{ id: "{COLOR_ALF[k]}-{i}", label: "{ALF_NJA[k]}", value: {int(
             for i, k in enumerate(sorted((k for k in c_alf.index if k in ALF_NJA), key=lambda k: -c_alf[k]))]
 assert sum(int(c_alf[k]) for k in c_alf.index) == NJA.N["total"] and set(c_alf.index) <= set(ALF_NJA) | {"Reformado / Desconocido"}
 RASGOS = [{"sec": s, "rasgo": L(r), "ambito": L(a), "ejemplos": L(e), "n": n} for s, r, a, e, n in NJA.RASGOS]
-COMPAT = [{"dialectos": L(d).replace("de la tabla de rasgos", "de los anteriores"), "rasgos": L(r), "n": n} for d, r, n in NJA.COMPATIBLES]
+COMPAT = [{"dialectos": L(d).replace("de la tabla 41", "de los anteriores"), "rasgos": L(r), "n": n} for d, r, n in NJA.COMPATIBLES]
 
-# Tabla de adscripción: los treinta πέρ ante laguna, que la tesis remite al §4, salen del Excel (columna Carlos).
+# Tabla de adscripción: los treinta y un πέρ ante laguna, que la tesis remite al §3, salen del Excel (columna Carlos);
+# la remisión a la tabla de rasgos (tabla 41 del capítulo desde NO_JON_AT v43) apunta a la subpestaña del dashboard.
 ADS_NJA = DA.filas_js("nja")
 per = df[df["Carlos"].astype(str).str.contains("criterio de πέρ", na=False) & df["DIALECTO_MACRO"].isna()]
 for f in ADS_NJA:
-    if f.get("nota") == "véase §4":
+    if f.get("nota") == "véase §3":
         assert len(per) == f["n"], len(per)
         del f["nota"]
         f["dvcs"] = [clave(r) for _, r in per.iterrows()]
+    elif "nota" in f:
+        f["nota"] = f["nota"].replace("véase la tabla 41", "véanse los rasgos dialectales")
 ADS_MEZ = DA.filas_js("mez")
 for f in ADS_MEZ:
     if "nota" in f:
@@ -295,7 +299,6 @@ for _, r in G["nja"].iterrows():
 dud = [a for a in anexo if a[3] != "s"]
 assert len(dud) == NJA.N["Dudoso"] + NJA.N["Solo nombre/alfabeto"] and all(a[4] for a in dud), [a[0] for a in dud if not a[4]]
 assert len(RASGOS_ANEXO) == len(anexo) and all(a[5] for a in anexo), [a[0] for a in anexo if not a[5]]
-ANEXO.write_text(json.dumps(anexo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 # De la tabla de rasgos a la de dialectos compatibles: en qué fila de la segunda caen las inscripciones con ᾱ.
 # La primera cuenta la frecuencia de cada rasgo; la segunda reparte el grupo, una fila por inscripción, según la
@@ -309,7 +312,8 @@ AMBITO = {"ᾱ": TODOS, "περ' elidido": TODOS, "κα": set("DBH"), "πέρ": 
 FILA = ["DBTHLA", "DBH", "DTH", "DB", "DBTHL", "DBTHA", "DBTH", "DH"]   # mismo orden que NJA.COMPATIBLES
 por_fila, solo_alfa, alfa_per, solo_per = [0] * len(FILA), 0, 0, 0
 for a in anexo:
-    rs = {re.sub(r"\s*\(.*", "", x).strip() for x in re.split(r";\s*", a[5]) if "letra insegura" not in x} & set(AMBITO)
+    rs = {re.sub(r"\s*\(.*", "", x).strip().replace("’", "'") for x in re.split(r";\s*", a[5])
+          if "letra insegura" not in x} & set(AMBITO)   # περ’ con apóstrofo tipográfico desde la v40
     if rs == {"περ' elidido"}:
         solo_per += 1
     if "ᾱ" not in rs:
@@ -325,6 +329,30 @@ ALFA_COMPAT = {"total": sum(por_fila), "sola": solo_alfa, "conPer": alfa_per, "s
                          for i, n in enumerate(por_fila) if n]}
 assert ALFA_COMPAT["total"] == next(r["n"] for r in RASGOS if r["rasgo"].startswith("ᾱ")), ALFA_COMPAT
 assert solo_alfa + alfa_per + solo_per == COMPAT[0]["n"] == por_fila[0] + solo_per, ALFA_COMPAT
+
+
+# Fila de la tabla de dialectos compatibles (§4, tabla 42) de cada inscripción, como séptimo campo del anexo (índice de
+# COMPAT), para agruparlas en la pestaña «Las inscripciones». Mismo criterio que la tabla: sin rasgo seguro de la tabla de
+# rasgos, la fila de las que solo excluyen el ático o la de las que no tienen ninguno legible; con πεδά, «Otras combinaciones».
+def fila_compat(ras):
+    trozos = [y for x in re.split(r";\s*", ras) for y in re.split(r"(?<=\)), (?!letra insegura|y )", x)]   # Lhôte 133A
+    rs = {re.sub(r"\s*\(.*", "", x).strip().replace("’", "'") for x in trozos if "letra insegura" not in x}
+    if "πεδά" in rs:
+        return 9
+    rs &= set(AMBITO)
+    if not rs:
+        return 8 if ras == "rasgo que solo excluye el ático" else 10
+    amb = set(TODOS)
+    for x in rs:
+        amb &= AMBITO[x]
+    return FILA.index("".join(x for x in "DBTHLA" if x in amb))
+
+
+for a in anexo:
+    a.append(fila_compat(a[5]))
+assert [sum(a[6] == i for a in anexo) for i in range(len(COMPAT))] == [c["n"] for c in COMPAT], \
+    [sum(a[6] == i for a in anexo) for i in range(len(COMPAT))]
+ANEXO.write_text(json.dumps(anexo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 # Palabras legibles por inscripción en cada grupo (cap. 7.6, §2, figura nja_1_palabras): las mismas cifras que la figura.
 CLAVE_PAL = {"NO JON-ÁT": "noJonAt", "Dórico general": "dorico", "Dórico noroccidental": "doricoNO",
@@ -349,7 +377,9 @@ for x in TIPOLOGIA_MEZ:   # sin los rótulos de las tablas-imagen («Tabla 6»)
     x["paras"] = [p for p in x["paras"] if not re.fullmatch(r"Tabla \d+", p)]
 # Desde la v36 la explicación de cada tipo cierra su apartado del §5; desde la v105 el §6 es solo la recapitulación (la escritura y la fecha pasaron a las conclusiones).
 EXPLICACIONES_MEZ = tramo(DOC_MEZ, "6. RECAPITULACI", "7. ANEXOS")
-# §1-§2 (introducción y concepto de mezcla) y §3 (la mezcla en números), para las pestañas que siguen los apartados del capítulo.
+# §1-§2 (introducción y concepto de mezcla) y §3 (la mezcla en números). Desde el 28 nov. 2026 (Carlos: “más escueta y
+# sintetizada, sin dar todos los datos de una redacción como una tesis”) la vista no reproduce el texto del capítulo, sino un
+# resumen propio en Frontera.jsx; los apartados solo se leen para enlazar en inscriptions.json las inscripciones que citan.
 CONCEPTO_MEZ = tramo(DOC_MEZ, "1. INTRODUCCI", "3. LA MEZCLA")
 NUMEROS_MEZ = tramo(DOC_MEZ, "3. LA MEZCLA", "4. INSCRIPCIONES QUE NO MUESTRAN")
 for x in CONCEPTO_MEZ + NUMEROS_MEZ:
@@ -405,12 +435,7 @@ partes = [
     f"export const NO_RECOGIDAS_MEZ = {J(NO_RECOGIDAS_MEZ)};",
     "// Tablas 1-5 (§4): las inscripciones que no muestran mezcla dialectal, una por inscripción, agrupadas por el motivo que las deshace.",
     f"export const APARENTES_MEZ = {J(APARENTES_MEZ)};",
-    f"// Texto de {DOC_MEZ.stem}: §1-§2 (concepto), §3 (números), §5 (tipología y explicación de cada tipo), §4 (inscripciones que no",
-    "// muestran mezcla dialectal) y §6 (recapitulación).",
-    f"export const CONCEPTO_MEZ = {J(CONCEPTO_MEZ)};",
-    f"export const NUMEROS_MEZ = {J(NUMEROS_MEZ)};",
-    f"export const TIPOLOGIA_MEZ = {J(TIPOLOGIA_MEZ)};",
-    f"export const EXPLICACIONES_MEZ = {J(EXPLICACIONES_MEZ)};",
+    f"// Texto de {DOC_MEZ.stem}: la vista lo resume en Frontera.jsx (desde el 28 nov. 2026 no se reproduce el capítulo).",
     "",
     "// ── Cap. 14: los dialectos minoritarios (DIALECTO_MACRO = Otros)",
     f"export const TOTAL_MIN = {len(G['min'])};",
