@@ -483,8 +483,9 @@ const GRUPOS_MIN = {
   },
   pel: {
     t: "Dialectos del Peloponeso", sub: "eleo, aqueo, laconio", dialectos: ["Aqueo", "Eleo"], apartados: "§4", texto: <>
-      El aqueo no se distingue en textos breves de los demás dialectos dóricos, y el único criterio es el alfabeto de las colonias de la
-      Magna Grecia, con iota de tres trazos, san y delta redondeada: cinco consultas lo unen a un rasgo no jónico-ático visible, como{" "}
+      El aqueo no se distingue en textos breves de los demás dialectos dóricos, y el único criterio es el alfabeto, que, a diferencia
+      del de la Élide, es fácil de reconocer: ningún otro reúne iota de tres trazos, san y delta redondeada, con la gamma recta de un
+      solo trazo en las colonias. Cinco consultas lo unen a un rasgo no jónico-ático visible, como{" "}
       <Ref src="DVC" id="968A" /> (finales del s. VI a.C.), una de las más antiguas del corpus, y <Ref src="DVC" id="109A" />,{" "}
       <Ref src="DVC" id="2823B" /> y <Ref src="Lhôte" id="148" /> se cuentan solo por el alfabeto. Ninguna consulta conserva un rasgo eleo inequívoco: de las seis que los editores asignan al alfabeto de la
       Élide, cinco son no jónico-áticas y <Ref src="DVC" id="1993A" />, con rasgos contrarios al eleo, se cuenta en el dórico general;
