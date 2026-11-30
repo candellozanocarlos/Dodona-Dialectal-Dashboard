@@ -10,7 +10,7 @@ Las inscripciones de cada grupo dialectal de la tesis doctoral *Las variedades d
 | `tesalio.csv` | Tesalio, por regiones (80) |
 | `beocio.csv` | Beocio (17) |
 | `jonico_atico_koine.csv` | Jónico, ático, koiné y jónico-ático sin precisar (139) |
-| `otros_dialectos.csv` | Macedonio, eleo, acayo, rodio y textos no griegos (12) |
+| `otros_dialectos.csv` | Macedonio, eleo, aqueo, rodio y textos no griegos (12) |
 | `mezcla_dialectal.csv` | Mezcla dialectal, con los grupos que se combinan (95) |
 | `no_jonico_aticas.csv` | Inscripciones no jónico-áticas, con los rasgos que excluyen el jónico-ático y, en las dudosas, el motivo de la duda (843) |
 

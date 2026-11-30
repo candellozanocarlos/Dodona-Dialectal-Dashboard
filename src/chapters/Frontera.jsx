@@ -482,8 +482,8 @@ const GRUPOS_MIN = {
     </>,
   },
   pel: {
-    t: "Dialectos del Peloponeso", sub: "eleo, acayo, laconio", dialectos: ["Acayo", "Eleo"], apartados: "§4", texto: <>
-      El acayo no se distingue en textos breves de los demás dialectos dóricos, y el único criterio es el alfabeto de las colonias de la
+    t: "Dialectos del Peloponeso", sub: "eleo, aqueo, laconio", dialectos: ["Aqueo", "Eleo"], apartados: "§4", texto: <>
+      El aqueo no se distingue en textos breves de los demás dialectos dóricos, y el único criterio es el alfabeto de las colonias de la
       Magna Grecia, con iota de tres trazos, san y delta redondeada: cinco consultas lo unen a un rasgo no jónico-ático visible, como{" "}
       <Ref src="DVC" id="968A" /> (finales del s. VI a.C.), una de las más antiguas del corpus, y <Ref src="DVC" id="109A" />,{" "}
       <Ref src="DVC" id="2823B" /> y <Ref src="Lhôte" id="148" /> se cuentan solo por el alfabeto. Ninguna consulta conserva un rasgo eleo inequívoco: de las seis que los editores asignan al alfabeto de la
@@ -508,7 +508,7 @@ const GRUPOS_MIN = {
 
 // Las catorce inscripciones del capítulo, en el formato de los anexos ([clave, datación, texto, certeza, dialecto]).
 const ANEXO_MIN = INSCRIPCIONES_MIN.map((d) => [d.id, d.date, d.text, d.certeza, d.dialecto]);
-const ORDEN_MIN = ["Macedonio", "Eleo", "Acayo", "Rodio", "Texto no griego"];
+const ORDEN_MIN = ["Macedonio", "Eleo", "Aqueo", "Rodio", "Texto no griego"];
 
 function Minoritarios({ switcher, subnav }) {
   const [tab, setTab] = useState("context");
@@ -518,7 +518,7 @@ function Minoritarios({ switcher, subnav }) {
   return (
     <ChapterLayout switcher={switcher} subnav={subnav} color={MIN_INK} accent={[C.terra, MIN, C.blue, C.green]}
       title={<><em style={{ fontWeight: 700, color: MIN_INK }}>Otros dialectos</em> en las laminillas oraculares de Dodona</>}
-      subtitle="Macedonio, eleo, acayo, rodio y secuencias no griegas · El alcance del oráculo más allá del Epiro"
+      subtitle="Macedonio, eleo, aqueo, rodio y secuencias no griegas · El alcance del oráculo más allá del Epiro"
       stats={<>
         <Stat label="Inscripciones" value={String(TOTAL_MIN)} sub="ss. VI–IV a.C." accent={MIN_INK} />
         <Stat label="Corpus dialectal" value={`${pct(TOTAL_MIN)} %`} sub={`${TOTAL_MIN} de ${miles(TOTAL_CORPUS)}`} accent={C.terra} />
@@ -537,7 +537,7 @@ function Minoritarios({ switcher, subnav }) {
           <Card style={{ padding: "18px 22px" }}>
             <p style={BIG}>
               Catorce inscripciones no pertenecen al jónico-ático, ni al dórico de las colonias corintias y del Noroeste, ni al tesalio o al
-              beocio: se reparten entre el acayo, con ocho, el eleo y el macedonio, con dos cada uno, y el rodio, con una, y se cuenta con ellas
+              beocio: se reparten entre el aqueo, con ocho, el eleo y el macedonio, con dos cada uno, y el rodio, con una, y se cuenta con ellas
               una inscripción que no parece escrita en griego. Lhôte (2006) reconoció una consulta rodia, otra en alfabeto aqueo de la Magna
               Grecia y un texto que relacionó con el norpiceno, y dibujó un área de influencia del oráculo de la que quedaban fuera el
               Peloponeso y Macedonia; Méndez Dosuna (2018a: 266, 272) observa que la nueva edición apenas ha alterado ese mapa, aunque ha aportado
@@ -619,7 +619,7 @@ function NoJonAt({ switcher, subnav }) {
         <Stat label="Inscripciones" value={String(TOTAL_NJA)} sub="ss. VI–II a.C." accent={NJA_INK} />
         <Stat label="Corpus dialectal" value={`${pct(TOTAL_NJA)} %`} sub={`${TOTAL_NJA} de ${miles(TOTAL_CORPUS)}`} accent={C.terra} />
         <Stat label="Seguras" value={`${pct(CERTEZA_NJA.seguras, TOTAL_NJA)} %`} sub="excluyen el jónico-ático" accent={C.blue} />
-        <Stat label="Dórico probable" value="343-509" sub="con el dórico demostrado (279)" accent={DIALECT_COLORS.dorico} />
+        <Stat label="Dórico probable" value="345-509" sub="con el dórico demostrado (281)" accent={DIALECT_COLORS.dorico} />
       </>}
       tabs={[
         { id: "context", l: "Por qué hay tantas", i: "📜" },
@@ -725,9 +725,9 @@ function NoJonAt({ switcher, subnav }) {
             <Card style={{ marginTop: 14 }}>
               <p style={PROSE}>
                 La mayor parte del grupo procede con toda verosimilitud de consultantes dorios, pero solo una parte puede delimitarse con
-                argumentos lingüísticos: 64 inscripciones excluyen todo el tesalio y el lesbio y apuntan al dórico o al beocio, y otras 166, con
-                κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 279 del dórico demostrado
-                pueden sumarse esas 64 y, con más reservas, las 166, de modo que se sitúa entre 343 y 509 inscripciones. Las cuatro en que πέρ
+                argumentos lingüísticos: 64 inscripciones excluyen todo el tesalio y el lesbio y apuntan al dórico o al beocio, y otras 164, con
+                κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 281 del dórico demostrado
+                pueden sumarse esas 64 y, con más reservas, las 164, de modo que se sitúa entre 345 y 509 inscripciones. Las cuatro en que πέρ
                 aparece junto a κα, como <Ref src="DVC" id="315A" /> (s. V a.C.) o <Ref src="DVC" id="2667A" /> (mediados del s. V a.C.), son
                 compatibles con el dórico, pero también con el tesalio de Histiótide. Las 95 que solo presentan πέρ pueden ser, en buena
                 parte, tesalias: en el corpus clasificado, πέρ aparece en quince de las veinte consultas tesalias que conservan la preposición

@@ -45,15 +45,16 @@ export const TOTAL_SEV = 16;
 // Fila 205, 20/11/2026: entran diez con παμπασία legible: Doris mitior 184 + Dórico Magna Grecia 2 = 186.
 // Fila 212, 25/11/2026: sale 135A (a la mezcla): Doris mitior 183 + Dórico Magna Grecia 2 = 185.
 // Filas 216-217, 30/11/2026: entran 558B, 1616B y 2229A: Doris mitior 186 + Dórico Magna Grecia 2 = 188.
-export const TOTAL_DOR = 188;
+// Fila 218, 30/11/2026: vuelven 848 y 3174A: Doris mitior 188 + Dórico Magna Grecia 2 = 190.
+export const TOTAL_DOR = 190;
 export const TOTAL_DOR_NO = 75;
 
 // Macrogrupos dialectales del corpus (suman TOTAL_CORPUS), de mayor a menor; DIALECTO_MACRO del Excel (30/11/2026, fila 217).
-// Como en los gráficos de la tesis, el macrogrupo Dórico (263) se divide según DIALECTO_SUB en dórico general
-// (Doris mitior 186 + Dórico Magna Grecia 2 = 188) y noroccidental (Dórico NO, 75).
+// Como en los gráficos de la tesis, el macrogrupo Dórico (265) se divide según DIALECTO_SUB en dórico general
+// (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 838, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 836, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },

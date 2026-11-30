@@ -1,6 +1,6 @@
 // Generado por scripts/datos_dorico_general.py: no editar a mano.
 // Fuentes: DVC_v5_FINAL.xlsx (hoja Datos; DIALECTO_SUB “Doris mitior” y “Dórico Magna Grecia”, 185 inscripciones,
-// Resúmenes fila 188), PARTE II. LOS DIALECTOS DÓRICOS REVISADO 63 (cap. 4, §2-§7) y graficos_dorico_fonetica.py (matrices y listas de §4).
+// Resúmenes fila 188), PARTE II. LOS DIALECTOS DÓRICOS REVISADO 67 (cap. 4, §2-§7) y graficos_dorico_fonetica.py (matrices y listas de §4).
 
 export const INTRO_FON_DOR = "Los rasgos fonéticos que el dórico comparte con el resto del griego occidental están bien representados en las laminillas, pero, en la línea de lo expuesto en el apartado anterior, rara vez bastan para atribuir una consulta al grupo. La mayoría son arcaísmos que el dórico conserva junto con otros dialectos no jónico-áticos, como la conservación de ᾱ heredada o de /t/ ante /i/, de modo que solo excluyen el jónico-ático; otros, como la contracción de α + ε en η, separan el dórico del tesalio y del lesbio, pero no del beocio. Entre ellos, solo la desinencia -ντι de tercera persona del plural, que se examina aquí junto con el resto de los casos de /t/ conservada ante /i/, excluye todo el grupo eólico, y por esa razón los criterios de adscripción expuestos en §3 descansan sobre todo en rasgos morfológicos y léxicos. Su interés reside, ante todo, en lo que revelan sobre la cronología de la escritura y la diversidad de las manos. Los tratamientos propios del griego noroccidental, como la contracción de εο en ου, la grafía ἰς por εἰς, στ por σθ o la abreviación de -ωι en -οι, y el vocalismo <i>severior</i> se estudian en sus respectivos capítulos.";
 export const INTRO_MORF_DOR = "Como en la fonética, la mayor parte de los rasgos morfológicos del dórico son arcaísmos heredados o selecciones que comparte con otros dialectos, y entre los que sirven para identificar las consultas solo el futuro dórico es una innovación exclusiva del griego occidental. Su valor para la clasificación depende, en consecuencia, de los dialectos con los que se compartan: la desinencia -μες separa el dórico del jónico-ático y del eolio, mientras que el infinitivo atemático en -μεν, el artículo τοί o la partícula κα solo lo separan del jónico-ático. La desinencia -ντι de tercera persona del plural y la flexión contracta de ἐπερωτάω y κοινάομαι se han examinado con la fonética (cf. §4.2.1 y §4.1.2.1).";
@@ -112,7 +112,7 @@ export const RASGOS_DOR = [
   "name": "Las vocales medias largas y su notación",
   "short": "Las vocales medias largas y su notación",
   "cat": "Fonología",
-  "desc": "Los dialectos dóricos del entorno de Dodona, el epirota y los demás noroccidentales, el corintio y el de sus colonias, pertenecen a la <i>Doris mitior</i> (cf. §1), que distingue las vocales medias largas cerradas /eː/ y /oː/, surgidas de los alargamientos compensatorios y de las contracciones isovocálicas, de las abiertas /ɛː/ y /ɔː/ heredadas del griego común. Una vez adoptado el alfabeto jónico, las primeras se notan con los dígrafos ΕΙ y ΟΥ y las segundas con Η y Ω. Antes de esa adopción, la mayoría de los alfabetos epicóricos emplean Ε y Ο para todas las vocales medias, breves y largas, mientras que el corintio dispone de dos signos para las anteriores: la llamada <i>épsilon</i> corintia (Β) nota /e/ y /ɛː/, y Ε nota la /eː/ de cualquier origen, incluida la procedente del antiguo diptongo /ei/; en Corcira y en Anactorio esta última se escribe, en cambio, ΒΙ. El corpus documenta las tres situaciones. En alfabeto corintio, I.Dodone DVC 2977B (segunda mitad del s. V a.C.) y 3325A (finales del s. V a.C.) reservan la <i>épsilon</i> corintia para la /e/ breve y emplean Ε para la /eː/ en ὀφε̄́λε̄ν (= ὀφείλειν) de la primera inscripción y en ἄμε̄νον (= ἄμεινον) de la segunda, una notación que, para Kostopoulos (2023: 125), es prueba del vocalismo <i>mitior</i> del corintio. La segunda inscripción está escrita en la variante corcirense de ese alfabeto. I.Dodone Lhôte 66A (último cuarto del s. V a.C.) muestra, en cambio, la introducción de la notación jónica en un alfabeto corintio, que se reconoce por la <i>épsilon</i> corintia, la <i>sigma</i> de cuatro trazos, la <i>theta</i> cruzada, la <i>ípsilon</i> arcaica y la <i>chi</i> en forma de X, aunque la <i>gamma</i> recuerda más a la del alfabeto argivo. Escribe con Η la /ɛː/ de ὑγιής y con ΕΙ el diptongo antiguo de εἴη, y Lhôte (2006: 153, 370) atribuye esa Η a una influencia temprana del alfabeto jónico, como la que se conoce en Atenas y en Delfos antes del 403/2 a.C. Varias consultas escritas en alfabetos arcaicos distinguen, por otra parte, la /oː/ secundaria, que notan con ΟΥ, de la /ɔː/ heredada, que notan con la grafía Ο: I.Dodone DVC 414A (finales del s. VI a.C.) escribe αὐτοῦ, de contracción, frente a hο̄ς y οὔπο̄; I.Dodone DVC 1426A (primera mitad del s. V a.C.) contiene ἐπάγουσα frente a [θυ]γ̣άτε̄ρ, y I.Dodone Lhôte 51 (primera mitad del s. V a.C.), a pesar de estar escrita por entero en alfabeto corintio arcaico (<i>épsilon</i> corintia, <i>gamma</i> lunada y <i>san</i>), contiene [κ]υούσα<ς>. Es un uso temprano que comparten la ley colonial de los locrios occidentales de Caleo (<i>IG</i> IX1²(3) 718; ca. 500-475 a.C.), que escribe ΕΙ para la /eː/ secundaria y ΟΥ para la /oː/ de alargamiento compensatorio, como en εἶμεν y τοὺς, frente a Ε y Ο para las vocales primarias y para la /oː/ de la contracción ο + ο (δαμο͂), y el epigrama del <i>polyandrion</i> de Ambracia (<i>SEG</i> 41:540A; ca. 550 a.C.), con ΟΥ en τοὺσδε y ἐσλούς. Entre las 188 inscripciones de adscripción dórica, 67 notan con Ε u Ο alguna vocal media larga, primaria, como en ἐ͂ (= ἦ), λο̄́ϊον o ἀγομένο̄[ι] de I.Dodone DVC 4161B (finales del s. V a.C.), o secundaria, como en ἐσσ̣ε͂ται de I.Dodone DVC 264A (mediados del s. V a.C.) o en el genitivo θἠματίο̄ de I.Dodone DVC 4. La mayoría son del s. V a.C., pero no faltan textos del s. IV a.C. que combinan las letras del alfabeto jónico con la notación antigua de las vocales secundarias. I.Dodone DVC 3473A (primera mitad del s. IV a.C.) escribe con Η y Ω ἐπερωτῆι y Διώναν, pero con Ε el futuro ἐσε͂ται; 1244 (segunda mitad del s. IV a.C.), ἦ con Η, pero οἰκε͂ν con Ε; e I.Dodone Lhôte 94 emplea Ω y Η en Ὦ, Ἀρχεφῶν, ἐναυπαγήσατο y σωτηρία, pero Ο en el genitivo κελομένο̄ το͂ Ἀπόλλωνος, frente a la Ω del mismo Ἀπόλλωνος, y Ε en ἐσσε͂ται. La notación con Ε del antiguo diptongo /ei/ es, en cambio, rara: Kostopoulos (2023: 142 n. 73) solo cuenta diez casos en el corpus, entre ellos σο̄θε͂μες de I.Dodone DVC 419A (primera mitad del s. V a.C.), αὐτε͂ de 1246A (finales del s. V a.C.) y 3315A (ss. V-IV a.C.) y ἐπε̄́γον[τι] de 4079A (finales del s. V a.C.), y advierte que palabras tan frecuentes como ἔπειτα o εἰ no se escriben nunca de ese modo. Estos datos tienen algunas consecuencias. La primera es que, en la mayoría de esas inscripciones, que no emplean Η ni Ω, la escritura no permite determinar el vocalismo, de modo que su adscripción a la <i>Doris mitior</i> descansa en otros rasgos, como el léxico, y no en la fonética; en las de transición, en cambio, la Ε y la Ο de las vocales secundarias, frente a la Η y la Ω de las heredadas, excluyen el vocalismo <i>severior</i>. La segunda es que las inscripciones de transición reproducen una secuencia conocida en jónico, donde ΕΙ era la grafía habitual de /eː/ desde finales del s. V a.C., mientras que ΟΥ no se impuso en el genitivo temático hasta finales del s. IV a.C. La coexistencia de Η y Ε en un mismo texto puede responder, por tanto, a una convención gráfica de transición y no a una diferencia fonológica. La notación antigua plantea, además, un problema de interpretación, porque la Ε puede corresponder a /e/, a /eː/ o a /ɛː/. Como advierte Méndez Dosuna (2018b: 37 n. 48), en las consultas que no emplean signos específicos para las vocales medias largas una grafía como ΕΣ(Σ)ΕΤΑΙ es ambigua, porque admite tanto el futuro dórico contracto ἐσ(σ)εῖται como un futuro no contracto ἔσ(σ)εται. El alcance de esta ambigüedad para la identificación del futuro dórico se examina en la morfología verbal (§5.2.3). El tercer alargamiento compensatorio, por último, no se esperaba en estos dialectos, que mantuvieron sin cambios la vocal ante los grupos de <i>sigma</i>, líquida o nasal con <i>digamma</i>, y el capítulo no lo documenta: el hόρο̄ de I.Dodone DVC 135A, por ejemplo, conserva la ο breve de ὅρος (< *ὅρϝος), frente al jónico οὖρος.",
+  "desc": "Los dialectos dóricos del entorno de Dodona, el epirota y los demás noroccidentales, el corintio y el de sus colonias, pertenecen a la <i>Doris mitior</i> (cf. §1), que distingue las vocales medias largas cerradas /eː/ y /oː/, surgidas de los alargamientos compensatorios y de las contracciones isovocálicas, de las abiertas /ɛː/ y /ɔː/ heredadas del griego común. Una vez adoptado el alfabeto jónico, las primeras se notan con los dígrafos ΕΙ y ΟΥ y las segundas con Η y Ω. Antes de esa adopción, la mayoría de los alfabetos epicóricos emplean Ε y Ο para todas las vocales medias, breves y largas, mientras que el corintio dispone de dos signos para las anteriores: la llamada <i>épsilon</i> corintia (Β) nota /e/ y /ɛː/, y Ε nota la /eː/ de cualquier origen, incluida la procedente del antiguo diptongo /ei/; en Corcira y en Anactorio esta última se escribe, en cambio, ΒΙ. El corpus documenta las tres situaciones. En alfabeto corintio, I.Dodone DVC 2977B (segunda mitad del s. V a.C.) y 3325A (finales del s. V a.C.) reservan la <i>épsilon</i> corintia para la /e/ breve y emplean Ε para la /eː/ en ὀφε̄́λε̄ν (= ὀφείλειν) de la primera inscripción y en ἄμε̄νον (= ἄμεινον) de la segunda, una notación que, para Kostopoulos (2023: 125), es prueba del vocalismo <i>mitior</i> del corintio. La segunda inscripción está escrita en la variante corcirense de ese alfabeto. I.Dodone Lhôte 66A (último cuarto del s. V a.C.) muestra, en cambio, la introducción de la notación jónica en un alfabeto corintio, que se reconoce por la <i>épsilon</i> corintia, la <i>sigma</i> de cuatro trazos, la <i>theta</i> cruzada, la <i>ípsilon</i> arcaica y la <i>chi</i> en forma de X, aunque la <i>gamma</i> recuerda más a la del alfabeto argivo. Escribe con Η la /ɛː/ de ὑγιής y con ΕΙ el diptongo antiguo de εἴη, y Lhôte (2006: 153, 370) atribuye esa Η a una influencia temprana del alfabeto jónico, como la que se conoce en Atenas y en Delfos antes del 403/2 a.C. Varias consultas escritas en alfabetos arcaicos distinguen, por otra parte, la /oː/ secundaria, que notan con ΟΥ, de la /ɔː/ heredada, que notan con la grafía Ο: I.Dodone DVC 414A (finales del s. VI a.C.) escribe αὐτοῦ, de contracción, frente a hο̄ς y οὔπο̄; I.Dodone DVC 1426A (primera mitad del s. V a.C.) contiene ἐπάγουσα frente a [θυ]γ̣άτε̄ρ, y I.Dodone Lhôte 51 (primera mitad del s. V a.C.), a pesar de estar escrita por entero en alfabeto corintio arcaico (<i>épsilon</i> corintia, <i>gamma</i> lunada y <i>san</i>), contiene [κ]υούσα<ς>. Es un uso temprano que comparten la ley colonial de los locrios occidentales de Caleo (<i>IG</i> IX1²(3) 718; ca. 500-475 a.C.), que escribe ΕΙ para la /eː/ secundaria y ΟΥ para la /oː/ de alargamiento compensatorio, como en εἶμεν y τοὺς, frente a Ε y Ο para las vocales primarias y para la /oː/ de la contracción ο + ο (δαμο͂), y el epigrama del <i>polyandrion</i> de Ambracia (<i>SEG</i> 41:540A; ca. 550 a.C.), con ΟΥ en τοὺσδε y ἐσλούς. Entre las 190 inscripciones de adscripción dórica, 68 notan con Ε u Ο alguna vocal media larga, primaria, como en ἐ͂ (= ἦ), λο̄́ϊον o ἀγομένο̄[ι] de I.Dodone DVC 4161B (finales del s. V a.C.), o secundaria, como en ἐσσ̣ε͂ται de I.Dodone DVC 264A (mediados del s. V a.C.) o en el genitivo θἠματίο̄ de I.Dodone DVC 4. La mayoría son del s. V a.C., pero no faltan textos del s. IV a.C. que combinan las letras del alfabeto jónico con la notación antigua de las vocales secundarias. I.Dodone DVC 3473A (primera mitad del s. IV a.C.) escribe con Η y Ω ἐπερωτῆι y Διώναν, pero con Ε el futuro ἐσε͂ται; 1244 (segunda mitad del s. IV a.C.), ἦ con Η, pero οἰκε͂ν con Ε; e I.Dodone Lhôte 94 emplea Ω y Η en Ὦ, Ἀρχεφῶν, ἐναυπαγήσατο y σωτηρία, pero Ο en el genitivo κελομένο̄ το͂ Ἀπόλλωνος, frente a la Ω del mismo Ἀπόλλωνος, y Ε en ἐσσε͂ται. La notación con Ε del antiguo diptongo /ei/ es, en cambio, rara: Kostopoulos (2023: 142 n. 73) solo cuenta diez casos en el corpus, entre ellos σο̄θε͂μες de I.Dodone DVC 419A (primera mitad del s. V a.C.), αὐτε͂ de 1246A (finales del s. V a.C.) y 3315A (ss. V-IV a.C.) y ἐπε̄́γον[τι] de 4079A (finales del s. V a.C.), y advierte que palabras tan frecuentes como ἔπειτα o εἰ no se escriben nunca de ese modo. Estos datos tienen algunas consecuencias. La primera es que, en la mayoría de esas inscripciones, que no emplean Η ni Ω, la escritura no permite determinar el vocalismo, de modo que su adscripción a la <i>Doris mitior</i> descansa en otros rasgos, como el léxico, y no en la fonética; en las de transición, en cambio, la Ε y la Ο de las vocales secundarias, frente a la Η y la Ω de las heredadas, excluyen el vocalismo <i>severior</i>. La segunda es que las inscripciones de transición reproducen una secuencia conocida en jónico, donde ΕΙ era la grafía habitual de /eː/ desde finales del s. V a.C., mientras que ΟΥ no se impuso en el genitivo temático hasta finales del s. IV a.C. La coexistencia de Η y Ε en un mismo texto puede responder, por tanto, a una convención gráfica de transición y no a una diferencia fonológica. La notación antigua plantea, además, un problema de interpretación, porque la Ε puede corresponder a /e/, a /eː/ o a /ɛː/. Como advierte Méndez Dosuna (2018b: 37 n. 48), en las consultas que no emplean signos específicos para las vocales medias largas una grafía como ΕΣ(Σ)ΕΤΑΙ es ambigua, porque admite tanto el futuro dórico contracto ἐσ(σ)εῖται como un futuro no contracto ἔσ(σ)εται. El alcance de esta ambigüedad para la identificación del futuro dórico se examina en la morfología verbal (§5.2.3). El tercer alargamiento compensatorio, por último, no se esperaba en estos dialectos, que mantuvieron sin cambios la vocal ante los grupos de <i>sigma</i>, líquida o nasal con <i>digamma</i>, y el capítulo no lo documenta: el hόρο̄ de I.Dodone DVC 135A, por ejemplo, conserva la ο breve de ὅρος (< *ὅρϝος), frente al jónico οὖρος.",
   "dvcs": [
    "2977B",
    "3325A",
@@ -197,7 +197,7 @@ export const RASGOS_DOR = [
   "name": "La aspiración",
   "short": "La aspiración",
   "cat": "Fonología",
-  "desc": "Los dialectos dóricos conservan la aspiración inicial, a diferencia del eleo y del cretense, que la pierden, y la notan con Η en los alfabetos epicóricos. Tras la adopción del alfabeto jónico, en el que Η pasó a notar /ɛː/, la aspiración deja por lo general de escribirse. En algunas variedades dóricas, como el locrio o el délfico, las palabras gramaticales más frecuentes tienden a perderla. Las consultas antiguas escriben la aspiración con regularidad. En el capítulo la notan con Η catorce inscripciones, trece de ellas en alfabeto corintio, como σύνhοδος de I.Dodone DVC 411A (finales del s. VI a.C.), hο̄ς de 414A (finales del s. VI a.C.), hάπερ de 15A (s. V a.C.), hισσαμένα̣ de 541B (primera mitad del s. V a.C.), hο̄́σπε̣[ρ] de 1380A (primera mitad del s. V a.C.), hοδὸ<ν> de 1148A (mediados del s. V a.C.), hιλαξάμενος de 1393 (mediados del s. V a.C.), hα[πτο]μένα[ς] de 2549A (mediados del s. V a.C.), hὰ de 146A (ss. V-IV a.C.) y de I.Dodone Lhôte 67A (tercer cuarto del s. V a.C.) y Ηέρμο̄ν de I.Dodone Lhôte 41. La decimocuarta es I.Dodone DVC 1993A (finales del s. VI a.C.), con hο̄́ς, en un alfabeto que los editores atribuyen a la Élide, aunque el eleo no notaba la aspiración (cap. 7.4, §4.1.3). En las escritas con el alfabeto de la Magna Grecia y de Sicilia, en el que Η valía /ɛː/, la aspiración se nota con el signo Ͱ, en hε̄́ρο̄ι y hευρεῖ<ν> de I.Dodone DVC 90 (finales del s. IV a.C.) y en hυε̣το̣[ί] de 160A (finales del s. V a.C.). Fuera de esos casos, la conservación de la aspiración solo puede deducirse de la fonética sintáctica, y tres inscripciones del capítulo ofrecen testimonios indirectos: la aspirada de θἠματίο̄ (= τοῦ ἡματίου) en I.Dodone DVC 4, la de χὀ̣ ἐνιαυτὸς en 2445, que Méndez Dosuna (2018b: 41 n. 91) interpreta como elisión de κα ante ὁ y no como crasis, y la de τουθἤνεκα en 1153A (finales del s. V a.C.). La falta de aspiración es, en cambio, rara y todos los testimonios plantean dudas. Podría faltar en κὀδοί de I.Dodone DVC 15A, escrita en alfabeto corintio, ya que hάπερ, en la misma inscripción, la conserva, pero la lectura es muy insegura. En I.Dodone DVC 481 (primera mitad del s. V a.C.), también en alfabeto corintio, ninguna de las formas que la requerirían, como ἁ, ε̄̔ρο̄́ο̄ν o ἱλαζόμενος, la conserva. La aspiración informa así, sobre todo, de la procedencia de algunos consultantes. El signo Ͱ remite sin ambigüedad a la escritura de la Magna Grecia y de Sicilia, y en I.Dodone DVC 90 convive con el dígrafo de hευρεῖ<ν>, de modo que el consultante procedía de una ciudad occidental de vocalismo <i>mitior</i> y no de Tarento ni de Heraclea, de vocalismo <i>severior</i>.",
+  "desc": "Los dialectos dóricos conservan la aspiración inicial, a diferencia del eleo y del cretense, que la pierden, y la notan con Η en los alfabetos epicóricos. Tras la adopción del alfabeto jónico, en el que Η pasó a notar /ɛː/, la aspiración deja por lo general de escribirse. En algunas variedades dóricas, como el locrio o el délfico, las palabras gramaticales más frecuentes tienden a perderla. Las consultas antiguas escriben la aspiración con regularidad. En el capítulo la notan con Η quince inscripciones, trece de ellas en alfabeto corintio, como σύνhοδος de I.Dodone DVC 411A (finales del s. VI a.C.), hο̄ς de 414A (finales del s. VI a.C.), hάπερ de 15A (s. V a.C.), hισσαμένα̣ de 541B (primera mitad del s. V a.C.), hο̄́σπε̣[ρ] de 1380A (primera mitad del s. V a.C.), hοδὸ<ν> de 1148A (mediados del s. V a.C.), hιλαξάμενος de 1393 (mediados del s. V a.C.), hα[πτο]μένα[ς] de 2549A (mediados del s. V a.C.), hὰ de 146A (ss. V-IV a.C.) y de I.Dodone Lhôte 67A (tercer cuarto del s. V a.C.) y Ηέρμο̄ν de I.Dodone Lhôte 41. La decimocuarta es I.Dodone DVC 1993A (finales del s. VI a.C.), con hο̄́ς, en un alfabeto que los editores atribuyen a la Élide, aunque el eleo no notaba la aspiración (cap. 7.4, §4.1.3). La decimoquinta es I.Dodone DVC 848 (mediados del s. V a.C.), con hε̄ρο̄́ο̄ν, en el alfabeto que los editores atribuyen a Sición (§3). En las escritas con el alfabeto de la Magna Grecia y de Sicilia, en el que Η valía /ɛː/, la aspiración se nota con el signo Ͱ, en hε̄́ρο̄ι y hευρεῖ<ν> de I.Dodone DVC 90 (finales del s. IV a.C.) y en hυε̣το̣[ί] de 160A (finales del s. V a.C.), y, según la lectura de los editores, en hυγιείας, hηρ[ώων] y hο[- - -] de 558B (primera mitad del s. IV a.C.) y en hυγια(ί)νο[ι] de 3174A (primera mitad del s. V a.C.). Fuera de esos casos, la conservación de la aspiración solo puede deducirse de la fonética sintáctica, y tres inscripciones del capítulo ofrecen testimonios indirectos: la aspirada de θἠματίο̄ (= τοῦ ἡματίου) en I.Dodone DVC 4, la de χὀ̣ ἐνιαυτὸς en 2445, que Méndez Dosuna (2018b: 41 n. 91) interpreta como elisión de κα ante ὁ y no como crasis, y la de τουθἤνεκα en 1153A (finales del s. V a.C.). La falta de aspiración es, en cambio, rara y todos los testimonios plantean dudas. Podría faltar en κὀδοί de I.Dodone DVC 15A, escrita en alfabeto corintio, ya que hάπερ, en la misma inscripción, la conserva, pero la lectura es muy insegura. En I.Dodone DVC 481 (primera mitad del s. V a.C.), también en alfabeto corintio, ninguna de las formas que la requerirían, como ἁ, ε̄̔ρο̄́ο̄ν o ἱλαζόμενος, la conserva. La aspiración informa así, sobre todo, de la procedencia de algunos consultantes. El signo Ͱ remite sin ambigüedad a la escritura de la Magna Grecia y de Sicilia, y en I.Dodone DVC 90 convive con el dígrafo de hευρεῖ<ν>, de modo que el consultante procedía de una ciudad occidental de vocalismo <i>mitior</i> y no de Tarento ni de Heraclea, de vocalismo <i>severior</i>.",
   "dvcs": [
    "411A",
    "414A",
@@ -211,8 +211,11 @@ export const RASGOS_DOR = [
    "LOD 67A",
    "LOD 41",
    "1993A",
+   "848",
    "90",
    "160A",
+   "558B",
+   "3174A",
    "4",
    "2445",
    "1153A",
@@ -587,7 +590,7 @@ export const RASGOS_DOR = [
   "name": "La partícula modal κα y la conjunción αἰ",
   "short": "La partícula modal κα y la conjunción αἰ",
   "cat": "Morfología",
-  "desc": "La partícula modal κα y la conjunción condicional αἰ son propias de los dialectos dóricos, frente al ἄν y al εἰ del jónico-ático y del arcadio. Ninguna de las dos es, sin embargo, exclusiva del dórico: αἰ es también lesbia, tesalia y beocia, y κα, beocia y propia del tesalio de la Histiótide, mientras que el lesbio y el tesalio de la Pelasgiótide y de la Tesaliótide emplean κε. La partícula modal κα es el rasgo no jónico-ático más frecuente del corpus, en el que se lee en unas 370 inscripciones, 46 de ellas de adscripción dórica. Se concentra en las fórmulas τίνι κα θεῶν θύων y λώϊόν κα πράσσοι, en las preguntas disyuntivas con πότερά κα, como πότερά κα ϝοεκέτας τύχοιμι de I.Dodone DVC 2368A (ss. VI-V a.C.), y en las construcciones de optativo potencial, como ἐ͂ τύχοιμ̣ί κα de 1148A o ἐ͂ τυνχάνοι κα de 1182A. Ante vocal, la partícula se elide, como en βέλτιόμ μοι κ’ εἴη de I.Dodone Lhôte 117A (s. IV a.C.) o, con la aspiración de la palabra siguiente, en el χὀ̣ ἐνιαυτὸς de I.Dodone DVC 2445 (cf. §4.2.3). La conjunción αἰ es mucho menos frecuente y solo se lee en diez inscripciones del capítulo, como αἰ τὰ δίκαια μαστεύοντι de I.Dodone DVC 4 (s. IV a.C.), αἰ νικασέω τὰν δίκ[αν] de 2521A o αἴ τις | σύνhοδος de 411A (finales del s. VI a.C.), y en la combinación αἴ κα, equivalente del ático ἐάν, de I.Dodone Lhôte 94; las disyuntivas αἴτε, en I.Dodone DVC 138A (primera mitad del s. V a.C.) y 3064A, completan el inventario. Por su frecuencia, κα es el indicio más útil para reconocer una consulta no jónico-ática, pero no para atribuirla al dórico, puesto que la comparten el beocio y la Histiótide, y αἰ, más rara, tampoco excluye el eolio. La combinación híbrida εἴ κα, que Buck (1955: §134.2c) considera la norma de las inscripciones occidentales tardías, porque la sustitución de αἰ por εἰ precedió a la de κα por ἄν, no se documenta en el capítulo. Su empleo como introductor de las interrogativas totales se examina con la sintaxis (§6).",
+  "desc": "La partícula modal κα y la conjunción condicional αἰ son propias de los dialectos dóricos, frente al ἄν y al εἰ del jónico-ático y del arcadio. Ninguna de las dos es, sin embargo, exclusiva del dórico: αἰ es también lesbia, tesalia y beocia, y κα, beocia y propia del tesalio de la Histiótide, mientras que el lesbio y el tesalio de la Pelasgiótide y de la Tesaliótide emplean κε. La partícula modal κα es el rasgo no jónico-ático más frecuente del corpus, en el que se lee en unas 370 inscripciones, 48 de ellas de adscripción dórica. Se concentra en las fórmulas τίνι κα θεῶν θύων y λώϊόν κα πράσσοι, en las preguntas disyuntivas con πότερά κα, como πότερά κα ϝοεκέτας τύχοιμι de I.Dodone DVC 2368A (ss. VI-V a.C.), y en las construcciones de optativo potencial, como ἐ͂ τύχοιμ̣ί κα de 1148A o ἐ͂ τυνχάνοι κα de 1182A. Ante vocal, la partícula se elide, como en βέλτιόμ μοι κ’ εἴη de I.Dodone Lhôte 117A (s. IV a.C.) o, con la aspiración de la palabra siguiente, en el χὀ̣ ἐνιαυτὸς de I.Dodone DVC 2445 (cf. §4.2.3). La conjunción αἰ es mucho menos frecuente y solo se lee en diez inscripciones del capítulo, como αἰ τὰ δίκαια μαστεύοντι de I.Dodone DVC 4 (s. IV a.C.), αἰ νικασέω τὰν δίκ[αν] de 2521A o αἴ τις | σύνhοδος de 411A (finales del s. VI a.C.), y en la combinación αἴ κα, equivalente del ático ἐάν, de I.Dodone Lhôte 94; las disyuntivas αἴτε, en I.Dodone DVC 138A (primera mitad del s. V a.C.) y 3064A, completan el inventario. Por su frecuencia, κα es el indicio más útil para reconocer una consulta no jónico-ática, pero no para atribuirla al dórico, puesto que la comparten el beocio y la Histiótide, y αἰ, más rara, tampoco excluye el eolio. La combinación híbrida εἴ κα, que Buck (1955: §134.2c) considera la norma de las inscripciones occidentales tardías, porque la sustitución de αἰ por εἰ precedió a la de κα por ἄν, no se documenta en el capítulo. Su empleo como introductor de las interrogativas totales se examina con la sintaxis (§6).",
   "dvcs": [
    "2368A",
    "1148A",
@@ -933,6 +936,7 @@ export const RASGO_TEXTS_DOR = {
  "312B": "[- - -] γάναν καὶ το͂ν γενεο͂ν",
  "313A": "Θιὸς τύχα ἀγαθὰ : Βο̅κόλο̅ κὴ Πολυμνάστη \nτί κα δράοντοιν hυγία κὴ γενιὰ κ' ἀνδρογένεια \nγινύο[ι]το κ̣ὴ παραμόνιμος ἰοιὸ[ς] κ̣ὴ χρε̅μάτων \nἐπιγγ[ύ]ασις κ̣ὴ τῶν ἰόντων ὄνασις",
  "3146A": "[θεὸς τύχ]α ἀ[γα]θά· [ὁ δεῖνα] \n[τίνα κ]α θεῶν ἢ θεᾶν θερ-\n[απεύων σ]ώιζοιτο ἐν Πάρω[ι] \n[- - - σώι]ζοιτο τὰν ὥραν \n[- - -]τείας καὶ ἔργα \n[- - - ἐργά]ζοιτο;",
+ "3174A": "θεὸς : τύχα• : Μνασέ(ας) [π]ερὶ τᾶς θυγατ̣ρὸς \nπότερά κα Παιονί[ας] χερσὶ χρευμένα \nhυγια(ί)νο[ι] [.]Ε[. .]ΑΙΕ[. . .5 . .]Ι ἀλλ' ἐξυγιανεῖ",
  "3185": "[περὶ ἐμπορί]α̣ς ἐς Ἐπίδα[μνον]",
  "320A": "θεὸς τύχα· [ὁ δεῖνα ἐπερωτῆι - - -]",
  "3220A": "ἦ λοῖόν μο̣[ί] κ̣α καὶ ἄμειν[ον] \nΝΕΙΑ αἴ κ[α] τὰ χωρία πωλ(έ)-\nων εἰς Κόρινθον ἀποδαμῶ \nἐν τοῖ ἕρποντι ἐνιαυτοῖ πρὸ \nἈκτίων κα[ὶ] ἦ ἀσφάλεια \nΩΝ ἐσσε[ῖ]ται ἀποδαμοῦν-\n[τ]ι αὐτο(ῖ);",
@@ -998,6 +1002,7 @@ export const RASGO_TEXTS_DOR = {
  "541B": "Ἀρτάμι[τι] \nἐ͂ τύχοιμ[ί κα] \nhισσαμένα̣;",
  "542A": "[- - - παῖδες] ἔρσενες καὶ \n[- - - θύω]ν τίνι κα θεῶι ἢ ἥρ-\n[ωι - - - κ]αὶ σαμᾶναι τὸν θεόν",
  "551A": "[. . . .]δωι μένοντι λώϊον \n[καὶ ἄ]με(ι)νον [ἐ]σσεῖτα(ι) στά-\n[δι]ον;",
+ "558B": "Δεινοκράτης ἐπερ[ωτῆι τὸν Δία π]-\nερὶ hυγιείας καὶ εὐ̣[τυχίας τίνι κα εὐχόμε]-\nνος καὶ θύων ἢ hηρ[ώων ἢ θεῶν καὶ] \nνῦν καὶ ἐσς τὸν [ἀ]εὶ κ[αιρὸν λώϊον π]-\nρ]άσ(σ)οι• ἦ τὰν τέχναν̣ [ἐργαζόμενοι καὶ] \nτ̣ίνι κα θύοντες hο[- - - εὖ] \n ποιέο̣[ιεν - - -]",
  "574A": "[περὶ] ἐλ(ε)υθε[ρίας] \n[τίνι κα] θεῶν [ἢ ἡρώων] \n[θύων] β[έ]ντερα [πράσσοι];",
  "5A": "Κλεάνορι περὶ γενεᾶς \nπατρο̅ιό̅χο̅ ἐκ τᾶς νῦν \nἐόνθας γυναικός.",
  "608A": "[π]ερὶ χρε̅μάτων \n[τίνι] θεο͂ν ἒ̅ θεᾶν εὐχό-\n[μεν]ο[ς] πάσομαι αὐτό(ς);",
@@ -1012,6 +1017,7 @@ export const RASGO_TEXTS_DOR = {
  "814A": "ἐ̣ν̣ Ἀνπρα[κίαν - - -]",
  "825A": "ἐ͂ κα φ̣έρ-\nε̅ ἵππι-\nον;",
  "84": "[θ]εὸς τύχα ἀγαθά• \n[ο]ὐκ αἴτιος Δαύλιος \n[τ]οῦ θανάτο̅ τοῦ [Ἑ]ρ-\nμαίο̅",
+ "848": "[θεὸς τύ]χα· τίνι κα : θ̣[εο͂ν εὐχόμενος] \n[καὶ] το͂ν : hε̅ρό̅ο̅ν [- - -]\n[τυγχ]άνοι χ̣ρε̅μά[το̅ν - - -]\n[- - -]ΑΙΤΑ[- - -];",
  "891B": "[- - -] Ἀνπρα̣[κίαν - - -]",
  "90": "[ὁ δεῖνα ἐπερωτῆι] τὸν Δία περὶ τᾶς θυσ̣-\n[ίας - - -]Σ τίνι κα τρόπω hέ̅ρο̅ι \n[θύων - - -]ΝΟΤΑ δύναμαι hευρεῖ(ν)",
  "929A": "ἐ͂ κοινᾶν δε͂;",
@@ -1425,11 +1431,11 @@ export const CHRONO_DETAIL_DOR = [
  },
  {
   "period": "1ª mit. s. V",
-  "n": 17
+  "n": 18
  },
  {
   "period": "Med. s. V",
-  "n": 9
+  "n": 10
  },
  {
   "period": "2ª mit. s. V",
@@ -1491,7 +1497,7 @@ export const CHRONO_DETAIL_DOR = [
 export const THEMES_DOR = [
  {
   "name": "Dinero / Patrimonio",
-  "value": 47
+  "value": 48
  },
  {
   "name": "Viaje / Migración",
@@ -1507,7 +1513,7 @@ export const THEMES_DOR = [
  },
  {
   "name": "Vida / Salud",
-  "value": 19
+  "value": 20
  },
  {
   "name": "Oficio / Comercio",
@@ -1732,7 +1738,11 @@ export const ALF_DOR = {
   "90",
   "160A",
   "558B",
+  "3174A",
   "LOD 56"
+ ],
+ "Mégara / Sición": [
+  "848"
  ],
  "Élide": [
   "1993A"
@@ -1746,7 +1756,7 @@ export const ALF_DOR = {
 };
 export const CERTEZA_DOR = {
  "Seguro": 131,
- "Dudoso": 54,
+ "Dudoso": 56,
  "Solo nombre o alfabeto": 3
 };
 export const INSCRIPCIONES_DOR = [
@@ -2107,6 +2117,14 @@ export const INSCRIPCIONES_DOR = [
   "date": "s. IV a.C.",
   "tema": "Honores / Deporte",
   "alf": "Corintio",
+  "cert": "Dudoso",
+  "sub": "Doris mitior"
+ },
+ {
+  "ref": "848",
+  "date": "mediados del s. V a.C.",
+  "tema": "Dinero / Patrimonio",
+  "alf": "Mégara / Sición",
   "cert": "Dudoso",
   "sub": "Doris mitior"
  },
@@ -2775,6 +2793,14 @@ export const INSCRIPCIONES_DOR = [
   "sub": "Doris mitior"
  },
  {
+  "ref": "3174A",
+  "date": "primera mitad del s. V a.C.",
+  "tema": "Vida / Salud",
+  "alf": "Magna Grecia / Sicilia",
+  "cert": "Dudoso",
+  "sub": "Doris mitior"
+ },
+ {
   "ref": "3183B",
   "date": "ss. V-IV a.C.",
   "tema": "Viaje / Migración",
@@ -3279,8 +3305,8 @@ export const NOTACION_DOR = [
  },
  {
   "period": "s. V",
-  "con": 47,
-  "resto": 27,
+  "con": 48,
+  "resto": 28,
   "dvcs": [
    "6A",
    "73",
@@ -3328,7 +3354,8 @@ export const NOTACION_DOR = [
    "LOD 37",
    "LOD 66A",
    "LOD 67A",
-   "LOD 116"
+   "LOD 116",
+   "848"
   ]
  },
  {
@@ -3478,11 +3505,11 @@ export const ARCAISMOS_DOR = [
  },
  {
   "period": "s. V",
-  "total": 74,
+  "total": 76,
   "digIni": 4,
   "digInter": 5,
-  "aspEta": 8,
-  "aspSigno": 1
+  "aspEta": 9,
+  "aspSigno": 2
  },
  {
   "period": "Transición V–IV",
@@ -3498,7 +3525,7 @@ export const ARCAISMOS_DOR = [
   "digIni": 3,
   "digInter": 0,
   "aspEta": 0,
-  "aspSigno": 1
+  "aspSigno": 2
  },
  {
   "period": "Posterior o sin datar",

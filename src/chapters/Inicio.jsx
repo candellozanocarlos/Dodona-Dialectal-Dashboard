@@ -267,7 +267,7 @@ const PARTES = {
   "jonico-atico": { k: "cap. 7.3", d: "El grupo en su conjunto y, por separado, el jónico, el ático y la koiné.", n: `${macro("Jónico-ático-koiné")} inscripciones` },
   mezcla: { k: "cap. 7.5", d: "Las consultas que combinan rasgos de dos grupos dialectales, su tipología y sus explicaciones.",
     n: `${macro("Mezcla dialectal")} inscripciones` },
-  minoritarios: { k: "caps. 7.4 y 7.6", d: "El macedonio, el eleo, el acayo y el rodio, y las inscripciones que solo permiten excluir el jónico-ático.",
+  minoritarios: { k: "caps. 7.4 y 7.6", d: "El macedonio, el eleo, el aqueo y el rodio, y las inscripciones que solo permiten excluir el jónico-ático.",
     n: `${macro("Otros") + macro("No jónico-ático (sin precisar)")} inscripciones` },
 };
 
