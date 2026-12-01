@@ -604,6 +604,30 @@ function Minoritarios({ switcher, subnav }) {
   );
 }
 
+// Título de tarjeta con número opcional, para que se distinga del texto.
+const Titulo = ({ n, children }) => (
+  <h3 style={{ margin: "0 0 12px", padding: "7px 14px", borderRadius: 6, background: C.thHead, boxShadow: `inset 5px 0 0 ${NJA_INK}`,
+    fontFamily: "var(--fh)", fontSize: 18, fontWeight: 700, color: C.heading }}>
+    {n && `${n}. `}{children}
+  </h3>
+);
+
+const PalabrasNJA = () => (
+  <figure style={{ margin: "14px 0 0" }}>
+    <figcaption style={{ fontSize: 12, color: C.muted }}>
+      Palabras legibles por inscripción en cada grupo dialectal: media y, al pasar el cursor, mediana (n = {miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscripciones)
+    </figcaption>
+    <Bars horizontal height={420} left={210} unit="palabras de media" highlight={PALABRAS_NJA.find((d) => d.clave === "noJonAt").name}
+      format={(v) => String(v).replace(".", ",")}
+      data={PALABRAS_NJA.map((d) => ({ ...d, color: d.clave === "noJonAt" ? NJA_INK : fade(DIALECT_COLORS[d.clave] || "#c9c1b0", 0.45) }))}
+      tooltip={(bar) => <ChartTip label={bar.indexValue} value={String(bar.value).replace(".", ",")} color={bar.data.clave === "noJonAt" ? NJA_INK : C.muted}
+        unit="palabras de media" extra={`Mediana: ${bar.data.mediana}`} />} />
+    <p style={{ fontSize: 11, color: C.dim, margin: "6px 0 0" }}>
+      Se cuentan las palabras de dos o más letras que se leen completas, sin letras restituidas ni inseguras; las secuencias sin descifrar no se cuentan como palabras.
+    </p>
+  </figure>
+);
+
 // ══ Cap. 15: las inscripciones no jónico-áticas ════════════════════
 // El anexo (843 textos, unos 150 kB) solo se carga al abrir la pestaña.
 const cargarAnexoNJA = () => import("../data/anexoNoJonAt.json");
@@ -629,24 +653,32 @@ function NoJonAt({ switcher, subnav }) {
         { id: "anexo", l: "Las inscripciones", i: "Ω" },
       ]} tab={tab} onTab={setTab}>
 
-      {tab === "intro" && (
+      {tab === "intro" && <>
         <Sec title="Un grupo definido por un criterio negativo" sub="El grupo más numeroso del corpus, que no es un dialecto">
           <Card style={{ padding: "18px 22px" }}>
             <p style={BIG}>{renderDesc(POR_QUE_NJA[0].paras[0])}</p>
           </Card>
+          <Card accent={DIALECT_COLORS.dorico} style={{ marginTop: 14 }}>
+            <Titulo>El dórico de la bibliografía</Titulo>
+            <p style={PROSE}>La bibliografía atribuye al dórico la mayor parte de las laminillas (Crespo y Giannakis 2019: 48; Giannakis 2024a: 43; Méndez Dosuna 2018b: 34; 2024, §4.1), pero se trata de un dórico en sentido amplio. Méndez Dosuna (2018b: 36-37) lo reconoce por catorce rasgos, como la ᾱ de τύχα, αἰ o κα, de los que, salvo el futuro dórico, ninguno es exclusivo del griego occidental, y Crespo y Giannakis (2019: 49) cuentan como dóricas también las consultas breves cuya variedad no puede determinarse.</p>
+          </Card>
         </Sec>
-      )}
+        <Sec title="Las inscripciones no jónico-áticas en contexto" sub="Macrogrupos dialectales del corpus de Dodona">
+          <Bars horizontal data={MACROGRUPOS} highlight="No jónico-ático (sin precisar)" height={300} left={200} />
+        </Sec>
+      </>}
 
       {tab === "context" && <>
         <Sec title="Por qué hay tantas inscripciones no jónico-áticas">
           {[
-            ["El criterio de adscripción", <>La bibliografía atribuye al dórico la mayor parte de las laminillas (Crespo y Giannakis 2019: 48; Giannakis 2024a: 43; Méndez Dosuna 2018b: 34; 2024, §4.1), pero se trata de un dórico en sentido amplio. Méndez Dosuna (2018b: 36-37) lo reconoce por catorce rasgos, como la ᾱ de τύχα, αἰ o κα, de los que, salvo el futuro dórico, ninguno es exclusivo del griego occidental, y Crespo y Giannakis (2019: 49) cuentan como dóricas también las consultas breves cuya variedad no puede determinarse. Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura, de modo que las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>],
+            ["El criterio de adscripción", <>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que la bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>],
             ["El estado de los textos", <>Con una media de 3,5 palabras legibles por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,8) y quedan por debajo de todos los grupos dialectales, desde el beocio (4,4) y el dórico general (5,2) hasta la mezcla (7,6), el dórico noroccidental (8,5) y la <i>Doris severior</i> (11,9). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>],
             ["La naturaleza de los rasgos", <>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 680 inscripciones (el 81,3 %) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 631 (el 75,5 %) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 122 (el 14,6 %) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>],
-          ].map(([t, d]) => (
-            <Card key={t} accent={NJA}>
-              <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: NJA_INK, marginBottom: 6 }}>{t}</div>
+          ].map(([t, d], i) => (
+            <Card key={t} accent={NJA} style={{ marginBottom: 16, padding: "18px 22px" }}>
+              <Titulo n={i + 1}>{t}</Titulo>
               <p style={PROSE}>{d}</p>
+              {i === 1 && <PalabrasNJA />}
             </Card>
           ))}
           <Card>
@@ -655,15 +687,6 @@ function NoJonAt({ switcher, subnav }) {
           <div style={{ marginTop: 12 }}>
             <Secciones color={NJA_INK} items={[{ ...POR_QUE_NJA[0], name: "Por qué hay tantas: el texto del capítulo", paras: POR_QUE_NJA[0].paras.slice(1) }]} />
           </div>
-        </Sec>
-        <Sec title="Palabras legibles por inscripción en cada grupo dialectal"
-          sub={`Media por inscripción; la mediana, al pasar el cursor (n = ${miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscripciones)`}
-          note="Se cuentan las palabras de dos o más letras que se leen completas, sin letras restituidas ni inseguras; las secuencias sin descifrar no se cuentan como palabras.">
-          <Bars horizontal height={420} left={210} unit="palabras de media" highlight={PALABRAS_NJA.find((d) => d.clave === "noJonAt").name}
-            format={(v) => String(v).replace(".", ",")}
-            data={PALABRAS_NJA.map((d) => ({ ...d, color: d.clave === "noJonAt" ? NJA_INK : fade(DIALECT_COLORS[d.clave] || "#c9c1b0", 0.45) }))}
-            tooltip={(bar) => <ChartTip label={bar.indexValue} value={String(bar.value).replace(".", ",")} color={bar.data.clave === "noJonAt" ? NJA_INK : C.muted}
-              unit="palabras de media" extra={`Mediana: ${bar.data.mediana}`} />} />
         </Sec>
       </>}
 
@@ -687,9 +710,6 @@ function NoJonAt({ switcher, subnav }) {
           </Sec>
           <Sec title="Adscripción de las consultas" sub="Bases de la adscripción, grado de certeza y consultas excluidas del grupo">
             <AdscripcionTable data={ADSCRIPCION_NJA} color={NJA_INK} />
-          </Sec>
-          <Sec title="Las inscripciones no jónico-áticas en contexto" sub="Macrogrupos dialectales del corpus de Dodona">
-            <Bars horizontal data={MACROGRUPOS} highlight="No jónico-ático (sin precisar)" height={300} left={200} />
           </Sec>
           <Sec title="Distribución cronológica" sub={`El s. IV a.C. reúne ${s4} inscripciones; el peso del s. V a.C., con textos más breves, es algo menor que en el dórico general`}>
             <Bars data={crono(CHRONO_NJA)} indexBy="period" keys={["n"]} height={300} rotate={-35} />
