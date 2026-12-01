@@ -63,9 +63,10 @@ import datos_adscripcion as DA  # noqa: E402
 from comun import PUA, TRABAJO, apartados, es_titulo, indices, parrafos, secciones  # noqa: E402
 
 DA.capitulos = lambda: A.CAPITULOS   # filas_js() lee las tablas de los tres capítulos, que no están en el AST
-# graficos_minoritarios parte la tabla 26 en dos imágenes (min_20 y min_20b, 27 nov. 2026); aquí se muestra entera
-if "min_b" in A.CAPITULOS:
-    A.CAPITULOS["min"] = dict(A.CAPITULOS["min"], filas=A.CAPITULOS["min"]["filas"] + A.CAPITULOS.pop("min_b")["filas"])
+# graficos_minoritarios parte la tabla 26 en tres imágenes (min_20, min_20b y min_20c, 30 nov. 2026); aquí se muestra entera
+for _k in ("min_b", "min_c"):
+    if _k in A.CAPITULOS:
+        A.CAPITULOS["min"] = dict(A.CAPITULOS["min"], filas=A.CAPITULOS["min"]["filas"] + A.CAPITULOS.pop(_k)["filas"])
 J = lambda x: json.dumps(x, ensure_ascii=False)
 L = lambda s: " ".join(str(s).split())   # sin los saltos de línea de las tablas-imagen
 CERT = {"Seguro": "s", "Dudoso": "d", "Solo nombre/alfabeto": "n"}

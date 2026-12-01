@@ -79,12 +79,17 @@ def filas_js(clave, koine=False):
         dvcs, notas = _claves(insc) if insc.startswith(("DVC", "Lhôte")) else (None, None)
         if "¶" in insc and "\n" in clas:
             # Dos grupos con clasificaciones distintas: la segunda lleva entre paréntesis sus inscripciones (y notas).
-            primero, segundo = insc.split("¶")
-            c1, c2 = [x.strip() for x in clas.split("\n")]
-            d1, notas = _claves(primero)
-            d2, n2 = _claves(segundo)
-            vis = [k.replace("LOD ", "Lhôte ") for k in d2] + n2
-            clas = f"{c1}; {c2} ({', '.join(vis)})"
+            # (Dos o más grupos: cada uno con la línea de clasificación del mismo orden.)
+            grupos = insc.split("¶")
+            cl = [x.strip() for x in clas.split("\n")]
+            assert len(grupos) == len(cl), (insc, clas)
+            d1, notas = _claves(grupos[0])
+            partes = [cl[0]]
+            for g, c in zip(grupos[1:], cl[1:]):
+                d2, n2 = _claves(g)
+                vis = [k.replace("LOD ", "Lhôte ") for k in d2] + n2
+                partes.append(f"{c} ({', '.join(vis)})")
+            clas = "; ".join(partes)
         else:
             clas = clas.replace("\n", " ")
         if dvcs:
