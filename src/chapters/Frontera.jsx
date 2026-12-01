@@ -609,7 +609,7 @@ function Minoritarios({ switcher, subnav }) {
 const cargarAnexoNJA = () => import("../data/anexoNoJonAt.json");
 
 function NoJonAt({ switcher, subnav }) {
-  const [tab, setTab] = useState("context");
+  const [tab, setTab] = useState("intro");
   const [sub, setSub] = useState("cifras");
   const s4 = CHRONO_NJA.filter((d) => d.period.includes("s. IV") && !d.period.includes("–")).reduce((a, d) => a + d.n, 0);
   return (
@@ -623,39 +623,38 @@ function NoJonAt({ switcher, subnav }) {
         <Stat label="Dórico probable" value="345-509" sub="con el dórico demostrado (281)" accent={DIALECT_COLORS.dorico} />
       </>}
       tabs={[
-        { id: "context", l: "Por qué hay tantas", i: "📜" },
+        { id: "intro", l: "Introducción", i: "📜" },
+        { id: "context", l: "Por qué hay tantas", i: "?" },
         { id: "profile", l: "Perfil dialectal", i: "ᾱ" },
         { id: "anexo", l: "Las inscripciones", i: "Ω" },
       ]} tab={tab} onTab={setTab}>
 
-      {tab === "context" && <>
+      {tab === "intro" && (
         <Sec title="Un grupo definido por un criterio negativo" sub="El grupo más numeroso del corpus, que no es un dialecto">
           <Card style={{ padding: "18px 22px" }}>
-            <p style={BIG}>
-              Con {TOTAL_NJA} inscripciones, el {pct(TOTAL_NJA)} % de las que presentan características dialectales, las no jónico-áticas
-              reúnen las consultas que documentan al menos un rasgo ajeno al jónico-ático y a la koiné, pero ninguno que permita atribuirlas a un
-              dialecto concreto. La bibliografía atribuye al dórico la mayor parte de las laminillas (Crespo y Giannakis 2019: 48; Giannakis
-              2024a: 43; Méndez Dosuna 2018b: 34; 2024, §4.1), pero se trata de un dórico en sentido amplio. Méndez Dosuna (2018b: 36-37) lo
-              reconoce por catorce rasgos, como la ᾱ de τύχα, αἰ o κα, de los que, salvo el futuro dórico, ninguno es exclusivo del griego
-              occidental, y Crespo y Giannakis (2019: 49) cuentan como dóricas también las consultas breves cuya variedad no puede
-              determinarse. Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el eolio, de modo que muchas de las que la
-              bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas. La categoría no contradice que el dórico predomine en
-              el corpus: separa lo que puede demostrarse de lo que solo resulta probable.
-            </p>
+            <p style={BIG}>{renderDesc(POR_QUE_NJA[0].paras[0])}</p>
           </Card>
         </Sec>
+      )}
+
+      {tab === "context" && <>
         <Sec title="Por qué hay tantas inscripciones no jónico-áticas">
           {[
-            ["El criterio de adscripción", <>Además de un rasgo que excluya el resto de dialectos, esta tesis exige que sea visible y de lectura segura, de modo que las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>],
-            ["El estado de los textos", <>Con una media de 3,6 palabras legibles por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,8) y quedan por debajo de todos los grupos dialectales, desde el beocio (4,4) y el dórico general (5,1) hasta la mezcla (7,6), el dórico noroccidental (8,5) y la <i>Doris severior</i> (11,9). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>],
-            ["La naturaleza de los rasgos", <>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 685 inscripciones (el 81,5 %) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 634 (el 75,4 %) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 122 (el 14,5 %) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>],
+            ["El criterio de adscripción", <>La bibliografía atribuye al dórico la mayor parte de las laminillas (Crespo y Giannakis 2019: 48; Giannakis 2024a: 43; Méndez Dosuna 2018b: 34; 2024, §4.1), pero se trata de un dórico en sentido amplio. Méndez Dosuna (2018b: 36-37) lo reconoce por catorce rasgos, como la ᾱ de τύχα, αἰ o κα, de los que, salvo el futuro dórico, ninguno es exclusivo del griego occidental, y Crespo y Giannakis (2019: 49) cuentan como dóricas también las consultas breves cuya variedad no puede determinarse. Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura, de modo que las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>],
+            ["El estado de los textos", <>Con una media de 3,5 palabras legibles por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,8) y quedan por debajo de todos los grupos dialectales, desde el beocio (4,4) y el dórico general (5,2) hasta la mezcla (7,6), el dórico noroccidental (8,5) y la <i>Doris severior</i> (11,9). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>],
+            ["La naturaleza de los rasgos", <>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 680 inscripciones (el 81,3 %) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 631 (el 75,5 %) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 122 (el 14,6 %) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>],
           ].map(([t, d]) => (
             <Card key={t} accent={NJA}>
               <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: NJA_INK, marginBottom: 6 }}>{t}</div>
               <p style={PROSE}>{d}</p>
             </Card>
           ))}
-          <div style={{ marginTop: 12 }}><Secciones items={POR_QUE_NJA} color={NJA_INK} /></div>
+          <Card>
+            <p style={PROSE}>La categoría no contradice que el dórico predomine en el corpus: separa lo que puede demostrarse de lo que solo resulta probable.</p>
+          </Card>
+          <div style={{ marginTop: 12 }}>
+            <Secciones color={NJA_INK} items={[{ ...POR_QUE_NJA[0], name: "Por qué hay tantas: el texto del capítulo", paras: POR_QUE_NJA[0].paras.slice(1) }]} />
+          </div>
         </Sec>
         <Sec title="Palabras legibles por inscripción en cada grupo dialectal"
           sub={`Media por inscripción; la mediana, al pasar el cursor (n = ${miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscripciones)`}
