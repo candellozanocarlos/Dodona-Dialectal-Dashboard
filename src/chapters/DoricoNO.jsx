@@ -198,7 +198,7 @@ export default function DoricoNO({ switcher, subnav }) {
                       </div>
                     ))}
                   </div>
-                  <P style={{ fontSize: 12 }}>{place.note}</P>
+                  <P style={{ fontSize: 12 }}>{renderDesc(place.note)}</P>
                 </Card>
               )}
             </div>
@@ -263,7 +263,7 @@ export default function DoricoNO({ switcher, subnav }) {
         <Sec title="Distribución cronológica"
           sub={`El s. IV a.C. reúne ${nSigloIV} inscripciones y el s. V a.C., ${nSigloV}; el material reciente es más abundante que en el dórico general`}>
           <Bars data={CHRONO_DETAIL_NO.map((d) => ({ ...d, color: colorSiglo(d.period) }))} indexBy="period" keys={["n"]} height={300} rotate={-35} />
-          <P style={{ fontSize: 11.5, marginTop: 4 }}>El único texto arcaico es la consulta comercial de I.Dodone DVC 3 (finales del s. VI a.C.), en alfabeto corintio. Del s. III a.C. en adelante se cuentan, entre otras, I.Dodone DVC 471A y 3220A, I.Dodone Lhôte 8A y 47 y la consulta del koinon de I.Dodone Lhôte 9, de la primera mitad del s. II a.C.</P>
+          <P style={{ fontSize: 11.5, marginTop: 4 }}>El único texto arcaico es la consulta comercial de I.Dodone DVC 3 (finales del s. VI a.C.), en alfabeto corintio. Del s. III a.C. en adelante se cuentan, entre otras, I.Dodone DVC 471A y 3220A, I.Dodone Lhôte 8A y 47 y la consulta del <i>koinon</i> de I.Dodone Lhôte 9, de la primera mitad del s. II a.C.</P>
         </Sec>
 
         <Sec title="Temática de las consultas" sub={`Temas de consulta (n = ${TOTAL_DOR_NO})`}>

@@ -91,12 +91,12 @@ export default function Tesalio({ switcher, subnav }) {
         <Sec title="Testimonios epigráficos fuera de las laminillas" sub="Inscripciones no oraculares de Dodona y Tesalia">
           <Card>
             <p style={PROSE}>
-              Entre las inscripciones no oraculares de Dodona figuran un decreto de proxenía del koinon de los molosos
+              Entre las inscripciones no oraculares de Dodona figuran un decreto de proxenía del <i>koinon</i> de los molosos
               (anterior al 330 a.C.) en favor de Lagetas, tesalio de Feras, y un fragmentario decreto de epigamia
-              concedido a un tesalio en época del koinon de los epirotas (232-167 a.C.). Se conservan además dos
+              concedido a un tesalio en época del <i>koinon</i> de los epirotas (232-167 a.C.). Se conservan además dos
               etnónimos tesalios: el de un ciudadano de Farsalo en una copa de bronce del s. IV a.C. (Παναίτιος
               Φαρσάλιος) y el de Δόκιμος Λαρισαῖος, testigo en un decreto de manumisión. En la propia Larisa se halló
-              un decreto del koinon de los molosos que corona al demo de Larisa y a sus jueces en Dodona
+              un decreto del <i>koinon</i> de los molosos que corona al demo de Larisa y a sus jueces en Dodona
               (Cabanes y Hatzopoulos 2020: nº 21, 32, 58, 84 y 268).
             </p>
           </Card>

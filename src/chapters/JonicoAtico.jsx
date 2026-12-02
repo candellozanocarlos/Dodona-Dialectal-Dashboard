@@ -245,7 +245,7 @@ const CONTEXTO = {
       { event: "El ático, lengua de la liga", date: "s. V a.C.", agent: "Atenas y sus aliados",
         desc: "El decreto de la moneda, los pesos y las medidas se graba en ático en ciudades de otros dialectos (Crespo 2006: 94-96; 2014a: 310-311), y los tratados citan en ático el juramento de la otra parte (Crespo 2004: 109-110, 116-117)." },
       { event: "Acuerdos en ático fuera de Atenas", date: "ca. 370-360 a.C.", agent: "Tegea, Argos",
-        desc: "El ático registra acuerdos entre estados griegos, mientras en el Peloponeso surgen koinai regionales con formas híbridas (Crespo 2014b: 57-58, 65-66)." },
+        desc: "El ático registra acuerdos entre estados griegos, mientras en el Peloponeso surgen <i>koinaí</i> regionales con formas híbridas (Crespo 2014b: 57-58, 65-66)." },
       { event: "Lengua oficial de Macedonia", date: "Filipo II (360/59-336 a.C.)", agent: "los temenidas",
         desc: "El ático de la administración se convierte en la lengua oficial del reino (Bubenik 2014: 279; Brixhe y Panayotou 1988: 246; Hatzopoulos 2018: 300-301); sus rasgos aparecen en las inscripciones más antiguas halladas en Macedonia (Crespo 2012: 122 n. 10), como la carta de Filipo II a los katlestai hallada cerca de Olevéni (IG X,2,2 1), que Hatzopoulos (1982: 21-42) fecha en el 345 a.C. y Arena (2003: 81-82) atribuye, con cautela, a Filipo V y al 206 a.C., y la delimitación del territorio de Filipos por Alejandro (SEG 34:664; 330 a.C.)." },
       { event: "Congreso de Corinto", date: "338/7 a.C.", agent: "Filipo II, Atenas",
@@ -264,7 +264,7 @@ const CONTEXTO = {
       </>],
       ["La koiné en los documentos y en las consultas", <>
         Las inscripciones del Epiro de los ss. III y II a.C. están escritas sobre todo en la koiná noroccidental, y los textos en koiné son muy
-        escasos hasta época imperial (Filos 2018a: 231-232); las monedas del koinon mantienen Ἀπειρωτᾶν hasta el 167 a.C. y ningún
+        escasos hasta época imperial (Filos 2018a: 231-232); las monedas del <i>koinon</i> mantienen Ἀπειρωτᾶν hasta el 167 a.C. y ningún
         consultante epirota se expresa solo en koiné (Lhôte 2006: 14-15). En las consultas de los dorios, la koiné penetra en rasgos
         aislados, como εἰ en el híbrido εἴ κα de <Ref src="DVC" id="2186A" /> (s. IV a.C.) o la contracción de ἐπερωτᾶι en{" "}
         <Ref src="Lhôte" id="22A" /> (ss. III-II a.C.). La única consulta de koiné cuyo consultante puede situarse es la de Isodemo, que

@@ -63,7 +63,7 @@ export default function CompartidosTesBeoc({ desde = "beocio" }) {
 
     <Sec title={`Cronología comparada: ${desde} frente a ${otro}`}
       sub={`Porcentaje del corpus de cada dialecto por periodo (tesalio n = ${TOTAL_TES}, beocio n = ${TOTAL_BEOC}); las cifras absolutas aparecen al pasar el cursor`}
-      note="El material beocio se concentra en el s. V a.C. (9 de 16 inscripciones), en consonancia con la pérdida de intensidad de los vínculos entre el koinon beocio y el santuario a partir del s. IV (Méndez Dosuna 2018a: 288 señala que los beocios parecen dejar de consultar el oráculo a principios del s. IV), mientras que el tesalio alcanza su máximo entre finales del s. V y la primera mitad del s. IV a.C.">
+      note="El material beocio se concentra en el s. V a.C. (9 de 16 inscripciones), en consonancia con la pérdida de intensidad de los vínculos entre el <i>koinon</i> beocio y el santuario a partir del s. IV (Méndez Dosuna 2018a: 288 señala que los beocios parecen dejar de consultar el oráculo a principios del s. IV), mientras que el tesalio alcanza su máximo entre finales del s. V y la primera mitad del s. IV a.C.">
       <Bars data={CHRONO_COMPARE_TES_BEOC} indexBy="period" keys={series.map((s) => `${s.key}Pct`)} grouped colors={colors}
         labels={Object.fromEntries(series.map((s) => [`${s.key}Pct`, s.name]))} height={340} rotate={-35}
         format={(v) => pctES(Math.round(v))}

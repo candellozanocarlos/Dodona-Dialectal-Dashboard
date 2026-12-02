@@ -2025,7 +2025,7 @@ export const TOPONYMS_NO = [
    0.05
   ],
   "ambito": "Epiro",
-  "note": "Consultan en I.Dodone DVC 4195A (finales del s. V a.C.) y aparecen como aliados posibles en la consulta del koinon de I.Dodone Lhôte 9, en vísperas de la conquista romana.",
+  "note": "Consultan en I.Dodone DVC 4195A (finales del s. V a.C.) y aparecen como aliados posibles en la consulta del <i>koinon</i> de I.Dodone Lhôte 9, en vísperas de la conquista romana.",
   "mentions": [
    {
     "ref": "4195A",

@@ -119,7 +119,7 @@ LUGARES = [  # id, nombre, griego, lon, lat, rótulo (dx, dy en grados), ámbito
      "presentan ningún rasgo propio del noroccidental y figuran en el dórico general."),
     ("molosos", "Molosos", "Μολοσσοί", 21.05, 39.78, (0.10, 0.05), "Epiro",
      [("DVC 4195A", 1, "Μολοσσ[οὶ]", E), ("Lhôte 9", 1, "μετὰ Μολοσσῶν", E), ("DVC 110A", 0, "Μολοσ[- - -]", E)],
-     "Consultan en I.Dodone DVC 4195A (finales del s. V a.C.) y aparecen como aliados posibles en la consulta del koinon de "
+     "Consultan en I.Dodone DVC 4195A (finales del s. V a.C.) y aparecen como aliados posibles en la consulta del <i>koinon</i> de "
      "I.Dodone Lhôte 9, en vísperas de la conquista romana."),
     ("caones", "Caones", "Χάονες", 20.08, 39.91, (-0.09, 0.07), "Epiro · Caonia",
      [("Lhôte 11", 1, "ἁ πόλις ἁ τῶν Χαόνων", E)],
