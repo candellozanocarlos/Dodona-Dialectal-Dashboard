@@ -49,7 +49,7 @@ export const DIALECT_COLORS = {
   jonicoAtico: C.blue,
   mezcla: "#c08a2e",
   noJonAt: "#b5a58a",
-  otros: "#9a9080",
+  otros: "#7d8a99",   // gris pizarra, como «Otros» en los gráficos de la tesis
 };
 // Otras paletas de los gráficos de la tesis (graficos_dialecto_altair.py).
 export const ORO = "#d9a441";   // lo dudoso o restituido
@@ -80,7 +80,7 @@ export const TEMA_COLORS = {
 };
 // Notación de las vocales medias largas tesalias (rosco del capítulo): tesalia, mezcla, ática.
 export const NOTACION_COLORS = { tesalia: "#00836A", mezcla: "#BFA761", atica: "#A10000" };
-export const DIALECT_INK = { doricoNO: "#b4513a", mezcla: "#8a6118", noJonAt: "#7d6f55", otros: C.muted };
+export const DIALECT_INK = { doricoNO: "#b4513a", mezcla: "#8a6118", noJonAt: "#7d6f55", otros: "#56677a" };
 
 // Colores de las categorías de rasgos dialectales (todos los capítulos).
 export const CAT_COLORS = { Fonología: C.green, Morfología: C.blue, Sintaxis: C.amber, Vocabulario: "#8a3a6a" };
