@@ -635,7 +635,7 @@ export const RASGOS_NO = [
   "name": "La familia de πάομαι y πανκλαρία",
   "short": "La familia de πάομαι y πανκλαρία",
   "cat": "Vocabulario",
-  "desc": "La familia de πάομαι (cf. cap. 7.1.1, §7.1) solo aparece en el capítulo en el sustantivo παμπασία: Περὶ πανπασίας de I.Dodone DVC 24A (finales del s. V a.C.), [πα]μπασ[ία] de 1958B (mediados del s. V a.C.) y περὶ παμπασίας de la consulta de los bilíones, 2364A (primera mitad del s. IV a.C.). La consulta de I.Dodone DVC 331B (primera mitad del s. IV a.C.), Αἰσκίνας πὲρ πανκλα|ρίας, emplea, en cambio, πανκλαρία, un compuesto de κλᾶρος (át. κλῆρος, “lote, heredad”) del mismo tipo que παμπασία y con la ᾱ dórica (cf. §4.1.1). Su equivalente ático, παγκληρία, aparece en Eurípides (<i>Ion</i> 814) con el sentido de “todo el patrimonio”, como παμπησία en otro pasaje de la obra (<i>Ion</i> 1305; Domínguez Monedero 2026: 93).",
+  "desc": "La familia de πάομαι (cf. cap. 7.1.1, §7.1) solo aparece en el capítulo en el sustantivo παμπασία: Περὶ πανπασίας de I.Dodone DVC 24A (finales del s. V a.C.), [πα]μπασ[ία] de 1958B (mediados del s. V a.C.) y περὶ παμπασίας de la consulta de los bilíones, 2364A (primera mitad del s. IV a.C.). La consulta de I.Dodone DVC 331B (primera mitad del s. IV a.C.), Αἰσκίνας πὲρ πανκλα | ρίας, emplea, en cambio, πανκλαρία, un compuesto de κλᾶρος (át. κλῆρος, “lote, heredad”) del mismo tipo que παμπασία y con la ᾱ dórica (cf. §4.1.1). Su equivalente ático, παγκληρία, aparece en Eurípides (<i>Ion</i> 814) con el sentido de “todo el patrimonio”, como παμπησία en otro pasaje de la obra (<i>Ion</i> 1305; Domínguez Monedero 2026: 93).",
   "dvcs": [
    "24A",
    "1958B",
