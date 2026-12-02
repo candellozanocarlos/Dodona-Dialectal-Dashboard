@@ -301,15 +301,15 @@ function ConceptoMez() {
 // §5: un resumen por tipo, con las cifras de la tabla de tipos (TIPOS_MEZ).
 const TEXTO_TIPOS = {
   "5.1": <>El único elemento no jónico-ático es la fórmula de apertura o {g("Διώνα")} con ᾱ, y el cuerpo de la pregunta sigue el dialecto del texto, desde la consulta de Exacón (<Ref src="Lhôte" id="130A" />, primer cuarto del s. IV a.C.) hasta las de época helenística, como la del mercenario Argeo (<Ref src="Lhôte" id="128" />, s. II a.C.). La explicación que mejor se ajusta es la reproducción de un formulario, la parte más fija de la consulta, que pudo copiarse o aprenderse sin adaptarla; la acomodación al santuario forma parte de ese mismo proceso.</>,
-  "5.2": <>Rasgos de los dos grupos en el cuerpo de la pregunta, casi siempre un texto dórico con unos pocos rasgos jónico-áticos que se repiten: {g("εἰ")}, la contracción de {g("ἐπερωτᾶι")} y la η de {g("τήν")} o {g("ταύτην")}. Se documenta ya a finales del s. V a.C., como en <Ref src="DVC" id="1410" />. Lo explica la penetración de una norma escrita de prestigio, primero el ático y después la koiné, en comunidades de lengua dórica; la koineización es la última fase de ese proceso.</>,
-  "5.3": <>Una sola palabra del otro grupo, con equivalente propio en el dialecto del texto. En los textos jónico-áticos son términos dóricos del vocabulario del santuario, como {g("γᾶ")} en {g("κατὰ γᾶν")} (<Ref src="DVC" id="2751B" />), {g("ὀνάσιμος")} o {g("παμπασία")}, que se explican como préstamos; en los dóricos, {g("ἱεροῖς")} (<Ref src="DVC" id="2982A" />) o {g("γεωργῶ")} (<Ref src="DVC" id="2291A" />), por la misma norma de prestigio que en §5.2.</>,
+  "5.2": <>Rasgos de los dos grupos en el cuerpo de la pregunta, casi siempre un texto dórico con unos pocos rasgos jónico-áticos que se repiten: {g("εἰ")}, la contracción de {g("ἐπερωτᾶι")} y la η de {g("τήν")} o {g("ταύτην")}, a los que se suman palabras corrientes de esa norma, como {g("γεωργῶ")} (<Ref src="DVC" id="2291A" />) o {g("ἱεροῖς")} (<Ref src="DVC" id="2982A" />). Se documenta ya a finales del s. V a.C., como en <Ref src="DVC" id="1410" />. Lo explica la penetración de una norma escrita de prestigio, primero el ático y después la koiné, en comunidades de lengua dórica; la koineización es la última fase de ese proceso.</>,
+  "5.3": <>Una sola palabra dórica en un texto jónico-ático, un sustantivo o un adjetivo del vocabulario de la consulta y del culto con equivalente propio en jónico-ático, como {g("γᾶ")} en {g("κατὰ γᾶν")} (<Ref src="DVC" id="2751B" />), {g("ὀνάσιμος")}, {g("παμπασία")} o {g("παιάν")}. Se explican como préstamos del léxico del santuario, que se adoptaban con su forma local.</>,
   "5.4": <>Una forma que cruza los dos dialectos. La única segura es {g("ἱερομνάμονι")} en <Ref src="DVC" id="984A" />, forma habitual del título en el Epiro y fuera de él, que supone una convivencia prolongada de las dos normas y no un contacto ocasional; {g("πράσσοι")} y {g("πράξοντι")} admiten otras explicaciones.</>,
   "5.5": <>Un nombre propio conserva la forma de su dialecto en un texto de otro, en las dos direcciones, como Heraclidas en una consulta jónico-ática (<Ref src="Lhôte" id="46A" />) o {g("Χ̣ιόνη")} en una dórica (<Ref src="DVC" id="33B" />). El nombre cambia a otro ritmo que la lengua, de modo que estas mezclas informan sobre la onomástica más que sobre el dialecto del texto.</>,
   "5.6": <>El tesalio (<Ref src="DVC" id="224A" />), quizá el eleo (<Ref src="DVC" id="3022A" />) o la <i>Doris severior</i> (<Ref src="DVC" id="2546A" />) se combinan con el jónico-ático, por el mismo mecanismo que en §5.2, y <Ref src="DVC" id="1025A+B" /> une la <i>Doris severior</i> y la <i>mitior</i>, quizá solo por la grafía. Su escasez muestra que los dialectos no jónico-áticos apenas se mezclan entre sí.</>,
 };
 const TITULO_TIPOS = {
   "5.1": "La fórmula de apertura y el nombre de la diosa", "5.2": "Rasgos de los dos grupos en el cuerpo de la consulta",
-  "5.3": "Una palabra del otro grupo", "5.4": "Formas híbridas", "5.5": "Los nombres propios",
+  "5.3": "Palabras del léxico del santuario", "5.4": "Formas híbridas", "5.5": "Los nombres propios",
   "5.6": <>La <i>Doris severior</i>, el eleo y el tesalio</>,
 };
 function TiposMez() {
@@ -398,8 +398,8 @@ export function Mezcla({ switcher, subnav = null }) {
       </>}
 
       {tab === "tipos" && <>
-          <Sec title="Tipos de mezcla dialectal en el corpus" sub="Dónde se encuentra el elemento ajeno al dialecto del texto"
-            note={`Cada fila es un tipo de mezcla según el lugar del texto en que se encuentra el elemento ajeno, con el apartado del capítulo. En la última columna, el total de consultas y, entre paréntesis, las seguras y las dudosas o que descansan en un nombre propio. Cada consulta se cuenta en un solo tipo, el de su elemento más característico; la suma da las ${TOTAL_MEZ} del capítulo.`}>
+          <Sec title="Tipos de mezcla dialectal en el corpus" sub="Qué elemento se aparta del dialecto del texto"
+            note={`Cada fila es un tipo de mezcla según la clase de elemento que se aparta del dialecto del texto, con el apartado del capítulo. En la última columna, el total de consultas y, entre paréntesis, las seguras y las dudosas o que descansan en un nombre propio. Cada consulta se cuenta en un solo tipo, el de su elemento más característico; la suma da las ${TOTAL_MEZ} del capítulo.`}>
             <TablaRasgos color={MEZ} cabeceras={["Elemento\nno jónico-ático", "Elemento\njónico-ático", "Explicaciones\nposibles (§5)"]}
               filas={TIPOS_MEZ.map((t) => ({ sec: `§${t.sec}`, rasgo: t.tipo, celdas: [t.noja, t.ja, t.expl], seg: t.seguras, dud: t.dudosas }))} />
           </Sec>
@@ -451,7 +451,7 @@ export function Mezcla({ switcher, subnav = null }) {
             <Anexo rows={ANEXO_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => r[4].replace(/ \(fórmula\)$/, "")} />
           </Sec>
           <Sec title="Las inscripciones según el tipo de mezcla"
-            sub="Agrupadas por los tipos de §5 del capítulo, según el lugar del texto en que aparece el elemento ajeno o los dialectos que intervienen; pulsa en cada grupo para desplegarlo">
+            sub="Agrupadas por los tipos de §5 del capítulo, según la clase de elemento que se aparta del dialecto del texto o los dialectos que intervienen; pulsa en cada grupo para desplegarlo">
             <Anexo rows={ANEXO_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => TIPO_MEZ[r[0]]} orden={ORDEN_TIPOS_MEZ} />
           </Sec>
         </>}
