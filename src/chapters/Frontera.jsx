@@ -645,7 +645,7 @@ function NoJonAt({ switcher, subnav }) {
         <Stat label="Inscripciones" value={String(TOTAL_NJA)} sub="ss. VI–II a.C." accent={NJA_INK} />
         <Stat label="Corpus dialectal" value={`${pct(TOTAL_NJA)} %`} sub={`${TOTAL_NJA} de ${miles(TOTAL_CORPUS)}`} accent={C.terra} />
         <Stat label="Seguras" value={`${pct(CERTEZA_NJA.seguras, TOTAL_NJA)} %`} sub="excluyen el jónico-ático" accent={C.blue} />
-        <Stat label="Dórico probable" value="347-511" sub="con el dórico demostrado (282)" accent={DIALECT_COLORS.dorico} />
+        <Stat label="Dórico probable" value="348-512" sub="con el dórico demostrado (283)" accent={DIALECT_COLORS.dorico} />
       </>}
       tabs={[
         { id: "intro", l: "Introducción", i: "📜" },
@@ -747,8 +747,8 @@ function NoJonAt({ switcher, subnav }) {
               <p style={PROSE}>
                 La mayor parte del grupo procede con toda verosimilitud de consultantes dorios, pero solo una parte puede delimitarse con
                 argumentos lingüísticos: 65 inscripciones excluyen todo el tesalio y el lesbio y apuntan al dórico o al beocio, y otras 164, con
-                κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 282 del dórico demostrado
-                pueden sumarse esas 65 y, con más reservas, las 164, de modo que se sitúa entre 347 y 511 inscripciones. Las cuatro en que πέρ
+                κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 283 del dórico demostrado
+                pueden sumarse esas 65 y, con más reservas, las 164, de modo que se sitúa entre 348 y 512 inscripciones. Las cuatro en que πέρ
                 aparece junto a κα, como <Ref src="DVC" id="315A" /> (s. V a.C.) o <Ref src="DVC" id="2667A" /> (mediados del s. V a.C.), son
                 compatibles con el dórico, pero también con el tesalio de Histiótide. Las 95 que solo presentan πέρ pueden ser, en buena
                 parte, tesalias: en el corpus clasificado, πέρ aparece en quince de las veinte consultas tesalias que conservan la preposición

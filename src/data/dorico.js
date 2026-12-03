@@ -16,7 +16,7 @@ export const SUBSECCIONES_DOR = [
   { id: "severior", label: "Doris severior", color: C.severior },
 ];
 
-// ── Clasificación de las 16 inscripciones según la solidez del testimonio (§4.1.2)
+// ── Clasificación de las 17 inscripciones según la solidez del testimonio (§4.1.2)
 export const SEV_GROUPS = [
   { id: "a", n: 2, color: C.severiorDeep,
     name: "Vocalismo severior y dato explícito de procedencia",
@@ -33,14 +33,14 @@ export const SEV_GROUPS = [
   { id: "d", n: 1, color: "#9a8e78",
     name: "Vocalismo compatible con el severior, pero no diagnóstico",
     short: "Compatible, no diagnóstico",
-    desc: "El único testimonio del grupo ocupa una posición singular, hasta el punto de que su vocalismo apunta más a la variedad intermedia que a la Doris severior plena: la ⟨Η⟩ del primer alargamiento excluye el mitior, pero la ⟨Ε⟩ de la contracción admite una lectura arcaizante o de tipo Doris media. Figura entre las dieciséis porque su vocalismo descarta el mitior, no porque documente de forma positiva el severior." },
-  { id: "e", n: 3, color: "#a89c8c",
+    desc: "El único testimonio del grupo ocupa una posición singular, hasta el punto de que su vocalismo apunta más a la variedad intermedia que a la Doris severior plena: la ⟨Η⟩ del primer alargamiento excluye el mitior, pero la ⟨Ε⟩ de la contracción admite una lectura arcaizante o de tipo Doris media. Figura entre las diecisiete porque su vocalismo descarta el mitior, no porque documente de forma positiva el severior." },
+  { id: "e", n: 4, color: "#a89c8c",
     name: "Vocalismo severior dudoso",
     short: "Vocalismo dudoso",
-    desc: "En estas tres laminillas la adscripción dialectal provoca dudas, ya sea porque la forma admite una explicación fonética alternativa, ya porque el argumento que la sostiene resulta circular." },
+    desc: "En estas cuatro laminillas la adscripción dialectal provoca dudas, ya sea porque la forma admite una explicación fonética alternativa, ya porque el argumento que la sostiene resulta circular." },
 ];
 
-// Las 16 inscripciones. text = lectura de la edición; period = tramo cronológico;
+// Las 17 inscripciones (3813A, fila 223, 3/12/2026). text = lectura de la edición; period = tramo cronológico;
 // group = clasificación del capítulo (§4.1.2).
 // crit = criterios de §4.1.1-4.1.3 para la matriz:
 //   voc: "s" seguro / "d" dudoso · media: true si el vocalismo excluye la doris media
@@ -165,12 +165,19 @@ export const INSCRIPCIONES_SEV = [
     text: "[θε]ός· Αὐτάριον Παρμενίσκω ἐ̣κ̣ Τάτα[ς - - -] \n[.]Ν Παρεσίναν Ζ̣ο̅ΐλαν [. .]ΡΕΟΙ Παρμε[- - -] \nΜ[. . . .]ΟΙ[. . .]ΝΟΝ[. . . 6 . . .] ἐρ̣γάζεσθαι [. .][- - -]",
     note: "Presenta {{Αὐτάριον Παρμενίσκω}}, donde {{Παρμενίσκω}} podría ser un genitivo patronímico con vocalismo severior. Lhôte aduce, sin embargo, que la inscripción, que él data hacia el 400-375 a.C., no muestra un vocalismo severior, sino que se trata de un lapsus de escritura: el texto pertenece al período de transición alfabética y el consultante vacila entre ⟨Ο⟩, ⟨ΟΥ⟩ y ⟨Ω⟩, mientras que emplea la eta con corrección. La autopsia llevada a cabo en el Museo Arqueológico de Ioánina (Eforía de Antigüedades) confirma la irregularidad del ductus, con letras trazadas de forma muy desigual, lo que apunta a un redactor poco versado en la escritura y sustenta la propuesta de Lhôte.",
     refs: "Lhôte (2017a: 153); Meyer (2017: 151-154)" },
+  { id: "3813A", group: "e", date: "s. IV a.C.", period: "s. IV (gen.)",
+    tema: "Vida / Salud", alf: "Reformado / Desconocido", autopsia: 2024,
+    crit: { voc: "d", media: true, dor: false, alf: false, proc: null },
+    forms: ["αὐτῶ"],
+    text: "περὶ σωτηρί[ας - - -] \nαὐτῶ καὶ τῶ[ν - - -]-\nόντω(ν)",
+    note: "Presenta el genitivo {{αὐτῶ}} con vocalismo severior. La coordinación con {{τῶ[ν]}} y con el participio en {{-όντω(ν)}}, ambos en genitivo plural, hace preferible esta interpretación a la de un dativo sin iota, poco frecuente en el s. IV a.C. La autopsia llevada a cabo en el Museo Arqueológico de Ioánina (Eforía de Antigüedades) en 2024 mostró, sin embargo, que la letra que los editores leen como Η en {{σωτηρί[ας]}} es una épsilon corintia, trazada sobre una Η a la que falta el trazo derecho. El texto pertenece, por tanto, al período de transición alfabética, como 3354A, y la Ω de {{αὐτῶ}} podría notar también la /oː/ del genitivo mitior, de modo que la adscripción es dudosa.",
+    refs: "" },
 ];
 export const SEV_BY_ID = Object.fromEntries(INSCRIPCIONES_SEV.map(i => [i.id, i]));
 
 // Cronología (§3; suma: TOTAL_SEV).
 const CHRONO_ORDER_SEV = ["Finales s. V", "Transición V–IV", "1ª mit. s. IV", "Med. s. IV",
-  "2ª mit. s. IV", "Finales s. IV", "Transición IV–III", "1ª mit. s. III"];
+  "2ª mit. s. IV", "Finales s. IV", "s. IV (gen.)", "Transición IV–III", "1ª mit. s. III"];
 export const CHRONO_DETAIL_SEV = CHRONO_ORDER_SEV.map(period => {
   const row = { period, n: 0, a: 0, b: 0, c: 0, d: 0, e: 0 };
   INSCRIPCIONES_SEV.filter(i => i.period === period).forEach(i => { row.n += 1; row[i.group] += 1; });
@@ -185,7 +192,7 @@ export const THEMES_SEV = Object.entries(INSCRIPCIONES_SEV.reduce((acc, i) => {
 
 // Alfabeto (§3; suma: TOTAL_SEV).
 export const ALF_SEV_PIE = [
-  { id: "milesio", label: "Reformado o no identificado", value: 12, color: C.milesio },
+  { id: "milesio", label: "Reformado o no identificado", value: 13, color: C.milesio },
   { id: "italo", label: "Magna Grecia / Sicilia (I.Dodone DVC 1432, 2367, 2409A · I.Dodone Lhôte 5)", value: 4, color: ALFABETO_COLORS.magnaGrecia },
 ];
 
@@ -388,6 +395,7 @@ export const DIAGNOSTIC_FORMS_SEV = [
   { form: "[ἐ]σ̣ῆτ[αι]", ids: ["212B"], proc: "Contracción (futuro), lectura dudosa", diag: "si", doubtful: true },
   { form: "[τ]ῶ σαμείω", ids: ["268A"], proc: "Contracción (gen. temático), lectura dudosa", diag: "si", doubtful: true },
   { form: "Παρμενίσκω", ids: ["3354A"], proc: "Contracción (gen. temático), lectura dudosa", diag: "si", doubtful: true },
+  { form: "αὐτῶ", ids: ["3813A"], proc: "Contracción (gen. temático), transición alfabética", diag: "si", doubtful: true },
 ];
 // Inscripciones cuyo vocalismo no permite descartar la doris media (§4.1.3).
 export const SEV_NO_EXCLUYE_MEDIA = INSCRIPCIONES_SEV.filter(i => !i.crit.media).map(i => i.id); // I.Dodone DVC 3128 e I.Dodone Lhôte 5

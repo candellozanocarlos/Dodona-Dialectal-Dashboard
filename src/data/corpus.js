@@ -34,12 +34,13 @@ import { DIALECT_COLORS } from "../theme.js";
 // dudosa a segura: Otros 14 (0/10/4), NO JON-ÁT 841 (762/77/2); global 1.462 (1.109/325/28).
 // Fila 222, 3/12/2026 (autopsias sin citar): 941B pasa al dórico general (dudosa) y 3355B a NO JON-ÁT (segura): dórico general 191,
 // NO JON-ÁT 837 (757/78/2); global 1.464 (1.111/325/28).
-export const TOTAL_CORPUS = 1464;
+// Fila 223, 3/12/2026: 3813A pasa de sin clasificar a la Doris severior, dudosa (17: 11/6/0); global 1.465 (1.111/326/28).
+export const TOTAL_CORPUS = 1465;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 81; // fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
 export const TOTAL_BEOC = 16; // fila 216, 30/11/2026: sale 1060A (al tesalio)
-export const TOTAL_SEV = 16;
+export const TOTAL_SEV = 17; // fila 223, 3/12/2026: entra 3813A (dudosa)
 // Dórico general: Doris mitior 171 + Dórico Magna Grecia 2 (DIALECTO_SUB); dórico noroccidental: Dórico NO (fila 166 de Resúmenes).
 // Fila 173, 27/10/2026: 1673B, 3612B y 3871 pasan de Doris mitior a NO JON-ÁT (dórico general 176 → 173; no jónico-áticas 839 → 842).
 // Fila 182, 2/11/2026: entra 1993A (-μες; antes eleo): Doris mitior 172 + Dórico Magna Grecia 2 = 174.

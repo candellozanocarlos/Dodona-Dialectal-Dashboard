@@ -313,7 +313,7 @@ export default function Dorico({ switcher }) {
           ["rasgos", "Rasgos dialectales", "el vocalismo severior y la matriz inscripción × criterio"],
         ]} />
         {perfil === "cifras" && <>
-        <Sec title="Las inscripciones del capítulo" sub={`${TOTAL_SEV} inscripciones, el ${pct(TOTAL_SEV)} % del corpus dialectal, por detrás del beocio`}>
+        <Sec title="Las inscripciones del capítulo" sub={`${TOTAL_SEV} inscripciones, el ${pct(TOTAL_SEV)} % del corpus dialectal, junto al beocio`}>
           <Stats>
             <Stat label="Inscripciones" value={String(TOTAL_SEV)} sub="con vocalismo severior" accent={C.severior} />
             <Stat label="Del s. IV a.C." value={String(nSigloIV)} sub={`de ${TOTAL_SEV}`} accent={C.amber} />
@@ -349,7 +349,7 @@ export default function Dorico({ switcher }) {
           <Bars data={CHRONO_DETAIL_SEV.map((d) => ({ ...d, color: colorSiglo(d.period) }))} indexBy="period" keys={["n"]} height={280} rotate={-35} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 4 }}>
             Dos inscripciones del s. V (<Ref src="DVC" id="429B" /> y <Ref src="DVC" id="3354A" />), una de transición V-IV
-            (<Ref src="DVC" id="268A" />), once del s. IV, una de transición IV-III (<Ref src="Lhôte" id="5" />) y una de la primera
+            (<Ref src="DVC" id="268A" />), doce del s. IV, una de transición IV-III (<Ref src="Lhôte" id="5" />) y una de la primera
             mitad del s. III (<Ref src="DVC" id="3842" />), en una posición comparable a la del testimonio tardío aislado que cierra
             las series del beocio y del tesalio.
           </p>
@@ -358,21 +358,21 @@ export default function Dorico({ switcher }) {
         <Sec title="Temática de las consultas" sub={`Temas de consulta (n = ${TOTAL_SEV})`}>
           <Temas data={THEMES_SEV} color={C.severior} height={310} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8 }}>
-            Solo una de las dieciséis inscripciones (el 6,3 %), <Ref src="DVC" id="212B" />, no ha podido clasificarse. Destacan las consultas
+            Solo una de las diecisiete inscripciones (el 5,9 %), <Ref src="DVC" id="212B" />, no ha podido clasificarse. Destacan las consultas
             religiosas y las relativas a la vida familiar o matrimonial, con tres testimonios cada una; la consulta pública de los tarentinos
             (<Ref src="Lhôte" id="5" />) es la única de tema político.
           </p>
         </Sec>
 
         <Sec title="Alfabeto"
-          note="El 75 % de las inscripciones (12 de 16) emplean el alfabeto jónico reformado o un alfabeto que no puede identificarse. Las cuatro excepciones están escritas en alfabetos de la Magna Grecia y Sicilia: I.Dodone DVC 1432 e I.Dodone Lhôte 5, las dos únicas en las que el vocalismo severior se combina con un dato onomástico o toponímico inequívoco, e I.Dodone DVC 2367 y 2409A, con el signo de aspiración Ͱ propio de esa zona.">
+          note="El 76,5 % de las inscripciones (13 de 17) emplean el alfabeto jónico reformado o un alfabeto que no puede identificarse. Las cuatro excepciones están escritas en alfabetos de la Magna Grecia y Sicilia: I.Dodone DVC 1432 e I.Dodone Lhôte 5, las dos únicas en las que el vocalismo severior se combina con un dato onomástico o toponímico inequívoco, e I.Dodone DVC 2367 y 2409A, con el signo de aspiración Ͱ propio de esa zona.">
           <DonutLegend data={ALF_SEV_PIE} height={220} valueColor={C.severior} />
         </Sec>
 
         </>}
         {perfil === "rasgos" && <>
         <Sec title="Rasgo dialectal: el vocalismo severior"
-          sub="Único rasgo diagnóstico del conjunto; las dieciséis inscripciones se agrupan según la solidez del testimonio (§4.1.2)">
+          sub="Único rasgo diagnóstico del conjunto; las diecisiete inscripciones se agrupan según la solidez del testimonio (§4.1.2)">
           <Card style={{ marginBottom: 14, padding: "16px 20px" }}>
             <div style={{ fontFamily: "var(--fh)", fontSize: 17, fontWeight: 600, color: C.heading, marginBottom: 8 }}>
               Vocalismo severior: ⟨Η⟩ y ⟨Ω⟩ en las vocales medias largas secundarias
@@ -381,14 +381,14 @@ export default function Dorico({ switcher }) {
               Las vocales medias largas secundarias, surgidas de contracción y de los alargamientos compensatorios, conservan el grado
               de apertura de las heredadas, /ɛː/ y /ɔː/, y se notan con ⟨Η⟩ y ⟨Ω⟩, frente a los dígrafos ⟨ΕΙ⟩ y ⟨ΟΥ⟩ del <i>mitior</i>.
               A diferencia del tesalio y del beocio, este conjunto carece de morfología, sintaxis o léxico privativos: los demás rasgos
-              que concurren con el vocalismo confirman la filiación dórica sin precisarla, y la adscripción de las dieciséis laminillas
+              que concurren con el vocalismo confirman la filiación dórica sin precisarla, y la adscripción de las diecisiete laminillas
               descansa por entero en este rasgo.
             </p>
           </Card>
 
           <Bars horizontal data={GROUP_BARS_SEV} height={220} left={230} maxValue={8} />
           <p style={{ ...PROSE, fontSize: 11.5, margin: "4px 0 14px" }}>
-            Las dieciséis laminillas no sostienen su adscripción con la misma fuerza, y esa desigualdad organiza la clasificación.
+            Las diecisiete laminillas no sostienen su adscripción con la misma fuerza, y esa desigualdad organiza la clasificación.
           </p>
 
           <div style={{ marginBottom: 16 }}>
@@ -568,7 +568,7 @@ export default function Dorico({ switcher }) {
           </div>
           <Card style={{ marginTop: 12, borderColor: fade(C.severior, 0.3) }}>
             <p style={{ ...PROSE, color: C.text }}>
-              Catorce de las dieciséis laminillas presentan formas que excluyen la variedad intermedia. En I.Dodone Lhôte 5 el
+              Quince de las diecisiete laminillas presentan formas que excluyen la variedad intermedia. En I.Dodone Lhôte 5 el
               vocalismo, apoyado solo en el primer alargamiento, no bastaría por sí mismo, aunque el alfabeto y la identificación de
               Tarento aseguran la procedencia. Solo <Ref src="DVC" id="3128" /> apunta de forma positiva a la <i>Doris media</i>, al oponer dos
               grafías a dos vocales de origen distinto. El conjunto corresponde, pues, al <b style={{ color: C.severior }}>severior pleno</b>,
@@ -584,7 +584,7 @@ export default function Dorico({ switcher }) {
               <div style={{ fontFamily: "var(--fh)", fontWeight: 700, color: C.severior, marginBottom: 4 }}>Cautela material</div>
               <p style={{ ...PROSE, fontSize: 12 }}>
                 El rasgo solo es visible cuando la inscripción contiene alguna vocal media larga secundaria: un texto breve o mutilado
-                puede ser severior sin que su vocalismo aflore. Las dieciséis inscripciones son, por tanto, un <b>límite inferior</b>.
+                puede ser severior sin que su vocalismo aflore. Las diecisiete inscripciones son, por tanto, un <b>límite inferior</b>.
               </p>
             </Card>
             <Card accent={C.blue}>
@@ -601,7 +601,7 @@ export default function Dorico({ switcher }) {
             labels={Object.fromEntries(SEV_GROUPS.map((g) => [g.id, `${g.id}) ${g.short}`]))}
             bands={[{ from: "Finales s. V", to: "Transición V–IV", label: "Franja menos fiable" }]} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 4 }}>
-            Tres de las dieciséis laminillas (<Ref src="DVC" id="429B" />, <Ref src="DVC" id="3354A" /> y <Ref src="DVC" id="268A" />) se
+            Tres de las diecisiete laminillas (<Ref src="DVC" id="429B" />, <Ref src="DVC" id="3354A" /> y <Ref src="DVC" id="268A" />) se
             datan en el s. V o en la transición al s. IV y caen en la franja en que el criterio resulta menos fiable; dos de ellas
             (3354A y 268A) pertenecen además al grupo e).
           </p>
