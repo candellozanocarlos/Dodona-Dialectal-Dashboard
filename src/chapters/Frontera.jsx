@@ -82,9 +82,8 @@ const FichaComparada = ({ refTxt, date, antes, despues, motivo, extra = null }) 
 );
 const REJILLA = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 330px), 1fr))", gap: 8 };
 
-// Grupo de fichas con título, recuento y rejilla.
-// Grupo desplegable, con el aspecto de los del anexo (Anexo.jsx).
-const GrupoPlegable = ({ titulo, n, abierto, children }) => (
+// Grupo de fichas desplegable, con título, recuento y rejilla, con el aspecto de los del anexo (Anexo.jsx).
+const Grupo = ({ titulo, n, abierto, children }) => (
   <details open={abierto} className="seccion" style={{ background: "rgba(255,252,245,0.5)", border: `1px solid ${C.border}`,
     borderLeft: `3px solid ${MEZ}`, borderRadius: "0 10px 10px 0", padding: "10px 14px", marginBottom: 10 }}>
     <summary style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -93,15 +92,6 @@ const GrupoPlegable = ({ titulo, n, abierto, children }) => (
     </summary>
     <div style={{ ...REJILLA, marginTop: 10 }}>{children}</div>
   </details>
-);
-const Grupo = ({ titulo, n, unidad = "inscripciones", children }) => (
-  <Card accent={MEZ} style={{ marginBottom: 12 }}>
-    <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
-      <span style={{ fontFamily: "var(--fh)", fontSize: 15, fontWeight: 700, color: MEZ_INK }}>{titulo}</span>
-      <span style={{ fontSize: 12, color: C.dim }}>{n} {n === 1 ? unidad.replace(/es$/, "").replace(/s$/, "") : unidad}</span>
-    </div>
-    <div style={REJILLA}>{children}</div>
-  </Card>
 );
 
 // La comparación con Crespo y Giannakis (2019) y Giannakis (2024a): el resumen (§4 del capítulo) y las listas completas,
@@ -136,10 +126,10 @@ function ComparacionBiblio() {
       <Bars horizontal data={motivos.map((m) => ({ name: m, value: DIVERGENCIAS_MEZ.filter((d) => d.grupo === m).length, color: C.terra }))}
         height={60 + 38 * motivos.length} left={330} unit="inscripciones" />
       <div style={{ marginTop: 14 }}>
-        {motivos.map((m) => {
+        {motivos.map((m, i) => {
           const xs = DIVERGENCIAS_MEZ.filter((d) => d.grupo === m);
           return (
-            <Grupo key={m} titulo={m} n={xs.length}>
+            <Grupo key={m} titulo={m} n={xs.length} abierto={i === 0}>
               {xs.map((d) => <FichaComparada key={d.ref} refTxt={d.ref} date={d.date} antes={["Autores", d.autores]} despues={["Tesis", d.tesis]}
                 motivo={d.motivo} extra={d.pags && <div style={{ fontSize: 10.5, color: C.dim, marginTop: 4 }}>Crespo y Giannakis {d.pags}</div>} />)}
             </Grupo>
@@ -193,9 +183,9 @@ function MezclasAparentes() {
       {motivos.map((m, i) => {
         const xs = APARENTES_MEZ.filter((a) => a.grupo === m);
         return (
-          <GrupoPlegable key={m} titulo={m} n={xs.reduce((s, a) => s + a.dvcs.length, 0)} abierto={i === 0}>
+          <Grupo key={m} titulo={m} n={xs.reduce((s, a) => s + a.dvcs.length, 0)} abierto={i === 0}>
             {xs.map((a) => <FichaComparada key={a.ref} refTxt={a.ref} antes={["Mezcla supuesta", a.supuesta]} despues={["Tesis", a.tesis]} motivo={a.motivo} />)}
-          </GrupoPlegable>
+          </Grupo>
         );
       })}
     </Sec>
@@ -204,8 +194,8 @@ function MezclasAparentes() {
       <Bars horizontal data={AUTOPSIAS_MEZ.map((g) => ({ name: g.grupo, value: g.items.length, color: MEZ }))}
         height={60 + 38 * AUTOPSIAS_MEZ.length} left={330} unit="inscripciones" />
       <div style={{ marginTop: 14 }}>
-        {AUTOPSIAS_MEZ.map((g) => (
-          <Grupo key={g.grupo} titulo={g.grupo} n={g.items.length}>
+        {AUTOPSIAS_MEZ.map((g, i) => (
+          <Grupo key={g.grupo} titulo={g.grupo} n={g.items.length} abierto={i === 0}>
             {g.items.map((x) => (
               <div key={x.id} style={{ padding: "9px 12px", borderRadius: 8, background: "rgba(255,252,245,0.75)", border: `1px solid ${C.border}` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
