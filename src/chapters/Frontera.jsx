@@ -83,6 +83,17 @@ const FichaComparada = ({ refTxt, date, antes, despues, motivo, extra = null }) 
 const REJILLA = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 330px), 1fr))", gap: 8 };
 
 // Grupo de fichas con título, recuento y rejilla.
+// Grupo desplegable, con el aspecto de los del anexo (Anexo.jsx).
+const GrupoPlegable = ({ titulo, n, abierto, children }) => (
+  <details open={abierto} className="seccion" style={{ background: "rgba(255,252,245,0.5)", border: `1px solid ${C.border}`,
+    borderLeft: `3px solid ${MEZ}`, borderRadius: "0 10px 10px 0", padding: "10px 14px", marginBottom: 10 }}>
+    <summary style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+      <span style={{ fontFamily: "var(--fh)", fontSize: 15, fontWeight: 700, color: C.heading }}>{titulo}</span>
+      <span style={{ fontSize: 12, color: MEZ_INK, fontWeight: 700 }}>{n}</span>
+    </summary>
+    <div style={{ ...REJILLA, marginTop: 10 }}>{children}</div>
+  </details>
+);
 const Grupo = ({ titulo, n, unidad = "inscripciones", children }) => (
   <Card accent={MEZ} style={{ marginBottom: 12 }}>
     <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
@@ -179,12 +190,12 @@ function MezclasAparentes() {
       </Sec>
     </div>
     <Sec title="Inscripciones que no muestran mezcla dialectal, motivo a motivo">
-      {motivos.map((m) => {
+      {motivos.map((m, i) => {
         const xs = APARENTES_MEZ.filter((a) => a.grupo === m);
         return (
-          <Grupo key={m} titulo={m} n={xs.reduce((s, a) => s + a.dvcs.length, 0)}>
+          <GrupoPlegable key={m} titulo={m} n={xs.reduce((s, a) => s + a.dvcs.length, 0)} abierto={i === 0}>
             {xs.map((a) => <FichaComparada key={a.ref} refTxt={a.ref} antes={["Mezcla supuesta", a.supuesta]} despues={["Tesis", a.tesis]} motivo={a.motivo} />)}
-          </Grupo>
+          </GrupoPlegable>
         );
       })}
     </Sec>
