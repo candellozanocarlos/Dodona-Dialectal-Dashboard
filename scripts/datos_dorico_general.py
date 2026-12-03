@@ -24,7 +24,7 @@ INSC = Path(os.environ.get("INSC_DOR", DATOS / "inscriptions.json"))
 ex = Excel()
 EX, LH2DVC, col = ex.filas, ex.lh2dvc, ex.col
 CAP = {k: r for k, r in EX.items() if col(r, "DIALECTO_SUB") in ("Doris mitior", "Dórico Magna Grecia")}
-assert len(CAP) == 190, len(CAP)   # 190 desde el 30/11/2026 (fila 218: vuelven 848 y 3174A); 188 desde el 30/11/2026 (filas 216-217: entran 558B, 1616B y 2229A); 185 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 186 desde el 20/11/2026 (fila 205: entran diez con παμπασία legible); 176 desde el 3/11/2026 (fila 186: entran 257A y 574A); 176 hasta el 27/10/2026 (fila 173: 1673B, 3612B y 3871 pasan a no jónico-áticas); 174 desde el 2/11/2026 (fila 182: entra 1993A)
+assert len(CAP) == 191, len(CAP)   # 191 desde el 3/12/2026 (fila 222: entra 941B); 190 desde el 30/11/2026 (fila 218: vuelven 848 y 3174A); 188 desde el 30/11/2026 (filas 216-217: entran 558B, 1616B y 2229A); 185 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 186 desde el 20/11/2026 (fila 205: entran diez con παμπασία legible); 176 desde el 3/11/2026 (fila 186: entran 257A y 574A); 176 hasta el 27/10/2026 (fila 173: 1673B, 3612B y 3871 pasan a no jónico-áticas); 174 desde el 2/11/2026 (fila 182: entra 1993A)
 
 
 def etiqueta(r):
@@ -92,7 +92,7 @@ corintias = alf["Corintio"]
 GRUPOS_COR = [
     ("excluye", "Un rasgo que excluye por sí solo el eolio", ["DVC 1393", "Lhôte 41"],
      "ὀπτίλλος en I.Dodone DVC 1393 y el participio ἐάσσαι en I.Dodone Lhôte 41."),
-    ("paomai", "La familia de πάομαι", ["DVC 6A", "DVC 146A", "DVC 1381B"], "πέπατα<ι>, πεπαμένος y παμπασία."),
+    ("paomai", "La familia de πάομαι", ["DVC 6A", "DVC 146A", "DVC 941B", "DVC 1381B"], "πέπατα<ι>, πεπαμένος y παμπασία (en 941B, dudosa, πα(μπ)αθίαν, con μπ suplido por los editores)."),
     ("nombre", "El antropónimo dórico Κλεπώ", ["DVC 2448A"], "Κλεπώ (Katsadima 2017: 132 nn. 14-15, 139)."),
     ("reservas", "Con reservas por el alfabeto o la lectura",
      ["DVC 2133B", "DVC 2368A", "DVC 825A"],
