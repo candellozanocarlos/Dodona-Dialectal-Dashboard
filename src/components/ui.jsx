@@ -4,6 +4,7 @@ import { C, CAT_COLORS, CATS, ORO, PROSE, fade } from "../theme.js";
 import { asRef, fmtDvc, renderDesc, renderGreekText } from "../lib/text.jsx";
 import { DvcLabel, Ref } from "./Inscriptions.jsx";
 import { AUTOR, CITA, DOI, INSTITUCION, LICENCIA, TESIS, VERSION } from "../sitio.js";
+import { EN, OTRO_IDIOMA, T, irAlOtroIdioma, tr } from "../i18n/index.js";
 
 export const Stat = ({ label, value, sub = "", accent = C.gold, noCase = false }) => (
   <div style={{ background: "linear-gradient(180deg, rgba(255,252,245,0.85) 0%, rgba(255,252,245,0.55) 100%)",
@@ -98,14 +99,14 @@ export const TablaRasgos = ({ filas, cabeceras, color }) => {
   const max = Math.max(...filas.map((f) => f.seg + f.dud));
   return (
     <Table color={color} rowHeader={1} valign="middle"
-      head={["§", "Rasgo", ...cabeceras.map((h) => h.replace(/\n/g, " ")), "Consultas"]}
+      head={["§", tr("Rasgo", "Feature"), ...cabeceras.map((h) => T(h).replace(/\n/g, " ")), tr("Consultas", "Inquiries")]}
       rows={filas.map((f) => [
         <span style={{ color: C.muted, whiteSpace: "nowrap" }}>{f.sec}</span>,
         <span style={{ fontFamily: "var(--fh)", fontSize: 13 }}>{renderGreekText(f.rasgo)}</span>,
         ...f.celdas.map((t) => <span style={{ fontSize: 13.5 }}>{t === "—" ? <span style={{ color: C.dim }}>—</span> : renderGreekText(t)}</span>),
         <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 110 }}>
           <span><b style={{ color, fontSize: 14 }}>{f.seg + f.dud}</b>{" "}
-            <span style={{ color: C.dim, fontSize: 11 }}>({f.seg} seg.{f.dud ? `, ${f.dud} dud.` : ""})</span></span>
+            <span style={{ color: C.dim, fontSize: 11 }}>({f.seg} {tr("seg.", "sec.")}{f.dud ? `, ${f.dud} ${tr("dud.", "unc.")}` : ""})</span></span>
           <span style={{ display: "flex", height: 6, width: `${(f.seg + f.dud) / max * 100}%`, minWidth: 4, borderRadius: 3, overflow: "hidden" }}>
             <span style={{ flex: f.seg, background: color }} />
             <span style={{ flex: f.dud, background: ORO }} />
@@ -123,22 +124,22 @@ export const SourceList = ({ sources, color, conclusion = "" }) => (
         <Card key={s.author} accent={color}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 700, color, fontFamily: "var(--fh)" }}>{renderGreekText(s.author)}</span>
-            <span style={{ fontSize: 11, color: C.dim, fontStyle: "italic" }}>{s.type}</span>
+            <span style={{ fontSize: 11, color: C.dim, fontStyle: "italic" }}>{T(s.type)}</span>
           </div>
           <p style={PROSE}>{renderDesc(s.desc)}</p>
         </Card>
       ))}
     </div>
-    {conclusion && <Card style={{ marginTop: 12 }}><p style={{ ...PROSE, fontSize: 12, fontStyle: "italic" }}>{conclusion}</p></Card>}
+    {conclusion && <Card style={{ marginTop: 12 }}><p style={{ ...PROSE, fontSize: 12, fontStyle: "italic" }}>{renderDesc(conclusion)}</p></Card>}
   </>
 );
 
 // Vínculos políticos: [{ event, date, agent, desc }].
 export const EventTable = ({ rows, color }) => (
-  <Table rowHeader={0} color={color} fontSize={13} head={["Evento", "Fecha", "Agentes", "Descripción"]}
+  <Table rowHeader={0} color={color} fontSize={13} head={tr(["Evento", "Fecha", "Agentes", "Descripción"], ["Event", "Date", "Agents", "Description"])}
     rows={rows.map((r) => [
       <span style={{ fontWeight: 500 }}>{renderGreekText(r.event)}</span>,
-      <span style={{ color: C.dim, fontSize: 12, whiteSpace: "nowrap" }}>{r.date}</span>,
+      <span style={{ color: C.dim, fontSize: 12, whiteSpace: "nowrap" }}>{T(r.date)}</span>,
       <span style={{ color, fontSize: 12.5 }}>{renderGreekText(r.agent)}</span>,
       <span style={{ color: C.muted, fontSize: 12, lineHeight: 1.6 }}>{renderDesc(r.desc)}</span>,
     ])} />
@@ -147,7 +148,7 @@ export const EventTable = ({ rows, color }) => (
 // Texto íntegro de una inscripción.
 export const GreekBlock = ({ title, children, size = 15 }) => (
   <div style={{ marginTop: 10, background: "rgba(60,50,30,0.04)", border: `1px solid ${C.border}`, borderRadius: 8, padding: "14px 18px" }}>
-    {title && <div style={{ fontSize: 10, color: C.dim, marginBottom: 6, textTransform: "uppercase", letterSpacing: 1 }}>{title}</div>}
+    {title && <div style={{ fontSize: 10, color: C.dim, marginBottom: 6, textTransform: "uppercase", letterSpacing: 1 }}>{T(title)}</div>}
     <pre lang="grc" className="greek-inscription" style={{ margin: 0, fontSize: size, lineHeight: 1.85, color: C.heading, whiteSpace: "pre-wrap" }}>
       {renderGreekText(children)}
     </pre>
@@ -185,12 +186,12 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
   return (
     <>
       <div style={{ marginBottom: 16 }}>
-        <Select value={sel ?? ""} color={color} label="Rasgo dialectal"
+        <Select value={sel ?? ""} color={color} label={tr("Rasgo dialectal", "Dialect feature")}
           onChange={(v) => { setSel(v ? Number(v) : null); setClicked(null); }}>
-          <option value="">Selecciona un rasgo dialectal</option>
+          <option value="">{tr("Selecciona un rasgo dialectal", "Select a dialect feature")}</option>
           {CATS.map((cat) => (
-            <optgroup key={cat} label={cat}>
-              {rasgos.filter((x) => x.cat === cat).map((x) => <option key={x.id} value={x.id}>{x.id}. {x.name} ({x.dvcs.length})</option>)}
+            <optgroup key={cat} label={T(cat)}>
+              {rasgos.filter((x) => x.cat === cat).map((x) => <option key={x.id} value={x.id}>{x.id}. {T(x.name)} ({x.dvcs.length})</option>)}
             </optgroup>
           ))}
         </Select>
@@ -204,13 +205,13 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
               <div style={{ fontFamily: "var(--fh)", fontSize: 17, fontWeight: 400, color: C.heading, background: C.thHead, padding: "4px 10px",
                 borderRadius: 6, boxShadow: `inset 3px 0 0 ${fade(color, 0.55)}` }}>{renderGreekText(r.name)}</div>
               <span style={{ display: "inline-block", padding: "2px 9px", borderRadius: 4, fontSize: 10, marginTop: 3, fontWeight: 600,
-                background: fade(catColor, 0.1), color: catColor, border: `1px solid ${fade(catColor, 0.2)}` }}>{r.cat}</span>
+                background: fade(catColor, 0.1), color: catColor, border: `1px solid ${fade(catColor, 0.2)}` }}>{T(r.cat)}</span>
             </div>
-            <button onClick={() => { setSel(null); setClicked(null); }} aria-label="Volver al listado" style={{ color: C.dim, fontSize: 18 }}>×</button>
+            <button onClick={() => { setSel(null); setClicked(null); }} aria-label={tr("Volver al listado", "Back to the list")} style={{ color: C.dim, fontSize: 18 }}>×</button>
           </div>
           <p style={{ ...PROSE, marginBottom: 14 }}>{renderDesc(r.desc)}</p>
           <div style={{ fontSize: 10, color: C.dim, marginBottom: 5, textTransform: "uppercase", letterSpacing: 1.2 }}>
-            Inscripciones · pulsa para ver el texto
+            {tr("Inscripciones · pulsa para ver el texto", "Inscriptions · click to see the text")}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {r.dvcs.map((dvc) => {
@@ -221,20 +222,20 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
                   background: fade(catColor, on ? 0.15 : 0.08), border: `1px solid ${on ? catColor : fade(catColor, 0.2)}`,
                   borderRadius: 6, padding: "6px 10px", fontSize: 11.5, color: on ? C.heading : C.muted, fontWeight: on ? 600 : 400 }}>
                   <DvcLabel dvc={dvc} />
-                  {n > 1 && <span title={`${n} rasgos en total`} style={{ marginLeft: 5, padding: "0 5px", borderRadius: 8,
+                  {n > 1 && <span title={tr(`${n} rasgos en total`, `${n} features in all`)} style={{ marginLeft: 5, padding: "0 5px", borderRadius: 8,
                     background: color, color: "#fff", fontSize: 9, fontWeight: 700, lineHeight: "16px" }}>{n}</span>}
                 </button>
               );
             })}
           </div>
-          {clicked && <GreekBlock title={fmtDvc(clicked)}>{texts[clicked] ?? "Texto no disponible."}</GreekBlock>}
+          {clicked && <GreekBlock title={fmtDvc(clicked)}>{texts[clicked] ?? tr("Texto no disponible.", "Text not available.")}</GreekBlock>}
         </Card>
       )}
 
       {!r && (
         <div>
           <div style={{ fontSize: 10, color: C.dim, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1.2 }}>
-            Frecuencia de atestiguación por rasgo · pulsa para ver el detalle
+            {tr("Frecuencia de atestiguación por rasgo · pulsa para ver el detalle", "Number of attestations per feature · click for details")}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
             {[...rasgos].sort((a, b) => b.dvcs.length - a.dvcs.length).map((x) => (
@@ -258,7 +259,7 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
 
       <div style={{ marginTop: 20 }}>
         <div style={{ fontSize: 10, color: C.dim, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1.2 }}>
-          Inscripciones con más rasgos acumulados
+          {tr("Inscripciones con más rasgos acumulados", "Inscriptions with the most features")}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {top.map(([dvc, rs]) => (
@@ -266,7 +267,7 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
               <div style={{ fontFamily: "var(--fh)", fontSize: 15, fontWeight: 700, color, marginBottom: 4 }}>
                 {renderDesc(fmtDvc(dvc))}
                 <span style={{ marginLeft: 8, padding: "1px 7px", borderRadius: 8, background: C.green, color: "#fff",
-                  fontSize: 10, fontWeight: 700, fontFamily: "var(--fb)", verticalAlign: "middle" }}>{rs.length} rasgos</span>
+                  fontSize: 10, fontWeight: 700, fontFamily: "var(--fb)", verticalAlign: "middle" }}>{rs.length} {tr("rasgos", "features")}</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
                 {rs.map((x) => (
@@ -287,7 +288,7 @@ export const CatLegend = ({ rasgos = null }) => (
     {CATS.map((cat) => (
       <span key={cat} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 10.5, color: C.muted }}>
         <span style={{ width: 8, height: 8, borderRadius: 2, background: CAT_COLORS[cat], opacity: 0.7 }} />
-        {cat}{rasgos && ` (${rasgos.filter((r) => r.cat === cat).length})`}
+        {T(cat)}{rasgos && ` (${rasgos.filter((r) => r.cat === cat).length})`}
       </span>
     ))}
   </div>
@@ -299,27 +300,35 @@ export const Pie = ({ color = C.gold }) => {
   const txt = { fontSize: 11, color: C.muted, lineHeight: 1.8 };
   return (
     <footer style={{ marginTop: 56, paddingTop: 8, borderTop: `1px solid ${C.border}` }}>
-      <div style={rot}>Autoría</div>
+      <div style={rot}>{tr("Autoría", "Author")}</div>
       <p style={txt}>
-        {AUTOR}, {INSTITUCION}. Material complementario de la tesis doctoral <i>{TESIS}</i>, en preparación. Versión de {VERSION}.
+        {EN
+          ? <>{AUTOR}, {INSTITUCION}. Supplementary material to the PhD thesis <i>{TESIS}</i> (<i>The dialectal varieties of the oracular lamellae of Dodona</i>), in preparation. Version of {VERSION}.</>
+          : <>{AUTOR}, {INSTITUCION}. Material complementario de la tesis doctoral <i>{TESIS}</i>, en preparación. Versión de {VERSION}.</>}
       </p>
-      <div style={rot}>Cómo citar</div>
+      <div style={rot}>{tr("Cómo citar", "How to cite")}</div>
       <p style={txt}>{CITA.antes}<i>{CITA.titulo}</i>{CITA.despues} <a href={`https://doi.org/${DOI}`} style={{ color }}>https://doi.org/{DOI}</a></p>
-      <div style={rot}>Licencia</div>
+      <div style={rot}>{tr("Licencia", "Licence")}</div>
+      {EN
+        ? <p style={txt}>
+            © 2026 {AUTOR}. Texts, tables, charts and facsimiles: <a href={LICENCIA.url} rel="license noreferrer" target="_blank" style={{ color }}>{LICENCIA.nombre}</a>.
+            Code: MIT. The texts of the inscriptions, taken from <i>I.Dodone DVC</i> and <i>I.Dodone Lhôte</i>, the cartographic data and the
+            typefaces are not covered by this licence and keep their own terms.
+          </p>
+        : <p style={txt}>
+            © 2026 {AUTOR}. Textos, tablas, gráficos y facsímiles: <a href={LICENCIA.url} rel="license noreferrer" target="_blank" style={{ color }}>{LICENCIA.nombre}</a>.
+            Código: MIT. Quedan fuera de esta licencia los textos de las inscripciones, procedentes de <i>I.Dodone DVC</i> e <i>I.Dodone Lhôte</i>,
+            así como los datos cartográficos y las tipografías, con sus propias condiciones.
+          </p>}
+      <div style={rot}>{tr("Fuentes del corpus", "Sources of the corpus")}</div>
       <p style={txt}>
-        © 2026 {AUTOR}. Textos, tablas, gráficos y facsímiles: <a href={LICENCIA.url} rel="license noreferrer" target="_blank" style={{ color }}>{LICENCIA.nombre}</a>.
-        Código: MIT. Quedan fuera de esta licencia los textos de las inscripciones, procedentes de <i>I.Dodone DVC</i> e <i>I.Dodone Lhôte</i>,
-        así como los datos cartográficos y las tipografías, con sus propias condiciones.
-      </p>
-      <div style={rot}>Fuentes del corpus</div>
-      <p style={txt}>
-        Dakaris, S., Vokotopoulou, I. y Christidis, A.-Ph. (2013). <i>Τα χρηστήρια ελάσματα της Δωδώνης των ανασκαφών Δ. Ευαγγελίδη</i> (<i>I.Dodone DVC</i>).<br />
+        Dakaris, S., Vokotopoulou, I. {tr("y", "and")} Christidis, A.-Ph. (2013). <i>Τα χρηστήρια ελάσματα της Δωδώνης των ανασκαφών Δ. Ευαγγελίδη</i> (<i>I.Dodone DVC</i>).<br />
         Lhôte, É. (2006). <i>Les lamelles oraculaires de Dodone</i> (<i>I.Dodone Lhôte</i>).
       </p>
-      <div style={rot}>Créditos</div>
+      <div style={rot}>{tr("Créditos", "Credits")}</div>
       <p style={txt}>
-        Costas de los mapas: Natural Earth (dominio público) y © OpenStreetMap contributors (ODbL). Tipografía griega derivada de Cardo
-        (SIL Open Font License 1.1).
+        {tr("Costas de los mapas: Natural Earth (dominio público) y © OpenStreetMap contributors (ODbL). Tipografía griega derivada de Cardo (SIL Open Font License 1.1).",
+          "Coastlines of the maps: Natural Earth (public domain) and © OpenStreetMap contributors (ODbL). Greek typeface derived from Cardo (SIL Open Font License 1.1).")}
       </p>
     </footer>
   );
@@ -327,13 +336,13 @@ export const Pie = ({ color = C.gold }) => {
 
 // ── Estructura de un capítulo ────────────────────────────────────
 export const ChapterSwitcher = ({ chapters, current, onChange, onHome = null }) => (
-  <nav aria-label="Capítulos" style={{ display: "flex", justifyContent: "center", gap: 4, padding: "12px 8px 0",
+  <nav aria-label={tr("Partes del atlas", "Parts of the atlas")} style={{ display: "flex", justifyContent: "center", gap: 4, padding: "12px 8px 0",
     flexWrap: "wrap", background: "rgba(255,252,245,0.5)", borderBottom: `1px solid ${C.border}` }}>
     {onHome && (
-      <button onClick={onHome} title="Volver a la pantalla de inicio" style={{ background: "transparent", color: C.gold,
+      <button onClick={onHome} title={tr("Volver a la pantalla de inicio", "Back to the home page")} style={{ background: "transparent", color: C.gold,
         border: `1px solid ${C.border}`, borderBottom: "none", borderRadius: "10px 10px 0 0", padding: "10px 16px",
         fontFamily: "var(--fh)", fontSize: 13.5, fontWeight: 600, letterSpacing: 0.5 }}>
-        <span aria-hidden="true" style={{ marginRight: 6 }}>Δ</span>Inicio
+        <span aria-hidden="true" style={{ marginRight: 6 }}>Δ</span>{tr("Inicio", "Home")}
       </button>
     )}
     {chapters.map((o) => {
@@ -348,7 +357,18 @@ export const ChapterSwitcher = ({ chapters, current, onChange, onHome = null }) 
         </button>
       );
     })}
+    <CambioIdioma />
   </nav>
+);
+
+// Enlace a la misma parte del atlas en el otro idioma.
+export const CambioIdioma = ({ style = {} }) => (
+  <a href={OTRO_IDIOMA.ruta} hrefLang={OTRO_IDIOMA.lang} lang={OTRO_IDIOMA.lang} title={OTRO_IDIOMA.titulo}
+    onClick={(e) => { e.preventDefault(); irAlOtroIdioma(); }}
+    style={{ alignSelf: "center", marginLeft: 8, padding: "5px 12px", borderRadius: 14, border: `1px solid ${C.border}`,
+      color: C.gold, fontFamily: "var(--fh)", fontSize: 12.5, fontWeight: 600, textDecoration: "none", letterSpacing: 0.3, ...style }}>
+    {OTRO_IDIOMA.etiqueta}
+  </a>
 );
 
 /**
@@ -371,7 +391,7 @@ export function ChapterLayout({ switcher, color, accent, title, subtitle, stats,
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>{stats}</div>
         </header>
-        <nav aria-label="Secciones de esta parte" style={{ display: "flex", gap: 4, justifyContent: "center", flexWrap: "wrap", margin: "18px 16px 0",
+        <nav aria-label={tr("Secciones de esta parte", "Sections of this part")} style={{ display: "flex", gap: 4, justifyContent: "center", flexWrap: "wrap", margin: "18px 16px 0",
           background: "rgba(255,252,245,0.55)", borderRadius: 12, padding: 5, border: `1px solid ${C.border}` }}>
           {tabs.map((t) => (
             <Tag key={t.id} color={color} active={tab === t.id} onClick={() => onTab(t.id)}>
@@ -396,13 +416,13 @@ export const PlaceCard = ({ place, kinds, color, onClose, empty }) => {
     <Card accent={col}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6 }}>
         <div>
-          <span style={{ fontFamily: "var(--fh)", fontSize: 19, fontWeight: 700, color: col }}>{place.name}</span>
+          <span style={{ fontFamily: "var(--fh)", fontSize: 19, fontWeight: 700, color: col }}>{T(place.name)}</span>
           <span style={{ fontStyle: "italic", color: C.muted, marginLeft: 8, fontSize: 14 }}>{renderGreekText(place.greek)}</span>
         </div>
-        <button onClick={onClose} aria-label="Cerrar" style={{ color: C.dim, fontSize: 18 }}>×</button>
+        <button onClick={onClose} aria-label={tr("Cerrar", "Close")} style={{ color: C.dim, fontSize: 18 }}>×</button>
       </div>
       <div style={{ fontSize: 11, color: C.dim, margin: "2px 0 10px" }}>
-        {kinds[place.kind].label}{place.certain === false ? " · referencia probable o discutida" : ""}{place.tetrada ? ` · ${place.tetrada}` : ""}
+        {T(kinds[place.kind].label)}{place.certain === false ? tr(" · referencia probable o discutida", " · probable or disputed reference") : ""}{place.tetrada ? ` · ${T(place.tetrada)}` : ""}
       </div>
       {place.mentions.length > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "10px 0" }}>
@@ -410,15 +430,15 @@ export const PlaceCard = ({ place, kinds, color, onClose, empty }) => {
             <div key={m.ref} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 4, padding: "7px 10px", borderRadius: 6,
               background: fade(color, 0.07), border: `1px solid ${fade(color, 0.25)}` }}>
               <span style={{ fontSize: 12, color: C.heading }}><Ref {...asRef(m.ref)} /></span>
-              <span style={{ fontSize: 10.5, color: C.dim }}>{m.date}</span>
+              <span style={{ fontSize: 10.5, color: C.dim }}>{T(m.date)}</span>
               <span className="greek" style={{ fontSize: 14.5, color: C.heading, gridColumn: "1 / -1" }}>{renderGreekText(m.form)}</span>
-              {m.type && <span style={{ fontSize: 10.5, color: C.muted, fontStyle: "italic", gridColumn: "1 / -1" }}>{m.type}</span>}
+              {m.type && <span style={{ fontSize: 10.5, color: C.muted, fontStyle: "italic", gridColumn: "1 / -1" }}>{T(m.type)}</span>}
             </div>
           ))}
         </div>
       )}
       <p style={{ ...PROSE, fontSize: 12 }}>{renderDesc(place.note)}</p>
-      {place.fuera && <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8, fontStyle: "italic", color: C.dim }}>{place.fuera}</p>}
+      {place.fuera && <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8, fontStyle: "italic", color: C.dim }}>{renderDesc(place.fuera)}</p>}
     </Card>
   );
 };
@@ -427,14 +447,14 @@ export const PlaceCard = ({ place, kinds, color, onClose, empty }) => {
 export const SectionNav = ({ label, items, value, onChange, tint = C.gold }) => (
   <nav aria-label={label} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, flexWrap: "wrap",
     padding: "14px 20px", background: fade(tint, 0.06), borderBottom: `1px solid ${C.border}` }}>
-    <span style={{ fontSize: 14, color: C.muted, fontFamily: "var(--fh)", fontStyle: "italic" }}>{label}:</span>
+    <span style={{ fontSize: 14, color: C.muted, fontFamily: "var(--fh)", fontStyle: "italic" }}>{T(label)}:</span>
     {items.map((s) => {
       const act = value === s.id;
       return (
         <button key={s.id} onClick={() => onChange(s.id)} aria-pressed={act} style={{ background: act ? s.color : "rgba(255,252,245,0.85)",
           color: act ? "#fff" : s.color, border: `1.5px solid ${act ? s.color : fade(s.color, 0.45)}`, borderRadius: 24,
           padding: "9px 24px", fontFamily: "var(--fh)", fontSize: 16, fontWeight: 700, cursor: "pointer",
-          boxShadow: act ? `0 2px 6px ${fade(s.color, 0.3)}` : "none" }}>{s.label}</button>
+          boxShadow: act ? `0 2px 6px ${fade(s.color, 0.3)}` : "none" }}>{T(s.label)}</button>
       );
     })}
   </nav>

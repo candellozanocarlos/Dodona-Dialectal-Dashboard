@@ -2,6 +2,7 @@
 // Por defecto, los lugares y la ventana del dórico general; el dórico noroccidental pasa los suyos (places, view, land…).
 import { useState } from "react";
 import { C, DIALECT_COLORS, ORO } from "../../theme.js";
+import { T, tr } from "../../i18n/index.js";
 import { TOPONYMS_DOR } from "../../data/doricoGeneral.js";
 import { renderGreekText } from "../../lib/text.jsx";
 import { DOR_LAND_PATH } from "./coastlines.js";
@@ -13,28 +14,28 @@ const VISTA_DOR = { lon0: 15.9, lon1: 23.8, lat0: 36.7, lat1: 43.7 };
 const radius = (n) => Math.sqrt(55 + 120 * n) * 0.5;   // área ∝ número de menciones
 
 const MARES = [
-  { t: "Mar Adriático", lon: 17.6, lat: 42.2 },
-  { t: "Mar Jónico", lon: 18.4, lat: 38.4 },
+  { t: tr("Mar Adriático", "Adriatic Sea"), lon: 17.6, lat: 42.2 },
+  { t: tr("Mar Jónico", "Ionian Sea"), lon: 18.4, lat: 38.4 },
 ];
 const REGIONES = [
-  { t: "EPIRO", lon: 20.9, lat: 39.95 },
-  { t: "ILIRIA", lon: 19.9, lat: 42.2 },
-  { t: "PELOPONESO", lon: 22.2, lat: 37.45 },
+  { t: tr("EPIRO", "EPIRUS"), lon: 20.9, lat: 39.95 },
+  { t: tr("ILIRIA", "ILLYRIA"), lon: 19.9, lat: 42.2 },
+  { t: tr("PELOPONESO", "PELOPONNESE"), lon: 22.2, lat: 37.45 },
 ];
 
-const NOTAS_DOR = ["El tamaño del símbolo es proporcional al número de menciones.",
-  "No se cuentan I.Dodone DVC 105B, 193B y 3116A (Κορ- restituido: Corcira o Corinto)."];
+const NOTAS_DOR = [tr("El tamaño del símbolo es proporcional al número de menciones.", "The size of the symbol is proportional to the number of mentions."),
+  tr("No se cuentan I.Dodone DVC 105B, 193B y 3116A (Κορ- restituido: Corcira o Corinto).", "I.Dodone DVC 105B, 193B and 3116A are not counted (Κορ- restored: Corcyra or Corinth).")];
 
 export default function DoricMap({ selected = null, onSelect = () => {}, anillo = false, places = TOPONYMS_DOR, color = DOR_GENERAL,
   view = VISTA_DOR, land = DOR_LAND_PATH, mares = MARES, regiones = REGIONES, notas = NOTAS_DOR,
-  label: aria = "Mapa de los topónimos y etnónimos dóricos mencionados en el corpus de Dodona" }) {
+  label: aria = tr("Mapa de los topónimos y etnónimos dóricos mencionados en el corpus de Dodona", "Map of the Doric toponyms and ethnics mentioned in the Dodona corpus") }) {
   const [hover, setHover] = useState(null);
   const P = makeProj(view);
   const DOR = color;
   const [dx, dy] = P.p(20.788, 39.546);
   const active = hover || selected;
   const hovered = hover ? places.find((t) => t.id === hover) : null;
-  const label = (t) => anillo && t.dud ? `${t.name} (${t.seg}+${t.dud})` : `${t.name} (${t.total})`;
+  const label = (t) => anillo && t.dud ? `${T(t.name)} (${t.seg}+${t.dud})` : `${T(t.name)} (${t.total})`;
 
   return (
     <div style={{ position: "relative" }}>
@@ -53,7 +54,7 @@ export default function DoricMap({ selected = null, onSelect = () => {}, anillo 
           const anchor = t.off[0] > 0 ? "start" : t.off[0] < 0 ? "end" : "middle";
           const sel = () => onSelect(selected === t.id ? null : t.id);
           return (
-            <g key={t.id} tabIndex={0} role="button" aria-label={`${t.name}: ${t.seg} menciones seguras y ${t.dud} dudosas`}
+            <g key={t.id} tabIndex={0} role="button" aria-label={`${T(t.name)}: ${tr(`${t.seg} menciones seguras y ${t.dud} dudosas`, `${t.seg} secure and ${t.dud} uncertain mentions`)}`}
               onMouseEnter={() => setHover(t.id)} onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(t.id)} onBlur={() => setHover(null)} onClick={sel}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sel(); } }}
@@ -77,7 +78,7 @@ export default function DoricMap({ selected = null, onSelect = () => {}, anillo 
             {n}
           </text>
         ))}
-        <SourceNote proj={P}>Costa: Natural Earth (dominio público)</SourceNote>
+        <SourceNote proj={P}>{tr("Costa: Natural Earth (dominio público)", "Coastline: Natural Earth (public domain)")}</SourceNote>
       </MapSvg>
 
       {hovered && (
@@ -86,27 +87,27 @@ export default function DoricMap({ selected = null, onSelect = () => {}, anillo 
           borderLeft: `3px solid ${hovered.seg ? DOR : ORO}`, borderRadius: 8, padding: "9px 14px",
           boxShadow: "0 4px 16px rgba(0,0,0,0.08)", fontSize: 11.5, color: C.text }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-            <span style={{ fontFamily: "var(--fh)", fontWeight: 700, fontSize: 13.5, color: C.heading }}>{hovered.name}</span>
+            <span style={{ fontFamily: "var(--fh)", fontWeight: 700, fontSize: 13.5, color: C.heading }}>{T(hovered.name)}</span>
             <span style={{ fontStyle: "italic", color: C.muted }}>{renderGreekText(hovered.greek)}</span>
           </div>
           <div style={{ color: C.muted, marginTop: 3 }}>
-            {hovered.seg} {hovered.seg === 1 ? "segura" : "seguras"}
-            {hovered.dud > 0 && `, ${hovered.dud} ${hovered.dud === 1 ? "dudosa" : "dudosas"}`}
-            <span style={{ color: C.dim }}> · {hovered.ambito}</span>
+            {hovered.seg} {tr(hovered.seg === 1 ? "segura" : "seguras", "secure")}
+            {hovered.dud > 0 && `, ${hovered.dud} ${tr(hovered.dud === 1 ? "dudosa" : "dudosas", "uncertain")}`}
+            <span style={{ color: C.dim }}> · {T(hovered.ambito)}</span>
           </div>
-          <div style={{ color: C.dim, fontSize: 10.5, marginTop: 3 }}>Pulsa para ver las inscripciones</div>
+          <div style={{ color: C.dim, fontSize: 10.5, marginTop: 3 }}>{tr("Pulsa para ver las inscripciones", "Click to see the inscriptions")}</div>
         </div>
       )}
 
       <MapLegend items={[
         ...(anillo ? [
-          { el: <circle cx="8" cy="8" r="5" fill={DOR} />, l: "Menciones seguras (disco)" },
-          { el: <circle cx="8" cy="8" r="6" fill="none" stroke={DOR} strokeWidth="1.6" />, l: "Total de menciones (anillo)" },
+          { el: <circle cx="8" cy="8" r="5" fill={DOR} />, l: tr("Menciones seguras (disco)", "Secure mentions (disc)") },
+          { el: <circle cx="8" cy="8" r="6" fill="none" stroke={DOR} strokeWidth="1.6" />, l: tr("Total de menciones (anillo)", "Total mentions (ring)") },
         ] : [
-          { el: <circle cx="8" cy="8" r="6" fill={DOR} />, l: "Con alguna mención segura" },
-          { el: <circle cx="8" cy="8" r="6" fill={ORO} />, l: "Solo menciones restituidas o dudosas" },
+          { el: <circle cx="8" cy="8" r="6" fill={DOR} />, l: tr("Con alguna mención segura", "With at least one secure mention") },
+          { el: <circle cx="8" cy="8" r="6" fill={ORO} />, l: tr("Solo menciones restituidas o dudosas", "Only restored or uncertain mentions") },
         ]),
-        { el: <polygon points={star(8, 8, 7, 3)} fill={C.ink} />, l: "Santuario de Dodona" },
+        { el: <polygon points={star(8, 8, 7, 3)} fill={C.ink} />, l: tr("Santuario de Dodona", "Sanctuary of Dodona") },
       ]} />
     </div>
   );

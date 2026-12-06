@@ -4,23 +4,25 @@ import { useEffect, useState } from "react";
 import { C, PROSE, colorSiglo, fade } from "../theme.js";
 import { fmtDvc, renderDesc, renderGreekText } from "../lib/text.jsx";
 import { Card } from "./ui.jsx";
+import { T, tr } from "../i18n/index.js";
 
 // x: sin clasificar (las “otras inscripciones citadas” de la mezcla, anexo §7.2).
-const CERT_TXT = { s: ["segura", C.blue], d: ["dudosa", "#a0761c"], n: ["solo nombre o alfabeto", C.muted], x: ["sin clasificar", C.dim] };
+const CERT_TXT = { s: [tr("segura", "secure"), C.blue], d: [tr("dudosa", "uncertain"), "#a0761c"], n: [tr("solo nombre o alfabeto", "name or alphabet only"), C.muted],
+  x: [tr("sin clasificar", "unclassified"), C.dim] };
 
 // d = { id, date, text, certeza: "s" | "d" | "n" | "x", etq?, rasgos? }
 export const InscripcionCard = ({ d, color }) => (
   <Card style={{ padding: "12px 16px" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
       <span style={{ fontFamily: "var(--fh)", fontWeight: 700, fontSize: 13.5, color }}>
-        {renderDesc(fmtDvc(d.id))} <span style={{ fontFamily: "var(--fb)", fontWeight: 400, fontSize: 11.5, color: C.muted }}>({d.date})</span>
+        {renderDesc(fmtDvc(d.id))} <span style={{ fontFamily: "var(--fb)", fontWeight: 400, fontSize: 11.5, color: C.muted }}>({T(d.date)})</span>
       </span>
       <span style={{ fontSize: 10.5, padding: "1px 8px", borderRadius: 4, color: CERT_TXT[d.certeza][1],
         border: `1px solid ${fade(CERT_TXT[d.certeza][1], 0.3)}`, background: fade(CERT_TXT[d.certeza][1], 0.07) }}>
-        {d.etq ? `${d.etq} · ` : ""}{CERT_TXT[d.certeza][0]}
+        {d.etq ? `${T(d.etq)} · ` : ""}{CERT_TXT[d.certeza][0]}
       </span>
     </div>
-    {d.rasgos && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4 }}>Rasgos visibles: {renderGreekText(d.rasgos)}</div>}
+    {d.rasgos && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4 }}>{tr("Rasgos visibles", "Visible features")}: {renderGreekText(d.rasgos)}</div>}
     <pre lang="grc" className="greek-inscription" style={{ margin: "8px 0 0", fontSize: 14, lineHeight: 1.75, color: C.heading, whiteSpace: "pre-wrap" }}>
       {renderGreekText(d.text)}
     </pre>
@@ -50,7 +52,7 @@ const BarraCerteza = ({ filas }) => {
   filas.forEach((r) => { n[r[3]] += 1; });
   return (
     <span style={{ display: "flex", width: 120, height: 8, borderRadius: 4, overflow: "hidden", background: "rgba(120,90,40,0.08)", flexShrink: 0 }}
-      title={`${n.s} seguras, ${n.d} dudosas, ${n.n} de solo nombre o alfabeto`}>
+      title={tr(`${n.s} seguras, ${n.d} dudosas, ${n.n} de solo nombre o alfabeto`, `${n.s} secure, ${n.d} uncertain, ${n.n} name or alphabet only`)}>
       {["s", "d", "n"].map((k) => n[k] > 0 && <span key={k} style={{ width: `${n[k] / filas.length * 100}%`, background: CERT_TXT[k][1], opacity: 0.75 }} />)}
     </span>
   );
@@ -76,7 +78,7 @@ function GrupoAnexo({ nombre, filas, color, abierto, comun, marca }) {
       {n < filas.length && (
         <div style={{ textAlign: "center", marginTop: 10 }}>
           <button onClick={() => setN(filas.length)} style={{ padding: "5px 14px", borderRadius: 8, border: `1px solid ${C.border}`,
-            color, fontFamily: "var(--fh)", fontSize: 12.5 }}>Mostrar las {filas.length - n} restantes</button>
+            color, fontFamily: "var(--fh)", fontSize: 12.5 }}>{tr(`Mostrar las ${filas.length - n} restantes`, `Show the remaining ${filas.length - n}`)}</button>
         </div>
       )}
     </details>
@@ -96,10 +98,10 @@ export function Anexo({ rows: dadas = null, load = null, color, tint = color, gr
   const [cert, setCert] = useState("todas");
   useEffect(() => { if (load) load().then((m) => setCargadas(m.default)); }, [load]);
   const rows = dadas ?? cargadas;
-  if (!rows) return <p style={{ ...PROSE, textAlign: "center" }}>Cargando…</p>;
+  if (!rows) return <p style={{ ...PROSE, textAlign: "center" }}>{tr("Cargando…", "Loading…")}</p>;
   const nq = norm(q.trim());
   const f = rows.filter(([id, , text, c, etq, ras]) => (cert === "todas" || (cert === "s" ? c === "s" : c !== "s"))
-    && (!nq || [fmtDvc(id), text, etq, ras].some((x) => norm(x).includes(nq))));
+    && (!nq || [fmtDvc(id), text, etq, T(etq), ras].some((x) => norm(x).includes(nq))));
   const grupos = {};
   f.forEach((r) => { (grupos[grupo(r)] ??= []).push(r); });
   const nombres = Object.keys(grupos).sort((a, b) => {
@@ -113,11 +115,11 @@ export function Anexo({ rows: dadas = null, load = null, color, tint = color, gr
   );
   return <>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 12 }}>
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por número, texto o clasificación (sin acentos)"
-        aria-label="Buscar en el anexo" style={{ flex: "1 1 240px", padding: "6px 10px", borderRadius: 7, border: `1px solid ${C.border}`,
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Buscar por número, texto o clasificación (sin acentos)", "Search by number, text or classification (no accents)")}
+        aria-label={tr("Buscar en el anexo", "Search the appendix")} style={{ flex: "1 1 240px", padding: "6px 10px", borderRadius: 7, border: `1px solid ${C.border}`,
           background: "rgba(255,252,245,0.8)", fontFamily: "var(--fb)", fontSize: 13, color: C.text }} />
-      {btn("todas", "Todas")}{btn("s", "Seguras")}{btn("d", "Dudosas y de solo nombre")}
-      <span style={{ fontSize: 11.5, color: C.dim }}>{f.length} inscripciones</span>
+      {btn("todas", tr("Todas", "All"))}{btn("s", tr("Seguras", "Secure"))}{btn("d", tr("Dudosas y de solo nombre", "Uncertain and name only"))}
+      <span style={{ fontSize: 11.5, color: C.dim }}>{f.length} {tr("inscripciones", "inscriptions")}</span>
     </div>
     <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 11, color: C.muted, margin: "-4px 0 10px" }}>
       {["s", "d", "n"].map((k) => (

@@ -1,5 +1,6 @@
 // Comprobaciones antes de publicar (npm run check; con --dist, también el resultado de la compilación pública):
-// totales que suman, citas que existen, textos visibles sin marcas de trabajo y nada de las autopsias en dist.
+// totales que suman, citas que existen, textos visibles sin marcas de trabajo, nada de las autopsias en dist y las dos
+// páginas del atlas (español e inglés). Avisa, sin detener la compilación, de los textos que aún no tienen traducción.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -96,8 +97,15 @@ if (process.argv.includes("--dist")) {
     }
     if (/\.(js|css|html)$/.test(a) && /fonts\.(googleapis|gstatic)\.com/.test(readFileSync(a, "utf8"))) errores.push(`petición a Google Fonts en ${path.basename(a)}`);
   }
+  for (const p of ["index.html", "en/index.html"]) if (!existsSync(path.join(dist, p))) errores.push(`falta la página ${p} en dist`);
   console.log(`dist: ${archivos.length} archivos, ${(archivos.reduce((s, a) => s + readFileSync(a).length, 0) / 1e6).toFixed(1)} MB`);
 }
+
+// ── Traducción inglesa (scripts/traduccion.mjs): textos que la página inglesa aún muestra en español ──
+const PEND = path.join(RAIZ, "scripts/traduccion/pendientes");
+const pendientes = existsSync(PEND) ? readdirSync(PEND).filter((f) => f.endsWith(".json"))
+  .map((f) => [f.replace(/\.json$/, ""), JSON.parse(readFileSync(path.join(PEND, f), "utf8")).length]).filter(([, n]) => n) : [];
+if (pendientes.length) console.warn(`Aviso: ${pendientes.reduce((s, [, n]) => s + n, 0)} textos sin traducir al inglés (${pendientes.map(([m, n]) => `${m} ${n}`).join(", ")}); la página inglesa los muestra en español.`);
 
 if (errores.length) {
   console.error(`${errores.length} problemas:\n` + errores.map((e) => "  · " + e).join("\n"));

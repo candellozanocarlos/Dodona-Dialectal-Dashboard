@@ -140,7 +140,7 @@ def etiqueta(r):
 
 # Fechas de la edición, en español.
 ROM = {"2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI"}
-TABD = {"α΄ μισό": "primera mitad del", "β΄ μισό": "segunda mitad del", "μέσα": "mediados del", "αρχές": "principios del",
+TABD = {"α΄ μισό": "primera mitad del", "β΄ μισό": "segunda mitad del", "μέσα": "mediados del", "μέσα ή τέλος": "mediados o finales del", "αρχές": "principios del",
         "τέλος": "finales del", "τελευταίο τέταρτο": "último cuarto del", "δ΄ τέταρτο": "último cuarto del",
         "γ΄ τέταρτο": "tercer cuarto del", "α΄ τέταρτο": "primer cuarto del", "β΄ τέταρτο": "segundo cuarto del"}
 

@@ -1,6 +1,6 @@
 """Genera src/data/introduccion.js (Introducción y Parte I de la tesis): el corpus por edición, los grupos dialectales con
 su certeza, los alfabetos epicóricos y la cronología, con las mismas funciones y cifras que las figuras int_1 a int_4,
-y el texto de la Introducción y de los capítulos 1-4 de la Parte I, que añade a inscriptions.json las inscripciones que cita.
+y el texto de la Introducción, de los capítulos 1-4 de la Parte I y de los capítulos 5 y 6 (estado de la cuestión y metodología), que añade a inscriptions.json las inscripciones que cita.
 
 Fuentes: DVC_v5_FINAL.xlsx, hoja Datos (DIALECTO_MACRO, DIALECTO_SUB, DIALECTO_CERTEZA, ALFABETO_GRUPO_v2, Date),
 PYTHON/SEABORN-ALTAIR/graficos_introduccion.py (GRUPOS, N, grupo_de) e INTRODUCCIÓN Y PARTE I vigente (Introducción y caps. 1-4).
@@ -99,13 +99,28 @@ for k, i0 in enumerate(CAPS):
     secs = secciones(pars, i0 + 1, i1)
     PARTE1.append({"cap": k + 1, "titulo": nombre(re.sub(r"^CAPÍTULO \d\. ", "", cuerpo[i0])),
                    "secs": [{"sec": n, "name": nombre(t), "paras": ps} for n, t, ps in secs if ps]})
-ARCO = next(p for c in PARTE1 for s_ in c["secs"] if s_["sec"] == "1.4" for p in s_["paras"] if p.startswith("En ese recorrido"))
+ARCO = next(p for c in PARTE1 for s_ in c["secs"] if s_["sec"] == "1.4" for p in s_["paras"] if p.startswith("Las laminillas oraculares ocupan"))
 # “más de nueve de cada diez inscripciones pertenecen a los ss. V y IV a.C. o a la transición entre ambos siglos”
 n_v_iv = sum(d["n"] for d in CRONO if d["siglo"] in ("V", "V-IV", "IV"))
 assert "nueve de cada diez" in ARCO and n_v_iv / I.N["total"] > 0.9, n_v_iv
+# Caps. 5 y 6 (Parte II): estado de la cuestión y metodología, con sus apartados (CAPS. 5 Y 6 vigente; 4 dic. 2026).
+DOCX56 = ultima("PARTE I. INTRODUCCIÓN", "CAPS. 5 Y 6*_v*.docx")
+pars56 = parrafos(DOCX56)
+cuerpo56 = [t for _, t in pars56]
+CAPS56 = [i for i, t in enumerate(cuerpo56) if re.match(r"CAPÍTULO [56]\. ", t)]
+i_bib56 = next(i for i, t in enumerate(cuerpo56) if t.startswith("REFERENCIAS"))
+assert len(CAPS56) == 2, CAPS56
+ARREGLOS.update({"I.dodone lhôte (2006)": "<i>I.Dodone Lhôte</i> (2006)", "lhôte": "Lhôte", "dorios del noroeste": "dorios del Noroeste"})
+PARTE2 = []
+for k, i0 in enumerate(CAPS56):
+    i1 = CAPS56[k + 1] if k + 1 < len(CAPS56) else i_bib56
+    secs = secciones(pars56, i0 + 1, i1)
+    PARTE2.append({"cap": 5 + k, "titulo": nombre(re.sub(r"^CAPÍTULO \d\. ", "", cuerpo56[i0])),
+                   "secs": [{"sec": n, "name": nombre(t), "paras": ps} for n, t, ps in secs if ps]})
+assert [len(c["secs"]) for c in PARTE2] == [6, 16], [len(c["secs"]) for c in PARTE2]
 # Al índice, las citas que renderDesc enlaza: “I.Dodone DVC 194A y 195B”.
 REF = re.compile(r"I\.Dodone (DVC|Lhôte) (\d+\w*)((?:(?:,\s*|\s+[ye]\s+)\d+\w*)*)")
-textos = INTRO + [p for c in PARTE1 for s_ in c["secs"] for p in s_["paras"]]
+textos = INTRO + [p for c in PARTE1 + PARTE2 for s_ in c["secs"] for p in s_["paras"]]
 NUEVAS = anadir_a_indice({f"{c} {x}" for p in textos for c, a, b in REF.findall(p)
                           for x in [a, *re.findall(r"\d+\w*", b)]}, Excel())
 
@@ -130,10 +145,13 @@ partes = [
     f"export const INTRO_TXT = {J(INTRO)};",
     f"export const PARTE1_INT = {J(PARTE1)};",
     f"export const ARCO_TXT = {J(ARCO)};",
+    f"// Caps. 5 y 6 ({DOCX56.name}): el estado de la cuestión y la metodología, con sus apartados.",
+    f"export const PARTE2_INT = {J(PARTE2)};",
     "",
 ]
 SALIDA.write_text("\n".join(partes), encoding="utf-8")
 print("introduccion.js:", CORPUS[0], CERTEZA, len(ALFABETOS), "alfabetos,", len(CRONO), "periodos")
 print(J(ALFABETOS)); print(J(CRONO))
 print("Parte I:", DOCX.name, [s_["sec"] + " " + s_["name"] for c in PARTE1 for s_ in c["secs"]])
+print("Caps. 5-6:", DOCX56.name, [s_["sec"] + " " + s_["name"] for c in PARTE2 for s_ in c["secs"]])
 print("inscripciones añadidas al índice:", NUEVAS)

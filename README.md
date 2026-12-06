@@ -8,7 +8,7 @@
 
 **Website:** <https://atlasdialectaldodona.netlify.app>
 
-The interface is in Spanish, the language of the thesis. Greek texts are given in polytonic script.
+The atlas is bilingual: the Spanish version, in the language of the thesis, is at the root of the site, and the English version at <https://atlasdialectaldodona.netlify.app/en/>. Both show the same data, and a link in the header of each page opens the same part in the other language. Greek texts are given in polytonic script.
 
 ## How to cite
 
@@ -69,6 +69,8 @@ The Python generators in `scripts/` (`datos_*.py`) read the current version of e
 
 Before each publication, `npm run check` verifies that the totals of every part add up to the corpus, that the chronology and subject counts match each group, that every cited inscription exists in the index of texts, and that no working notes remain in the visible text. The public build then verifies that no autopsy material has entered `dist/`.
 
+The English version uses the same data. `scripts/traduccion.mjs` collects the texts of `src/data` and keeps the English translation of each one in a translation memory (`scripts/traduccion/memoria/`), from which it writes `src/i18n/en.json`; the labels written in the views carry both versions. When a Spanish text changes, the English page shows it in Spanish until it is translated again, and `npm run check` reports how many texts are still untranslated (listed in `scripts/traduccion/pendientes/`).
+
 The repository therefore contains the derived data and the code, but not the thesis sources. The generators document how each figure was obtained, but running them requires the thesis files.
 
 ## Licences
@@ -95,7 +97,7 @@ Requires Node.js 22 or later.
 
 ```bash
 npm install
-npm run dev            # local version at http://localhost:5173
+npm run dev            # local version at http://localhost:5173 (English: /en/)
 npm run check          # totals, citations and visible texts
 npm run build:public   # public version in dist/; fails if any check fails
 ```
@@ -113,11 +115,14 @@ src/
   chapters/          one view per part and chapter
   components/        charts, maps, feature explorer, inscription lists and cards
   lib/text.jsx       polytonic Greek and automatic linking of inscription references
+  i18n/              language of the page and English translations (en.json)
+en/index.html        entry page of the English version
 scripts/
   comun.py           paths of the thesis sources and reading of the chapters
   datos_*.py         generators of src/data
   listas_zenodo.py   writes listas/ from src/data
   comprobar.mjs      checks run by npm run check and by the public build
+  traduccion.mjs     translation memory and src/i18n/en.json
   coastline.py       coastlines and areas of the maps
 listas/              inscriptions of each group, as CSV
 ```

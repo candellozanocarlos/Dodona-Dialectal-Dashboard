@@ -8,7 +8,7 @@ El *Atlas dialectal de las laminillas oraculares de Dodona* es un atlas interact
 
 **Web:** <https://atlasdialectaldodona.netlify.app>
 
-La interfaz está en español, la lengua de la tesis. Los textos griegos se dan en escritura politónica.
+El atlas es bilingüe: la versión española, en la lengua de la tesis, está en la raíz del sitio, y la inglesa, en <https://atlasdialectaldodona.netlify.app/en/>. Las dos muestran los mismos datos, y un enlace en la cabecera de cada página abre la misma parte en el otro idioma. Los textos griegos se dan en escritura politónica.
 
 ## Cómo citar
 
@@ -69,6 +69,8 @@ Los generadores de Python de `scripts/` (`datos_*.py`) leen la versión vigente 
 
 Antes de cada publicación, `npm run check` comprueba que los totales de cada parte suman el corpus, que los recuentos de cronología y temática cuadran con cada grupo, que todas las inscripciones citadas existen en el índice de textos y que no quedan notas de trabajo en el texto visible. La compilación pública comprueba después que nada de las autopsias ha entrado en `dist/`.
 
+La versión inglesa usa los mismos datos. `scripts/traduccion.mjs` reúne los textos de `src/data` y guarda la traducción inglesa de cada uno en una memoria de traducción (`scripts/traduccion/memoria/`), a partir de la cual escribe `src/i18n/en.json`; los rótulos escritos en las vistas llevan las dos versiones. Cuando cambia un texto español, la página inglesa lo muestra en español hasta que se vuelve a traducir, y `npm run check` avisa de cuántos textos siguen sin traducción (la lista está en `scripts/traduccion/pendientes/`).
+
 Por tanto, el repositorio contiene los datos derivados y el código, pero no las fuentes de la tesis. Los generadores documentan cómo se obtuvo cada cifra, aunque para ejecutarlos hacen falta los archivos de la tesis.
 
 ## Licencias
@@ -95,7 +97,7 @@ Requiere Node.js 22 o posterior.
 
 ```bash
 npm install
-npm run dev            # versión local en http://localhost:5173
+npm run dev            # versión local en http://localhost:5173 (inglés: /en/)
 npm run check          # totales, citas y textos visibles
 npm run build:public   # versión pública en dist/; falla si alguna comprobación no se cumple
 ```
@@ -113,11 +115,14 @@ src/
   chapters/          una vista por parte y capítulo
   components/        gráficos, mapas, explorador de rasgos, listas y tarjetas de inscripciones
   lib/text.jsx       griego politónico y enlace automático de las referencias
+  i18n/              idioma de la página y traducciones inglesas (en.json)
+en/index.html        página de entrada de la versión inglesa
 scripts/
   comun.py           rutas de las fuentes de la tesis y lectura de los capítulos
   datos_*.py         generadores de src/data
   listas_zenodo.py   listas de listas/ a partir de src/data
   comprobar.mjs      comprobaciones de npm run check y de la compilación pública
+  traduccion.mjs     memoria de traducción y src/i18n/en.json
   coastline.py       costas y áreas de los mapas
 listas/              inscripciones de cada grupo, en CSV
 ```

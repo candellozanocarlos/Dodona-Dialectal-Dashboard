@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C } from "../theme.js";
 import { asRef, getInscription, hasInscription, renderGreekText } from "../lib/text.jsx";
+import { tr } from "../i18n/index.js";
 
 // Etiqueta “I.Dodone DVC 123A” sin enlace, para botones que ya muestran el texto debajo.
 export const DvcLabel = ({ dvc }) => {
@@ -43,7 +44,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
   const width = Math.min(460, vw - 16);
   const x = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + vw - width - 8));
   return (
-    <div className="insc-pop" role="dialog" aria-label={`Texto de I.Dodone ${ikey}`}
+    <div className="insc-pop" role="dialog" aria-label={`${tr("Texto de", "Text of")} I.Dodone ${ikey}`}
       style={{ position: "absolute", top, left: x, width, zIndex: 1000,
         background: "rgba(255,252,245,0.98)", border: `1px solid ${C.border}`,
         borderLeft: `3px solid ${pinned ? C.terra : C.gold}`, borderRadius: 10,
@@ -55,7 +56,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
           {ins.eq && <span style={{ fontFamily: "var(--fb)", fontWeight: 400, fontSize: 11.5, color: C.muted }}>
             {" "}(= <i>I.Dodone DVC</i> {ins.eq.slice(4)})</span>}
         </div>
-        {pinned && <button onClick={onClose} aria-label="Cerrar" style={{ color: C.dim, fontSize: 18, lineHeight: 1, padding: "0 2px" }}>×</button>}
+        {pinned && <button onClick={onClose} aria-label={tr("Cerrar", "Close")} style={{ color: C.dim, fontSize: 18, lineHeight: 1, padding: "0 2px" }}>×</button>}
       </div>
       <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>
         {[ins.date, ins.dialect].filter(Boolean).join(" · ")}
@@ -65,7 +66,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
         {renderGreekText(ins.text)}
       </pre>
       {!pinned && <div style={{ fontSize: 10, color: C.dim, textTransform: "uppercase", letterSpacing: 1, marginTop: 4 }}>
-        Pulsa la cita para fijar el texto
+        {tr("Pulsa la cita para fijar el texto", "Click the reference to pin the text")}
       </div>}
     </div>
   );

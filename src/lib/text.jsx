@@ -1,6 +1,7 @@
 // Utilidades de texto: griego politónico y citas de inscripciones enlazadas.
 import INSCRIPTION_CORPUS from "../data/inscriptions.json";
 import { RASGO_TEXTS_BEOC, RASGO_TEXTS_TES } from "../data/lecturas.js";
+import { T, tr } from "../i18n/index.js";
 
 // Fragmentos griegos: letras griegas (incluida Ⱶ) con sus marcas combinantes; una
 // h/H latina que funciona como signo de aspiración delante de letra griega se
@@ -26,13 +27,14 @@ const EDITION_LABEL_RE = /^\[([A-Za-zÀ-ÿ][^\]Ͱ-Ͽἀ-῿]*)\]$/;
 
 const renderEditionLabel = (label, key) => (
   <span className="ed-label" key={key}>
-    {label.split(/(I\.Dodone (?:DVC|Lhôte)|CIOD)/).map((s, i) => (i % 2 ? <i key={i}>{s}</i> : s))}
+    {T(label).split(/(I\.Dodone (?:DVC|Lhôte)|CIOD)/).map((s, i) => (i % 2 ? <i key={i}>{s}</i> : s))}
   </span>
 );
 
 export const renderGreekText = (text) => {
   if (text == null) return null;
   if (typeof text !== "string") return text;
+  text = T(text);
   const lines = text.split("\n");
   if (lines.some((l) => EDITION_LABEL_RE.test(l.trim()))) {
     // Texto con varias ediciones: cada rótulo en su propia línea, seguido de su texto.
@@ -80,13 +82,13 @@ export const getInscription = (key) => {
   const src = key.slice(0, i), id = key.slice(i + 1);
   const legacy = src === "Lhôte" ? `LOD ${id}` : id;
   const override = RASGO_TEXTS_TES[legacy] || RASGO_TEXTS_BEOC[legacy];
-  return { src, id, date: rec[0], text: override || rec[1], dialect: rec[2]?.replace("NO JON-ÁT", "No jónico-ático"), eq: rec[3] && rec[3] !== key ? rec[3] : null };
+  return { src, id, date: T(rec[0]), text: override || rec[1], dialect: T(rec[2]?.replace("NO JON-ÁT", "No jónico-ático")), eq: rec[3] && rec[3] !== key ? rec[3] : null };
 };
 
 const INSC_ID = "\\d+[A-Za-z]{0,2}";
 const INSC_REF_RE = new RegExp(`I\\.Dodone (DVC|Lhôte) (${INSC_ID})(?![A-Za-z0-9])((?:(?:,\\s*|\\s+[ye]\\s+)${INSC_ID}(?![A-Za-z0-9]))*)`, "g");
 const inscSpan = (key, inner) =>
-  `<span class="insc-ref" data-insc="${key}" tabindex="0" role="button" aria-label="Ver el texto de la inscripción ${key}">${inner}</span>`;
+  `<span class="insc-ref" data-insc="${key}" tabindex="0" role="button" aria-label="${tr("Ver el texto de la inscripción", "Show the text of inscription")} ${key}">${inner}</span>`;
 
 // Convierte cada cita “I.Dodone DVC 123A” (y las listas “123A, 124B y 125”) en un
 // enlace que muestra el texto al pasar el cursor y lo fija al pulsar.
@@ -104,6 +106,6 @@ export const linkInscriptionRefs = (html) => html
 
 // Texto con citas enlazadas y griego en Cardo. Admite HTML sencillo (<i>, <b>).
 export const renderDesc = (text) => {
-  const html = linkInscriptionRefs(String(text ?? ""));
+  const html = linkInscriptionRefs(String(T(text) ?? ""));
   return <span dangerouslySetInnerHTML={{ __html: wrapGreekHtml(html) }} />;
 };

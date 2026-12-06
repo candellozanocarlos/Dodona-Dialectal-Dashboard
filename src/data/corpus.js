@@ -1,4 +1,5 @@
 import { DIALECT_COLORS } from "../theme.js";
+import { EN } from "../i18n/index.js";
 
 // Inscripciones del corpus de Dodona con clasificación dialectal (DVC_v5_FINAL.xlsx, hoja Resúmenes, filas 145-148, 05-06/10/2026:
 // Lhôte 140 pasa de NO JON-ÁT a Dórico por el futuro ἐσσε͂ται, Lhôte 74 entra como jónico dudoso, 3356B pasa del dórico a NO JON-ÁT
@@ -69,7 +70,12 @@ export const MACROGRUPOS = [
   { name: "Otros", value: 14, color: DIALECT_COLORS.otros },
 ].sort((a, b) => b.value - a.value);
 
-// Porcentaje del corpus dialectal con coma decimal: pct(75) → "5,0".
-export const pct = (n, total = TOTAL_CORPUS, dec = 1) => (n / total * 100).toFixed(dec).replace(".", ",");
-// Cifra con el punto de los miles, como en la tesis: miles(1463) → "1.463".
-export const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+// Porcentaje del corpus dialectal con coma decimal: pct(75) → "5,0" (en la página inglesa, "5.0").
+export const pct = (n, total = TOTAL_CORPUS, dec = 1) => {
+  const v = (n / total * 100).toFixed(dec);
+  return EN ? v : v.replace(".", ",");
+};
+// Cifra con el punto de los miles, como en la tesis: miles(1463) → "1.463" (en la página inglesa, "1,463").
+export const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : ".");
+// Número con coma decimal en la página española y punto en la inglesa: decimal(4.4) → "4,4".
+export const decimal = (v) => (EN ? String(v) : String(v).replace(".", ","));

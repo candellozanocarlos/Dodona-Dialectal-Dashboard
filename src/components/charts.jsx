@@ -6,6 +6,9 @@ import { ResponsivePie } from "@nivo/pie";
 import { ResponsiveRadar } from "@nivo/radar";
 import { C, TEMA_COLORS, fade } from "../theme.js";
 import { renderDesc, renderGreekText } from "../lib/text.jsx";
+import { EN, T, tr } from "../i18n/index.js";
+
+const INSCRIPCIONES = tr("inscripciones", "inscriptions");
 
 const THEME = {
   background: "transparent",
@@ -25,7 +28,7 @@ const THEME = {
 };
 
 // Tarjeta de tooltip común a todos los gráficos.
-export const ChartTip = ({ label, value, color = C.gold, unit = "inscripciones", extra = "" }) => (
+export const ChartTip = ({ label, value, color = C.gold, unit = INSCRIPCIONES, extra = "" }) => (
   <div style={{ background: "rgba(255,252,245,0.97)", border: `1px solid ${C.border}`, borderRadius: 8,
     padding: "10px 14px", fontFamily: "var(--fb)", color: C.text, fontSize: 13, maxWidth: 280,
     boxShadow: "0 6px 24px rgba(0,0,0,0.12)" }}>
@@ -34,7 +37,7 @@ export const ChartTip = ({ label, value, color = C.gold, unit = "inscripciones",
     </div>
     <div style={{ display: "flex", gap: 9, alignItems: "baseline" }}>
       <span style={{ fontSize: 20, fontWeight: 700, color, fontFamily: "var(--fh)", lineHeight: 1 }}>{value}</span>
-      <span style={{ fontSize: 11.5, color: C.muted }}>{unit}</span>
+      <span style={{ fontSize: 11.5, color: C.muted }}>{T(unit)}</span>
     </div>
     {extra && <div style={{ fontSize: 11, color: C.muted, marginTop: 4, lineHeight: 1.5 }}>{renderDesc(extra)}</div>}
   </div>
@@ -69,11 +72,16 @@ const ticks = (max, n = 5) => {
  *   bands      [{ from, to, label }] franjas sombreadas sobre categorías (solo verticales)
  */
 export function Bars({
-  data, keys = ["value"], indexBy = "name", horizontal = false, grouped = false,
-  color = C.amber, colors = null, labels = null, highlight = null,
+  data: data0, keys = ["value"], indexBy = "name", horizontal = false, grouped = false,
+  color = C.amber, colors = null, labels: labels0 = null, highlight: highlight0 = null,
   height = 300, left = null, bottom = null, rotate = 0,
-  unit = "inscripciones", format = (v) => v, maxValue = "auto", tooltip = null, bands = [],
+  unit = INSCRIPCIONES, format = (v) => v, maxValue = "auto", tooltip = null, bands: bands0 = [],
 }) {
+  // En la página inglesa, los rótulos de las categorías (que vienen de los datos) se traducen aquí.
+  const data = EN ? data0.map((d) => ({ ...d, [indexBy]: T(d[indexBy]) })) : data0;
+  const highlight = T(highlight0);
+  const bands = EN ? bands0.map((b) => ({ ...b, from: T(b.from), to: T(b.to), label: T(b.label) })) : bands0;
+  const labels = EN && labels0 ? Object.fromEntries(Object.entries(labels0).map(([k, v]) => [k, T(v)])) : labels0;
   const rows = horizontal ? [...data].reverse() : data;
   const total = (d) => grouped ? Math.max(...keys.map((k) => d[k] || 0)) : keys.reduce((a, k) => a + (d[k] || 0), 0);
   const scale = ticks(maxValue === "auto" ? Math.max(1, ...data.map(total)) : maxValue);
@@ -237,8 +245,8 @@ const RotulosFuera = ({ dataWithArc, centerX, centerY, radius }) => {
 };
 
 // Anillo para repartos de un todo: data [{ id, label, value, color, desc? }].
-export const Donut = ({ data, height = 260, unit = "inscripciones" }) => {
-  const shown = data.filter((d) => d.value > 0);
+export const Donut = ({ data, height = 260, unit = INSCRIPCIONES }) => {
+  const shown = data.filter((d) => d.value > 0).map((d) => (EN ? { ...d, label: T(d.label ?? d.id), desc: T(d.desc) } : d));
   const total = shown.reduce((a, d) => a + d.value, 0);
   // Giro que centra el tramo de porciones finas en las 3 en punto.
   let acc = 0, ini = null, fin = 0;
@@ -294,8 +302,10 @@ const RadarLabel = ({ id, anchor, x, y }) => {
 };
 
 // Radar (“área”): data [{ name, value }]; extra { name: texto } añade una línea al tooltip.
-export const Radar = ({ data, height = 330, color = C.gold, unit = "inscripciones", extra = {} }) => {
+export const Radar = ({ data: data0, height = 330, color = C.gold, unit = INSCRIPCIONES, extra: extra0 = {} }) => {
   const [hover, setHover] = useState(false);
+  const extra = EN ? Object.fromEntries(data0.map((d) => [T(d.name), T(extra0[d.name])])) : extra0;
+  const data = EN ? data0.map((d) => ({ ...d, name: T(d.name) })) : data0;
   return (
     <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       style={{ height, width: "100%", transition: "transform 0.25s ease", transform: hover ? "scale(1.035)" : "none" }}>
@@ -350,7 +360,7 @@ const WithLegend = ({ chart, data, valueColor = C.gold, renderSub = null }) => (
         <div key={d.id} style={{ marginBottom: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
             <div style={{ width: 11, height: 11, borderRadius: 3, background: d.color, flexShrink: 0 }} />
-            <span style={{ fontSize: 13.5, color: C.text }}>{renderGreekText(d.label)}</span>
+            <span style={{ fontSize: 13.5, color: C.text }}>{renderGreekText(d.label ?? d.id)}</span>
             <span style={{ fontSize: 17, fontWeight: 700, color: valueColor, fontFamily: "var(--fh)", marginLeft: "auto" }}>{d.value}</span>
           </div>
           {renderSub && <div style={{ fontSize: 11, color: C.dim, paddingLeft: 19 }}>{renderSub(d)}</div>}

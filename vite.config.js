@@ -9,6 +9,8 @@ export default defineConfig(({ mode }) => ({
   // Rutas relativas: el build funciona igual en la raíz de un dominio que en una subcarpeta de una web institucional.
   base: './',
   define: { __FECHA_COMPILACION__: JSON.stringify(new Date().toISOString()) },
+  // Dos páginas con el mismo código: el atlas en español (index.html) y en inglés (en/index.html).
+  build: { rollupOptions: { input: { es: 'index.html', en: 'en/index.html' } } },
   resolve: {
     dedupe: ['react', 'react-dom'],
   },

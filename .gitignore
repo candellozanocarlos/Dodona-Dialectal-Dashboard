@@ -29,3 +29,6 @@ desktop.ini
 
 # Netlify CLI (estado local del sitio)
 .netlify/
+
+# Textos pendientes de traducción (los regenera scripts/traduccion.mjs)
+scripts/traduccion/pendientes/
