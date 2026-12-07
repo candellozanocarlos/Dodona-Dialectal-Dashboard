@@ -13,7 +13,7 @@ export const CHAPTERS = [
   { id: "dorico", label: tr("Dialectos dóricos", "Doric dialects"), color: DIALECT_COLORS.dorico, Component: lazy(() => import("./chapters/Dorico.jsx")) },
   { id: "eolicos", label: tr("Dialectos eólicos", "Aeolic dialects"), color: C.tesalio, Component: lazy(() => import("./chapters/Eolicos.jsx")) },
   { id: "jonico-atico", label: tr("Jónico-ático y koiné", "Attic-Ionic and Koine"), color: DIALECT_COLORS.jonicoAtico, Component: lazy(() => import("./chapters/JonicoAtico.jsx")) },
-  { id: "mezcla", label: tr("Mezcla dialectal", "Dialect mixture"), color: DIALECT_COLORS.mezcla,
+  { id: "mezcla", label: tr("Mezcla dialectal", "Dialectal mixture"), color: DIALECT_COLORS.mezcla,
     Component: lazy(() => import("./chapters/Frontera.jsx").then((m) => ({ default: m.Mezcla }))) },
   { id: "minoritarios", label: tr("Otros dialectos y no jónico-áticas", "Other dialects and non-Attic-Ionic"), color: "#56677a", Component: lazy(() => import("./chapters/Frontera.jsx")) },
   // Las autopsias no se publican: su parte solo puede aparecer en la versión local (MOSTRAR_AUTOPSIAS en sitio.js) y si

@@ -180,11 +180,11 @@ function MezclasAparentes() {
         <Bars horizontal data={motivos.map((m) => ({ name: m, value: APARENTES_MEZ.filter((a) => a.grupo === m).reduce((s, a) => s + a.dvcs.length, 0), color: MEZ }))}
           height={60 + 38 * motivos.length} left={250} unit={tr("inscripciones", "inscriptions")} />
       </Sec>
-      <Sec title={tr("Cómo se clasifican en la tesis", "How the thesis classifies them")} sub={tr("Inscripciones por grupo dialectal", "Inscriptions by dialect group")}>
+      <Sec title={tr("Cómo se clasifican en la tesis", "How the thesis classifies them")} sub={tr("Inscripciones por grupo dialectal", "Inscriptions by dialectal group")}>
         <Bars horizontal data={porClase.map(([k, v]) => ({ name: k, value: v, color: C.blue }))} height={60 + 38 * porClase.length} left={170} unit={tr("inscripciones", "inscriptions")} />
       </Sec>
     </div>
-    <Sec title={tr("Inscripciones que no muestran mezcla dialectal, motivo a motivo", "Inscriptions that show no dialect mixture, reason by reason")}>
+    <Sec title={tr("Inscripciones que no muestran mezcla dialectal, motivo a motivo", "Inscriptions that show no dialectal mixture, reason by reason")}>
       {motivos.map((m, i) => {
         const xs = APARENTES_MEZ.filter((a) => a.grupo === m);
         return (
@@ -254,7 +254,7 @@ const Lista = ({ titulo, items, color }) => (
 // §1-§2: el fenómeno, la bibliografía y el criterio de la tesis.
 function ConceptoMez() {
   return <>
-    <Sec title={tr("La mezcla dialectal en Dodona", "Dialect mixture at Dodona")} sub={tr("§1 del capítulo", "§1 of the chapter")}>
+    <Sec title={tr("La mezcla dialectal en Dodona", "Dialectal mixture at Dodona")} sub={tr("§1 del capítulo", "§1 of the chapter")}>
       <Card style={{ padding: "18px 22px" }}>
         <p style={BIG}>
           {tr(<>El corpus reúne {TOTAL_MEZ} inscripciones con rasgos de dos dialectos, el {pct(TOTAL_MEZ)} % de las que tienen alguna
@@ -354,8 +354,8 @@ export function Mezcla({ switcher, subnav = null }) {
   const cs = CHRONO_MEZ.filter((d) => d.period.includes("s. IV") && !d.period.includes("–")).reduce((a, d) => a + d.n, 0);
   return (
     <ChapterLayout switcher={switcher} subnav={subnav} color={MEZ_INK} accent={[C.terra, MEZ, C.blue, C.green]}
-      title={tr(<>La <em style={{ fontWeight: 700, color: MEZ_INK }}>mezcla dialectal</em> en las laminillas oraculares de Dodona</>, <><em style={{ fontWeight: 700, color: MEZ_INK }}>Dialect mixture</em> in the oracular lamellae of Dodona</>)}
-      subtitle={tr("Rasgos de dos grupos dialectales que no pueden convivir en uno solo · Tipología, explicaciones e inscripciones sin mezcla", "Features of two dialect groups that cannot coexist in a single one · Typology, explanations and inscriptions without mixture")}
+      title={tr(<>La <em style={{ fontWeight: 700, color: MEZ_INK }}>mezcla dialectal</em> en las laminillas oraculares de Dodona</>, <><em style={{ fontWeight: 700, color: MEZ_INK }}>Dialectal mixture</em> in the oracular lamellae of Dodona</>)}
+      subtitle={tr("Rasgos de dos grupos dialectales que no pueden convivir en uno solo · Tipología, explicaciones e inscripciones sin mezcla", "Features of two dialectal groups that cannot coexist in a single one · Typology, explanations and inscriptions without mixture")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_MEZ)} sub={tr("ss. V–II a.C.", "5th–2nd c. BC")} accent={MEZ_INK} />
         <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_MEZ)} %`, `${pct(TOTAL_MEZ)}%`)} sub={tr(`${TOTAL_MEZ} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_MEZ} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
@@ -371,7 +371,7 @@ export function Mezcla({ switcher, subnav = null }) {
       ], [
         { id: "context", l: "Concept and criterion", i: "📜" },
         { id: "numeros", l: "Mixture in numbers", i: "Σ" },
-        { id: "sinmezcla", l: "No dialect mixture", i: "Δ" },
+        { id: "sinmezcla", l: "No dialectal mixture", i: "Δ" },
         { id: "tipos", l: "Typology and explanation", i: "Μ" },
         { id: "anexo", l: "The inscriptions", i: "Ψ" },
       ])} tab={tab} onTab={setTab}>
@@ -380,7 +380,7 @@ export function Mezcla({ switcher, subnav = null }) {
       {tab === "context" && <ConceptoMez />}
 
       {tab === "numeros" && <>
-        <Sec title={tr("La mezcla dialectal en el corpus de Dodona", "Dialect mixture in the Dodona corpus")}>
+        <Sec title={tr("La mezcla dialectal en el corpus de Dodona", "Dialectal mixture in the Dodona corpus")}>
           <Cifras total={TOTAL_MEZ} cert={CERTEZA_MEZ} color={MEZ_INK} />
           <p style={{ ...PROSE, fontSize: 12.5, marginTop: 10, color: C.muted }}>
             {tr(<>Más de la mitad son dudosas o descansan en un nombre, la proporción más alta del corpus después de la de otros
@@ -391,7 +391,7 @@ export function Mezcla({ switcher, subnav = null }) {
           </p>
         </Sec>
 
-          <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas que la bibliografía cuenta como mezclas", "Grounds for the adscription, degree of certainty and inquiries that the bibliography counts as mixtures")}>
+          <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas que la bibliografía cuenta como mezclas", "Grounds for the ascription, degree of certainty and inquiries that the bibliography counts as mixtures")}>
             <AdscripcionTable data={ADSCRIPCION_MEZ} color={MEZ_INK} />
           </Sec>
 
@@ -400,7 +400,7 @@ export function Mezcla({ switcher, subnav = null }) {
             <PorCerteza data={COMBINACIONES_MEZ} color={MEZ_INK} />
           </Sec>
 
-          <Sec title={tr("La mezcla dialectal en contexto", "Dialect mixture in context")} sub={tr("Macrogrupos dialectales del corpus de Dodona", "Dialect macro-groups of the Dodona corpus")}>
+          <Sec title={tr("La mezcla dialectal en contexto", "Dialectal mixture in context")} sub={tr("Macrogrupos dialectales del corpus de Dodona", "Dialect macro-groups of the Dodona corpus")}>
             <Bars horizontal data={MACROGRUPOS} highlight="Mezcla dialectal" height={300} left={200} />
           </Sec>
 
@@ -423,7 +423,7 @@ export function Mezcla({ switcher, subnav = null }) {
       </>}
 
       {tab === "tipos" && <>
-          <Sec title={tr("Tipos de mezcla dialectal en el corpus", "Types of dialect mixture in the corpus")} sub={tr("Qué elemento se aparta del dialecto del texto", "Which element departs from the dialect of the text")}
+          <Sec title={tr("Tipos de mezcla dialectal en el corpus", "Types of dialectal mixture in the corpus")} sub={tr("Qué elemento se aparta del dialecto del texto", "Which element departs from the dialect of the text")}
             note={tr(`Cada fila es un tipo de mezcla según la clase de elemento que se aparta del dialecto del texto, con el apartado del capítulo. En la última columna, el total de consultas y, entre paréntesis, las seguras y las dudosas o que descansan en un nombre propio. Cada consulta se cuenta en un solo tipo, el de su elemento más característico; la suma da las ${TOTAL_MEZ} del capítulo.`, `Each row is a type of mixture according to the kind of element that departs from the dialect of the text, with the section of the chapter. The last column gives the total number of inquiries and, in brackets, the secure ones and those that are uncertain or rest on a proper name. Each inquiry is counted in a single type, that of its most characteristic element; the sum gives the ${TOTAL_MEZ} of the chapter.`)}>
             <TablaRasgos color={MEZ} cabeceras={tr(["Elemento\nno jónico-ático", "Elemento\njónico-ático", "Explicaciones\nposibles (§5)"], ["Non-Attic-Ionic\nelement", "Attic-Ionic\nelement", "Possible\nexplanations (§5)"])}
               filas={TIPOS_MEZ.map((t) => ({ sec: `§${t.sec}`, rasgo: t.tipo, celdas: [t.noja, t.ja, t.expl], seg: t.seguras, dud: t.dudosas }))} />
@@ -472,12 +472,12 @@ export function Mezcla({ switcher, subnav = null }) {
           ["otras", "Otras inscripciones citadas", `§7.2: ${OTRAS_MEZ.length} inscripciones`],
           ["biblio", "Las listas de Crespo y Giannakis", `${BIBLIO_MEZ.length} mezclas de la bibliografía frente a la clasificación de la tesis`],
         ], [
-          ["mezclas", "The inscriptions with dialect mixture", `§7.1: ${ANEXO_MEZ.length} inscriptions`],
+          ["mezclas", "The inscriptions with dialectal mixture", `§7.1: ${ANEXO_MEZ.length} inscriptions`],
           ["otras", "Other inscriptions cited", `§7.2: ${OTRAS_MEZ.length} inscriptions`],
           ["biblio", "The lists of Crespo and Giannakis", `${BIBLIO_MEZ.length} mixtures of the bibliography compared with the classification of the thesis`],
         ])} />
         {anexo === "mezclas" && <>
-          <Sec title={tr("Las inscripciones con mezcla dialectal", "The inscriptions with dialect mixture")}
+          <Sec title={tr("Las inscripciones con mezcla dialectal", "The inscriptions with dialectal mixture")}
             sub={tr("Como en el anexo §7.1 del capítulo, las que también son mezclas para Crespo y Giannakis (2019) y Giannakis (2024a) y las que no figuran en sus listas, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "As in appendix §7.1 of the chapter, those that are also mixtures for Crespo and Giannakis (2019) and Giannakis (2024a) and those that do not appear in their lists, with the text of the edition, the date and the certainty; click on each group to expand it")}>
             <Anexo rows={ANEXO_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => GRUPO_CYG_MEZ[r[0]]} orden={ORDEN_CYG_MEZ} />
           </Sec>
@@ -516,7 +516,7 @@ const GRUPOS_MIN = {
       de la segunda mitad del s. IV a.C. estarían escritas en koiné, y no pueden distinguirse.</>, <>Two inquiries from the first half of the 4th c. BC, and in both the decisive evidence is the name. In{" "}
       <Ref src="DVC" id="2493A" /> (early 4th c. BC), Méndez Dosuna (2007g: 283-284) proposed a Macedonian origin by exclusion and on
       the basis of the futures ἔσσονται and ζώσοντι, which he himself later accepted as possible disguised Doric futures (2018a: 292); the
-      adscription rests on Κεβάλιος, with the β for φ that the ancients attributed to the Macedonians, together with the features that
+      ascription rests on Κεβάλιος, with the β for φ that the ancients attributed to the Macedonians, together with the features that
       exclude Attic-Ionic. In <Ref src="DVC" id="94" /> (first quarter of the 4th c. BC) there is only a name, Ἄλβειος, the Macedonian form
       of Ἀλφειός. The hypocoristic Κέββας of <Ref src="DVC" id="480B" /> admits a Macedonian or an Illyrian origin and remains unclassified.
       The inquiries of Macedonians of the second half of the 4th c. BC would be written in the Koine and cannot be distinguished.</>)}
@@ -556,10 +556,10 @@ const GRUPOS_MIN = {
       to a Sicilian colony, depends on the infinitive ἔμειν, which Méndez Dosuna (2007b: 143) explains as a slip, although, as written,
       it preserves the ending -μειν. The spelling χρῆυνται in <Ref src="DVC" id="172A" /> has a disputed explanation, and the inquiry is
       counted among the non-Attic-Ionic ones, as secure. That the sequence of <Ref src="DVC" id="27A" /> (early 5th c. BC) is not
-      Greek is an attractive possibility, but, since the language in which it is written is unknown, the adscription is counted as
+      Greek is an attractive possibility, but, since the language in which it is written is unknown, the ascription is counted as
       uncertain. The sequence ΑΠΟΡΕΙΤΑΝ of <Ref src="DVC" id="3977A" />, a metathesis of ΑΠΕΙΡΟΤΑΝ, remains unclassified because reading it
       requires correcting the word, and ΘΜ υἱγύα of <Ref src="DVC" id="2304A" />, an anomalous spelling of ὑγίεια, does not oblige us to
-      think of another language either: it remains unclassified because it preserves no dialect feature. Corinthian, East Ionic and
+      think of another language either: it remains unclassified because it preserves no dialectal feature. Corinthian, East Ionic and
       Euboean, which the plan of the thesis places here, are studied in General Doric, in Ionic and in the mixture, like the inquiry
       of the Eretrian Ὀνήριμος (<Ref src="DVC" id="2217A" />).</>)}
     </>,
@@ -629,7 +629,7 @@ function Minoritarios({ switcher, subnav }) {
               <Ref src="DVC" id="27A" />, lo es solo en sentido negativo (que la secuencia no sea griega es una posibilidad sugerente, pero no se conoce la lengua
               en que está escrita) y se cuenta como dudosa; de las otras nueve dudosas, seis unen un indicio de procedencia, el alfabeto aqueo
               o el antropónimo con la β macedonia de <Ref src="DVC" id="2493A" />, a un rasgo no jónico-ático visible, y tres descansan en una
-              forma aislada de interpretación discutida.</>, <>In all of them the adscription rests on indications that are not sufficient on their own, such as an isolated form with a
+              forma aislada de interpretación discutida.</>, <>In all of them the ascription rests on indications that are not sufficient on their own, such as an isolated form with a
               disputed explanation, a personal name or the alphabet. None is secure: the one that comes closest,{" "}
               <Ref src="DVC" id="27A" />, is so only in a negative sense (that the sequence is not Greek is an attractive possibility, but
               the language in which it is written is unknown) and is counted as uncertain; of the other nine uncertain ones, six combine an
@@ -638,7 +638,7 @@ function Minoritarios({ switcher, subnav }) {
             </p>
           </Card>
         </Sec>
-        <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas atribuidas a estos dialectos que se cuentan en otros grupos", "Grounds for the adscription, degree of certainty and inquiries ascribed to these dialects that are counted in other groups")}>
+        <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas atribuidas a estos dialectos que se cuentan en otros grupos", "Grounds for the ascription, degree of certainty and inquiries ascribed to these dialects that are counted in other groups")}>
           <AdscripcionTable data={ADSCRIPCION_MIN} color={MIN_INK} />
         </Sec>
         <Sec title={tr("Dialectos del grupo", "Dialects of the group")}>
@@ -691,7 +691,7 @@ const Titulo = ({ n, children }) => (
 const PalabrasNJA = () => (
   <figure style={{ margin: "14px 0 0" }}>
     <figcaption style={{ fontSize: 12, color: C.muted }}>
-      {tr(<>Palabras legibles por inscripción en cada grupo dialectal: media y, al pasar el cursor, mediana (n = {miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscripciones)</>, <>Legible words per inscription in each dialect group: mean and, on hovering, median (n = {miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscriptions)</>)}
+      {tr(<>Palabras legibles por inscripción en cada grupo dialectal: media y, al pasar el cursor, mediana (n = {miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscripciones)</>, <>Legible words per inscription in each dialectal group: mean and, on hovering, median (n = {miles(PALABRAS_NJA.reduce((a, d) => a + d.n, 0))} inscriptions)</>)}
     </figcaption>
     <Bars horizontal height={420} left={210} unit={tr("palabras de media", "words (mean)")} highlight={PALABRAS_NJA.find((d) => d.clave === "noJonAt").name}
       format={(v) => decimal(v)}
@@ -752,8 +752,8 @@ function NoJonAt({ switcher, subnav }) {
       {tab === "context" && <>
         <Sec title={tr("Por qué hay tantas inscripciones no jónico-áticas", "Why there are so many non-Attic-Ionic inscriptions")}>
           {[
-            [tr("El criterio de adscripción", "The criterion of adscription"), <>{tr(<>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que la bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>, <>This thesis ascribes to Doric only the inquiries with a feature that excludes all other dialects, and requires, moreover, that it be visible and securely read. That is why many of those that the bibliography regards as Doric are counted here among the non-Attic-Ionic ones, and the inquiries whose only feature depends on restored letters, such as πέρ before a lacuna that may conceal περί, remain unclassified.</>)}</>],
-            [tr("El estado de los textos", "The state of the texts"), <>{tr(<>Con una media de 3,5 palabras legibles por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,8) y quedan por debajo de todos los grupos dialectales, desde el beocio (4,4) y el dórico general (5,2) hasta la mezcla (7,6), el dórico noroccidental (8,5) y la <i>Doris severior</i> (11,4). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>, <>With an average of 3.5 legible words per inscription and a median of two, they surpass only the unclassified inscriptions (0.8) and fall below all the dialect groups, from Boeotian (4.4) and General Doric (5.2) to the mixture (7.6), Northwest Doric (8.5) and <i>Doris severior</i> (11.4). An invocation such as Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mid-4th c. BC) or a question reduced to κα [- - -] (<Ref src="DVC" id="2888B" />, second half of the 5th c. BC) excludes Attic-Ionic but offers no other information.</>)}</>],
+            [tr("El criterio de adscripción", "The criterion of ascription"), <>{tr(<>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que la bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>, <>This thesis ascribes to Doric only the inquiries with a feature that excludes all other dialects, and requires, moreover, that it be visible and securely read. That is why many of those that the bibliography regards as Doric are counted here among the non-Attic-Ionic ones, and the inquiries whose only feature depends on restored letters, such as πέρ before a lacuna that may conceal περί, remain unclassified.</>)}</>],
+            [tr("El estado de los textos", "The state of the texts"), <>{tr(<>Con una media de 3,5 palabras legibles por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,8) y quedan por debajo de todos los grupos dialectales, desde el beocio (4,4) y el dórico general (5,2) hasta la mezcla (7,6), el dórico noroccidental (8,5) y la <i>Doris severior</i> (11,4). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>, <>With an average of 3.5 legible words per inscription and a median of two, they surpass only the unclassified inscriptions (0.8) and fall below all the dialectal groups, from Boeotian (4.4) and General Doric (5.2) to the mixture (7.6), Northwest Doric (8.5) and <i>Doris severior</i> (11.4). An invocation such as Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mid-4th c. BC) or a question reduced to κα [- - -] (<Ref src="DVC" id="2888B" />, second half of the 5th c. BC) excludes Attic-Ionic but offers no other information.</>)}</>],
             [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 681 inscripciones (el 81,4 %) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 632 (el 75,5 %) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 122 (el 14,6 %) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that the bibliography takes as indications of Doric: 681 inscriptions (81.4%) show at least one of the features listed by Méndez Dosuna (2018b: 36-37). In 632 (75.5%) there is a single type of feature, and the formulae provide a good part of them, since in 122 (14.6%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
           ].map(([t, d], i) => (
             <Card key={t} accent={NJA} style={{ marginBottom: 16, padding: "18px 22px" }}>
@@ -777,7 +777,7 @@ function NoJonAt({ switcher, subnav }) {
           ["rasgos", "Rasgos no jónico-áticos", `${RASGOS_NJA.length} rasgos y su ámbito dialectal según Buck (1955)`],
           ["compatibles", "Los dialectos compatibles", "cruce de los rasgos de cada inscripción"],
         ], [
-          ["cifras", "The non-Attic-Ionic inscriptions in numbers", "adscription, chronology, subject matter and alphabet"],
+          ["cifras", "The non-Attic-Ionic inscriptions in numbers", "ascription, chronology, subject matter and alphabet"],
           ["rasgos", "Non-Attic-Ionic features", `${RASGOS_NJA.length} features and their dialect range according to Buck (1955)`],
           ["compatibles", "Compatible dialects", "cross-tabulation of the features of each inscription"],
         ])} />
@@ -789,7 +789,7 @@ function NoJonAt({ switcher, subnav }) {
                 {tr(<>La seguridad se refiere a la exclusión del jónico-ático, no a la adscripción a un dialecto concreto. En las dudosas, la letra
                 diagnóstica es insegura, la forma admite otra lectura, como ΑΥΤΑΙ en <Ref src="DVC" id="1630A" /> (primera mitad del
                 s. V a.C.), que puede ser αὐτᾶι o αὐταί, carece de un contexto legible, como ἄλλαν en <Ref src="DVC" id="1562A" /> (segunda
-                mitad del s. V a.C.), o tiene letras restituidas; las dos de solo nombre, <Ref src="DVC" id="9A" /> y <Ref src="DVC" id="256A" />, descansan en Ἐθνιάδας y Τ̣ιμολαΐδας.</>, <>Certainty refers to the exclusion of Attic-Ionic, not to the adscription to a particular dialect. In the uncertain ones,
+                mitad del s. V a.C.), o tiene letras restituidas; las dos de solo nombre, <Ref src="DVC" id="9A" /> y <Ref src="DVC" id="256A" />, descansan en Ἐθνιάδας y Τ̣ιμολαΐδας.</>, <>Certainty refers to the exclusion of Attic-Ionic, not to the ascription to a particular dialect. In the uncertain ones,
                 the diagnostic letter is uncertain, the form admits another reading, such as ΑΥΤΑΙ in <Ref src="DVC" id="1630A" /> (first
                 half of the 5th c. BC), which may be αὐτᾶι or αὐταί, lacks a legible context, such as ἄλλαν in <Ref src="DVC" id="1562A" />{" "}
                 (second half of the 5th c. BC), or has restored letters; the two of name only, <Ref src="DVC" id="9A" /> and{" "}
@@ -797,7 +797,7 @@ function NoJonAt({ switcher, subnav }) {
               </p>
             </Card>
           </Sec>
-          <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del grupo", "Grounds for the adscription, degree of certainty and inquiries excluded from the group")}>
+          <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del grupo", "Grounds for the ascription, degree of certainty and inquiries excluded from the group")}>
             <AdscripcionTable data={ADSCRIPCION_NJA} color={NJA_INK} />
           </Sec>
           <Sec title={tr("Distribución cronológica", "Chronological distribution")} sub={tr(`El s. IV a.C. reúne ${s4} inscripciones; el peso del s. V a.C., con textos más breves, es algo menor que en el dórico general`, `The 4th c. BC accounts for ${s4} inscriptions; the weight of the 5th c. BC, with shorter texts, is somewhat smaller than in General Doric`)}>

@@ -32,11 +32,11 @@ Each release is archived in Zenodo with its own DOI. Cite the version you consul
 
 ## What the atlas contains
 
-The corpus comprises 4,418 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopoulou and Christidis 2013) and the 202 of *I.Dodone Lhôte* (Lhôte 2006) that are not in it. Of these, 1,465 carry at least one dialect feature and receive a dialect attribution; the rest are too short, too fragmentary or written in a form common to all dialects.
+The corpus comprises 4,418 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopoulou and Christidis 2013) and the 202 of *I.Dodone Lhôte* (Lhôte 2006) that are not in it. Of these, 1,465 carry at least one dialectal feature and receive a dialectal ascription; the rest are too short, too fragmentary or written in a form common to all dialects.
 
 | Part | Content |
 |---|---|
-| **Introducción** | The sanctuary, the lamellae (excavations, editions, physical features, authorship of the questions), the method and the attribution criteria, and the corpus in figures: dialect groups, degree of certainty, chronology and local alphabets |
+| **Introducción** | The sanctuary, the lamellae (excavations, editions, physical features, authorship of the questions), the method and the attribution criteria, and the corpus in figures: dialectal groups, degree of certainty, chronology and local alphabets |
 | **Dialectos dóricos** | General Doric, North-West Greek and *Doris severior*: historical context, map of place names and ethnics, dialect profile with the features of each chapter and their diagnostic value, script and vowel system |
 | **Dialectos eólicos** | Thessalian and Boeotian: context, map, dialect profile, vowel system and shared features |
 | **Jónico-ático y koiné** | Ionic, Attic and koine: context, map, dialect profile and the list of inscriptions |
@@ -50,7 +50,7 @@ The complete lists of the inscriptions of each group are also available as CSV f
 ## How to read it
 
 - **Inscription references.** *I.Dodone DVC* 123A is text 123 of the DVC edition, side A of the lamella; *I.Dodone Lhôte* 8B is number 8 of Lhôte's edition, side B. A lamella can carry several texts, so the counts refer to inscriptions, not to lamellae. Hovering over a reference shows the text, its date and its attribution; clicking it keeps the card open.
-- **Dialect groups.** Every attribution rests on features visible on the lamella, not on restorations. *No jónico-ático (sin precisar)* is the largest group: it gathers the texts with a feature that excludes Ionic-Attic (for instance long *a* where Ionic-Attic has *ē*) but does not identify a single dialect. *Mezcla dialectal* is a descriptive label for texts with features of two dialects that cannot coexist in one variety; it does not presuppose an explanation.
+- **Dialectal groups.** Every attribution rests on features visible on the lamella, not on restorations. *No jónico-ático (sin precisar)* is the largest group: it gathers the texts with a feature that excludes Ionic-Attic (for instance long *a* where Ionic-Attic has *ē*) but does not identify a single dialect. *Mezcla dialectal* is a descriptive label for texts with features of two dialects that cannot coexist in one variety; it does not presuppose an explanation.
 - **Degree of certainty.** *Segura* (secure): the feature is visible, admits no other reasonable interpretation and does not depend on a disputed reading. *Dudosa* (doubtful): it rests on an uncertain letter, an alternative reading or a form without context. *Solo nombre o alfabeto*: the only evidence is a personal name, an ethnic or the script. Charts show the three degrees with different shades (full colour, gold and grey).
 - **Alphabets.** The local alphabet points to the writing tradition of whoever engraved the lamella. On its own it does not determine the dialect, but it can support a visible feature.
 - **Dates** are those of the editions, grouped by century (*s.* V a.C. = fifth century BC) with transitional periods (V-IV) when the edition places a text between two centuries.
@@ -62,7 +62,7 @@ The complete lists of the inscriptions of each group are also available as CSV f
 The atlas is derived from the thesis, not written separately from it. Three sources feed it:
 
 1. **The thesis chapters** (Word documents), from which the generators take paragraphs, tables, lists of features and section numbers.
-2. **The research database of the thesis**, an annotated spreadsheet with one row per inscription (dialect attribution and its certainty, date, subject of the question, local alphabet, autopsy notes). It is the author's unpublished working tool and is not distributed here.
+2. **The research database of the thesis**, an annotated spreadsheet with one row per inscription (dialectal ascription and its certainty, date, subject of the question, local alphabet, autopsy notes). It is the author's unpublished working tool and is not distributed here.
 3. **The scripts that draw the figures of the thesis** (Python, with Seaborn and Altair), so that every chart of the atlas uses the same counts as the corresponding figure.
 
 The Python generators in `scripts/` (`datos_*.py`) read the current version of each chapter and the database, check that the figures of the text match the counts of the database, and write the files in `src/data/`. A few data files (`corpus.js`, `tesalio.js`, `beocio.js`, `dorico.js`, `lecturas.js`) were prepared by hand from the same sources. The interface (React, Vite and Nivo) only displays those data: it does not compute attributions.

@@ -104,7 +104,7 @@ export default function BoeotiaMap({ selected = null, onSelect = () => {} }) {
       </MapSvg>
       <MapLegend items={[
         { el: <circle cx="8" cy="8" r="5.5" fill={C.beocio} stroke="#fff" strokeWidth="1.2" />, l: tr("Mención en una laminilla", "Mention in a lamella") },
-        { el: <><circle cx="8" cy="8" r="4" fill={C.beocio} /><circle cx="8" cy="8" r="7" fill="none" stroke={C.beocio} strokeDasharray="3 2" /></>, l: tr("Mención con adscripción regional discutida", "Mention with disputed regional adscription") },
+        { el: <><circle cx="8" cy="8" r="4" fill={C.beocio} /><circle cx="8" cy="8" r="7" fill="none" stroke={C.beocio} strokeDasharray="3 2" /></>, l: tr("Mención con adscripción regional discutida", "Mention with disputed regional ascription") },
         { el: <polygon points={diamond(8, 8, 6)} fill="rgba(255,255,255,0.7)" stroke={C.beocioDeep} strokeWidth="1.6" />, l: tr("Procedencia propuesta por rasgos lingüísticos", "Provenance proposed on linguistic grounds") },
         { el: <circle cx="8" cy="8" r="4.5" fill={C.text} />, l: tr("Sin mención en el corpus", "Not mentioned in the corpus") },
       ]} />

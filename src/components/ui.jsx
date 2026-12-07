@@ -186,9 +186,9 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
   return (
     <>
       <div style={{ marginBottom: 16 }}>
-        <Select value={sel ?? ""} color={color} label={tr("Rasgo dialectal", "Dialect feature")}
+        <Select value={sel ?? ""} color={color} label={tr("Rasgo dialectal", "Dialectal feature")}
           onChange={(v) => { setSel(v ? Number(v) : null); setClicked(null); }}>
-          <option value="">{tr("Selecciona un rasgo dialectal", "Select a dialect feature")}</option>
+          <option value="">{tr("Selecciona un rasgo dialectal", "Select a dialectal feature")}</option>
           {CATS.map((cat) => (
             <optgroup key={cat} label={T(cat)}>
               {rasgos.filter((x) => x.cat === cat).map((x) => <option key={x.id} value={x.id}>{x.id}. {T(x.name)} ({x.dvcs.length})</option>)}

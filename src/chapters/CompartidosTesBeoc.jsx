@@ -82,7 +82,7 @@ export default function CompartidosTesBeoc({ desde = "beocio" }) {
     </Sec>
 
     <Sec title={tr("Inscripciones tesalio/beocio ambiguas", "Ambiguous Thessalian/Boeotian inscriptions")}
-      sub={tr("Siete inscripciones admiten tanto la adscripción tesalia como la beocia: seis por formas del paradigma de γίνυμαι y 3114B por el subjuntivo γενειθεῖ, con ΕΙ por η y por ηι; 293B, 328 y 1509B se cuentan solo como tesalias", "Seven inscriptions admit both a Thessalian and a Boeotian adscription: six because of forms of the paradigm of γίνυμαι and 3114B because of the subjunctive γενειθεῖ, with ΕΙ for η and for ηι; 293B, 328 and 1509B are counted only as Thessalian")}>
+      sub={tr("Siete inscripciones admiten tanto la adscripción tesalia como la beocia: seis por formas del paradigma de γίνυμαι y 3114B por el subjuntivo γενειθεῖ, con ΕΙ por η y por ηι; 293B, 328 y 1509B se cuentan solo como tesalias", "Seven inscriptions admit both a Thessalian and a Boeotian ascription: six because of forms of the paradigm of γίνυμαι and 3114B because of the subjunctive γενειθεῖ, with ΕΙ for η and for ηι; 293B, 328 and 1509B are counted only as Thessalian")}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 12 }}>
         {AMBIGUAS.map((ins) => {
           const col = ins.macro === "Tesalio" ? DIALECT_COLORS.tesalio : DIALECT_COLORS.beocio;

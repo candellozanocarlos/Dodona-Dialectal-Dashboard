@@ -253,7 +253,7 @@ function Mapa() {
         </svg>
         {!lugares && <p className="ini-mapa-cargando" role="status">{tr("Cargando el mapa…", "Loading the map…")}</p>}
       </div>
-      <div className="ini-leyenda" role="group" aria-label={tr("Filtrar el mapa por grupo dialectal", "Filter the map by dialect group")}>
+      <div className="ini-leyenda" role="group" aria-label={tr("Filtrar el mapa por grupo dialectal", "Filter the map by dialectal group")}>
         {GRUPOS_MAPA.map(([t, col], g) => (
           <button key={g} aria-pressed={activo === g} onClick={() => setActivo(activo === g ? null : g)}
             style={{ borderColor: activo === g ? col : C.border, background: activo === g ? fade(col, 0.1) : "transparent" }}>
@@ -280,7 +280,7 @@ const PARTES = {
   "jonico-atico": { k: tr("cap. 7.3", "ch. 7.3"), d: tr("El grupo en su conjunto y, por separado, el jónico, el ático y la koiné.",
     "The group as a whole and, separately, Ionic, Attic and the Koine."), n: `${macro("Jónico-ático-koiné")} ${INS}` },
   mezcla: { k: tr("cap. 7.5", "ch. 7.5"), d: tr("Las consultas que combinan rasgos de dos grupos dialectales, su tipología y sus explicaciones.",
-    "The inquiries that combine features of two dialect groups, their typology and their explanations."),
+    "The inquiries that combine features of two dialectal groups, their typology and their explanations."),
     n: `${macro("Mezcla dialectal")} ${INS}` },
   minoritarios: { k: tr("caps. 7.4 y 7.6", "chs. 7.4 and 7.6"), d: tr("El macedonio, el eleo, el aqueo y el rodio, y las inscripciones que solo permiten excluir el jónico-ático.",
     "Macedonian, Elean, Achaean and Rhodian, and the inscriptions that only allow Attic-Ionic to be ruled out."),
@@ -294,7 +294,7 @@ const CONSEJOS = tr([
 ], [
   ["Ψ", "The inscriptions", "Each part has a tab, “The inscriptions”, with their texts, grouped and with a search box that ignores accents."],
   ["Ι", "The references", "Hover over any reference to I.Dodone DVC or I.Dodone Lhôte to read its text; click it to pin it."],
-  ["Σ", "Certainty", "Each adscription is secure, uncertain or based on a name or the alphabet only; the charts mark them with the full colour, gold and grey."],
+  ["Σ", "Certainty", "Each ascription is secure, uncertain or based on a name or the alphabet only; the charts mark them with the full colour, gold and grey."],
 ]);
 
 const TITULO = tr(["Atlas", "dialectal", "de", "las", "laminillas", "oraculares", "de", "Dodona"],
@@ -347,7 +347,7 @@ export default function Inicio({ chapters, onEnter }) {
             {tr(`Ciudades, pueblos y regiones que aparecen en las laminillas, del Adriático a Sicilia y del Peloponeso a Tesalia, con el color del
             grupo dialectal en cuyo capítulo se estudian. Pulsa un grupo para verlo por separado.`,
             `Cities, peoples and regions that appear on the lamellae, from the Adriatic to Sicily and from the Peloponnese to Thessaly, in the
-            colour of the dialect group in whose chapter they are discussed. Click a group to see it on its own.`)}
+            colour of the dialectal group in whose chapter they are discussed. Click a group to see it on its own.`)}
           </p>
           <Mapa />
           <p className="ini-nota">
@@ -364,7 +364,7 @@ export default function Inicio({ chapters, onEnter }) {
           <p className="ini-parrafo">
             {tr(`El atlas sigue la estructura de la tesis: la introducción y la Parte I sitúan el corpus, y cada grupo dialectal de la Parte II
             tiene aquí su propia parte, con el contexto histórico, el perfil dialectal, los mapas y las inscripciones.`,
-            `The atlas follows the structure of the thesis: the introduction and Part I set the corpus in context, and each dialect group of
+            `The atlas follows the structure of the thesis: the introduction and Part I set the corpus in context, and each dialectal group of
             Part II has its own part here, with the historical background, the dialect profile, the maps and the inscriptions.`)}
           </p>
           <div className="ini-tarjetas">

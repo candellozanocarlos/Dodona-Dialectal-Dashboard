@@ -82,7 +82,7 @@ const SUBGRUPOS = {
       inquiry of the merchant Aeschylinus, and <Ref src="DVC" id="1881A" />. The uncontracted ἐντελέες of <Ref src="DVC" id="2319A" /> makes
       Ionic a text that Crespo and Giannakis (2019: 53 n. 2) counted as a mixture of Ionic and Koine, and the ὠφελέατ[ο] of{" "}
       <Ref src="DVC" id="206A" /> is Ionic too, although the editors ascribe it to the Koine. <Ref src="DVC" id="4162B" />, with -μεν,
-      is counted in Thessalian as a double adscription. The only inquirer in the corpus to whom a Euboean origin can be ascribed with good
+      is counted in Thessalian as a double ascription. The only inquirer in the corpus to whom a Euboean origin can be ascribed with good
       reason is the Ὀνήριμος of <Ref src="DVC" id="2217A" />, with the Eretrian rhotacism in his name; the inquiry is counted as securely Ionic
       because the article τὴν̣ secures Attic-Ionic (ch. 7.3.2, §4.7).</>)}
     </>,
@@ -135,7 +135,7 @@ const BIG = { ...PROSE, fontSize: 13, color: C.text, lineHeight: 1.8 };
 const CONTEXTO = {
   grupo: {
     nav: tr("El grupo jónico-ático", "The Attic-Ionic group"), navSub: tr("capítulo 9 · la unidad del grupo y unos consultantes lejanos", "chapter 9 · the unity of the group and inquirers from afar"), color: COLOR,
-    titulo: tr("El jónico, el ático y la koiné", "Ionic, Attic and the Koine"), sub: tr("Un grupo dialectal unitario de fronteras difusas", "A unitary dialect group with blurred boundaries"),
+    titulo: tr("El jónico, el ático y la koiné", "Ionic, Attic and the Koine"), sub: tr("Un grupo dialectal unitario de fronteras difusas", "A unitary dialectal group with blurred boundaries"),
     intro: <>
       {tr(<>El jónico y el ático forman un grupo dialectal unitario, que Buck (1955: 8) incluye, junto al eolio y al arcadochipriota, en la
       división oriental del griego y que comparte un conjunto de innovaciones prehistóricas, entre ellas la anteriorización de la ᾱ
@@ -144,7 +144,7 @@ const CONTEXTO = {
       jonios en la liga de Delos, surgió el llamado gran ático, mientras que el eubeo comparte con el ático tantas innovaciones que
       Colvin (2007: 35-36) observa que el grupo podría llamarse con igual razón ático-eubeo-jónico. La koiné parte de ese gran ático,
       pero no se identifica con ningún dialecto anterior: su forma más característica es un híbrido como πράσσω, que no es ni ático
-      (πράττω) ni jonio (πρήσσω).</>, <>Ionic and Attic form a unitary dialect group, which Buck (1955: 8) includes, together with Aeolic and Arcado-Cypriot, in the
+      (πράττω) ni jonio (πρήσσω).</>, <>Ionic and Attic form a unitary dialectal group, which Buck (1955: 8) includes, together with Aeolic and Arcado-Cypriot, in the
       eastern division of Greek, and which shares a set of prehistoric innovations, among them the fronting of inherited ᾱ, dated to
       around 1000 BC, on the eve of the Attic colonization of Ionia. The boundary between the two became blurred over time: after the
       Persian Wars Attic displaced Ionic as the most prestigious dialect, and the contact between Athenians and Ionians in the Delian
@@ -496,8 +496,8 @@ export default function JonicoAtico({ switcher }) {
           ["cifras", "El jónico-ático y la koiné en números", "adscripción, subgrupos, cronología, temática y alfabeto"],
           ["rasgos", "Rasgos dialectales", `${RASGOS_TABLA_JAK.length} rasgos que separan el grupo de los demás dialectos`],
         ], [
-          ["cifras", "Attic-Ionic and the Koine in numbers", "adscription, subgroups, chronology, subject matter and alphabet"],
-          ["rasgos", "Dialect features", `${RASGOS_TABLA_JAK.length} features that separate the group from the other dialects`],
+          ["cifras", "Attic-Ionic and the Koine in numbers", "ascription, subgroups, chronology, subject matter and alphabet"],
+          ["rasgos", "Dialectal features", `${RASGOS_TABLA_JAK.length} features that separate the group from the other dialects`],
         ])} />
         {sub === "cifras" && <>
           <Sec title={tr("El jónico-ático y la koiné en el corpus de Dodona", "Attic-Ionic and the Koine in the Dodona corpus")}>
@@ -523,7 +523,7 @@ export default function JonicoAtico({ switcher }) {
             </Card>
           </Sec>
 
-          <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the adscription, degree of certainty and inquiries excluded from the chapter")}>
+          <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the ascription, degree of certainty and inquiries excluded from the chapter")}>
             <AdscripcionTable data={ADSCRIPCION_JAK} color={COLOR} />
           </Sec>
 
@@ -550,7 +550,7 @@ export default function JonicoAtico({ switcher }) {
         </>}
         {sub === "rasgos" && <>
           <Sec title={tr("Rasgos del jónico-ático y de la koiné en el corpus", "Features of Attic-Ionic and the Koine in the corpus")} sub={tr("Formas que distinguen una consulta jónico-ática y su documentación en el capítulo", "Forms that distinguish an Attic-Ionic inquiry and their documentation in the chapter")}
-            note={tr(`Cada fila es un rasgo que separa el jónico-ático de los demás dialectos del corpus, con el apartado del capítulo 9. En la última columna, el total de consultas con el rasgo visible y, entre paréntesis, las de adscripción segura y las dudosas. Una consulta puede tener varios rasgos, de modo que la suma supera las ${TOTAL_JAK} del capítulo.`, `Each row is a feature that separates Attic-Ionic from the other dialects of the corpus, with the section of chapter 9. The last column gives the total number of inquiries in which the feature is visible and, in brackets, those of secure and of uncertain adscription. An inquiry may have several features, so that the sum exceeds the ${TOTAL_JAK} of the chapter.`)}>
+            note={tr(`Cada fila es un rasgo que separa el jónico-ático de los demás dialectos del corpus, con el apartado del capítulo 9. En la última columna, el total de consultas con el rasgo visible y, entre paréntesis, las de adscripción segura y las dudosas. Una consulta puede tener varios rasgos, de modo que la suma supera las ${TOTAL_JAK} del capítulo.`, `Each row is a feature that separates Attic-Ionic from the other dialects of the corpus, with the section of chapter 9. The last column gives the total number of inquiries in which the feature is visible and, in brackets, those of secure and of uncertain ascription. An inquiry may have several features, so that the sum exceeds the ${TOTAL_JAK} of the chapter.`)}>
             <TablaRasgos color={COLOR} cabeceras={tr(["Forma\njónico-ática", "Forma de\nlos demás", "Otros dialectos\ncon el rasgo"], ["Attic-Ionic\nform", "Form in\nthe others", "Other dialects\nwith the feature"])}
               filas={RASGOS_TABLA_JAK.map((r) => ({ sec: `§${r.sec}`, rasgo: r.rasgo, celdas: [r.jak, r.otros, r.comparten], seg: r.seguras, dud: r.dudosas }))} />
           </Sec>
@@ -577,7 +577,7 @@ export default function JonicoAtico({ switcher }) {
           </Stats>
           <Card><p style={PROSE}>{g.texto}</p></Card>
         </Sec>
-        <Sec title={tr("Adscripción", "Adscription")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas", "Grounds for the adscription, degree of certainty and excluded inquiries")}>
+        <Sec title={tr("Adscripción", "Ascription")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas", "Grounds for the ascription, degree of certainty and excluded inquiries")}>
           <AdscripcionTable data={g.adscripcion} color={g.color} />
         </Sec>
         <Sec title={tr("Distribución cronológica", "Chronological distribution")}>

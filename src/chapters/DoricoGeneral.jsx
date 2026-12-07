@@ -109,7 +109,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
       tabs={TABS} tab={tab} onTab={setTab}>
 
       {tab === "context" && <>
-        <Sec title={tr("El dórico y Dodona", "Doric and Dodona")} sub={tr("El grupo dialectal mayoritario de un santuario situado en territorio de habla dórica", "The majority dialect group of a sanctuary located in Doric-speaking territory")}>
+        <Sec title={tr("El dórico y Dodona", "Doric and Dodona")} sub={tr("El grupo dialectal mayoritario de un santuario situado en territorio de habla dórica", "The majority dialectal group of a sanctuary located in Doric-speaking territory")}>
           <Grid>
             <CardT title={tr("El griego occidental", "West Greek")}>
               <P en={`Doric, or West Greek, comprises the dialects spoken from Epirus to Rhodes across north-western Greece, most of the Peloponnese and the southern Aegean, together with those of the Dorian colonies of Magna Graecia, Sicily, the Propontis, the Black Sea and Libya (Méndez Dosuna 2007a: 444-446). It is the largest group in the corpus (Méndez Dosuna 2018b: 34).`}>El dórico, o griego occidental, agrupa los dialectos hablados desde el Epiro hasta Rodas a través de la Grecia noroccidental, la mayor parte del Peloponeso y el Egeo meridional, y los de las colonias dorias de la Magna Grecia, Sicilia, la Propóntide, el mar Negro y Libia (Méndez Dosuna 2007a: 444-446). Es el grupo mayoritario del corpus (Méndez Dosuna 2018b: 34).</P>
@@ -118,7 +118,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
               <P en={`The distinction between Northwest Greek and Doric proper is above all geographical: apart from ἐνς and its continuants, there is no feature common to Doric proper that the Northwest dialects lack (Méndez Dosuna 2007a: 445). Superimposed on it is the division by vocalism into <i>Doris severior</i>, <i>Doris media</i> and <i>Doris mitior</i>; Epirote, Corinthian and the dialect of the Corinthian colonies have mitior vocalism, which is the norm in the Doric inquiries.`}>La distinción entre griego noroccidental y dórico propio tiene un valor sobre todo geográfico: salvo ἐνς y sus continuadores, no hay rasgo común al dórico propio del que carezcan los noroccidentales (Méndez Dosuna 2007a: 445). A ella se superpone el reparto por el vocalismo entre la {"<i>Doris severior</i>"}, la {"<i>Doris media</i>"} y la {"<i>Doris mitior</i>"}; el epirota, el corintio y el dialecto de sus colonias son de vocalismo mitior, que es la norma de las consultas dóricas.</P>
             </CardT>
             <CardT title={tr("Tres capítulos", "Three chapters")} accent={C.terra}>
-              <P en={`This chapter brings together the features common to the whole group and the ${TOTAL_DOR} inquiries with mitior vocalism and no precise regional adscription; the chapter on Northwest Doric deals with Epirus and the features peculiar to the north-west, and that on the <i>Doris severior</i> with the inquiries that show this vocalism. A regional adscription is possible only when a non-linguistic datum is present, such as an ethnic, a toponym or an epichoric alphabet.`}>Este capítulo reúne los rasgos comunes a todo el grupo y las {TOTAL_DOR} consultas de vocalismo mitior sin adscripción regional precisa; el del dórico noroccidental se ocupa del Epiro y de los rasgos propios del noroeste, y el de la {"<i>Doris severior</i>"}, de las consultas con ese vocalismo. La adscripción regional solo es posible cuando concurre un dato ajeno a la lengua, como un etnónimo, un topónimo o un alfabeto epicórico.</P>
+              <P en={`This chapter brings together the features common to the whole group and the ${TOTAL_DOR} inquiries with mitior vocalism and no precise regional ascription; the chapter on Northwest Doric deals with Epirus and the features peculiar to the north-west, and that on the <i>Doris severior</i> with the inquiries that show this vocalism. A regional ascription is possible only when a non-linguistic datum is present, such as an ethnic, a toponym or an epichoric alphabet.`}>Este capítulo reúne los rasgos comunes a todo el grupo y las {TOTAL_DOR} consultas de vocalismo mitior sin adscripción regional precisa; el del dórico noroccidental se ocupa del Epiro y de los rasgos propios del noroeste, y el de la {"<i>Doris severior</i>"}, de las consultas con ese vocalismo. La adscripción regional solo es posible cuando concurre un dato ajeno a la lengua, como un etnónimo, un topónimo o un alfabeto epicórico.</P>
             </CardT>
           </Grid>
         </Sec>
@@ -261,7 +261,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
           ["rasgos", "Rasgos dialectales", `${RASGOS_DOR.length} apartados del capítulo y su valor diagnóstico`],
         ], [
           ["cifras", "Doric in numbers", "inscriptions, chronology, subject matter and alphabet"],
-          ["rasgos", "Dialect features", `${RASGOS_DOR.length} sections of the chapter and their diagnostic value`],
+          ["rasgos", "Dialectal features", `${RASGOS_DOR.length} sections of the chapter and their diagnostic value`],
         ])} />
         {sub === "cifras" && <>
         <Sec title={tr("Las inscripciones del capítulo", "The inscriptions of the chapter")} sub={tr(`${TOTAL_DOR} inscripciones, el ${pct(TOTAL_DOR)} % del corpus dialectal`, `${TOTAL_DOR} inscriptions, ${pct(TOTAL_DOR)}% of the dialect corpus`)}>
@@ -276,7 +276,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
           </Card>
         </Sec>
 
-        <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the adscription, degree of certainty and inquiries excluded from the chapter")}>
+        <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the ascription, degree of certainty and inquiries excluded from the chapter")}>
           <AdscripcionTable data={ADSCRIPCION_DOR} color={DOR} />
         </Sec>
 
@@ -302,7 +302,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
 
         </>}
         {sub === "rasgos" && <>
-        <Sec title={tr("Rasgos dialectales del dórico", "Dialect features of Doric")}
+        <Sec title={tr("Rasgos dialectales del dórico", "Dialectal features of Doric")}
           sub={tr(`${RASGOS_DOR.length} apartados del capítulo, en su orden: fonética (§4), morfología (§5), sintaxis (§6) y léxico (§7); cada ficha reúne las inscripciones que el apartado cita`, `${RASGOS_DOR.length} sections of the chapter, in order: phonology (§4), morphology (§5), syntax (§6) and vocabulary (§7); each card brings together the inscriptions cited in the section`)}>
           <Grid min={320}>
             <CardT title={tr("Los rasgos fonéticos", "Phonological features")}><P style={{ fontSize: 12 }}>{INTRO_FON_DOR}</P></CardT>
@@ -313,7 +313,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
           </div>
         </Sec>
 
-        <Sec title={tr("Valor diagnóstico", "Diagnostic value")} sub={tr("Grupos dialectales de los que cada rasgo distingue una consulta dórica", "Dialect groups from which each feature distinguishes a Doric inquiry")}
+        <Sec title={tr("Valor diagnóstico", "Diagnostic value")} sub={tr("Grupos dialectales de los que cada rasgo distingue una consulta dórica", "Dialectal groups from which each feature distinguishes a Doric inquiry")}
           note={tr("● el grupo carece del rasgo, de modo que su presencia lo excluye · ◐ lo excluye solo en parte · ○ rasgo compartido · – el capítulo no lo trata. En “Otros” se nombran otras variedades, dóricas o no, que el rasgo excluye.", "● the group lacks the feature, so that its presence rules it out · ◐ rules it out only in part · ○ shared feature · – not discussed in the chapter. Under “Others”, other varieties, Doric or not, that the feature rules out are named.")}>
           <Table color={DOR} rowHeader={1} head={["§", tr("Rasgo", "Feature"), ...DIAG_COLS_DOR.map((c) => T(c))]}
             rows={DIAGNOSTICO_DOR.map((d) => [
@@ -340,7 +340,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
           </Card>
         </Sec>
 
-        <Sec title={tr("El alfabeto corintio", "The Corinthian alphabet")} sub={tr(`Qué sostiene la adscripción de las ${nCorintias} inscripciones del capítulo escritas en ese alfabeto (§3)`, `What supports the adscription of the ${nCorintias} inscriptions of the chapter written in this alphabet (§3)`)}>
+        <Sec title={tr("El alfabeto corintio", "The Corinthian alphabet")} sub={tr(`Qué sostiene la adscripción de las ${nCorintias} inscripciones del capítulo escritas en ese alfabeto (§3)`, `What supports the ascription of the ${nCorintias} inscriptions of the chapter written in this alphabet (§3)`)}>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {CORINTIAS_DOR.map((g, i) => {
               const col = [DOR, C.terra, C.blue, ALFABETO_COLORS.corintio, ORO][i];

@@ -20,4 +20,4 @@ Se generan con `scripts/listas_zenodo.py` a partir de los datos del atlas (`src/
 
 ---
 
-**Inscription lists.** The inscriptions of each dialect group of the PhD thesis, with their text and date as given in the editions and their dialect attribution and degree of certainty (UTF-8 CSV). The nine lists add up to the 1,453 classified inscriptions. Figures follow the state of the thesis at the date of each version.
+**Inscription lists.** The inscriptions of each dialectal group of the PhD thesis, with their text and date as given in the editions and their dialect attribution and degree of certainty (UTF-8 CSV). The nine lists add up to the 1,453 classified inscriptions. Figures follow the state of the thesis at the date of each version.

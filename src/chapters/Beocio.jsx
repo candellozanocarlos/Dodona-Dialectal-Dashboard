@@ -140,7 +140,7 @@ export default function Beocio({ switcher, subnav }) {
               <span style={{ whiteSpace: "nowrap" }}><Ref src="DVC" id={m.ref} /></span>,
               <span style={{ color: C.dim, fontSize: 12 }}>{T(m.date)}</span>,
               <span style={{ color: C.muted, fontSize: 12 }}>
-                {p.kind === "procedencia" ? tr("Procedencia propuesta (grafía)", "Proposed provenance (spelling)") : p.certain ? tr("Topónimo, adscripción segura", "Toponym, secure adscription") : tr("Topónimo, adscripción regional discutida", "Toponym, disputed regional adscription")}
+                {p.kind === "procedencia" ? tr("Procedencia propuesta (grafía)", "Proposed provenance (spelling)") : p.certain ? tr("Topónimo, adscripción segura", "Toponym, secure ascription") : tr("Topónimo, adscripción regional discutida", "Toponym, disputed regional ascription")}
               </span>,
             ]))} />
           <Card style={{ marginTop: 14 }}>
@@ -167,8 +167,8 @@ export default function Beocio({ switcher, subnav }) {
           ["compartidos", "Compartidos con el tesalio", "rasgos eólicos comunes y dobles adscripciones"],
         ], [
           ["cifras", "The Boeotian dialect in numbers", "inscriptions, chronology, subject matter and alphabet"],
-          ["rasgos", "Dialect features", `${RASGOS_BEOC.length} features and the inscription × feature matrix`],
-          ["compartidos", "Shared with Thessalian", "common Aeolic features and double adscriptions"],
+          ["rasgos", "Dialectal features", `${RASGOS_BEOC.length} features and the inscription × feature matrix`],
+          ["compartidos", "Shared with Thessalian", "common Aeolic features and double ascriptions"],
         ])} />
         {sub === "cifras" && <>
         <Sec title={tr("El beocio en el corpus de Dodona", "Boeotian in the Dodona corpus")}>
@@ -195,7 +195,7 @@ export default function Beocio({ switcher, subnav }) {
           </Card>
         </Sec>
 
-        <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the adscription, degree of certainty and inquiries excluded from the chapter")}>
+        <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the ascription, degree of certainty and inquiries excluded from the chapter")}>
           <AdscripcionTable data={ADSCRIPCION_BEOC} color={C.beocio} />
         </Sec>
 
@@ -204,7 +204,7 @@ export default function Beocio({ switcher, subnav }) {
         </Sec>
 
         <Sec title={tr("Distribución cronológica", "Chronological distribution")}
-          sub={tr("El grueso del material pertenece al s. V a.C. (10 inscripciones), frente a 4 del s. IV y 2 de la transición V-IV; el único testimonio posterior es I.Dodone Lhôte 10 (ss. III-II a.C.), de adscripción dudosa", "The bulk of the material belongs to the 5th c. BC (10 inscriptions), as against 4 from the 4th c. and 2 from the 5th–4th c. transition; the only later testimony is I.Dodone Lhôte 10 (3rd–2nd c. BC), of uncertain adscription")}>
+          sub={tr("El grueso del material pertenece al s. V a.C. (10 inscripciones), frente a 4 del s. IV y 2 de la transición V-IV; el único testimonio posterior es I.Dodone Lhôte 10 (ss. III-II a.C.), de adscripción dudosa", "The bulk of the material belongs to the 5th c. BC (10 inscriptions), as against 4 from the 4th c. and 2 from the 5th–4th c. transition; the only later testimony is I.Dodone Lhôte 10 (3rd–2nd c. BC), of uncertain ascription")}>
           <Bars data={CHRONO_DETAIL_BEOC.map((d) => ({ ...d, color: colorSiglo(d.period) }))} indexBy="period" keys={["n"]} height={280} rotate={-35} />
         </Sec>
 
@@ -215,7 +215,7 @@ export default function Beocio({ switcher, subnav }) {
             a la del corpus tesalio (21 %), y ninguna temática supera los tres testimonios. La ausencia de un tema predominante refleja,
             más que una característica del grupo dialectal, las limitaciones de un corpus reducido.</>, <>There is no dominant category: 3 of the 16 inscriptions (19%) could not be classified, a proportion comparable to that of
             the Thessalian corpus (21%), and no subject has more than three testimonies. The absence of a predominant subject reflects
-            the limitations of a small corpus rather than a characteristic of the dialect group.</>)}
+            the limitations of a small corpus rather than a characteristic of the dialectal group.</>)}
           </p>
         </Sec>
 
@@ -226,13 +226,13 @@ export default function Beocio({ switcher, subnav }) {
 
         </>}
         {sub === "rasgos" && <>
-        <Sec title={tr("Rasgos dialectales beocios", "Boeotian dialect features")} sub={tr(`${RASGOS_BEOC.length} rasgos identificados en el corpus, en el orden del capítulo`, `${RASGOS_BEOC.length} features identified in the corpus, in the order of the chapter`)}>
+        <Sec title={tr("Rasgos dialectales beocios", "Boeotian dialectal features")} sub={tr(`${RASGOS_BEOC.length} rasgos identificados en el corpus, en el orden del capítulo`, `${RASGOS_BEOC.length} features identified in the corpus, in the order of the chapter`)}>
           <RasgoExplorer rasgos={RASGOS_BEOC} texts={RASGO_TEXTS_BEOC} color={C.beocio} />
         </Sec>
 
         <Sec title={tr("Matriz inscripción × rasgo", "Inscription × feature matrix")}
-          sub={tr("Convergencia de rasgos por inscripción: la densidad de I.Dodone DVC 313A asegura su adscripción", "Convergence of features by inscription: the density of I.Dodone DVC 313A secures its adscription")}
-          note={tr("Cada columna corresponde a un rasgo (numeración del listado superior); el color indica la categoría. La concentración de rasgos en I.Dodone DVC 313A contrasta con el resto del corpus beocio, donde la mayoría de las adscripciones descansa en uno o dos rasgos, cuando no en un único antropónimo o topónimo.", "Each column corresponds to a feature (numbered as in the list above); the colour indicates the category. The concentration of features in I.Dodone DVC 313A contrasts with the rest of the Boeotian corpus, where most adscriptions rest on one or two features, if not on a single personal name or toponym.")}>
+          sub={tr("Convergencia de rasgos por inscripción: la densidad de I.Dodone DVC 313A asegura su adscripción", "Convergence of features by inscription: the density of I.Dodone DVC 313A secures its ascription")}
+          note={tr("Cada columna corresponde a un rasgo (numeración del listado superior); el color indica la categoría. La concentración de rasgos en I.Dodone DVC 313A contrasta con el resto del corpus beocio, donde la mayoría de las adscripciones descansa en uno o dos rasgos, cuando no en un único antropónimo o topónimo.", "Each column corresponds to a feature (numbered as in the list above); the colour indicates the category. The concentration of features in I.Dodone DVC 313A contrasts with the rest of the Boeotian corpus, where most ascriptions rest on one or two features, if not on a single personal name or toponym.")}>
           <div style={{ overflowX: "auto" }}>
             <table style={{ borderCollapse: "collapse", fontSize: 11.5, minWidth: 620 }}>
               <thead>

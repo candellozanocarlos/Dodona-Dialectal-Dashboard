@@ -33,7 +33,7 @@ const fila = (r, color, max) => {
 export const AdscripcionTable = ({ data, color }) => {
   const dentro = data.filter((r) => r.tipo !== "exc"), fuera = data.filter((r) => r.tipo === "exc");
   const max = Math.max(...dentro.map((r) => r.n));
-  const head = tr(["Base de la adscripción", "Inscripciones", "Clasificación", "Consultas"], ["Basis of the adscription", "Inscriptions", "Classification", "Inquiries"]);
+  const head = tr(["Base de la adscripción", "Inscripciones", "Clasificación", "Consultas"], ["Basis of the ascription", "Inscriptions", "Classification", "Inquiries"]);
   return <>
     <Table color={color} rowHeader={0} valign="middle" head={head} rows={dentro.map((r) => fila(r, color, max))} />
     {fuera.length > 0 && <>

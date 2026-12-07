@@ -356,7 +356,7 @@ export default function Dorico({ switcher }) {
           ["rasgos", "Rasgos dialectales", "el vocalismo severior y la matriz inscripción × criterio"],
         ], [
           ["cifras", <>The <i>Doris severior</i> in numbers</>, "inscriptions, chronology, subject matter and alphabet"],
-          ["rasgos", "Dialect features", "the severior vocalism and the inscription × criterion matrix"],
+          ["rasgos", "Dialectal features", "the severior vocalism and the inscription × criterion matrix"],
         ])} />
         {perfil === "cifras" && <>
         <Sec title={tr("Las inscripciones del capítulo", "The inscriptions of the chapter")} sub={tr(`${TOTAL_SEV} inscripciones, el ${pct(TOTAL_SEV)} % del corpus dialectal, junto al beocio`, `${TOTAL_SEV} inscriptions, ${pct(TOTAL_SEV)}% of the dialect corpus, level with Boeotian`)}>
@@ -391,7 +391,7 @@ export default function Dorico({ switcher }) {
           </Card>
         </Sec>
 
-        <Sec title={tr("Adscripción de las consultas", "Adscription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the adscription, degree of certainty and inquiries excluded from the chapter")}>
+        <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas excluidas del capítulo", "Grounds for the ascription, degree of certainty and inquiries excluded from the chapter")}>
           <AdscripcionTable data={ADSCRIPCION_SEV} color={C.severior} />
         </Sec>
 
@@ -431,7 +431,7 @@ export default function Dorico({ switcher }) {
 
         </>}
         {perfil === "rasgos" && <>
-        <Sec title={tr("Rasgo dialectal: el vocalismo severior", "Dialect feature: the severior vocalism")}
+        <Sec title={tr("Rasgo dialectal: el vocalismo severior", "Dialectal feature: the severior vocalism")}
           sub={tr("Único rasgo diagnóstico del conjunto; las diecisiete inscripciones se agrupan según la solidez del testimonio (§4.1.2)", "The only diagnostic feature of the group; the seventeen inscriptions are grouped according to the strength of the evidence (§4.1.2)")}>
           <Card style={{ marginBottom: 14, padding: "16px 20px" }}>
             <div style={{ fontFamily: "var(--fh)", fontSize: 17, fontWeight: 600, color: C.heading, marginBottom: 8 }}>
@@ -445,14 +445,14 @@ export default function Dorico({ switcher }) {
               descansa por entero en este rasgo.</>, <>The secondary long mid vowels, which arose from contraction and compensatory lengthening, keep the degree of aperture of
               the inherited ones, /ɛː/ and /ɔː/, and are written ⟨Η⟩ and ⟨Ω⟩, as against the digraphs ⟨ΕΙ⟩ and ⟨ΟΥ⟩ of the <i>mitior</i>.
               Unlike Thessalian and Boeotian, this group has no morphology, syntax or vocabulary of its own: the other features that
-              occur alongside the vocalism confirm the Doric affiliation without narrowing it down, and the adscription of the
+              occur alongside the vocalism confirm the Doric affiliation without narrowing it down, and the ascription of the
               seventeen lamellae rests entirely on this feature.</>)}
             </p>
           </Card>
 
           <Bars horizontal data={GROUP_BARS_SEV} height={220} left={230} maxValue={8} />
           <p style={{ ...PROSE, fontSize: 11.5, margin: "4px 0 14px" }}>
-            {tr(<>Las diecisiete laminillas no sostienen su adscripción con la misma fuerza, y esa desigualdad organiza la clasificación.</>, <>The seventeen lamellae do not support their adscription with equal strength, and this unevenness structures the classification.</>)}
+            {tr(<>Las diecisiete laminillas no sostienen su adscripción con la misma fuerza, y esa desigualdad organiza la clasificación.</>, <>The seventeen lamellae do not support their ascription with equal strength, and this unevenness structures the classification.</>)}
           </p>
 
           <div style={{ marginBottom: 16 }}>
@@ -526,7 +526,7 @@ export default function Dorico({ switcher }) {
           )}
         </Sec>
 
-        <Sec title={tr("Matriz inscripción × criterio", "Inscription × criterion matrix")} sub={tr("Qué respalda cada adscripción, según los criterios de §4.1.1-4.1.3", "What supports each adscription, according to the criteria of §4.1.1-4.1.3")}
+        <Sec title={tr("Matriz inscripción × criterio", "Inscription × criterion matrix")} sub={tr("Qué respalda cada adscripción, según los criterios de §4.1.1-4.1.3", "What supports each ascription, according to the criteria of §4.1.1-4.1.3")}
           note={tr("● criterio presente · ◐ vocalismo de lectura dudosa · ○ vocalismo que no permite descartar la Doris media. Indicio de área: rasgo que orienta hacia una región sin identificar una ciudad (signo Ͱ, onomástica suditálica, distribución de *-ονσ- > ⟨Ω⟩). Procedencia declarada: T = topónimo (Hergetio), E = etnónimo (tarentinos).", "● criterion present · ◐ vocalism of uncertain reading · ○ vocalism that does not rule out the Doris media. Area indication: a feature that points to a region without identifying a city (sign Ͱ, South Italian onomastics, distribution of *-ονσ- > ⟨Ω⟩). Stated provenance: T = toponym (Hergetium), E = ethnic (Tarentines).")}>
           <Table rowHeader={0} color={C.severior} head={tr(["Inscripción", "Grupo", "Vocalismo severior", "Excluye la Doris media", "Otros rasgos dóricos", "Alfabeto ítalo-dórico", "Indicio de área", "Procedencia"], ["Inscription", "Group", "Severior vocalism", "Rules out the Doris media", "Other Doric features", "Italo-Doric alphabet", "Area indication", "Provenance"])}
             rows={INSCRIPCIONES_SEV.map((ins) => {
