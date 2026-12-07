@@ -124,7 +124,7 @@ export const INSCRIPCIONES_SEV = [
     crit: { voc: "s", media: true, dor: false, alf: false, proc: null },
     forms: ["πανπασίω"],
     text: "θεὸς τύχα· περὶ \nπανπασίω",
-    note: "Contiene el genitivo {{πανπασίω}}, derivado de παμπασία, término de origen dórico muy frecuente en el corpus. La forma masculina o neutra está atestiguada por lo demás solo en I.Dodone Lhôte 116, donde aparece como {{πανπασί}} en alfabeto epicórico y no resulta, por tanto, diagnóstica.",
+    note: "Contiene el genitivo {{πανπασίω}}, derivado de παμπασία, término de origen dórico muy frecuente en el corpus. La forma masculina o neutra está atestiguada también en I.Dodone DVC 2514 ({{πανπασίου}}), en 879B, 913A y 1104A, con la palabra en parte restituida, y en I.Dodone Lhôte 116, donde aparece como {{πανπασίο̅}} en alfabeto epicórico y no resulta, por tanto, diagnóstica.",
     refs: "Méndez Dosuna (2024: §4.1)" },
   { id: "2525A", group: "c", date: "finales del s. IV a.C.", period: "Finales s. IV",
     tema: "Vida / Salud", alf: "Reformado / Desconocido",

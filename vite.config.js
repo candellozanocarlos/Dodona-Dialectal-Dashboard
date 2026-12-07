@@ -10,7 +10,9 @@ export default defineConfig(({ mode }) => ({
   base: './',
   define: { __FECHA_COMPILACION__: JSON.stringify(new Date().toISOString()) },
   // Dos páginas con el mismo código: el atlas en español (index.html) y en inglés (en/index.html).
-  build: { rollupOptions: { input: { es: 'index.html', en: 'en/index.html' } } },
+  // La memoria de traducción (src/i18n/en.json, unos 650 kB) es un solo archivo que solo carga la página inglesa: el
+  // límite del aviso de tamaño se sube para que no salte por ella.
+  build: { rollupOptions: { input: { es: 'index.html', en: 'en/index.html' } }, chunkSizeWarningLimit: 800 },
   resolve: {
     dedupe: ['react', 'react-dom'],
   },

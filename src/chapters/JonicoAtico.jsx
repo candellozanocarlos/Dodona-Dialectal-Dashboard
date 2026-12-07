@@ -351,7 +351,7 @@ const CONTEXTO = {
         aislados, como εἰ en el híbrido εἴ κα de <Ref src="DVC" id="2186A" /> (s. IV a.C.) o la contracción de ἐπερωτᾶι en{" "}
         <Ref src="Lhôte" id="22A" /> (ss. III-II a.C.). La única consulta de koiné cuyo consultante puede situarse es la de Isodemo, que
         pregunta por su residencia en Atenas (<Ref src="Lhôte" id="52" />), de modo que ninguna permite atribuir la koiné a un macedonio o a
-        un epirota.</>, <>The inscriptions of Epirus of the 3rd and 2nd c. BC are written mostly in the Northwest Greek <i>koina</i>, and texts in
+        un epirota.</>, <>The inscriptions of Epirus of the 3rd and 2nd c. BC are written mostly in the Northwest Greek <i>koiná</i>, and texts in
         the Koine are very scarce until the Imperial period (Filos 2018a: 231-232); the coins of the <i>koinon</i> keep Ἀπειρωτᾶν until 167
         BC, and no inquiry by an Epirote is written solely in the Koine (Lhôte 2006: 14-15). In the inquiries of Dorians, the Koine
         penetrates in isolated features, such as εἰ in the hybrid εἴ κα of <Ref src="DVC" id="2186A" /> (4th c. BC) or the

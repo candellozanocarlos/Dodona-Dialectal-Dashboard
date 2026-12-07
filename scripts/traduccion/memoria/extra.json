@@ -1,31 +1,87 @@
 {
+ "1ur1gnrqpqb": {
+  "es": "-άω > -έω en ἡβέν",
+  "en": "-άω > -έω in ἡβέν"
+ },
+ "2bqgxte2bbo": {
+  "es": "-μες (1.ª pl.)",
+  "en": "-μες (1st pl.)"
+ },
+ "14016pc93jf": {
+  "es": "-ντι (3.ª pl.)",
+  "en": "-ντι (3rd pl.)"
+ },
  "1kvcbqle6mu": {
   "es": "[Tesalia]",
   "en": "[Thessaly]"
+ },
+ "sunanbafdk": {
+  "es": "1ª pl. -μεν",
+  "en": "1st pl. -μεν"
+ },
+ "wbj79w729h": {
+  "es": "274 a.C.",
+  "en": "274 BC"
  },
  "vcbsu8g5ch": {
   "es": "280 y 278 a.C.",
   "en": "280 and 278 BC"
  },
+ "2cr9t4kqvi8": {
+  "es": "3ª pl. ἔνθι (= át. εἰσί)",
+  "en": "3rd pl. ἔνθι (= Att. εἰσί)"
+ },
+ "17jkvmgx3sx": {
+  "es": "400-340 a.C.",
+  "en": "400–340 BC"
+ },
  "1tjfrbrscmo": {
   "es": "424 a.C.",
   "en": "424 BC"
+ },
+ "18de83pb1om": {
+  "es": "arcadio",
+  "en": "Arcadian"
+ },
+ "2g7tpz1rokg": {
+  "es": "arcadochipriota",
+  "en": "Arcado-Cypriot"
  },
  "184nszh7dz1": {
   "es": "beocio",
   "en": "Boeotian"
  },
+ "2fro04cz1y7": {
+  "es": "cretense",
+  "en": "Cretan"
+ },
  "ox6y2iy1bm": {
   "es": "dudosa",
   "en": "uncertain"
+ },
+ "ki9stmei6d": {
+  "es": "eleo",
+  "en": "Elean"
+ },
+ "7o58ja2c29": {
+  "es": "eretrio",
+  "en": "Eretrian"
  },
  "owhkauyl4h": {
   "es": "Jónico-ático sin precisar",
   "en": "Unspecified Attic-Ionic"
  },
+ "1rjncjk5nka": {
+  "es": "lesbio",
+  "en": "Lesbian"
+ },
  "rv3w3wab1m": {
   "es": "macedonio",
   "en": "Macedonian"
+ },
+ "1tst6tpre0a": {
+  "es": "ninguno",
+  "en": "none"
  },
  "1mn4wuoqmr2": {
   "es": "s. II",
@@ -99,8 +155,24 @@
   "es": "V-IV",
   "en": "5th–4th"
  },
+ "24zufmafsd2": {
+  "es": "varios",
+  "en": "several"
+ },
  "3fl3mx8185": {
   "es": "VI-V",
   "en": "6th–5th"
+ },
+ "19kk13011ay": {
+  "es": "ἐρωτᾶι Ἀγιλαΐδας: κίννι, πέρ, 3ª pl. -εν",
+  "en": "ἐρωτᾶι Ἀγιλαΐδας: κίννι, πέρ, 3rd pl. -εν"
+ },
+ "1en5o0ixazo": {
+  "es": "ἱαρός y Ἄρταμις",
+  "en": "ἱαρός and Ἄρταμις"
+ },
+ "28qta18i0ub": {
+  "es": "πῦ (át. ποῦ)",
+  "en": "πῦ (Att. ποῦ)"
  }
 }
