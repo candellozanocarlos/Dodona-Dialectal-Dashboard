@@ -7,7 +7,7 @@ import { ALFABETO_COLORS, C, DIALECT_COLORS, ORO, PROSE, SIGLO_COLORS, fade } fr
 import { MACROGRUPOS, miles, pct } from "../data/corpus.js";
 import { EN, T, tr } from "../i18n/index.js";
 import { ALFABETOS_INT, ARCO_TXT, CERTEZA_INT, CHRONO_INT, CORPUS_INT, GRUPOS_INT, INTRO_TXT, NAIOS_CRUCE_INT, NAIOS_INT, PARTE1_INT, PARTE2_INT, TOTAL_EPICORICAS, TOTAL_INSCRIPCIONES } from "../data/introduccion.js";
-import { renderDesc } from "../lib/text.jsx";
+import { conCursivas, renderDesc } from "../lib/text.jsx";
 import { Bars } from "../components/charts.jsx";
 import { Ref } from "../components/Inscriptions.jsx";
 import { Card, ChapterLayout, EventTable, Sec, Secciones, Stat, Stats, SubNav } from "../components/ui.jsx";
@@ -228,7 +228,7 @@ const NaiosCruce = () => (
       ))}
       {NAIOS_CRUCE_INT.filas.map((f, i) => (
         <div key={f.name} style={{ display: "contents" }}>
-          <div style={{ ...ROTULO_NAIOS, fontWeight: i ? 400 : 700, color: i ? C.text : C.heading }}>{T(f.name)}</div>
+          <div style={{ ...ROTULO_NAIOS, fontWeight: i ? 400 : 700, color: i ? C.text : C.heading }}>{conCursivas(T(f.name), f.name)}</div>
           {f.celdas.map((c, j) => <Barra100 key={j} con={c.con} sin={c.sin} alto={22} minRotulo={10} mitad={false} />)}
           {i === 0 && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid ${C.border}`, margin: "1px 0" }} />}
         </div>

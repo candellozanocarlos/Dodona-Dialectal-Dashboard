@@ -5,7 +5,7 @@ import { ResponsiveBar } from "@nivo/bar";
 import { ResponsivePie } from "@nivo/pie";
 import { ResponsiveRadar } from "@nivo/radar";
 import { C, TEMA_COLORS, fade } from "../theme.js";
-import { renderDesc, renderGreekText } from "../lib/text.jsx";
+import { conCursivas, renderDesc, renderGreekText, svgCursivas } from "../lib/text.jsx";
 import { EN, T, tr } from "../i18n/index.js";
 
 const INSCRIPCIONES = tr("inscripciones", "inscriptions");
@@ -95,11 +95,21 @@ export function Bars({
       <g transform={`translate(${tick.x},${tick.y})`}>
         <text x={tick.textX} y={tick.textY} textAnchor={tick.textAnchor} dominantBaseline="central"
           style={{ fontFamily: "var(--fb)", fontSize: on ? 12 : 11, fontWeight: on ? 700 : 400, fill: col }}>
-          {tick.value}
+          {svgCursivas(tick.value)}
         </text>
       </g>
     );
   };
+  // Rótulos de las categorías con los términos latinos y los nombres de las letras en cursiva.
+  const catTick = (tick) => (
+    <g transform={`translate(${tick.x},${tick.y})`}>
+      <text dominantBaseline={tick.textBaseline ?? "central"} textAnchor={tick.textAnchor}
+        transform={`translate(${tick.textX},${tick.textY}) rotate(${tick.rotate ?? 0})`}
+        style={{ fontFamily: "var(--fb)", fontSize: 11, fill: C.muted }}>
+        {svgCursivas(tick.value)}
+      </text>
+    </g>
+  );
   const legend = labels && keys.length > 1;
 
   const valueLayer = ({ bars }) => {
@@ -149,7 +159,7 @@ export function Bars({
           <g key={b.label}>
             <rect x={x0 - 4} y={0} width={x1 - x0 + 8} height={innerHeight} fill={fade(C.blue, 0.07)} />
             <text x={(x0 + x1) / 2} y={10} textAnchor="middle"
-              style={{ fontFamily: "var(--fb)", fontSize: 10.5, fill: C.blue }}>{b.label}</text>
+              style={{ fontFamily: "var(--fb)", fontSize: 10.5, fill: C.blue }}>{svgCursivas(b.label)}</text>
           </g>
         );
       })}
@@ -184,11 +194,11 @@ export function Bars({
           axisTop={null}
           axisRight={null}
           axisLeft={horizontal
-            ? { tickSize: 0, tickPadding: 10, ...(highlight ? { renderTick: highlightTick } : {}) }
+            ? { tickSize: 0, tickPadding: 10, renderTick: highlight ? highlightTick : catTick }
             : { tickSize: 4, tickPadding: 6, tickValues: scale, format }}
           axisBottom={horizontal
             ? { tickSize: 4, tickPadding: 6, tickValues: scale, format }
-            : { tickSize: 0, tickPadding: 8, tickRotation: rotate }}
+            : { tickSize: 0, tickPadding: 8, tickRotation: rotate, renderTick: catTick }}
           tooltip={tooltip ?? ((bar) => (
             <ChartTip label={bar.indexValue} value={format(bar.value)} color={colorOf({ ...bar, indexValue: null })}
               unit={keys.length > 1 && labels ? `${labels[bar.id].toLowerCase()} · ${unit}` : unit} />
@@ -203,7 +213,7 @@ export function Bars({
         <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", justifyContent: "center", marginTop: 6, fontSize: 11.5, color: C.muted }}>
           {keys.map((k) => (
             <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <span style={{ width: 10, height: 10, borderRadius: "50%", background: colors?.[k] ?? color }} />{labels[k]}
+              <span style={{ width: 10, height: 10, borderRadius: "50%", background: colors?.[k] ?? color }} />{conCursivas(labels[k], k)}
             </span>
           ))}
         </div>
@@ -235,7 +245,7 @@ const RotulosFuera = ({ dataWithArc, centerX, centerY, radius }) => {
             <polyline points={`${x0},${y0} ${x1},${y + ajuste} ${x1 + s * 6},${y + ajuste}`} fill="none" stroke={d.color} strokeWidth={1} />
             <text x={x1 + s * 9} y={y + ajuste} textAnchor={s > 0 ? "start" : "end"} dominantBaseline="central"
               style={{ fontFamily: "var(--fb)", fontSize: 11, fill: C.muted }}>
-              <tspan style={{ fontFamily: "var(--fh)", fontWeight: 700, fill: d.color }}>{d.value}</tspan> {d.label}
+              <tspan style={{ fontFamily: "var(--fh)", fontWeight: 700, fill: d.color }}>{d.value}</tspan> {svgCursivas(d.label)}
             </text>
           </g>
         ));
@@ -295,7 +305,7 @@ const RadarLabel = ({ id, anchor, x, y }) => {
   return (
     <g transform={`translate(${x}, ${y})`}>
       <text textAnchor={anchor} dominantBaseline="central" style={{ fontFamily: "var(--fb)", fontSize: 10.5, fill: C.muted }}>
-        {lineas.map((l, i) => <tspan key={i} x={0} dy={i === 0 ? -(lineas.length - 1) * 6.5 : 13}>{l}</tspan>)}
+        {lineas.map((l, i) => <tspan key={i} x={0} dy={i === 0 ? -(lineas.length - 1) * 6.5 : 13}>{svgCursivas(l, `r${i}`)}</tspan>)}
       </text>
     </g>
   );

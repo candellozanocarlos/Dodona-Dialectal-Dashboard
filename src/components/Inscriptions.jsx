@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C } from "../theme.js";
-import { asRef, getInscription, hasInscription, renderGreekText } from "../lib/text.jsx";
+import { asRef, conCursivas, getInscription, hasInscription, renderGreekText } from "../lib/text.jsx";
 import { tr } from "../i18n/index.js";
 
 // Etiqueta “I.Dodone DVC 123A” sin enlace, para botones que ya muestran el texto debajo.
@@ -59,7 +59,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
         {pinned && <button onClick={onClose} aria-label={tr("Cerrar", "Close")} style={{ color: C.dim, fontSize: 18, lineHeight: 1, padding: "0 2px" }}>×</button>}
       </div>
       <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>
-        {[ins.date, ins.dialect].filter(Boolean).join(" · ")}
+        {conCursivas([ins.date, ins.dialect].filter(Boolean).join(" · "), "dial")}
       </div>
       <pre lang="grc" className="greek-inscription" style={{ margin: "8px 0 2px", fontSize: 15.5, lineHeight: 1.75,
         color: C.heading, whiteSpace: "pre-wrap", maxHeight: 280, overflowY: "auto" }}>

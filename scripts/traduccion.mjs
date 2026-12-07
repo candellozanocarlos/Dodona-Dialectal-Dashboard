@@ -97,7 +97,7 @@ const fecha = (s) => {
   const t = s.trim();
   if (/^sin datación$/i.test(t) || /^sin datar$/i.test(t)) return t[0] === "S" ? "Undated" : "undated";
   let m = t.match(/^(?:ca\. )?(\d+)\s*[-–]\s*(\d+) a\.C\.$/);
-  if (m) return `${t.startsWith("ca.") ? "c. " : ""}${m[1]}–${m[2]} BC`;
+  if (m) return `${t.startsWith("ca.") ? "ca. " : ""}${m[1]}–${m[2]} BC`;
   m = t.match(/^ss\. (VI|IV|V|III|II|I)\s*[-–]\s*(VI|IV|V|III|II|I)( a\.C\.)?$/);
   if (m) return `${ORD[m[1]]}–${ORD[m[2]]} c.${m[3] ? " BC" : ""}`;
   m = t.match(/^(?:(.+?) )?s\. (VI|IV|V|III|II|I)( a\.C\.)?$/);

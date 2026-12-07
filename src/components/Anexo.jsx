@@ -2,7 +2,7 @@
 // de la edición y lista con buscador y filtro de certeza.
 import { useEffect, useState } from "react";
 import { C, PROSE, colorSiglo, fade } from "../theme.js";
-import { fmtDvc, renderDesc, renderGreekText } from "../lib/text.jsx";
+import { conCursivas, fmtDvc, renderDesc, renderGreekText } from "../lib/text.jsx";
 import { Card } from "./ui.jsx";
 import { T, tr } from "../i18n/index.js";
 
@@ -19,7 +19,7 @@ export const InscripcionCard = ({ d, color }) => (
       </span>
       <span style={{ fontSize: 10.5, padding: "1px 8px", borderRadius: 4, color: CERT_TXT[d.certeza][1],
         border: `1px solid ${fade(CERT_TXT[d.certeza][1], 0.3)}`, background: fade(CERT_TXT[d.certeza][1], 0.07) }}>
-        {d.etq ? `${T(d.etq)} · ` : ""}{CERT_TXT[d.certeza][0]}
+        {d.etq ? <>{conCursivas(T(d.etq), "etq")} · </> : ""}{CERT_TXT[d.certeza][0]}
       </span>
     </div>
     {d.rasgos && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4 }}>{tr("Rasgos visibles", "Visible features")}: {renderGreekText(d.rasgos)}</div>}

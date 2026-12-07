@@ -1,7 +1,37 @@
 // Utilidades de texto: griego politónico y citas de inscripciones enlazadas.
 import INSCRIPTION_CORPUS from "../data/inscriptions.json";
 import { RASGO_TEXTS_BEOC, RASGO_TEXTS_TES } from "../data/lecturas.js";
-import { T, tr } from "../i18n/index.js";
+import { EN, T, tr } from "../i18n/index.js";
+
+// Nombres de las letras y Doris severior/mitior, en cursiva como en la tesis. Se ponen al mostrar el texto, para que
+// no se pierdan al regenerar los datos desde los capítulos. Cada lengua con sus nombres (español: my, ny, koppa;
+// inglés: mu, nu, qoppa; sin xi, que se confundiría con números romanos); en mayúscula, solo los de más de tres letras.
+const LETRAS = EN
+  ? "alpha|beta|gamma|delta|epsilon|digamma|zeta|eta|heta|theta|iota|kappa|lambda|mu|nu|omicron|pi|san|qoppa|rho|sigma|tau|upsilon|phi|chi|psi|omega|sampi"
+  : "alfa|beta|gamma|delta|épsilon|digamma|zeta|eta|heta|theta|iota|kappa|lambda|my|ny|ómicron|pi|san|koppa|rho|sigma|tau|ípsilon|phi|chi|psi|omega|sampi";
+const MAYUS = LETRAS.split("|").filter((w) => w.length > 3).map((w) => w[0].toUpperCase() + w.slice(1)).join("|");
+const TERMINO_RE = new RegExp(`(?<![\\p{L}\\p{M}])(Doris (?:severior|mitior)|severior|mitior|${LETRAS}|${MAYUS})(?![\\p{L}\\p{M}])`, "gu");
+const ETIQUETA_RE = /(<\/?[A-Za-z][^>]*>)/;
+
+// En HTML: fuera de las etiquetas y de lo que ya va en cursiva.
+export const cursivaTerminos = (html) => {
+  let dentro = 0;
+  return String(html).split(ETIQUETA_RE).map((s) => {
+    if (ETIQUETA_RE.test(s)) {
+      if (/^<(i|em)\b/i.test(s)) dentro++;
+      else if (/^<\/(i|em)>/i.test(s)) dentro = Math.max(0, dentro - 1);
+      return s;
+    }
+    return dentro ? s : s.replace(TERMINO_RE, "<i>$1</i>");
+  }).join("");
+};
+
+// En texto llano (rótulos, rasgos de los anexos, dialecto de las fichas): nodos de React.
+export const conCursivas = (text, k = "c") => String(text).split(TERMINO_RE)
+  .map((x, i) => (i % 2 ? <i key={`${k}-${i}`}>{x}</i> : x));
+// Dentro de un <text> de SVG (rótulos de los gráficos).
+export const svgCursivas = (text, k = "s") => String(text).split(TERMINO_RE)
+  .map((x, i) => (i % 2 ? <tspan key={`${k}-${i}`} fontStyle="italic">{x}</tspan> : x));
 
 // Fragmentos griegos: letras griegas (incluida Ⱶ) con sus marcas combinantes; una
 // h/H latina que funciona como signo de aspiración delante de letra griega se
@@ -56,11 +86,11 @@ const renderGreekRuns = (text) => {
   for (const match of text.matchAll(GREEK_RUN_RE)) {
     const [chunk] = match;
     const index = match.index ?? 0;
-    if (index > last) parts.push(text.slice(last, index));
+    if (index > last) parts.push(...conCursivas(text.slice(last, index), `lat-${last}`));
     parts.push(<span className="greek-run" lang="grc" key={`grc-${index}-${chunk}`}>{chunk}</span>);
     last = index + chunk.length;
   }
-  if (last < text.length) parts.push(text.slice(last));
+  if (last < text.length) parts.push(...conCursivas(text.slice(last), `lat-${last}`));
   return parts;
 };
 
@@ -106,6 +136,6 @@ export const linkInscriptionRefs = (html) => html
 
 // Texto con citas enlazadas y griego en Cardo. Admite HTML sencillo (<i>, <b>).
 export const renderDesc = (text) => {
-  const html = linkInscriptionRefs(String(T(text) ?? ""));
+  const html = cursivaTerminos(linkInscriptionRefs(String(T(text) ?? "")));
   return <span dangerouslySetInnerHTML={{ __html: wrapGreekHtml(html) }} />;
 };

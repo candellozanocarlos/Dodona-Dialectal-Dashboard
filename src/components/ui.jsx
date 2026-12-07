@@ -1,7 +1,7 @@
 // Piezas de interfaz compartidas por todos los capítulos.
 import { useState } from "react";
 import { C, CAT_COLORS, CATS, ORO, PROSE, fade } from "../theme.js";
-import { asRef, fmtDvc, renderDesc, renderGreekText } from "../lib/text.jsx";
+import { asRef, conCursivas, fmtDvc, renderDesc, renderGreekText } from "../lib/text.jsx";
 import { DvcLabel, Ref } from "./Inscriptions.jsx";
 import { AUTOR, CITA, DOI, INSTITUCION, LICENCIA, TESIS, VERSION } from "../sitio.js";
 import { EN, OTRO_IDIOMA, T, irAlOtroIdioma, tr } from "../i18n/index.js";
@@ -454,7 +454,7 @@ export const SectionNav = ({ label, items, value, onChange, tint = C.gold }) => 
         <button key={s.id} onClick={() => onChange(s.id)} aria-pressed={act} style={{ background: act ? s.color : "rgba(255,252,245,0.85)",
           color: act ? "#fff" : s.color, border: `1.5px solid ${act ? s.color : fade(s.color, 0.45)}`, borderRadius: 24,
           padding: "9px 24px", fontFamily: "var(--fh)", fontSize: 16, fontWeight: 700, cursor: "pointer",
-          boxShadow: act ? `0 2px 6px ${fade(s.color, 0.3)}` : "none" }}>{T(s.label)}</button>
+          boxShadow: act ? `0 2px 6px ${fade(s.color, 0.3)}` : "none" }}>{conCursivas(T(s.label), s.id)}</button>
       );
     })}
   </nav>
