@@ -118,6 +118,27 @@ for k, i0 in enumerate(CAPS56):
     PARTE2.append({"cap": 5 + k, "titulo": nombre(re.sub(r"^CAPÍTULO \d\. ", "", cuerpo56[i0])),
                    "secs": [{"sec": n, "name": nombre(t), "paras": ps} for n, t, ps in secs if ps]})
 assert [len(c["secs"]) for c in PARTE2] == [6, 16], [len(c["secs"]) for c in PARTE2]
+# koiná y koinaí, en cursiva (Convenciones), aunque los caps. 5-6 v2 las lleven en redonda; koiné, en redonda.
+KOINA = re.compile(r"(?<![>\w])(koiná|koinaí|koinai)(?![\w<])")
+# 108B (cap. 3.4): desde la v30 de la Parte I falta la ómicron con macrón de τελέο̅ς, que sí lee el Excel (el atlas no admite los caracteres de uso privado de Cardo).
+TELEOS = ("σχέθε̣ : τελές", "σχέθε̣ : τελέο̅ς")
+for c in PARTE1 + PARTE2:
+    for s_ in c["secs"]:
+        s_["paras"] = [KOINA.sub(lambda m: "<i>" + ("koinaí" if m.group(1) == "koinai" else m.group(1)) + "</i>", p)
+                       .replace(*TELEOS) for p in s_["paras"]]
+
+# Figuras 1 y 2 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en total y por periodos, y por grupo dialectal y periodo, con las
+# cifras de grafico_naios.py (FILAS y CRUCE; recuento del 6 dic. 2026 sobre el Excel).
+import grafico_naios as NA  # noqa: E402
+NAIOS = [{"name": n.replace("\n", " "), "con": a, "sin": b} for n, a, b in NA.FILAS]
+NAIOS_CRUCE = {"periodos": [p.replace("\n", " ") for p in NA.PERIODOS],
+               "filas": [{"name": g, "celdas": [{"con": a, "sin": b} for a, b in v]} for g, v in NA.CRUCE.items()]}
+total = NAIOS_CRUCE["filas"][0]["celdas"]
+assert [(d["con"], d["sin"]) for d in NAIOS[1:]] == [(x["con"], x["sin"]) for x in total]
+assert NAIOS[0]["con"] == sum(x["con"] for x in total) and NAIOS[0]["sin"] == sum(x["sin"] for x in total)
+for j, x in enumerate(total):   # cada periodo: el total del corpus es la suma de los grupos
+    assert (x["con"], x["sin"]) == (sum(f["celdas"][j]["con"] for f in NAIOS_CRUCE["filas"][1:]),
+                                    sum(f["celdas"][j]["sin"] for f in NAIOS_CRUCE["filas"][1:])), j
 # Al índice, las citas que renderDesc enlaza: “I.Dodone DVC 194A y 195B”.
 REF = re.compile(r"I\.Dodone (DVC|Lhôte) (\d+\w*)((?:(?:,\s*|\s+[ye]\s+)\d+\w*)*)")
 textos = INTRO + [p for c in PARTE1 + PARTE2 for s_ in c["secs"] for p in s_["paras"]]
@@ -147,6 +168,10 @@ partes = [
     f"export const ARCO_TXT = {J(ARCO)};",
     f"// Caps. 5 y 6 ({DOCX56.name}): el estado de la cuestión y la metodología, con sus apartados.",
     f"export const PARTE2_INT = {J(PARTE2)};",
+    "// Figuras 1 y 2 de la tesis (cap. 2.2; grafico_naios.py): formas del epíteto con iota (Νάϊος) y sin ella (Νᾶος), en total",
+    "// y por periodos (int_5_naios), y por grupo dialectal y periodo (int_7_naios_cruce), según la datación de la edición.",
+    f"export const NAIOS_INT = {J(NAIOS)};",
+    f"export const NAIOS_CRUCE_INT = {J(NAIOS_CRUCE)};",
     "",
 ]
 SALIDA.write_text("\n".join(partes), encoding="utf-8")
