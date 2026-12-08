@@ -627,6 +627,10 @@
   "es": "Vocales sin contraer en un fragmento o en una palabra",
   "en": "Uncontracted vowels in a fragment or in a single word"
  },
+ "1qv0cox0vvg": {
+  "es": "Vocalismo ἱερ-, ajeno al dórico y al tesalio (ἱερεῖο<ν>)",
+  "en": "Vocalism ἱερ-, alien to Doric and Thessalian (ἱερεῖο<ν>)"
+ },
  "9tfy84n804": {
   "es": "ᾱ tras ε o ι, con solo αε > ᾱ o εἰ jónico-ático (γενεά, Λυσίας)",
   "en": "ᾱ after ε or ι, with only αε > ᾱ or Attic-Ionic εἰ (γενεά, Λυσίας)"
@@ -639,9 +643,9 @@
   "es": "ᾱ tras ε, ι, ρ con lectura o forma insegura",
   "en": "ᾱ after ε, ι, ρ with an uncertain reading or form"
  },
- "1vrn61id9q9": {
-  "es": "αε > ᾱ junto a una forma que excluye el tesalio (ἀνα-, ἱερ-)",
-  "en": "αε > ᾱ alongside a form that excludes Thessalian (ἀνα-, ἱερ-)"
+ "15sj4o8f142": {
+  "es": "αε > ᾱ junto a una forma que excluye el tesalio (ἀνα-)",
+  "en": "αε > ᾱ alongside a form that excludes Thessalian (ἀνα-)"
  },
  "1jdx2bw9aot": {
   "es": "γεινεά, de finales del s. IV a.C.",
