@@ -366,7 +366,7 @@ const ESTUDIOS = tr([
   ["2013", "I.Dodone DVC", "La edición de 4.216 textos transforma la investigación.", "ed"],
   ["2016-2024", "Méndez Dosuna", "Discute las lecturas más problemáticas, describe las consultas dóricas y las no dóricas y examina los criterios que permiten reconocer un texto dórico.", "dial"],
   ["2018-2025", "Filos", "Reúne los posibles rasgos epirotas, aunque no sean exclusivos, y estudia los étnicos y la koineización de los nombres.", "dial"],
-  ["2019-2024", "Crespo y Giannakis", "Reúnen más de un centenar de consultas con mezcla de dialectos (2019), y Giannakis (2024a) interpreta el avance de la koiné como un proceso de convergencia.", "dial"],
+  ["2019-2024", "Crespo y Giannakis", "Reúnen unas noventa consultas con mezcla de dialectos (2019), y Giannakis (2024a) interpreta el avance de la koiné como un proceso de convergencia.", "dial"],
   ["2021", "Johnston", "Revisa los alfabetos epicóricos del corpus y rechaza que Dodona tuviera uno propio, como había propuesto Lhôte.", "dial"],
   ["Esta tesis", "La primera clasificación dialectal completa", "Todas las inscripciones, con unos mismos criterios explícitos y un grado de certeza para cada adscripción.", "tesis"],
 ], [
@@ -377,7 +377,7 @@ const ESTUDIOS = tr([
   ["2013", "I.Dodone DVC", "The edition of 4,216 texts transforms research.", "ed"],
   ["2016-2024", "Méndez Dosuna", "Discusses the most problematic readings, describes the Doric and the non-Doric inquiries and examines the criteria by which a Doric text can be recognized.", "dial"],
   ["2018-2025", "Filos", "Gathers the possible Epirote features, even if they are not exclusive, and studies the ethnics and the koineization of the names.", "dial"],
-  ["2019-2024", "Crespo and Giannakis", "They gather more than a hundred inquiries with a mixture of dialects (2019), and Giannakis (2024a) interprets the advance of the Koine as a process of convergence.", "dial"],
+  ["2019-2024", "Crespo and Giannakis", "They gather some ninety inquiries with a mixture of dialects (2019), and Giannakis (2024a) interprets the advance of the Koine as a process of convergence.", "dial"],
   ["2021", "Johnston", "Reviews the epichoric alphabets of the corpus and rejects the idea, proposed by Lhôte, that Dodona had one of its own.", "dial"],
   ["This thesis", "The first complete dialectal classification", "All the inscriptions, with the same explicit criteria and a degree of certainty for each ascription.", "tesis"],
 ]);

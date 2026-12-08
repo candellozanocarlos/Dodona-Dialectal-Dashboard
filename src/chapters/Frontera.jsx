@@ -60,8 +60,10 @@ const Cifras = ({ total, cert, color, nombre = "solo nombre" }) => (
 const sinCerteza = (t) => t.replace(/\s*\((dudosa|solo por un nombre|fórmula)\)/g, "");
 const certezaDe = (t) => /\(dudosa\)/.test(t) ? "dudosa" : /solo por un nombre/.test(t) ? "solo por un nombre" : null;
 const Muted = ({ children }) => <span style={{ color: C.muted }}>{children}</span>;
-const Clasificacion = ({ t, color = C.heading }) => (
-  <span style={{ color }}>{renderGreekText(sinCerteza(t))}
+// Se traduce la etiqueta completa, que es la clave de la traducción, y después se quitan la certeza y, en las listas, “Mezcla de”.
+const etiquetaClas = (t, breve) => T(t).replace(/\s*\((dudosa|solo por un nombre|fórmula|uncertain|by a name only|formula)\)/g, "").replace(breve ? /^(Mezcla de|Mixture of) / : "", "");
+const Clasificacion = ({ t, breve = false, color = C.heading }) => (
+  <span style={{ color }}>{renderGreekText(etiquetaClas(t, breve))}
     {certezaDe(t) && <span style={{ color: "#a0761c", fontSize: 10.5, marginLeft: 6 }}>{certezaDe(t) === "dudosa" ? tr("dudosa", "uncertain") : tr("solo por un nombre", "name only")}</span>}</span>
 );
 const contar = (xs, f) => xs.reduce((m, x) => ({ ...m, [f(x)]: (m[f(x)] ?? 0) + 1 }), {});
@@ -120,7 +122,7 @@ function ComparacionBiblio() {
       note={tr("El componente que los autores llaman koiné se denomina jónico-ático en la tesis salvo que la koiné pueda demostrarse.", "The component that the authors call Koine is called Attic-Ionic in the thesis unless the Koine can be demonstrated.")}>
       <Table color={MEZ_INK} sticky maxHeight={520} fontSize={12} rowHeader={0}
         head={tr(["Inscripción", "Cronología", "Según los autores", "Según la tesis", "Páginas"], ["Inscription", "Date", "According to the authors", "According to the thesis", "Pages"])}
-        rows={coinciden.map((b) => [renderDesc(b.ref), <Muted>{T(b.date)}</Muted>, T(b.autores), <Clasificacion t={b.tesis.replace(/^Mezcla de /, "")} color={MEZ_INK} />,
+        rows={coinciden.map((b) => [renderDesc(b.ref), <Muted>{T(b.date)}</Muted>, T(b.autores), <Clasificacion t={b.tesis} breve color={MEZ_INK} />,
           <Muted>{b.pags}</Muted>])} />
     </Sec>
     <Sec title={tr("Las que la tesis clasifica de otro modo", "Those that the thesis classifies differently")} sub={tr(`${DIVERGENCIAS_MEZ.length} inscripciones, agrupadas por el motivo por el que no se cuentan como mezclas`, `${DIVERGENCIAS_MEZ.length} inscriptions, grouped by the reason why they are not counted as mixtures`)}>
@@ -141,7 +143,7 @@ function ComparacionBiblio() {
     <Sec title={tr("Las mezclas de la tesis que no recogen", "The mixtures of the thesis that they do not list")} sub={tr(`${NO_RECOGIDAS_MEZ.length} inscripciones, en su mayoría consultas breves en que la oposición se reduce a dos formas`, `${NO_RECOGIDAS_MEZ.length} inscriptions, mostly short inquiries in which the contrast comes down to two forms`)}>
       <Table color={MEZ_INK} sticky maxHeight={460} fontSize={12} rowHeader={0}
         head={tr(["Inscripción", "Cronología", "Clasificación en la tesis", "Rasgos que se combinan", "Según los autores"], ["Inscription", "Date", "Classification in the thesis", "Features combined", "According to the authors"])}
-        rows={NO_RECOGIDAS_MEZ.map((d) => [renderDesc(d.ref), <Muted>{T(d.date)}</Muted>, <Clasificacion t={d.tesis.replace(/^Mezcla de /, "")} color={MEZ_INK} />,
+        rows={NO_RECOGIDAS_MEZ.map((d) => [renderDesc(d.ref), <Muted>{T(d.date)}</Muted>, <Clasificacion t={d.tesis} breve color={MEZ_INK} />,
           <span style={{ fontSize: 12.5 }}>{renderGreekText(d.motivo)}</span>, <Muted>{T(d.autores)}</Muted>])} />
     </Sec>
   </>;
