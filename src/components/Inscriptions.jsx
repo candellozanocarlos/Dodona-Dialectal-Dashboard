@@ -66,7 +66,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
         {renderGreekText(ins.text)}
       </pre>
       {!pinned && <div style={{ fontSize: 10, color: C.dim, textTransform: "uppercase", letterSpacing: 1, marginTop: 4 }}>
-        {tr("Pulsa la cita para fijar el texto", "Click the reference to pin the text")}
+        {tr("El texto queda fijado al pulsar la cita", "Clicking the reference keeps the text open")}
       </div>}
     </div>
   );

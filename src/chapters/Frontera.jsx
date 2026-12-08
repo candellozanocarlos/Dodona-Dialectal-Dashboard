@@ -478,21 +478,21 @@ export function Mezcla({ switcher, subnav = null }) {
         ])} />
         {anexo === "mezclas" && <>
           <Sec title={tr("Las inscripciones con mezcla dialectal", "The inscriptions with dialectal mixture")}
-            sub={tr("Como en el anexo §7.1 del capítulo, las que también son mezclas para Crespo y Giannakis (2019) y Giannakis (2024a) y las que no figuran en sus listas, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "As in appendix §7.1 of the chapter, those that are also mixtures for Crespo and Giannakis (2019) and Giannakis (2024a) and those that do not appear in their lists, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+            sub={tr("Como en el anexo §7.1 del capítulo, las que también son mezclas para Crespo y Giannakis (2019) y Giannakis (2024a) y las que no figuran en sus listas, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "As in appendix §7.1 of the chapter, those that are also mixtures for Crespo and Giannakis (2019) and Giannakis (2024a) and those that do not appear in their lists, with the text of the edition, the date and the certainty; each group expands when clicked")}>
             <Anexo rows={ANEXO_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => GRUPO_CYG_MEZ[r[0]]} orden={ORDEN_CYG_MEZ} />
           </Sec>
           <Sec title={tr("Las inscripciones según los dialectos que se combinan", "The inscriptions by the dialects combined")}
-            sub={tr("Agrupadas como en Crespo y Giannakis (2019) y Giannakis (2024a); pulsa en cada grupo para desplegarlo", "Grouped as in Crespo and Giannakis (2019) and Giannakis (2024a); click on each group to expand it")}>
+            sub={tr("Agrupadas como en Crespo y Giannakis (2019) y Giannakis (2024a); cada grupo se despliega al pulsarlo", "Grouped as in Crespo and Giannakis (2019) and Giannakis (2024a); each group expands when clicked")}>
             <Anexo rows={ANEXO_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => r[4].replace(/ \(fórmula\)$/, "")} />
           </Sec>
           <Sec title={tr("Las inscripciones según el tipo de mezcla", "The inscriptions by type of mixture")}
-            sub={tr("Agrupadas por los tipos de §5 del capítulo, según la clase de elemento que se aparta del dialecto del texto o los dialectos que intervienen; pulsa en cada grupo para desplegarlo", "Grouped by the types of §5 of the chapter, according to the kind of element that departs from the dialect of the text or the dialects involved; click on each group to expand it")}>
+            sub={tr("Agrupadas por los tipos de §5 del capítulo, según la clase de elemento que se aparta del dialecto del texto o los dialectos que intervienen; cada grupo se despliega al pulsarlo", "Grouped by the types of §5 of the chapter, according to the kind of element that departs from the dialect of the text or the dialects involved; each group expands when clicked")}>
             <Anexo rows={ANEXO_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => TIPO_MEZ[r[0]]} orden={ORDEN_TIPOS_MEZ} />
           </Sec>
         </>}
         {anexo === "otras" && (
           <Sec title={tr("Otras inscripciones citadas en el capítulo", "Other inscriptions cited in the chapter")}
-            sub={tr("Como en el anexo §7.2, las que Crespo y Giannakis (2019) y Giannakis (2024a) tienen por mezclas y la tesis clasifica de otro modo (§4) y las demás, con su clasificación en la tesis; pulsa en cada grupo para desplegarlo", "As in appendix §7.2, those that Crespo and Giannakis (2019) and Giannakis (2024a) regard as mixtures and the thesis classifies differently (§4), and the rest, with their classification in the thesis; click on each group to expand it")}>
+            sub={tr("Como en el anexo §7.2, las que Crespo y Giannakis (2019) y Giannakis (2024a) tienen por mezclas y la tesis clasifica de otro modo (§4) y las demás, con su clasificación en la tesis; cada grupo se despliega al pulsarlo", "As in appendix §7.2, those that Crespo and Giannakis (2019) and Giannakis (2024a) regard as mixtures and the thesis classifies differently (§4), and the rest, with their classification in the thesis; each group expands when clicked")}>
             <Anexo rows={OTRAS_MEZ} color={MEZ_INK} tint={MEZ} grupo={(r) => GRUPO_OTRAS_MEZ[r[0]]} orden={ORDEN_OTRAS_MEZ} />
           </Sec>
         )}
@@ -661,7 +661,7 @@ function Minoritarios({ switcher, subnav }) {
         <Sec title={gr.t}>
           <Card><p style={PROSE}>{gr.texto}</p></Card>
         </Sec>
-        <Sec title={tr("Los apartados del capítulo", "The sections of the chapter")} sub={tr("Pulsa para desplegar cada uno", "Click to expand each one")}>
+        <Sec title={tr("Los apartados del capítulo", "The sections of the chapter")} sub={tr("Cada uno se despliega al pulsarlo", "Each one expands when clicked")}>
           <Secciones items={APARTADOS_MIN.filter((x) => x.sec === gr.apartados || x.sec.startsWith(`${gr.apartados}.`))} color={MIN_INK} />
         </Sec>
         <Sec title={tr("Inscripciones", "Inscriptions")} sub={tr("Texto de la edición y clasificación de la tesis", "Text of the edition and classification of the thesis")}>
@@ -672,7 +672,7 @@ function Minoritarios({ switcher, subnav }) {
       </>}
 
       {tab === "anexo" && (
-        <Sec title={tr("Las inscripciones de otros dialectos", "The inscriptions of other dialects")} sub={tr("Agrupadas por dialecto, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "Grouped by dialect, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones de otros dialectos", "The inscriptions of other dialects")} sub={tr("Agrupadas por dialecto, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "Grouped by dialect, with the text of the edition, the date and the certainty; each group expands when clicked")}>
           <Anexo rows={ANEXO_MIN} color={MIN_INK} tint={MIN} grupo={(r) => r[4]} orden={ORDEN_MIN} />
         </Sec>
       )}
@@ -856,11 +856,11 @@ function NoJonAt({ switcher, subnav }) {
       </>}
 
       {tab === "anexo" && <>
-        <Sec title={tr("Las inscripciones no jónico-áticas", "The non-Attic-Ionic inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza (en las dudosas, el motivo); pulsa en cada grupo para desplegarlo", "Grouped by century, with the text of the edition, the date and the certainty (for the uncertain ones, the reason); click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones no jónico-áticas", "The non-Attic-Ionic inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza (en las dudosas, el motivo); cada grupo se despliega al pulsarlo", "Grouped by century, with the text of the edition, the date and the certainty (for the uncertain ones, the reason); each group expands when clicked")}>
           <Anexo load={cargarAnexoNJA} color={NJA_INK} tint={NJA} />
         </Sec>
         <Sec title={tr("Las inscripciones según los dialectos compatibles", "The inscriptions by compatible dialects")}
-          sub={tr("Agrupadas por las filas de la tabla de dialectos compatibles (§4 del capítulo): cada inscripción figura en la que resulta de cruzar los ámbitos de todos sus rasgos visibles; pulsa en cada grupo para desplegarlo", "Grouped by the rows of the table of compatible dialects (§4 of the chapter): each inscription appears in the row resulting from crossing the ranges of all its visible features; click on each group to expand it")}>
+          sub={tr("Agrupadas por las filas de la tabla de dialectos compatibles (§4 del capítulo): cada inscripción figura en la que resulta de cruzar los ámbitos de todos sus rasgos visibles; cada grupo se despliega al pulsarlo", "Grouped by the rows of the table of compatible dialects (§4 of the chapter): each inscription appears in the row resulting from crossing the ranges of all its visible features; each group expands when clicked")}>
           <Anexo load={cargarAnexoNJA} color={NJA_INK} tint={NJA} grupo={(r) => COMPATIBLES_NJA[r[6]].dialectos}
             orden={COMPATIBLES_NJA.map((d) => d.dialectos)} />
         </Sec>

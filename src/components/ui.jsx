@@ -188,7 +188,7 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
       <div style={{ marginBottom: 16 }}>
         <Select value={sel ?? ""} color={color} label={tr("Rasgo dialectal", "Dialectal feature")}
           onChange={(v) => { setSel(v ? Number(v) : null); setClicked(null); }}>
-          <option value="">{tr("Selecciona un rasgo dialectal", "Select a dialectal feature")}</option>
+          <option value="">{tr("Todos los rasgos dialectales", "All the dialectal features")}</option>
           {CATS.map((cat) => (
             <optgroup key={cat} label={T(cat)}>
               {rasgos.filter((x) => x.cat === cat).map((x) => <option key={x.id} value={x.id}>{x.id}. {T(x.name)} ({x.dvcs.length})</option>)}
@@ -211,7 +211,7 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
           </div>
           <p style={{ ...PROSE, marginBottom: 14 }}>{renderDesc(r.desc)}</p>
           <div style={{ fontSize: 10, color: C.dim, marginBottom: 5, textTransform: "uppercase", letterSpacing: 1.2 }}>
-            {tr("Inscripciones · pulsa para ver el texto", "Inscriptions · click to see the text")}
+            {tr("Inscripciones · el texto se abre al pulsar cada una", "Inscriptions · the text of each opens when clicked")}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {r.dvcs.map((dvc) => {
@@ -235,7 +235,7 @@ export function RasgoExplorer({ rasgos, texts, color, minAcum = 2 }) {
       {!r && (
         <div>
           <div style={{ fontSize: 10, color: C.dim, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1.2 }}>
-            {tr("Frecuencia de atestiguación por rasgo · pulsa para ver el detalle", "Number of attestations per feature · click for details")}
+            {tr("Frecuencia de atestiguación por rasgo · el detalle se abre al pulsar cada uno", "Number of attestations per feature · the details of each open when clicked")}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
             {[...rasgos].sort((a, b) => b.dvcs.length - a.dvcs.length).map((x) => (

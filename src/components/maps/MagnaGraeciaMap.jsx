@@ -94,7 +94,7 @@ export default function MagnaGraeciaMap({ selected = null, onSelect = () => {}, 
             {hovered.dud > 0 && `, ${hovered.dud} ${tr(hovered.dud === 1 ? "dudosa" : "dudosas", "uncertain")}`}
             {hovered.filiacion && <span style={{ color: C.dim }}> · {T(hovered.filiacion)}</span>}
           </div>
-          <div style={{ color: C.dim, fontSize: 10.5, marginTop: 3 }}>{tr("Pulsa para ver las inscripciones", "Click to see the inscriptions")}</div>
+          <div style={{ color: C.dim, fontSize: 10.5, marginTop: 3 }}>{tr("Las inscripciones se abren al pulsar", "Clicking opens the inscriptions")}</div>
         </div>
       )}
 

@@ -1,9 +1,12 @@
-"""Genera src/data/introduccion.js (Introducción y Parte I de la tesis): el corpus por edición, los grupos dialectales con
-su certeza, los alfabetos epicóricos y la cronología, con las mismas funciones y cifras que las figuras int_1 a int_4,
-y el texto de la Introducción, de los capítulos 1-4 de la Parte I y de los capítulos 5 y 6 (estado de la cuestión y metodología), que añade a inscriptions.json las inscripciones que cita.
+"""Genera src/data/introduccion.js (Introducción, Parte I y caps. 5 y 6 de la tesis): el corpus por edición, los grupos
+dialectales con su certeza, los alfabetos epicóricos y la cronología, con las mismas funciones y cifras que las figuras int_1
+a int_4; los dialectos compatibles y las formas del epíteto de Zeus. El atlas no reproduce
+el texto de esos capítulos, sino un resumen propio (src/chapters/Introduccion.jsx e IntroduccionGraficos.jsx): de los capítulos
+vigentes se comprueban las cifras que cita el resumen y se añaden a inscriptions.json las inscripciones citadas.
 
 Fuentes: DVC_v5_FINAL.xlsx, hoja Datos (DIALECTO_MACRO, DIALECTO_SUB, DIALECTO_CERTEZA, ALFABETO_GRUPO_v2, Date),
-PYTHON/SEABORN-ALTAIR/graficos_introduccion.py (GRUPOS, N, grupo_de) e INTRODUCCIÓN Y PARTE I vigente (Introducción y caps. 1-4).
+PYTHON/SEABORN-ALTAIR/graficos_introduccion.py (GRUPOS, N, grupo_de), graficos_no_jonico_aticas.py (COMPATIBLES, tabla 42) y grafico_naios.py,
+e INTRODUCCIÓN Y PARTE I y CAPS. 5 Y 6 vigentes.
 
 Uso:  py scripts/datos_introduccion.py
 """
@@ -30,7 +33,7 @@ sys.path.insert(0, str(GRAF))
 import graficos_dialecto_altair as al  # noqa: E402
 import graficos_introduccion as I  # noqa: E402
 from graficos_dialecto_pandas import ROTULO_SIGLO, parse_fecha, siglo_macro  # noqa: E402
-from comun import Excel, anadir_a_indice, indices, parrafos, secciones, titulo, ultima  # noqa: E402
+from comun import Excel, anadir_a_indice, parrafos, ultima  # noqa: E402
 
 J = lambda x: json.dumps(x, ensure_ascii=False)
 df = pd.read_excel(EXCEL, sheet_name="Datos")
@@ -74,58 +77,24 @@ serie = df["Date"].map(lambda x: siglo_macro(parse_fecha(x))).value_counts()
 assert int(serie.sum()) == I.N["total"]
 CRONO = [{"period": ROTULO_SIGLO[k], "n": int(serie[k]), "siglo": k} for k in ROTULO_SIGLO if k in serie.index]
 
-# Introducción y Parte I (nueva estructura de la tesis, 19-20 nov. 2026): el texto de la Introducción, un solo texto sin
-# apartados, y los capítulos 1-4 de la Parte I con sus apartados; el arco del corpus (§1.4, último párrafo) acompaña la
-# cronología. La discusión de las fechas y la autoría van en los caps. 9.3 y 9.4, que el dashboard no recoge aún.
+# Capítulos vigentes: las cifras que cita el resumen del atlas han de estar en el texto (si cambian allí, hay que revisarlo).
 DOCX = ultima("PARTE I. INTRODUCCIÓN", "INTRODUCCIÓN Y PARTE I_v*.docx")
-pars = parrafos(DOCX)
-cuerpo = [t for _, t in pars]
-i_int = indices(pars, "INTRODUCCIÓN")
-i_conv = indices(pars, "CONVENCIONES")
-INTRO = [t for st, t in pars[i_int + 1:i_conv] if t]
-CAPS = [i for i, t in enumerate(cuerpo) if re.match(r"CAPÍTULO \d\. ", t)]
-i_bib = indices(pars, "REFERENCIAS")
-assert len(CAPS) == 4 and INTRO, (CAPS, len(INTRO))
-ARREGLOS = {"carapanos": "Carapanos", "sammlung": "<i>Sammlung</i>", "hoffmann": "Hoffmann", "s. xx": "s. XX", "estado moloso": "Estado moloso",
-            "I.dodone lhôte": "I.Dodone Lhôte", "I.dodone dvc": "I.Dodone DVC", "Dodona online": "<i>Dodona Online</i>"}
-def nombre(t):
-    t = titulo(t)
-    for a, b in ARREGLOS.items():
-        t = t.replace(a, b)
-    return t
-PARTE1 = []
-for k, i0 in enumerate(CAPS):
-    i1 = CAPS[k + 1] if k + 1 < len(CAPS) else i_bib
-    secs = secciones(pars, i0 + 1, i1)
-    PARTE1.append({"cap": k + 1, "titulo": nombre(re.sub(r"^CAPÍTULO \d\. ", "", cuerpo[i0])),
-                   "secs": [{"sec": n, "name": nombre(t), "paras": ps} for n, t, ps in secs if ps]})
-ARCO = next(p for c in PARTE1 for s_ in c["secs"] if s_["sec"] == "1.4" for p in s_["paras"] if p.startswith("Las laminillas oraculares ocupan"))
-# “más de nueve de cada diez inscripciones pertenecen a los ss. V y IV a.C. o a la transición entre ambos siglos”
-n_v_iv = sum(d["n"] for d in CRONO if d["siglo"] in ("V", "V-IV", "IV"))
-assert "nueve de cada diez" in ARCO and n_v_iv / I.N["total"] > 0.9, n_v_iv
-# Caps. 5 y 6 (Parte II): estado de la cuestión y metodología, con sus apartados (CAPS. 5 Y 6 vigente; 4 dic. 2026).
 DOCX56 = ultima("PARTE I. INTRODUCCIÓN", "CAPS. 5 Y 6*_v*.docx")
-pars56 = parrafos(DOCX56)
-cuerpo56 = [t for _, t in pars56]
-CAPS56 = [i for i, t in enumerate(cuerpo56) if re.match(r"CAPÍTULO [56]\. ", t)]
-i_bib56 = next(i for i, t in enumerate(cuerpo56) if t.startswith("REFERENCIAS"))
-assert len(CAPS56) == 2, CAPS56
-ARREGLOS.update({"I.dodone lhôte (2006)": "<i>I.Dodone Lhôte</i> (2006)", "lhôte": "Lhôte", "dorios del noroeste": "dorios del Noroeste"})
-PARTE2 = []
-for k, i0 in enumerate(CAPS56):
-    i1 = CAPS56[k + 1] if k + 1 < len(CAPS56) else i_bib56
-    secs = secciones(pars56, i0 + 1, i1)
-    PARTE2.append({"cap": 5 + k, "titulo": nombre(re.sub(r"^CAPÍTULO \d\. ", "", cuerpo56[i0])),
-                   "secs": [{"sec": n, "name": nombre(t), "paras": ps} for n, t, ps in secs if ps]})
-assert [len(c["secs"]) for c in PARTE2] == [6, 16], [len(c["secs"]) for c in PARTE2]
-# koiná y koinaí, en cursiva (Convenciones), aunque los caps. 5-6 v2 las lleven en redonda; koiné, en redonda.
-KOINA = re.compile(r"(?<![>\w])(koiná|koinaí|koinai)(?![\w<])")
-# 108B (cap. 3.4): desde la v30 de la Parte I falta la ómicron con macrón de τελέο̅ς, que sí lee el Excel (el atlas no admite los caracteres de uso privado de Cardo).
-TELEOS = ("σχέθε̣ : τελές", "σχέθε̣ : τελέο̅ς")
-for c in PARTE1 + PARTE2:
-    for s_ in c["secs"]:
-        s_["paras"] = [KOINA.sub(lambda m: "<i>" + ("koinaí" if m.group(1) == "koinai" else m.group(1)) + "</i>", p)
-                       .replace(*TELEOS) for p in s_["paras"]]
+textos = [re.sub(r"</?i>", "", t) for d in (DOCX, DOCX56) for _, t in parrafos(d)]
+todo = "\n".join(textos)
+miles = lambda n: f"{n:,}".replace(",", ".")
+n_v_iv = sum(d["n"] for d in CRONO if d["siglo"] in ("V", "V-IV", "IV"))
+assert n_v_iv / I.N["total"] > 0.9, n_v_iv
+for frase in ("más de nueve de cada diez inscripciones", "la mediana es de dos palabras legibles",
+              "unas 880 inscripciones", "unas 530", "unas 200", f"{miles(I.N['total'])} inscripciones", f"solo {miles(I.N['clasificadas'])} (el",
+              f"{I.N['epicoricos']} (el 4,3 %)", "De las 389 inscripciones", "solo 98 conservaban"):
+    assert frase in todo, frase
+
+# Dialectos compatibles (cap. 6.4; cap. 7.6, §4, tabla 42): no jónico-áticas de cada conjunto. D, griego occidental; B, beocio;
+# H, tesalio de Histiótide; T, resto del tesalio; L, lesbio; A, arcadio-chipriota (mismo orden que COMPATIBLES y datos_frontera.py).
+import graficos_no_jonico_aticas as NJA  # noqa: E402
+COMPAT = dict(zip(["DBHTLA", "DBH", "DHT", "DB", "DBHTL", "DBHTA", "DBHT", "DH"], (n for _, _, n in NJA.COMPATIBLES)))
+assert [d.split("\n")[0] for d, _, _ in NJA.COMPATIBLES[:4]] == ["Cualquiera salvo", "Dórico, beocio o", "Dórico o tesalio", "Dórico o beocio"]
 
 # Figuras 1 y 2 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en total y por periodos, y por grupo dialectal y periodo, con las
 # cifras de grafico_naios.py (FILAS y CRUCE; recuento del 6 dic. 2026 sobre el Excel).
@@ -139,16 +108,17 @@ assert NAIOS[0]["con"] == sum(x["con"] for x in total) and NAIOS[0]["sin"] == su
 for j, x in enumerate(total):   # cada periodo: el total del corpus es la suma de los grupos
     assert (x["con"], x["sin"]) == (sum(f["celdas"][j]["con"] for f in NAIOS_CRUCE["filas"][1:]),
                                     sum(f["celdas"][j]["sin"] for f in NAIOS_CRUCE["filas"][1:])), j
-# Al índice, las citas que renderDesc enlaza: “I.Dodone DVC 194A y 195B”.
+# Al índice, las citas de los capítulos y las del resumen del atlas (“I.Dodone DVC 194A y 195B”, <Ref src="DVC" id="1" />).
 REF = re.compile(r"I\.Dodone (DVC|Lhôte) (\d+\w*)((?:(?:,\s*|\s+[ye]\s+)\d+\w*)*)")
-textos = INTRO + [p for c in PARTE1 + PARTE2 for s_ in c["secs"] for p in s_["paras"]]
-NUEVAS = anadir_a_indice({f"{c} {x}" for p in textos for c, a, b in REF.findall(p)
-                          for x in [a, *re.findall(r"\d+\w*", b)]}, Excel())
+vistas = "\n".join((RAIZ / "src" / "chapters" / f).read_text(encoding="utf-8") for f in ("Introduccion.jsx", "IntroduccionGraficos.jsx"))
+citadas = {f"{c} {x}" for p in [*textos, vistas] for c, a, b in REF.findall(p) for x in [a, *re.findall(r"\d+\w*", b)]}
+citadas |= {f"{c} {x}" for c, x in re.findall(r'src="(DVC|Lhôte)" id="(\w+)"', vistas)}
+NUEVAS = anadir_a_indice(citadas, Excel())
 
 partes = [
     "// Generado por scripts/datos_introduccion.py: no editar a mano.",
-    "// Introducción y Parte I de la tesis: las cifras de las figuras int_1 a int_4 (graficos_introduccion.py), con los datos de",
-    "// DVC_v5_FINAL.xlsx (hoja Datos), y el texto de la Introducción y de la Parte I.",
+    "// Introducción, Parte I y caps. 5 y 6 de la tesis: las cifras de las figuras int_1 a int_4 (graficos_introduccion.py), con",
+    f"// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con {DOCX.name} y {DOCX56.name}.",
     "",
     f"export const TOTAL_INSCRIPCIONES = {I.N['total']};",
     f"export const TOTAL_EPICORICAS = {I.N['epicoricos']};",
@@ -161,13 +131,9 @@ partes = [
     f"export const ALFABETOS_INT = {J(ALFABETOS)};",
     "// int_4: cronología por siglos y transiciones; siglo: clave de SIGLO_COLORS.",
     f"export const CHRONO_INT = {J(CRONO)};",
-    f"// Introducción y Parte I ({DOCX.name}): el texto de la Introducción, los capítulos 1-4 con sus apartados y el arco del",
-    "// corpus (último párrafo de §1.4).",
-    f"export const INTRO_TXT = {J(INTRO)};",
-    f"export const PARTE1_INT = {J(PARTE1)};",
-    f"export const ARCO_TXT = {J(ARCO)};",
-    f"// Caps. 5 y 6 ({DOCX56.name}): el estado de la cuestión y la metodología, con sus apartados.",
-    f"export const PARTE2_INT = {J(PARTE2)};",
+    "// No jónico-áticas de cada conjunto de dialectos compatibles (cap. 7.6, §4): D, griego occidental; B, beocio; H, tesalio de",
+    "// Histiótide; T, resto del tesalio; L, lesbio; A, arcadio-chipriota.",
+    f"export const COMPAT_INT = {J(COMPAT)};",
     "// Figuras 1 y 2 de la tesis (cap. 2.2; grafico_naios.py): formas del epíteto con iota (Νάϊος) y sin ella (Νᾶος), en total",
     "// y por periodos (int_5_naios), y por grupo dialectal y periodo (int_7_naios_cruce), según la datación de la edición.",
     f"export const NAIOS_INT = {J(NAIOS)};",
@@ -177,6 +143,6 @@ partes = [
 SALIDA.write_text("\n".join(partes), encoding="utf-8")
 print("introduccion.js:", CORPUS[0], CERTEZA, len(ALFABETOS), "alfabetos,", len(CRONO), "periodos")
 print(J(ALFABETOS)); print(J(CRONO))
-print("Parte I:", DOCX.name, [s_["sec"] + " " + s_["name"] for c in PARTE1 for s_ in c["secs"]])
-print("Caps. 5-6:", DOCX56.name, [s_["sec"] + " " + s_["name"] for c in PARTE2 for s_ in c["secs"]])
+print("Capítulos:", DOCX.name, "·", DOCX56.name)
+print(COMPAT)
 print("inscripciones añadidas al índice:", NUEVAS)

@@ -129,7 +129,7 @@ export default function Tesalio({ switcher, subnav }) {
 
       {tab === "map" && <>
         <Sec title={tr("Tesalia: tétradas y topónimos del corpus", "Thessaly: tetrads and toponyms of the corpus")}
-          sub={tr("Pulsa una tétrada para ver su perfil dialectal o un lugar para ver sus menciones", "Click on a tetrad to see its dialect profile or on a place to see its mentions")}>
+          sub={tr("Al pulsar una tétrada se muestra su perfil dialectal y, al pulsar un lugar, sus menciones", "Clicking a tetrad shows its dialect profile, and clicking a place, its mentions")}>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-start" }}>
             <div style={{ flex: "2 1 520px", minWidth: 0 }}>
               <ThessalyMap region={region} onRegion={setRegion} place={place} onPlace={setPlace} />
@@ -137,7 +137,7 @@ export default function Tesalio({ switcher, subnav }) {
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               <PlaceCard place={TH_PLACES.find((p) => p.id === place)} kinds={TH_KIND} color={C.tesalio}
                 onClose={() => setPlace(null)} empty={<>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Selecciona un lugar", "Select a place")}</div>
+                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Los lugares en conjunto (el detalle de cada uno, en el mapa)", "The places as a whole (details of each on the map)")}</div>
                   <p style={PROSE}>
                     {tr(<>Los topónimos tesalios del corpus son numerosos, solo por detrás de los de la Magna Grecia y Sicilia y de los
                     del Epiro y zonas colindantes. Hay testimonios de tres de las cuatro tétradas: Farcadón, Trica y Eginio en Histiótide,
@@ -182,7 +182,7 @@ export default function Tesalio({ switcher, subnav }) {
           </div>
         </Sec>
 
-        <Sec title={tr("Las cuatro tétradas", "The four tetrads")} sub={tr("Pulsa una tétrada en el mapa o en la lista para ver su detalle", "Click on a tetrad on the map or in the list to see its details")}>
+        <Sec title={tr("Las cuatro tétradas", "The four tetrads")} sub={tr("El detalle de cada tétrada se abre desde el mapa o desde la lista", "The details of each tetrad open from the map or from the list")}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
             <div style={{ flex: "1 1 280px", minWidth: 240 }}>
               <Donut height={240} data={REGIONS_TES.map((r) => ({ id: r.id, label: r.name, value: r.value, color: REGION_COLORS[r.id] }))} />
@@ -383,7 +383,7 @@ export default function Tesalio({ switcher, subnav }) {
       </>}
 
       {tab === "anexo" && (
-        <Sec title={tr("Las inscripciones tesalias", "The Thessalian inscriptions")} sub={tr("Agrupadas por región, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "Grouped by region, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones tesalias", "The Thessalian inscriptions")} sub={tr("Agrupadas por región, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "Grouped by region, with the text of the edition, the date and the certainty; each group expands when clicked")}>
           <Anexo load={ANEXOS.tesalio} color={C.tesalio} grupo={(r) => r[4]} orden={["Pelasgiótide", "Histiótide", "Tesaliótide", "Región sin precisar"]} />
         </Sec>
       )}

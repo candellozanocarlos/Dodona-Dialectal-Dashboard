@@ -96,7 +96,7 @@ export default function Beocio({ switcher, subnav }) {
 
       {tab === "map" && <>
         <Sec title={tr("Beocia: geografía y topónimos del corpus", "Boeotia: geography and toponyms of the corpus")}
-          sub={tr("Ciudades beocias mencionadas en las laminillas o relacionadas con ellas · Pulsa un símbolo para ver el detalle", "Boeotian cities mentioned in the lamellae or related to them · Click on a symbol to see the details")}>
+          sub={tr("Ciudades beocias mencionadas en las laminillas o relacionadas con ellas · El detalle de cada una se abre al pulsar su símbolo", "Boeotian cities mentioned in the lamellae or related to them · The details of each open when its symbol is clicked")}>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-start" }}>
             <div style={{ flex: "2 1 520px", minWidth: 0 }}>
               <BoeotiaMap selected={place} onSelect={setPlace} />
@@ -104,7 +104,7 @@ export default function Beocio({ switcher, subnav }) {
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               <PlaceCard place={BO_PLACES.find((p) => p.id === place)} kinds={BO_KIND} color={C.beocio}
                 onClose={() => setPlace(null)} empty={<>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Selecciona un lugar", "Select a place")}</div>
+                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Los lugares en conjunto (el detalle de cada uno, en el mapa)", "The places as a whole (details of each on the map)")}</div>
                   <p style={PROSE}>
                     {tr(<>Frente a la multitud de topónimos tesalios, el corpus solo contiene un topónimo beocio seguro, Orcómeno, al que se
                     suma Oropo, polis fronteriza con el Ática. Tespias figura como procedencia propuesta de <Ref src="DVC" id="313A" /> por
@@ -382,7 +382,7 @@ export default function Beocio({ switcher, subnav }) {
       </>}
 
       {tab === "anexo" && (
-        <Sec title={tr("Las inscripciones beocias", "The Boeotian inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "Grouped by century, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones beocias", "The Boeotian inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "Grouped by century, with the text of the edition, the date and the certainty; each group expands when clicked")}>
           <Anexo load={ANEXOS.beocio} color={C.beocio} comun="Beocio" />
         </Sec>
       )}

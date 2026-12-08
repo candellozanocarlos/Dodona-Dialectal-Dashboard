@@ -36,7 +36,7 @@ El corpus reúne 4.418 textos: los 4.216 de *I.Dodone DVC* (Dakaris, Vokotopoulo
 
 | Parte | Contenido |
 |---|---|
-| **Introducción** | El santuario, las laminillas (excavaciones, ediciones, características, autoría de las consultas), la metodología y los criterios de adscripción, y el corpus en cifras: grupos dialectales, grado de certeza, cronología y alfabetos epicóricos |
+| **Introducción** | Un resumen, con infografías, del santuario y el oráculo, las laminillas y sus ediciones, el estado de la cuestión y la metodología y los criterios de adscripción, y el corpus en cifras: grupos dialectales, grado de certeza, cronología y alfabetos epicóricos |
 | **Dialectos dóricos** | El dórico general, el noroccidental y la *Doris severior*: contexto histórico, mapa de topónimos y etnónimos, perfil dialectal con los rasgos de cada capítulo y su valor diagnóstico, escritura y vocalismo |
 | **Dialectos eólicos** | El tesalio y el beocio: contexto, mapa, perfil dialectal, vocalismo y rasgos compartidos |
 | **Jónico-ático y koiné** | El jónico, el ático y la koiné: contexto, mapa, perfil dialectal y lista de inscripciones |

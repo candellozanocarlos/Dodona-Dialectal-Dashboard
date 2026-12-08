@@ -289,11 +289,11 @@ const PARTES = {
 
 const CONSEJOS = tr([
   ["Ψ", "Las inscripciones", "Cada parte tiene una pestaña “Las inscripciones” con sus textos, agrupados y con un buscador que no distingue acentos."],
-  ["Ι", "Las citas", "Pasa el cursor por cualquier cita de I.Dodone DVC o I.Dodone Lhôte para leer su texto; al pulsarla, queda fijada."],
+  ["Ι", "Las citas", "Al pasar el cursor por una cita de I.Dodone DVC o I.Dodone Lhôte se muestra su texto; al pulsarla, queda fijado."],
   ["Σ", "La certeza", "Cada adscripción es segura, dudosa o de solo nombre o alfabeto; los gráficos lo distinguen con el color pleno, el oro y el gris."],
 ], [
   ["Ψ", "The inscriptions", "Each part has a tab, “The inscriptions”, with their texts, grouped and with a search box that ignores accents."],
-  ["Ι", "The references", "Hover over any reference to I.Dodone DVC or I.Dodone Lhôte to read its text; click it to pin it."],
+  ["Ι", "The references", "Hovering over a reference to I.Dodone DVC or I.Dodone Lhôte shows its text; clicking it keeps the text open."],
   ["Σ", "Certainty", "Each ascription is secure, uncertain or based on a name or the alphabet only; the charts mark them with the full colour, gold and grey."],
 ]);
 
@@ -345,9 +345,9 @@ export default function Inicio({ chapters, onEnter }) {
           <h2 className="ini-h2">{tr("Los lugares que nombran las consultas", "The places named in the inquiries")}</h2>
           <p className="ini-parrafo">
             {tr(`Ciudades, pueblos y regiones que aparecen en las laminillas, del Adriático a Sicilia y del Peloponeso a Tesalia, con el color del
-            grupo dialectal en cuyo capítulo se estudian. Pulsa un grupo para verlo por separado.`,
+            grupo dialectal en cuyo capítulo se estudian. Cada grupo puede verse por separado.`,
             `Cities, peoples and regions that appear on the lamellae, from the Adriatic to Sicily and from the Peloponnese to Thessaly, in the
-            colour of the dialectal group in whose chapter they are discussed. Click a group to see it on its own.`)}
+            colour of the dialectal group in whose chapter they are discussed. Each group can be viewed on its own.`)}
           </p>
           <Mapa />
           <p className="ini-nota">

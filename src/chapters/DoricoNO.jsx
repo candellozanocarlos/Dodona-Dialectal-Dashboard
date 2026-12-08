@@ -176,7 +176,7 @@ export default function DoricoNO({ switcher, subnav }) {
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               {!place && (
                 <Card>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Selecciona un lugar", "Select a place")}</div>
+                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Los lugares en conjunto (el detalle de cada uno, en el mapa)", "The places as a whole (details of each on the map)")}</div>
                   <P en={`Most mentions correspond to Epirus, with fifteen names and twenty-three mentions, among which the six inquiries of the Dodonaeans stand out; Acarnania follows, with five names and twelve mentions, five of them of Actium. Of central Greece only Opuntian Locris appears.`}>La mayoría de las menciones corresponde al Epiro, con quince nombres y veintitrés menciones, entre las que destacan las seis consultas de los dodoneos; le sigue Acarnania, con cinco nombres y doce menciones, cinco de ellas de Accio. De la Grecia central solo aparece la Lócride opuntia.</P>
                   <Stats style={{ marginTop: 12, marginBottom: 0 }}>
                     <Stat label={tr("Seguras", "Secure")} value={String(segMenciones)} accent={NO} />
@@ -361,7 +361,7 @@ export default function DoricoNO({ switcher, subnav }) {
         </Sec>
       </>}
       {tab === "anexo" && (
-        <Sec title={tr("Las inscripciones del dórico noroccidental", "The Northwest Doric inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "Grouped by century, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones del dórico noroccidental", "The Northwest Doric inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "Grouped by century, with the text of the edition, the date and the certainty; each group expands when clicked")}>
           <Anexo load={ANEXOS.doricoNO} color={INK} tint={NO} comun="Dórico noroccidental" />
         </Sec>
       )}

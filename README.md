@@ -36,7 +36,7 @@ The corpus comprises 4,418 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopo
 
 | Part | Content |
 |---|---|
-| **Introducción** | The sanctuary, the lamellae (excavations, editions, physical features, authorship of the questions), the method and the attribution criteria, and the corpus in figures: dialectal groups, degree of certainty, chronology and local alphabets |
+| **Introducción** | A summary, with infographics, of the sanctuary and the oracle, the lamellae and their editions, the state of research, and the method and criteria of ascription, together with the corpus in figures: dialectal groups, degree of certainty, chronology and local alphabets |
 | **Dialectos dóricos** | General Doric, North-West Greek and *Doris severior*: historical context, map of place names and ethnics, dialect profile with the features of each chapter and their diagnostic value, script and vowel system |
 | **Dialectos eólicos** | Thessalian and Boeotian: context, map, dialect profile, vowel system and shared features |
 | **Jónico-ático y koiné** | Ionic, Attic and koine: context, map, dialect profile and the list of inscriptions |

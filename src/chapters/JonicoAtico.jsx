@@ -441,7 +441,7 @@ export default function JonicoAtico({ switcher }) {
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               {!place && (
                 <Card>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Selecciona un lugar", "Select a place")}</div>
+                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Los lugares en conjunto (el detalle de cada uno, en el mapa)", "The places as a whole (details of each on the map)")}</div>
                   <p style={PROSE}>
                     {tr(<>Los lugares dibujan sobre todo rutas marítimas: Apolonia, Ambracia, Alicia, Siracusa y el Adriático son destinos de viajes
                     de consultantes que navegaban por el Jónico y el Adriático, por las mismas vías que los dóricos de las colonias. Fuera de
@@ -485,7 +485,7 @@ export default function JonicoAtico({ switcher }) {
       </>}
 
       {tab === "anexo" && (
-        <Sec title={tr("Las inscripciones jónico-áticas y de koiné", "The Attic-Ionic and Koine inscriptions")} sub={tr("Agrupadas por dialecto, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "Grouped by dialect, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones jónico-áticas y de koiné", "The Attic-Ionic and Koine inscriptions")} sub={tr("Agrupadas por dialecto, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "Grouped by dialect, with the text of the edition, the date and the certainty; each group expands when clicked")}>
           <Anexo rows={ANEXO_JAK} color={COLOR} grupo={(r) => r[4][0].toUpperCase() + r[4].slice(1)}
             orden={["Jónico", "Ático", "Koiné", "Jónico-ático sin precisar"]} />
         </Sec>
@@ -586,7 +586,7 @@ export default function JonicoAtico({ switcher }) {
         <Sec title={tr("Temática", "Subject matter")}>
           <Temas data={g.temas} color={g.color} height={260} />
         </Sec>
-        <Sec title={tr("Las inscripciones", "The inscriptions")} sub={tr(`Los apartados de §4 del ${g.cap.toLowerCase()}: pulsa para desplegar cada uno`, `The sections of §4 of ${g.cap.replace("Capítulo", "chapter")}: click to expand each one`)}>
+        <Sec title={tr("Las inscripciones", "The inscriptions")} sub={tr(`Los apartados de §4 del ${g.cap.toLowerCase()}; cada uno se despliega al pulsarlo`, `The sections of §4 of ${g.cap.replace("Capítulo", "chapter")}; each one expands when clicked`)}>
           <Secciones items={g.secciones} color={g.color} />
         </Sec>
       </>}

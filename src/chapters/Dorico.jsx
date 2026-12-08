@@ -256,7 +256,7 @@ export default function Dorico({ switcher }) {
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               {!place && (
                 <Card>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Selecciona un lugar", "Select a place")}</div>
+                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Los lugares en conjunto (el detalle de cada uno, en el mapa)", "The places as a whole (details of each on the map)")}</div>
                   <p style={PROSE}>
                     {tr(<>El reparto es equilibrado y ningún centro destaca con claridad: encabezan la lista Heraclea, Crotona y Turios, con tres
                     menciones cada una, aunque Turios solo alcanza esa cifra con una mención dudosa.</>, <>The distribution is balanced and no centre clearly stands out: Heraclea, Croton and Thurii head the list, with three
@@ -458,7 +458,7 @@ export default function Dorico({ switcher }) {
           <div style={{ marginBottom: 16 }}>
             <Select value={selGroup ?? ""} color={C.severior} label={tr("Grupo de solidez del testimonio", "Group by strength of the evidence")}
               onChange={(v) => { setSelGroup(v || null); setClickedId(null); }}>
-              <option value="">{tr("Selecciona un grupo de la clasificación", "Select a group of the classification")}</option>
+              <option value="">{tr("Grupos de la clasificación", "Groups of the classification")}</option>
               {SEV_GROUPS.map((g) => <option key={g.id} value={g.id}>{g.id}) {T(g.name)} ({g.n})</option>)}
             </Select>
           </div>
@@ -474,7 +474,7 @@ export default function Dorico({ switcher }) {
                     {g.n} <span style={{ fontSize: 11, fontWeight: 400, color: C.muted }}>inscr.</span></span>
                 </div>
                 <p style={{ ...PROSE, marginBottom: 14 }}>{renderSev(g.desc)}</p>
-                <div style={{ fontSize: 10, color: C.dim, marginBottom: 5, textTransform: "uppercase", letterSpacing: 1.2 }}>{tr("Inscripciones · pulsa para ver el texto", "Inscriptions · click to see the text")}</div>
+                <div style={{ fontSize: 10, color: C.dim, marginBottom: 5, textTransform: "uppercase", letterSpacing: 1.2 }}>{tr("Inscripciones · el texto se abre al pulsar cada una", "Inscriptions · the text of each opens when clicked")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {INSCRIPCIONES_SEV.filter((i) => i.group === g.id).map((ins) => {
                     const on = clickedId === ins.id;
@@ -496,7 +496,7 @@ export default function Dorico({ switcher }) {
           {!selGroup && (
             <div>
               <div style={{ fontSize: 10, color: C.dim, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1.2 }}>
-                {tr("Solidez del testimonio, de mayor a menor · pulsa para ver el grupo", "Strength of the evidence, from greatest to least · click to see the group")}
+                {tr("Solidez del testimonio, de mayor a menor · cada grupo se abre al pulsarlo", "Strength of the evidence, from greatest to least · each group opens when clicked")}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 {SEV_GROUPS.map((g) => (
@@ -713,7 +713,7 @@ export default function Dorico({ switcher }) {
         </Sec>
       </>}
       {tab === "anexo" && (
-        <Sec title={tr(<>Las inscripciones en <i>Doris severior</i></>, <>The inscriptions in <i>Doris severior</i></>)} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza; pulsa en cada grupo para desplegarlo", "Grouped by century, with the text of the edition, the date and the certainty; click on each group to expand it")}>
+        <Sec title={tr(<>Las inscripciones en <i>Doris severior</i></>, <>The inscriptions in <i>Doris severior</i></>)} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza; cada grupo se despliega al pulsarlo", "Grouped by century, with the text of the edition, the date and the certainty; each group expands when clicked")}>
           <Anexo load={ANEXOS.severior} color={C.severior} comun="Doris severior" />
         </Sec>
       )}

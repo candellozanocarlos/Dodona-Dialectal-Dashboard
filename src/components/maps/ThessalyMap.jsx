@@ -165,7 +165,7 @@ export default function ThessalyMap({ region = null, onRegion = () => {}, place 
             {T(TH_KIND[hovered.kind].label)}{hovered.mentions.length > 1 ? ` · ${hovered.mentions.length} ${tr("menciones", "mentions")}` : ""}
             {hovered.kind === "mencion" && !hovered.certain ? tr(" · referencia probable o discutida", " · probable or disputed reference") : ""}
           </div>
-          <div style={{ color: C.dim, fontSize: 10.5, marginTop: 3 }}>{tr("Pulsa para ver el detalle", "Click to see the details")}</div>
+          <div style={{ color: C.dim, fontSize: 10.5, marginTop: 3 }}>{tr("El detalle se abre al pulsar", "Clicking opens the details")}</div>
         </div>
       )}
 

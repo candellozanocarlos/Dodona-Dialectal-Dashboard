@@ -173,7 +173,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               {!place && (
                 <Card>
-                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Selecciona un lugar", "Select a place")}</div>
+                  <div style={{ fontFamily: "var(--fh)", fontSize: 15, color: C.heading, marginBottom: 6 }}>{tr("Los lugares en conjunto (el detalle de cada uno, en el mapa)", "The places as a whole (details of each on the map)")}</div>
                   <P en={`Corcyra and the Corinthian colonies, linked to the sanctuary by the Ambracia route and by coastal navigation, account for twenty-nine mentions (twenty-two secure), as against the fourteen of the Peloponnese; Pharos, a Parian colony with Doric inquirers, and Same complete the list.`}>Corcira y las colonias corintias, unidas al santuario por la ruta de Ambracia y por la navegación costera, reúnen veintinueve menciones (veintidós seguras), frente a las catorce del Peloponeso; Faros, colonia paria con consultantes dóricos, y Same completan la nómina.</P>
                   <Stats style={{ marginTop: 12, marginBottom: 0 }}>
                     <Stat label={tr("Seguras", "Secure")} value={String(segMenciones)} accent={DOR} />
@@ -386,7 +386,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
         </Sec>
       </>}
       {tab === "anexo" && (
-        <Sec title={tr("Las inscripciones del dórico general", "The General Doric inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza (las dos de la Magna Grecia llevan la etiqueta); pulsa en cada grupo para desplegarlo", "Grouped by century, with the text of the edition, the date and the certainty (the two from Magna Graecia are labelled); click on each group to expand it")}>
+        <Sec title={tr("Las inscripciones del dórico general", "The General Doric inscriptions")} sub={tr("Agrupadas por siglos, con el texto de la edición, la datación y la certeza (las dos de la Magna Grecia llevan la etiqueta); cada grupo se despliega al pulsarlo", "Grouped by century, with the text of the edition, the date and the certainty (the two from Magna Graecia are labelled); each group expands when clicked")}>
           <Anexo load={ANEXOS.doricoGeneral} color={DOR} comun="Dórico general" />
         </Sec>
       )}

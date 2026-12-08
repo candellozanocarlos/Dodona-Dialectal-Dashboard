@@ -1,21 +1,22 @@
-// Introducción de la tesis y Parte I (nueva estructura, 19-20 nov. 2026): la Introducción, el santuario y el oráculo
-// (Parte I, caps. 1-2), las laminillas y sus ediciones (caps. 3-4), el estado de la cuestión (cap. 5), la metodología (cap. 6)
-// y las cifras del corpus.
+// Introducción de la tesis, Parte I (caps. 1-4) y caps. 5 y 6: un resumen de cada capítulo, sin su texto íntegro, y los gráficos e
+// infografías que lo explican (IntroduccionGraficos.jsx). Resumen de INTRODUCCIÓN Y PARTE I_v51 y CAPS. 5 Y 6_v4; las cifras, en
+// src/data/introduccion.js, cuyo generador comprueba que coinciden con las de esos capítulos.
 // La autoría de las consultas y la discusión de las fechas pertenecen a los caps. 9.3 y 9.4, y no se tratan aquí.
 import { useState } from "react";
-import { ALFABETO_COLORS, C, DIALECT_COLORS, ORO, PROSE, SIGLO_COLORS, fade } from "../theme.js";
+import { ALFABETO_COLORS, C, DIALECT_COLORS, DIALECT_INK, ORO, PROSE, SIGLO_COLORS, fade } from "../theme.js";
 import { MACROGRUPOS, miles, pct } from "../data/corpus.js";
 import { EN, T, tr } from "../i18n/index.js";
-import { ALFABETOS_INT, ARCO_TXT, CERTEZA_INT, CHRONO_INT, CORPUS_INT, GRUPOS_INT, INTRO_TXT, NAIOS_CRUCE_INT, NAIOS_INT, PARTE1_INT, PARTE2_INT, TOTAL_EPICORICAS, TOTAL_INSCRIPCIONES } from "../data/introduccion.js";
-import { conCursivas, renderDesc } from "../lib/text.jsx";
+import { ALFABETOS_INT, CERTEZA_INT, CHRONO_INT, CORPUS_INT, GRUPOS_INT, NAIOS_CRUCE_INT, NAIOS_INT, TOTAL_EPICORICAS, TOTAL_INSCRIPCIONES } from "../data/introduccion.js";
+import { conCursivas, renderDesc, renderGreekText } from "../lib/text.jsx";
 import { Bars } from "../components/charts.jsx";
-import { Ref } from "../components/Inscriptions.jsx";
-import { Card, ChapterLayout, EventTable, Sec, Secciones, Stat, Stats, SubNav } from "../components/ui.jsx";
+import { Card, ChapterLayout, EventTable, Sec, Stat, Stats, SubNav } from "../components/ui.jsx";
+import { Certeza, CorpusEnPuntos, Cronograma, DialectosAbiertos, LineaEstudios, PasoAPaso, SaltoDeEscala } from "./IntroduccionGraficos.jsx";
 
 const COLOR = C.blue;   // el de las figuras de la introducción: no tiene color de dialecto
 const SIN = C.milesio;
 const NOMBRE = "#cbbf9f";
-const BIG = { ...PROSE, fontSize: 13, color: C.text, lineHeight: 1.8 };
+const TEXTO = { ...PROSE, fontSize: 13, color: C.text, lineHeight: 1.65, textAlign: "left" };
+const TITULO = { fontFamily: "var(--fh)", fontSize: 15, fontWeight: 700, color: C.heading, lineHeight: 1.3 };
 const CLAS = CORPUS_INT[0].con;
 const nDialecto = (s) => MACROGRUPOS.filter((m) => s.includes(m.name)).reduce((a, m) => a + m.value, 0);
 const DEMOSTRADO = nDialecto(["Dórico general", "Dórico noroccidental", "Doris severior"]);
@@ -24,39 +25,51 @@ const TABS = tr([
   { id: "introduccion", l: "Introducción", i: "📜" },
   { id: "santuario", l: "El santuario y el oráculo", i: "Ζ" },
   { id: "laminillas", l: "Las laminillas y sus ediciones", i: "Λ" },
-  { id: "estado", l: "Estado de la cuestión", i: "Β" },
-  { id: "metodo", l: "Metodología", i: "Μ" },
+  { id: "estudio", l: "Estudio dialectal", i: "Δ" },
   { id: "cifras", l: "El corpus en cifras", i: "Σ" },
 ], [
   { id: "introduccion", l: "Introduction", i: "📜" },
   { id: "santuario", l: "The sanctuary and the oracle", i: "Ζ" },
   { id: "laminillas", l: "The lamellae and their editions", i: "Λ" },
-  { id: "estado", l: "State of research", i: "Β" },
-  { id: "metodo", l: "Method", i: "Μ" },
+  { id: "estudio", l: "Dialect study", i: "Δ" },
   { id: "cifras", l: "The corpus in figures", i: "Σ" },
 ]);
 
-const Bloque = ({ t, children, accent = COLOR }) => (
-  <Card accent={accent}>
-    <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: C.heading, marginBottom: 6 }}>{t}</div>
-    <p style={PROSE}>{children}</p>
-  </Card>
-);
-// “el 35,3 %” / “35.3%”, y el rótulo de los apartados desplegables.
+// “el 35,3 %” / “35.3%”.
 const porc = (n, total) => tr(`el ${pct(n, total)} %`, `${pct(n, total)}%`);
-const DESPLIEGA = tr("El texto íntegro: pulsa para desplegar cada uno", "The full text: click to expand each section");
-const Rejilla = ({ children }) => (
-  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 12 }}>{children}</div>
+const Rejilla = ({ min = 300, children }) => (
+  <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))`, gap: 12 }}>{children}</div>
 );
-const Fichas = ({ items }) => <Rejilla>{items.map(([t, d]) => <Bloque key={t} t={renderDesc(t)}>{renderDesc(d)}</Bloque>)}</Rejilla>;
-
-// Apartados de un capítulo de la Parte I con su texto íntegro (INTRODUCCIÓN Y PARTE I vigente).
-const cap = (n) => [...PARTE1_INT, ...PARTE2_INT].find((c) => c.cap === n);
-const Apartados = ({ caps }) => (
-  <Secciones color={COLOR} items={caps.flatMap((n) => cap(n).secs).map((x) => ({ ...x, name: renderDesc(x.name) }))} />
+// Fichas de resumen: [título, texto].
+const Fichas = ({ items, min, accent = COLOR }) => (
+  <Rejilla min={min}>
+    {items.map(([t, d]) => (
+      <Card key={t} accent={accent}>
+        <div style={{ ...TITULO, marginBottom: 6 }}>{renderDesc(t)}</div>
+        <p style={TEXTO}>{renderDesc(d)}</p>
+      </Card>
+    ))}
+  </Rejilla>
+);
+// Una idea destacada.
+const Destacado = ({ children }) => (
+  <p style={{ fontFamily: "var(--fh)", fontSize: 20, lineHeight: 1.45, color: C.heading, textAlign: "center", maxWidth: 760, margin: "0 auto", padding: "20px 24px",
+    borderTop: `1px solid ${fade(C.gold, 0.5)}`, borderBottom: `1px solid ${fade(C.gold, 0.5)}` }}>{children}</p>
 );
 
-// ── La estructura de la tesis (CONTENIDO_v48) ──
+// ── Introducción ──
+const PROPOSITO = tr([
+  ["Un corpus singular", "Dodona albergaba el oráculo más antiguo según los propios griegos. Ninguna fuente literaria dice que las preguntas se escribieran en plomo, y fueron las excavaciones del s. XIX las que sacaron a la luz esa práctica. Entre mediados del s. VI y el s. II a.C. se grabaron miles de consultas sobre las más variadas preocupaciones cotidianas, en dialectos muy diversos."],
+  ["Una tarea pendiente", "La edición de 2013 multiplicó por veinte los textos conocidos, pero nadie había emprendido hasta ahora el estudio dialectal del corpus completo. La mayoría de las consultas son breves, fragmentarias y formulares, y casi ninguna declara de dónde viene quien pregunta."],
+  ["El objetivo", "Ofrecer una visión de conjunto de las variedades dialectales de las laminillas y, a través de ellas, aportar datos al estudio de los dialectos griegos y a los debates abiertos sobre el oráculo, como la procedencia de los consultantes o su alcance en las distintas épocas."],
+  ["El método", "El clásico de la dialectología griega, que describe los rasgos de las inscripciones y los contrasta con la epigrafía de cada región. A él se suma un tratamiento sistemático y cuantitativo, con todas las lecturas revisadas y un grado de certeza para cada adscripción."],
+], [
+  ["A unique corpus", "Dodona was home to what the Greeks themselves regarded as their oldest oracle. No literary source says that the questions were written on lead, and it was the excavations of the 19th c. that brought the practice to light. Between the mid-6th and the 2nd c. BC thousands of inquiries were incised on the most varied everyday concerns, in very diverse dialects."],
+  ["A gap to fill", "The 2013 edition multiplied the known texts twentyfold, but until now nobody had undertaken a dialect study of the complete corpus. Most inquiries are short, fragmentary and formulaic, and hardly any states where the inquirer comes from."],
+  ["The aim", "To offer an overall view of the dialectal varieties of the lamellae and, through them, to contribute data to the study of the Greek dialects and to the open debates about the oracle, such as the provenance of the inquirers or its reach in different periods."],
+  ["The method", "The classical method of Greek dialectology, which describes the features of the inscriptions and compares them with the epigraphy of each region. To this is added a systematic and quantitative treatment, with all the readings revised and a degree of certainty for each ascription."],
+]);
+// ── La estructura de la tesis (CONTENIDO_v50) ──
 // Las secciones del cap. 7 enlazan con la parte del atlas que las recoge. Capítulos numerados de forma continua (1-4, 5-7 y 8-10).
 const ESTRUCTURA = tr([
   { parte: "Parte I", t: "Las laminillas oraculares de Dodona", caps: [
@@ -118,62 +131,24 @@ const Estructura = () => (
   </div>
 );
 
-// Cap. 5: síntesis de cada apartado, con las palabras y las citas del texto; el texto íntegro va en PARTE2_INT.
-const ESTADO = tr([
-  ["5.1. Los dialectos griegos y su estudio", "La investigación agrupa los dialectos en cuatro grandes conjuntos (jónico-ático, arcadio-chipriota, eólico y griego occidental), y la existencia de un grupo noroccidental es la parte más discutida de ese esquema: un área de convergencia para Méndez Dosuna (1985: 508-510), un subgrupo con estatuto propio para García Ramón (2018: 73-74). La tesis adopta la clasificación tradicional como marco, consciente de sus límites. La disciplina ha renovado sus métodos desde el llamado manifiesto de Nancy (Bile, Brixhe y Hodot 1984), cuyos principios ha matizado Nieto Izquierdo (2026: 81-92)."],
-  ["5.2. El dialecto del Epiro", "Es uno de los peor conocidos del griego antiguo. Desde sus textos más antiguos, el Epiro escribe una variedad dórica del grupo noroccidental, de vocalismo <i>mitior</i>, pero no ha podido aislarse ningún rasgo exclusivo de los epirotas (Filos 2018a: 221-234). De ahí la paradoja que recorre la tesis: el dialecto que con más probabilidad está representado en el corpus es el más difícil de reconocer en él."],
-  ["5.3. Lo que las laminillas aportan", "Son textos privados en prosa, más próximos a la lengua hablada que la epigrafía oficial, concentrados en los ss. V y IV a.C. y de procedencia muy variada. Su interés se concentra en las variedades peor documentadas, el contacto entre dialectos, la difusión de la koiné y la relación entre el alfabeto y el dialecto, que con frecuencia son los únicos indicios del origen de los consultantes."],
-  ["5.4. De las primeras ediciones a 1985", "Hoffmann (1899) ordenó por primera vez las laminillas por dialectos, con un grupo dórico de procedencia indeterminada que se tomó con demasiada frecuencia por el habla de los epirotas. Méndez Dosuna (1985) mostró que el noroccidental es una variedad dórica conservadora y advirtió que la lengua de las laminillas necesitaba un estudio por sí misma antes de extraer conclusiones sobre el epirota."],
-  ["5.5. El estudio de conjunto de Lhôte (2006)", "Clasificó los textos según la procedencia de los consultantes y concluyó que el jónico-ático, el tesalio y el beocio se reconocen con facilidad, mientras que no puede aislarse ningún rasgo que oponga el dórico de los epirotas al de las colonias corintias. Su alfabeto local de Dodona ha sido rechazado por Johnston (2021: 108-111, 117)."],
-  ["5.6. Los estudios posteriores a 2013", "La edición de 2013 transformó la investigación: Méndez Dosuna (2016; 2018a; 2018b; 2024) discutió sus lecturas y su dialectología, Filos (2018a; 2025) reunió los posibles rasgos epirotas, y Crespo y Giannakis (2019) y Giannakis (2024a) estudiaron la mezcla dialectal. No existía, sin embargo, una clasificación dialectal completa del corpus de 2013 basada en criterios explícitos y homogéneos: para Chapinal-Heras (2021: 183-184) y Frank (2026: 9 n. 21, 16), el análisis de referencia seguía siendo el de Lhôte."],
-], [
-  ["5.1. The Greek dialects and their study", "Scholarship groups the dialects into four large sets (Attic-Ionic, Arcado-Cypriot, Aeolic and West Greek), and the existence of a Northwest group is the most debated part of that scheme: an area of convergence for Méndez Dosuna (1985: 508-510), a subgroup in its own right for García Ramón (2018: 73-74). The thesis adopts the traditional classification as a framework, aware of its limits. The discipline has renewed its methods since the so-called Nancy manifesto (Bile, Brixhe and Hodot 1984), whose principles have been qualified by Nieto Izquierdo (2026: 81-92)."],
-  ["5.2. The dialect of Epirus", "It is one of the least known dialects of ancient Greek. From its earliest texts, Epirus writes a Doric variety of the Northwest group, with <i>mitior</i> vocalism, but no feature exclusive to the Epirotes has been isolated (Filos 2018a: 221-234). Hence the paradox that runs through the thesis: the dialect most likely to be represented in the corpus is the hardest to recognize in it."],
-  ["5.3. What the lamellae contribute", "They are private prose texts, closer to the spoken language than official epigraphy, concentrated in the 5th and 4th c. BC and of very varied provenance. Their interest lies above all in the less well documented varieties, dialect contact, the spread of the Koine and the relationship between alphabet and dialect, which are often the only clues to the origin of the inquirers."],
-  ["5.4. From the first editions to 1985", "Hoffmann (1899) was the first to arrange the lamellae by dialect, with a Doric group of undetermined provenance that was all too often taken for the speech of the Epirotes. Méndez Dosuna (1985) showed that Northwest Greek is a conservative Doric variety and warned that the language of the lamellae had to be studied in its own right before any conclusions about Epirote could be drawn."],
-  ["5.5. Lhôte's comprehensive study (2006)", "Lhôte classified the texts according to the provenance of the inquirers and concluded that Attic-Ionic, Thessalian and Boeotian are easy to recognize, whereas no feature can be isolated that sets the Doric of the Epirotes against that of the Corinthian colonies. Her local alphabet of Dodona has been rejected by Johnston (2021: 108-111, 117)."],
-  ["5.6. Studies after 2013", "The 2013 edition transformed research: Méndez Dosuna (2016; 2018a; 2018b; 2024) discussed its readings and its dialectology, Filos (2018a; 2025) gathered the possible Epirote features, and Crespo and Giannakis (2019) and Giannakis (2024a) studied dialectal mixture. There was, however, no complete dialectal classification of the 2013 corpus based on explicit and uniform criteria: for Chapinal-Heras (2021: 183-184) and Frank (2026: 9 n. 21, 16), the reference analysis was still Lhôte's."],
-]);
-
-// Cap. 6.5: el rasgo que justifica la adscripción en cada grupo.
-const CRITERIOS = tr([
-  ["El dórico", "dorico", <>Solo se cuenta como dórica la inscripción con un rasgo que excluya los dialectos eólicos, porque la ᾱ, la /t/ ante /i/, κα, αἰ o la apócope son compartidos por el beocio o el tesalio: el futuro dórico, -μες, -ντι o ἕρπω, y además la familia de πάομαι, el artículo τοί, los adverbios en -ει y en -κα, ὀπτίλλος y ζώω. Las consultas en alfabeto corintio con un rasgo no jónico-ático visible se cuentan en el dórico general.</>],
-  ["El tesalio y el beocio", "tesalio", <>Se reconocen por una constelación de rasgos propios: en el tesalio, ΕΙ y ΟΥ por las vocales medias largas, -νν-, κε y κίς, los infinitivos temáticos en -μεν y un léxico característico; en el beocio, /ai̯/ &gt; /ɛː/, /e/ &gt; /i/ ante vocal y δ(δ) de *dj. Algunos rasgos sitúan la consulta en una región (κε y κίς, la Pelasgiótide; κε y τίς, la Tesaliótide; κα o μά, la Histiótide). La apócope πέρ no basta por sí sola, porque se documenta también en délfico y, con la forma πάρ, en eleo.</>],
-  ["El jónico-ático y la koiné", "jonicoAtico", <>Forman un solo grupo, porque en la mayoría de las consultas no pueden distinguirse. Basta un rasgo jónico-ático visible, como η por ᾱ, εἰ y ἄν frente a αἰ y κα, ἔσται, -σι o -ναι; la koiné solo se reconoce con un rasgo propio o una fecha desde finales del s. IV a.C.</>],
-  ["La mezcla dialectal", "mezcla", <>Rasgos visibles de dos grupos que no pueden convivir en un único dialecto, como κα junto a εἰ; la categoría no presupone una explicación. Las mezclas de la fórmula se cuentan como seguras cuando las dos formas se leen con seguridad, como θεὸς τύχα junto a ἐρωτᾶι en <Ref src="DVC" id="2423B" /> (mediados del s. IV a.C.), porque que la fórmula se copiara como un bloque explica la mezcla, pero no la pone en duda.</>],
-  ["Las inscripciones no jónico-áticas", "noJonAt", <>Un grupo definido por un criterio negativo: algún rasgo ajeno al jónico-ático, pero ninguno que permita atribuirlas a un dialecto concreto. No contradicen el predominio del dórico, sino que separan lo que puede demostrarse de lo que solo resulta probable.</>],
-  ["Otros dialectos", "otros", <>El macedonio, el eleo, el aqueo o el rodio, cuya adscripción descansa en indicios que no bastan por sí solos, como un rasgo que comparten otros dialectos, un antropónimo o el alfabeto, de modo que ninguna se califica como segura; se cuenta también, como dudosa, la única inscripción que no parece escrita en griego, <Ref src="DVC" id="27A" /> (principios del s. V a.C.).</>],
-], [
-  ["Doric", "dorico", <>An inscription is counted as Doric only if it has a feature that rules out the Aeolic dialects, since the ᾱ, /t/ before /i/, κα, αἰ or apocope are shared by Boeotian or Thessalian: the Doric future, -μες, -ντι or ἕρπω, and also the family of πάομαι, the article τοί, the adverbs in -ει and in -κα, ὀπτίλλος and ζώω. Inquiries in the Corinthian alphabet with a visible non-Attic-Ionic feature are counted under General Doric.</>],
-  ["Thessalian and Boeotian", "tesalio", <>They are recognized by a constellation of their own features: in Thessalian, ΕΙ and ΟΥ for the long mid vowels, -νν-, κε and κίς, the thematic infinitives in -μεν and a characteristic vocabulary; in Boeotian, /ai̯/ &gt; /ɛː/, /e/ &gt; /i/ before a vowel and δ(δ) from *dj. Some features place the inquiry in a particular region (κε and κίς, Pelasgiotis; κε and τίς, Thessaliotis; κα or μά, Histiaeotis). The apocope πέρ is not enough on its own, because it is also attested in Delphian and, in the form πάρ, in Elean.</>],
-  ["Attic-Ionic and the Koine", "jonicoAtico", <>They form a single group, because in most inquiries they cannot be told apart. A single visible Attic-Ionic feature is enough, such as η for ᾱ, εἰ and ἄν as against αἰ and κα, ἔσται, -σι or -ναι; the Koine is recognized only by a feature of its own or a date from the late 4th c. BC onwards.</>],
-  ["Dialectal mixture", "mezcla", <>Visible features of two groups that cannot coexist in a single dialect, such as κα alongside εἰ; the category presupposes no explanation. Mixtures in the formula are counted as secure when both forms are read with certainty, like θεὸς τύχα alongside ἐρωτᾶι in <Ref src="DVC" id="2423B" /> (mid-4th c. BC), because the copying of the formula as a block explains the mixture but does not call it into question.</>],
-  ["The non-Attic-Ionic inscriptions", "noJonAt", <>A group defined by a negative criterion: some feature alien to Attic-Ionic, but none that allows them to be ascribed to a particular dialect. They do not contradict the predominance of Doric; they separate what can be proved from what is merely probable.</>],
-  ["Other dialects", "otros", <>Macedonian, Elean, Achaean or Rhodian, whose ascription rests on clues that are not sufficient on their own, such as a feature shared by other dialects, a personal name or the alphabet, so that none is rated secure; also counted, as uncertain, is the only inscription that does not seem to be written in Greek, <Ref src="DVC" id="27A" /> (early 5th c. BC).</>],
-]);
-
-// Parte I, caps. 1 y 2: síntesis de cada apartado, con las palabras y las citas del texto; el texto íntegro va en PARTE1_INT.
+// ── Caps. 1 y 2: resumen de cada apartado ──
 const SANTUARIO = tr([
-  ["1.1. El Epiro y el valle de Dodona", "Una región montañosa que cierran el Pindo al este, frente a Macedonia y Tesalia, los montes Acroceraunios al norte, el mar Jónico al oeste y el golfo de Ambracia al sur. El santuario ocupa el valle de Tcharacovitsa, al pie del monte Tómaro, en el principal cruce de caminos del interior del Epiro, lo que explica que el oráculo atrajera tanto a los habitantes del interior como a los de las colonias de la costa (Piccinini 2017: 31; Frank 2026: 20)."],
-  ["1.2. Los pueblos del Epiro y las colonias de la costa", "Salvo en las colonias, la población no se organizó en <i>poleis</i> hasta la transición a la época helenística, sino en <i>ethne</i>: la tradición distingue a tesprotos, caones y molosos, junto a otros grupos como los casopeos, los atamanes o los paraveos. Desde los textos más antiguos, las laminillas entre ellos, el Epiro escribe en griego, en una variedad del dórico del Noroeste. En la costa, Corinto fundó Corcira y, con ella o en solitario, Apolonia, Epidamno, Anactorio, Léucade y Ambracia."],
-  ["1.3. Del santuario tesproto al centro del Estado moloso", "La actividad religiosa es segura desde finales del s. VIII a.C., y durante toda la época arcaica Dodona fue un santuario al aire libre, con el roble sagrado rodeado de calderos sobre trípodes; de mediados del s. VI a.C. datan las laminillas más antiguas (Lhôte 2006: 11-15). Perteneció en origen a los tesprotos y pasó a los molosos a finales del s. V o a comienzos del s. IV a.C., cuando empezó su monumentalización."],
-  ["1.4. Dodona en época helenística y romana", "El reinado de Pirro (297-272 a.C.) marcó su apogeo, con el <i>bouleuterion</i>, el pritaneo, el gran teatro y las Naia. Los etolios lo saquearon en el 219 a.C. (Plb. 4.67.3), y con la destrucción del 167 a.C. terminó, según Lhôte (2006: 11-15), la costumbre de escribir las consultas en plomo; el culto cesó con la prohibición de Teodosio en el 391 d.C."],
+  ["El Epiro y el valle de Dodona", "Una región montañosa entre el Pindo, los montes Acroceraunios, el mar Jónico y el golfo de Ambracia. El santuario ocupa el valle de Tcharacovitsa, al pie del monte Tómaro, en el principal cruce de caminos del interior, lo que explica que atrajera tanto a los habitantes de la región como a los de las colonias de la costa (Piccinini 2017: 31; Frank 2026: 20)."],
+  ["Los pueblos del Epiro y las colonias", "Tesprotos, caones y molosos, entre otros, no vivían en <i>poleis</i>, sino en <i>ethne</i>. Desde sus textos más antiguos, el Epiro escribe en griego, en una variedad del dórico del Noroeste. En la costa, Corinto fundó Corcira y, con ella o en solitario, Apolonia, Epidamno, Anactorio, Léucade y Ambracia."],
 ], [
-  ["1.1. Epirus and the valley of Dodona", "A mountainous region bounded by the Pindus to the east, facing Macedonia and Thessaly, the Acroceraunian mountains to the north, the Ionian Sea to the west and the Ambracian Gulf to the south. The sanctuary lies in the valley of Tcharacovitsa, at the foot of Mount Tomaros, at the main crossroads of inland Epirus, which explains why the oracle drew both the inhabitants of the interior and those of the coastal colonies (Piccinini 2017: 31; Frank 2026: 20)."],
-  ["1.2. The peoples of Epirus and the coastal colonies", "Except in the colonies, the population was not organized in <i>poleis</i> until the transition to the Hellenistic period, but in <i>ethne</i>: tradition distinguishes the Thesprotians, the Chaonians and the Molossians, together with other groups such as the Cassopaeans, the Athamanians or the Parauaeans. From the earliest texts, the lamellae among them, Epirus writes in Greek, in a variety of Northwest Doric. On the coast, Corinth founded Corcyra and, with it or on its own, Apollonia, Epidamnus, Anactorium, Leucas and Ambracia."],
-  ["1.3. From Thesprotian sanctuary to centre of the Molossian state", "Religious activity is certain from the late 8th c. BC, and throughout the Archaic period Dodona was an open-air sanctuary, with the sacred oak surrounded by cauldrons on tripods; the earliest lamellae date from the mid-6th c. BC (Lhôte 2006: 11-15). It originally belonged to the Thesprotians and passed to the Molossians in the late 5th or early 4th c. BC, when its monumentalization began."],
-  ["1.4. Dodona in the Hellenistic and Roman periods", "The reign of Pyrrhus (297-272 BC) marked its heyday, with the <i>bouleuterion</i>, the prytaneion, the great theatre and the Naia. The Aetolians sacked it in 219 BC (Plb. 4.67.3), and with the destruction of 167 BC the custom of writing the inquiries on lead came to an end, according to Lhôte (2006: 11-15); the cult ceased with the ban of Theodosius in AD 391."],
+  ["Epirus and the valley of Dodona", "A mountainous region between the Pindus, the Acroceraunian mountains, the Ionian Sea and the Ambracian Gulf. The sanctuary lies in the valley of Tcharacovitsa, at the foot of Mount Tomaros, at the main crossroads of the interior, which explains why it drew both the inhabitants of the region and those of the coastal colonies (Piccinini 2017: 31; Frank 2026: 20)."],
+  ["The peoples of Epirus and the colonies", "The Thesprotians, Chaonians and Molossians, among others, did not live in <i>poleis</i>, but in <i>ethne</i>. From its earliest texts, Epirus writes in Greek, in a variety of Northwest Doric. On the coast, Corinth founded Corcyra and, with it or on its own, Apollonia, Epidamnus, Anactorium, Leucas and Ambracia."],
 ]);
 const ORACULO = tr([
-  ["2.1. La antigüedad y el prestigio del oráculo", "Homero se refiere ya al oráculo en sus dos poemas, y en momentos clave del relato (Il. 16.233-235; Od. 14.327-330), y Heródoto (2.52.2) dice que se lo tenía por el más antiguo de los oráculos griegos. El mismo Heródoto (2.54-57) recoge dos relatos sobre su fundación, y Éforo (citado por Str. 7.7.10) lo consideraba una fundación de los pelasgos."],
-  ["2.2. Los dioses y el personal del santuario", "El dios era Zeus Naio, al que acompañaba Dione como σύνναος y, en algunas consultas, Temis. El epíteto se escribe Νάϊος o Νᾶος (con <i>iota</i> en 94 formas y sin ella en 75) desde el s. V a.C. y en consultas de grupos dialectales distintos, sin diferencias entre ellos, de modo que la alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Los sacerdotes eran los <i>selloi</i>, y junto a ellos actuaban sacerdotisas, a las que Heródoto (2.55) llama προμάντιες y otras fuentes, πελειάδες, “palomas” (Paus. 10.12.10). I.Dodone DVC 984A (principios del s. IV a.C.) registra una ofrenda μάντει καὶ ἱερομνάμονι, referencia a miembros concretos del personal del oráculo (Gartziou-Tatti 2017: 147-149)."],
-  ["2.3. Los procedimientos oraculares", "Las fuentes literarias hablan del roble, las palomas, los calderos de bronce, la fuente, los sueños o la inspiración, y tampoco coinciden en quién daba las respuestas. Los textos de las laminillas no atestiguan con seguridad ninguno de esos métodos, y solo I.Dodone DVC 2519B (principios del s. III a.C.) pregunta si hay un signo en el roble. Las propias laminillas eran un medio de adivinación que la literatura apenas refleja. Del sorteo hay más indicios, como τοῦτον ἀνελέτω en 1170A (mediados del s. IV a.C.) o ἄνελ<ε> τὸν κλᾶρον en 2401 (principios del s. V a.C.), aunque no son concluyentes (Parker 2015: 111-112; Frank 2026: 304-305). Queda además por explicar qué papel tenía en el sorteo el personal del santuario, que, según Carbon (2015: 84) y Knäpper (2024: 192-193), pudo influir en las respuestas. La mayoría de los estudios recientes admite, en todo caso, que en Dodona coexistieron varios métodos."],
-  ["2.4. Consultas públicas y privadas", "El oráculo atrajo a consultantes de un ámbito muy amplio, aunque el grueso procedía del Noroeste de Grecia, seguido de la Magna Grecia y de Sicilia (Chapinal-Heras 2021: 179-184; Frank 2026: 292). Las fuentes literarias presentan, con todo, un oráculo muy distinto, con consultas casi siempre públicas y motivadas por la política o la guerra. En el plomo, en cambio, solo 32 de los 4.216 textos de la edición de 2013, menos del 1 %, se consideran públicos (Parker 2016: 75; Frank 2026: 55), y ninguno se refiere a la guerra. Las comunidades que preguntan, del Epiro y del sur de Iliria en su mayoría, buscan sobre todo una garantía ritual, y los demás textos son consultas privadas sobre la vida cotidiana, como el matrimonio, los hijos, los negocios, los viajes o la salud."],
+  ["Antigüedad y prestigio", "Homero menciona el oráculo en sus dos poemas (Il. 16.233-235; Od. 14.327-330), y Heródoto (2.52.2) dice que se lo tenía por el más antiguo de Grecia."],
+  ["Los dioses y el personal", "Se consultaba a Zeus Naio, junto a Dione y, en algunas laminillas, Temis. Los sacerdotes eran los <i>selloi</i>, y con ellos actuaban sacerdotisas, a las que Heródoto (2.55) llama προμάντιες y otras fuentes, πελειάδες, “palomas” (Paus. 10.12.10). I.Dodone DVC 984A (principios del s. IV a.C.) registra una ofrenda μάντει καὶ ἱερομνάμονι, a miembros concretos de ese personal (Gartziou-Tatti 2017: 147-149)."],
+  ["Los procedimientos", "Las fuentes literarias hablan del roble, las palomas, los calderos de bronce, la fuente, los sueños o la inspiración. Los textos de las laminillas no atestiguan con seguridad ninguno de esos métodos, y solo I.Dodone DVC 2519B (principios del s. III a.C.) pregunta si hay un signo en el roble. Del sorteo hay más indicios, como ἄνελ<ε> τὸν κλᾶρον en 2401 (principios del s. V a.C.), aunque no son concluyentes (Parker 2015: 111-112; Frank 2026: 304-305)."],
+  ["Consultas públicas y privadas", "En la literatura, las consultas son casi siempre públicas y tratan de política o de guerra. En el plomo, solo 32 de los 4.216 textos de la edición de 2013 se consideran públicos (Parker 2016: 75; Frank 2026: 55), y ninguno se refiere a la guerra. Los demás preguntan por la vida cotidiana, como el matrimonio, los hijos, los negocios, los viajes o la salud."],
 ], [
-  ["2.1. The antiquity and prestige of the oracle", "Homer already refers to the oracle in both his poems, and at key moments of the narrative (Il. 16.233-235; Od. 14.327-330), and Herodotus (2.52.2) says that it was held to be the oldest of the Greek oracles. Herodotus himself (2.54-57) records two accounts of its foundation, and Ephorus (cited by Str. 7.7.10) regarded it as a foundation of the Pelasgians."],
-  ["2.2. The gods and the personnel of the sanctuary", "The god was Zeus Naios, accompanied by Dione as σύνναος and, in some inquiries, by Themis. The epithet is written Νάϊος or Νᾶος (with <i>iota</i> in 94 forms and without it in 75) from the 5th c. BC onwards and in inquiries of different dialectal groups, with no differences between them, so that the alternation is explained by the loss of the <i>iota</i> of diphthongs before a vowel, common to many dialects. The priests were the <i>selloi</i>, and alongside them served priestesses, whom Herodotus (2.55) calls προμάντιες and other sources πελειάδες, ‘doves’ (Paus. 10.12.10). I.Dodone DVC 984A (early 4th c. BC) records an offering μάντει καὶ ἱερομνάμονι, a reference to particular members of the oracle's personnel (Gartziou-Tatti 2017: 147-149)."],
-  ["2.3. The oracular procedures", "The literary sources speak of the oak, the doves, the bronze cauldrons, the spring, dreams or inspiration, and they do not agree either on who gave the answers. The texts of the lamellae do not securely attest any of these methods, and only I.Dodone DVC 2519B (early 3rd c. BC) asks whether there is a sign in the oak. The lamellae themselves were a means of divination that literature hardly reflects. There are more indications of the lot, such as τοῦτον ἀνελέτω in 1170A (mid-4th c. BC) or ἄνελ<ε> τὸν κλᾶρον in 2401 (early 5th c. BC), although they are not conclusive (Parker 2015: 111-112; Frank 2026: 304-305). It also remains to be explained what part the sanctuary personnel played in the lot; according to Carbon (2015: 84) and Knäpper (2024: 192-193), the personnel could influence the answers. Most recent studies accept, in any case, that several methods coexisted at Dodona."],
-  ["2.4. Public and private inquiries", "The oracle drew inquirers from a very wide area, although most of them came from northwestern Greece, followed by Magna Graecia and Sicily (Chapinal-Heras 2021: 179-184; Frank 2026: 292). The literary sources nevertheless present a very different oracle, with inquiries that are almost always public and prompted by politics or war. On lead, by contrast, only 32 of the 4,216 texts of the 2013 edition, less than 1%, are regarded as public (Parker 2016: 75; Frank 2026: 55), and none of them concerns war. The communities that put questions, mostly from Epirus and southern Illyria, seek above all a ritual guarantee, and the remaining texts are private inquiries about everyday life, such as marriage, children, business, travel or health."],
+  ["Antiquity and prestige", "Homer mentions the oracle in both his poems (Il. 16.233-235; Od. 14.327-330), and Herodotus (2.52.2) says that it was held to be the oldest in Greece."],
+  ["The gods and the personnel", "Zeus Naios was consulted, together with Dione and, in some lamellae, Themis. The priests were the <i>selloi</i>, and alongside them served priestesses, whom Herodotus (2.55) calls προμάντιες and other sources πελειάδες, ‘doves’ (Paus. 10.12.10). I.Dodone DVC 984A (early 4th c. BC) records an offering μάντει καὶ ἱερομνάμονι, to particular members of that personnel (Gartziou-Tatti 2017: 147-149)."],
+  ["The procedures", "The literary sources speak of the oak, the doves, the bronze cauldrons, the spring, dreams or inspiration. The texts of the lamellae do not securely attest any of these methods, and only I.Dodone DVC 2519B (early 3rd c. BC) asks whether there is a sign in the oak. There are more indications of the lot, such as ἄνελ<ε> τὸν κλᾶρον in 2401 (early 5th c. BC), although they are not conclusive (Parker 2015: 111-112; Frank 2026: 304-305)."],
+  ["Public and private inquiries", "In literature, the inquiries are almost always public and deal with politics or war. On lead, only 32 of the 4,216 texts of the 2013 edition are regarded as public (Parker 2016: 75; Frank 2026: 55), and none of them concerns war. The rest ask about everyday life, such as marriage, children, business, travel or health."],
 ]);
 
 // ── Figuras 1 y 2 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en barras al 100 % como int_5_naios e int_7_naios_cruce ──
@@ -237,115 +212,307 @@ const NaiosCruce = () => (
   </div>
 );
 
-// Parte I, cap. 3 (INTRODUCCIÓN Y PARTE I_v39).
+// ── Cap. 3 ──
 const EXCAVACIONES = tr([
   { event: "Identificación del yacimiento", date: "s. XIX", agent: "T. L. Donaldson, C. Wordsworth",
-    desc: "El emplazamiento exacto de Dodona se desconocía hasta el s. XIX. Donaldson identificó las ruinas a partir de su gran teatro, y Wordsworth, que visitó el lugar en 1832, defendió poco después la misma propuesta (Chapinal-Heras 2021: 8)." },
-  { event: "Primeras excavaciones", date: "1875-1877", agent: "C. Carapanos",
-    desc: "Unos sondeos en el verano de 1875, excavaciones clandestinas durante el invierno, de las que Carapanos rescató lo que pudo, y la excavación sistemática de 1876 y 1877, con el Epiro todavía bajo dominio otomano. Según su testimonio, las laminillas inscritas que publicó en 1878 habían aparecido dispersas, a unos tres metros de profundidad, en la zona de lo que tomaba por el templo de Zeus y que era en realidad la basílica paleocristiana (Lhôte 2006: 1-2; Chapinal-Heras 2021: 8)." },
-  { event: "Campaña de Soteriadis", date: "1920", agent: "G. Soteriadis",
-    desc: "Una breve campaña, anterior a la reanudación de las excavaciones en 1929 (Chapinal-Heras 2021: 8; Tselikas 2018: 249)." },
+    desc: "Donaldson reconoció las ruinas a partir de su gran teatro, y Wordsworth, que visitó el lugar en 1832, defendió poco después la misma propuesta (Chapinal-Heras 2021: 8)." },
+  { event: "Primeras excavaciones", date: "1875-1877", agent: "Constantin Carapanos",
+    desc: "Unos sondeos, excavaciones clandestinas y, en 1876 y 1877, la excavación sistemática. Las laminillas aparecieron dispersas, a unos tres metros de profundidad, en la zona de la basílica paleocristiana, que Carapanos tomaba por el templo de Zeus (Lhôte 2006: 1-2; Chapinal-Heras 2021: 8)." },
   { event: "Excavaciones de Evangelidis", date: "1929-1959", agent: "D. Evangelidis, con la Sociedad Arqueológica de Atenas",
-    desc: "Campañas entre 1929 y 1932, en 1935 y entre 1952 y 1959, de las que procede el grueso del material, con más de 1.600 laminillas en las de 1929-1935 y otras 420 en las de 1952-1959. Aparecieron sobre todo en el área de la Ἱερὰ οἰκία, en un depósito situado al oeste de ella y en la zona de la basílica. El depósito contenía numerosas consultas arcaicas y de comienzos de la época clásica, que escasean, en cambio, entre las que Carapanos había encontrado en la basílica (Tselikas 2017: 35-36; Papadopoulou y Vasileiou 2021: 234 n. 4)." },
+    desc: "De sus campañas procede el grueso del material, con más de 1.600 laminillas entre 1929 y 1935 y otras 420 entre 1952 y 1959. Aparecieron sobre todo en el área de la Ἱερὰ οἰκία, en un depósito situado al oeste de ella y en la zona de la basílica (Tselikas 2017: 35-36; Papadopoulou y Vasileiou 2021: 234 n. 4)." },
   { event: "Excavaciones posteriores", date: "desde 1959", agent: "S. Dakaris; Ch. Tzouvara-Souli, A. Vlachopoulou y K. Gravani",
-    desc: "Dakaris, que dirigió las excavaciones tras la muerte de Evangelidis, halló unas setenta laminillas en el área del <i>bouleuterion</i>. Le sucedieron los demás, hasta que la falta de fondos obligó a interrumpir los trabajos en 2006. El proyecto de restauración del santuario, centrado sobre todo en el teatro, permitió reanudarlos después, y desde entonces han seguido apareciendo laminillas (Chapinal-Heras 2021: 8; Vasileiou 2026: 23)." },
+    desc: "Dakaris halló unas setenta laminillas en el área del <i>bouleuterion</i>. Los trabajos se interrumpieron en 2006 y se reanudaron con la restauración del teatro, y desde entonces han seguido apareciendo laminillas (Chapinal-Heras 2021: 8; Vasileiou 2026: 23)." },
   { event: "Memoria del Mundo", date: "2023", agent: "UNESCO",
-    desc: "El conjunto se incorporó al registro “Memoria del Mundo”. La mayor parte de las laminillas se conserva en el Museo Arqueológico de Ioánina (Papadopoulou y Vasileiou 2023)." },
+    desc: "El conjunto se incorporó al registro “Memoria del Mundo”. La mayor parte se conserva en el Museo Arqueológico de Ioánina (Papadopoulou y Vasileiou 2023)." },
 ], [
   { event: "Identification of the site", date: "19th c.", agent: "T. L. Donaldson, C. Wordsworth",
-    desc: "The exact location of Dodona was unknown until the 19th c. Donaldson identified the ruins from its great theatre, and Wordsworth, who visited the site in 1832, argued for the same identification shortly afterwards (Chapinal-Heras 2021: 8)." },
-  { event: "First excavations", date: "1875-1877", agent: "C. Carapanos",
-    desc: "Soundings in the summer of 1875, clandestine digging during the winter, from which Carapanos rescued what was still recoverable, and the systematic excavation of 1876 and 1877, with Epirus still under Ottoman rule. According to Carapanos' account, the inscribed lamellae published in 1878 had been found scattered, at a depth of about three metres, in the area of what was taken to be the temple of Zeus and was in fact the Early Christian basilica (Lhôte 2006: 1-2; Chapinal-Heras 2021: 8)." },
-  { event: "Soteriadis' campaign", date: "1920", agent: "G. Soteriadis",
-    desc: "A short campaign, before excavations resumed in 1929 (Chapinal-Heras 2021: 8; Tselikas 2018: 249)." },
+    desc: "Donaldson recognized the ruins from its great theatre, and Wordsworth, who visited the site in 1832, argued for the same identification shortly afterwards (Chapinal-Heras 2021: 8)." },
+  { event: "First excavations", date: "1875-1877", agent: "Constantin Carapanos",
+    desc: "Some soundings, clandestine digging and, in 1876 and 1877, the systematic excavation. The lamellae were found scattered, at a depth of about three metres, in the area of the Early Christian basilica, which Carapanos took for the temple of Zeus (Lhôte 2006: 1-2; Chapinal-Heras 2021: 8)." },
   { event: "Evangelidis' excavations", date: "1929-1959", agent: "D. Evangelidis, with the Archaeological Society at Athens",
-    desc: "Campaigns in 1929-1932, in 1935 and in 1952-1959, which yielded the bulk of the material, with more than 1,600 lamellae in those of 1929-1935 and another 420 in those of 1952-1959. They were found mainly in the area of the Ἱερὰ οἰκία, in a deposit to the west of it and in the area of the basilica. The deposit contained numerous Archaic and early Classical inquiries, which are scarce, by contrast, among those Carapanos had found in the basilica (Tselikas 2017: 35-36; Papadopoulou and Vasileiou 2021: 234 n. 4)." },
+    desc: "These campaigns yielded the bulk of the material, with more than 1,600 lamellae between 1929 and 1935 and another 420 between 1952 and 1959. They were found mainly in the area of the Ἱερὰ οἰκία, in a deposit to the west of it and in the area of the basilica (Tselikas 2017: 35-36; Papadopoulou and Vasileiou 2021: 234 n. 4)." },
   { event: "Later excavations", date: "since 1959", agent: "S. Dakaris; Ch. Tzouvara-Souli, A. Vlachopoulou and K. Gravani",
-    desc: "Dakaris, who directed the excavations after Evangelidis' death, found some seventy lamellae in the area of the <i>bouleuterion</i>. The others followed in turn, until lack of funds forced work to stop in 2006. The restoration project of the sanctuary, centred above all on the theatre, later allowed it to resume, and lamellae have continued to appear since then (Chapinal-Heras 2021: 8; Vasileiou 2026: 23)." },
+    desc: "Dakaris found some seventy lamellae in the area of the <i>bouleuterion</i>. Work stopped in 2006 and resumed with the restoration of the theatre, and lamellae have continued to appear since then (Chapinal-Heras 2021: 8; Vasileiou 2026: 23)." },
   { event: "Memory of the World", date: "2023", agent: "UNESCO",
-    desc: "The collection was inscribed in the “Memory of the World” register. Most of the lamellae are kept in the Archaeological Museum of Ioannina (Papadopoulou and Vasileiou 2023)." },
+    desc: "The collection was inscribed in the “Memory of the World” register. Most of it is kept in the Archaeological Museum of Ioannina (Papadopoulou and Vasileiou 2023)." },
 ]);
-const HALLAZGOS = tr([
-  ["La colección de Carapanos", "Las 42 laminillas que publicó eran solo una parte de las halladas, y el conjunto no permaneció unido. Un lote importante acabó en Berlín, donde se guarda un centenar en muy mal estado, y el resto pasó al Museo Arqueológico Nacional de Atenas. Cuando Lhôte (2006: 8-10) examinó allí la colección en 1998, la corrosión había causado ya daños irreparables, hasta el punto de que, según sus cálculos, se habían perdido dos tercios de lo que reproducen los facsímiles de 1878."],
-  ["El número de laminillas", "Según los cálculos de Vokotopoulou (1987: 82-85), el número total de laminillas halladas supera las 2.500, muchas de ellas pequeños fragmentos, una cifra muy alejada de los cerca de 8.000 fragmentos que llegaron a mencionarse."],
+const LAMINILLA = tr([
+  ["El plomo", "Hojas finas, más o menos rectangulares, que suelen medir entre unos 2 y 16,5 cm de longitud y entre 1 y 7 cm de anchura (Papadopoulou y Vasileiou 2021: 227). El plomo era barato, fácil de grabar y reutilizable, y podía plegarse para ocultar el texto (Parke 1967: 101; Bowden 2026: 60-63). Había que importarlo, probablemente de las minas de Laurion (Frank 2026: 51)."],
+  ["Varios textos en cada pieza", "La reutilización es la norma, y una misma cara puede conservar varias inscripciones superpuestas, de manos distintas (Méndez Dosuna 2024, §2). Además de la pregunta, la cara exterior puede llevar el nombre del consultante, un título, como Πὲρ προβατείας en I.Dodone Lhôte 80 (primera mitad del s. IV a.C.), o una letra aislada (Lhôte 2006: 350-358)."],
+  ["Tres maneras de preguntar", "Con ἦ, πότερον o αἰ/εἰ, si conviene una acción; con τίνι, a qué dios hay que dirigirse (Frank 2026: 10; Méndez Dosuna 2008: 70); y con περί y genitivo, como περὶ γενεᾶς, solo el asunto, sin una pregunta (Piccinini 2013a: 72; ya Lhôte 2006: 343). Este último esquema puede ser tanto una consulta como el título de otra (Parker 2016: 73)."],
+  ["Muy pocas respuestas", "Muchos textos que se habían tomado por respuestas pueden ser preguntas o títulos (Martín González 2021: 208-223). Entre las pocas que no plantean objeciones concluyentes está la de I.Dodone DVC 108B (segundo cuarto del s. IV a.C.), Ἐπὶ γῆι σχέθε̣ : τελέο̅ς, que Martín González considera el paradigma de la respuesta oracular de Dodona."],
+  ["Un contexto perdido", "Salvo el de la laminilla de Ζορκίς, hallada en 2015 (Skalisti 2021: 65), se desconoce el contexto preciso de los hallazgos. La cronología depende, por ello, casi por entero de la forma de las letras (cap. 9.4). Stavroula Konstantopoulou estudia en su tesis doctoral en curso los cuadernos de excavación de Evangelidis, todavía inéditos."],
+  ["Lo que se ha perdido", "De la colección de Carapanos, un lote acabó en Berlín y el resto, en Atenas. Cuando Lhôte (2006: 8-10) la examinó en 1998, la corrosión había destruido, según sus cálculos, dos tercios de lo que reproducen los facsímiles de 1878."],
 ], [
-  ["Carapanos' collection", "The 42 lamellae published in 1878 were only part of those found, and the collection did not stay together. A substantial lot ended up in Berlin, where some hundred are kept in very poor condition, and the rest went to the National Archaeological Museum in Athens. When Lhôte (2006: 8-10) examined the collection there in 1998, corrosion had already caused irreparable damage, to the point that, by Lhôte's estimate, two thirds of what the 1878 facsimiles reproduce had been lost."],
-  ["The number of lamellae", "According to Vokotopoulou's estimates (1987: 82-85), the total number of lamellae found exceeds 2,500, many of them small fragments, a figure far removed from the nearly 8,000 fragments that were once mentioned."],
+  ["The lead", "Thin, more or less rectangular sheets, which usually measure between about 2 and 16.5 cm in length and between 1 and 7 cm in width (Papadopoulou and Vasileiou 2021: 227). Lead was cheap, easy to incise and reusable, and could be folded to conceal the text (Parke 1967: 101; Bowden 2026: 60-63). It had to be imported, probably from the mines of Laurion (Frank 2026: 51)."],
+  ["Several texts on each piece", "Reuse is the rule, and a single side may preserve several superimposed inscriptions, by different hands (Méndez Dosuna 2024, §2). Besides the question, the outer side may bear the name of the inquirer, a title, such as Πὲρ προβατείας in I.Dodone Lhôte 80 (first half of the 4th c. BC), or an isolated letter (Lhôte 2006: 350-358)."],
+  ["Three ways of asking", "With ἦ, πότερον or αἰ/εἰ, whether a course of action is advisable; with τίνι, which god should be addressed (Frank 2026: 10; Méndez Dosuna 2008: 70); and with περί and the genitive, as in περὶ γενεᾶς, the matter alone, without a question (Piccinini 2013a: 72; already Lhôte 2006: 343). This last scheme may be either an inquiry or the title of another (Parker 2016: 73)."],
+  ["Very few answers", "Many texts that had been taken for answers may be questions or titles (Martín González 2021: 208-223). Among the few that raise no conclusive objections is that of I.Dodone DVC 108B (second quarter of the 4th c. BC), Ἐπὶ γῆι σχέθε̣ : τελέο̅ς, which Martín González considers the paradigm of the oracular answer at Dodona."],
+  ["A lost context", "Except for that of the lamella of Ζορκίς, found in 2015 (Skalisti 2021: 65), the precise context of the finds is unknown. The chronology therefore depends almost entirely on letter forms (ch. 9.4). Stavroula Konstantopoulou is studying, in a PhD thesis in progress, Evangelidis' excavation notebooks, which remain unpublished."],
+  ["What has been lost", "Of Carapanos' collection, one lot ended up in Berlin and the rest in Athens. When Lhôte (2006: 8-10) examined it in 1998, corrosion had destroyed, by Lhôte's estimate, two thirds of what the 1878 facsimiles reproduce."],
 ]);
-const CONTEXTO = tr([
-  ["Un contexto perdido", "Carapanos no registró el lugar ni las condiciones en que apareció cada pieza, y la edición de 2013 solo indica el año de la campaña, de modo que, para las excavaciones de Evangelidis, la única información disponible es la breve noticia de sus publicaciones preliminares. Para suplir esa carencia, Stavroula Konstantopoulou estudia en su tesis doctoral en curso los cuadernos de excavación de Evangelidis, cuyas notas siguen inéditas."],
-  ["La laminilla de Ζορκίς", "Las sucesivas fases constructivas del santuario y sus destrucciones habían alterado ya en la Antigüedad la disposición de los hallazgos. De ahí el valor excepcional de la única laminilla con información precisa sobre su contexto, la consulta de una mujer sobre la vista de su nieto, hallada en 2015 en los cimientos del propileo de la Ἱερὰ οἰκία, en el estrato de construcción del segundo recinto, del s. IV a.C., que constituye su <i>terminus ante quem</i> (Skalisti 2021: 65)."],
-  ["Dos consecuencias", "La cronología del corpus depende casi por entero de la forma de las letras (cap. 9.4), y gana valor el estudio material de las laminillas, como el análisis isotópico del plomo, que permite rastrear su procedencia. Como la edición de 2013 no incluye fotografías, solo el examen directo del plomo permite confirmar o corregir sus lecturas, distinguir las manos que escribieron los textos de una misma laminilla y establecer el orden en que se grabaron, una cronología relativa independiente de la forma de las letras (cap. 6.3)."],
+// Cap. 3.5: dos preguntas abiertas, con las propuestas, sus autores y la principal reserva.
+const DEBATES = tr([
+  { t: "¿Qué papel tenían en la consulta?", posturas: [
+    ["La pregunta, por escrito", "Parke 1967: 108-111; la opinión más común", "El consultante grababa la pregunta, plegaba el plomo y lo entregaba, y la sacerdotisa sacaba una suerte con la respuesta.", "El papel del sorteo se discute."],
+    ["Un recuerdo de la consulta", "Piccinini 2013a: 65-75", "Se preguntaba de viva voz y la laminilla se grababa después, porque de las que solo llevan un nombre nadie habría podido deducir la pregunta.", "Las preguntas se formulan en presente (Chapinal-Heras 2021: 118; Angliker 2026: 91), y la costumbre no tendría paralelos (Frank 2026: 53)."],
+    ["Escrita y pronunciada", "Bonnechere 2026: 133-135", "Al menos una parte de las preguntas se hacía en voz alta, y escribirlas sería una costumbre del lugar y quizá una garantía para no olvidarlas.", "Los textos que se reducen a un nombre admiten otras explicaciones (Laes 2020: 183 n. 6; Chaniotis 2017: 51)."],
+  ] },
+  { t: "¿Qué se hacía con ellas después?", posturas: [
+    ["Quedaban en manos del santuario", "Parke 1967: 108; Chapinal-Heras 2021: 117-118; Angliker 2026: 90-91", "El personal las alisaba para reutilizarlas o las desechaba.", "No formaban un archivo, porque se reutilizaban, no llevan fecha y casi nunca conservan la respuesta (Bonnechere 2026: 127-129)."],
+    ["Se enterraban al pie del roble", "Lhôte 2006: XI, 428-429", "Las semejanzas con las <i>defixiones</i>, escritas también en plomo y plegadas, sugieren un uso parecido.", "Méndez Dosuna (2008: 63) considera superficiales esas semejanzas, porque la función de los dos tipos de textos era muy distinta."],
+    ["Quedaban a la vista", "Piccinini 2013a: 74-75; Bonnechere 2026: 129; Bowden 2026: 66-71", "Los consultantes las dejaban como señal de su visita, en los árboles o junto a los trípodes, y el personal las retiraba de vez en cuando.", "Bowden supone que casi todas proceden de la basílica, lo que no concuerda con las excavaciones de Evangelidis."],
+  ] },
 ], [
-  ["A lost context", "Carapanos did not record where or in what conditions each piece was found, and the 2013 edition gives only the year of the campaign, so that, for Evangelidis' excavations, the only information available is the brief account in the excavator's preliminary publications. To make up for this, Stavroula Konstantopoulou is studying, in a PhD thesis in progress, Evangelidis' excavation notebooks, whose notes remain unpublished."],
-  ["The lamella of Ζορκίς", "The successive building phases of the sanctuary and its destructions had already altered the position of the finds in antiquity. Hence the exceptional value of the only lamella with precise information on its context, a woman's inquiry about her grandson's eyesight, found in 2015 in the foundations of the propylon of the Ἱερὰ οἰκία, in the construction layer of the second enclosure, of the 4th c. BC, which provides its <i>terminus ante quem</i> (Skalisti 2021: 65)."],
-  ["Two consequences", "The chronology of the corpus depends almost entirely on letter forms (ch. 9.4), and the material study of the lamellae gains in value, such as the isotopic analysis of the lead, which makes it possible to trace its origin. Since the 2013 edition includes no photographs, only the direct examination of the lead makes it possible to confirm or correct its readings, to distinguish the hands that wrote the texts on a single lamella and to establish the order in which they were incised, a relative chronology independent of letter forms (ch. 6.3)."],
+  { t: "What part did they play in the consultation?", posturas: [
+    ["The question, in writing", "Parke 1967: 108-111; the most common view", "The inquirer incised the question, folded the lead and handed it over, and the priestess drew a lot with the answer.", "The role of the lot is debated."],
+    ["A record of the consultation", "Piccinini 2013a: 65-75", "The question was put orally and the lamella was incised afterwards, because nobody could have inferred the question from those that bear only a name.", "The questions are phrased in the present tense (Chapinal-Heras 2021: 118; Angliker 2026: 91), and the custom would have no parallels (Frank 2026: 53)."],
+    ["Written and spoken", "Bonnechere 2026: 133-135", "At least some of the questions were put aloud, and writing them would have been a local custom and perhaps a safeguard against forgetting them.", "The texts reduced to a name admit other explanations (Laes 2020: 183 n. 6; Chaniotis 2017: 51)."],
+  ] },
+  { t: "What was done with them afterwards?", posturas: [
+    ["They stayed in the hands of the sanctuary", "Parke 1967: 108; Chapinal-Heras 2021: 117-118; Angliker 2026: 90-91", "The staff smoothed them for reuse or discarded them.", "They did not form an archive, because they were reused, bear no date and hardly ever preserve the answer (Bonnechere 2026: 127-129)."],
+    ["They were buried at the foot of the oak", "Lhôte 2006: XI, 428-429", "The similarities with the <i>defixiones</i>, also written on lead and folded, suggest a comparable use.", "Méndez Dosuna (2008: 63) regards those similarities as superficial, because the function of the two kinds of text was very different."],
+    ["They were left on display", "Piccinini 2013a: 74-75; Bonnechere 2026: 129; Bowden 2026: 66-71", "The inquirers left them as a sign of their visit, on the trees or beside the tripods, and the staff removed them from time to time.", "Bowden assumes that almost all of them come from the basilica, which does not agree with Evangelidis' excavations."],
+  ] },
 ]);
-const CARACTERISTICAS = tr([
-  ["Material, forma y medidas", "Hojas finas de forma más o menos rectangular, que suelen medir entre unos 2 y 16,5 cm de longitud y entre 1 y 7 cm de anchura (Papadopoulou y Vasileiou 2021: 227). Algunas, largas y estrechas, superan esa longitud, como la de I.Dodone DVC 172A (finales del s. V a.C.), de 19,3 por 0,8 cm (Lhôte 2006: 179; Bowden 2026: 70). Casi todas son de plomo y unas pocas, de bronce (Chapinal-Heras 2021: 34). El plomo se ha relacionado con sus asociaciones mágicas, pero los estudios recientes atribuyen su elección, como ya Parke (1967: 101), a razones prácticas, porque era barato, fácil de grabar y reutilizable y podía plegarse para ocultar y transportar el texto (Bowden 2026: 60-63; Angliker 2026: 86-87). En el Epiro había que importarlo, probablemente de las minas de Laurion, de donde procede el de tres de las cuatro laminillas de Berlín que se han analizado (Frank 2026: 51)."],
-  ["Escritura y plegado", "Las consultas ocupan por lo general entre dos y cuatro líneas, con letras pequeñas cuyo tamaño se discute. Papadopoulou y Vasileiou (2021: 232) sostienen que no superaban los 1-1,5 mm de altura, pero Tselikas (2018: 250) da esa cifra solo para algunos textos, en los que el tamaño de la letra dificulta la lectura, y las autopsias realizadas en el Museo Arqueológico de Ioánina, sobre una muestra pequeña, apuntan en la misma dirección. Una vez escrita, la laminilla se plegaba o se enrollaba con el texto hacia dentro, y muchas se han encontrado todavía así (Papadopoulou y Vasileiou 2021: 229)."],
-  ["Reutilización y conservación", "La reutilización es la norma. Muchas laminillas son palimpsestos, y no es raro que una misma pieza conserve tres o cuatro inscripciones en cada cara, superpuestas, de manos distintas (Méndez Dosuna 2024, §2). Según el recuento de Bowden (2026: 63-64), lo más frecuente es que conserve dos, la media es de 3,3 y una llega a trece, mientras que las más largas y estrechas solo se usaron una vez, probablemente porque eran difíciles de borrar sin romperlas (Bowden 2026: 71)."],
-  ["El formulario", "Las consultas suelen abrirse con una invocación del tipo θεὸς τύχα ἀγαθά, a la que siguen el nombre del consultante, un verbo de consulta y el nombre de los dioses. La pregunta total, con ἦ, πότερον o αἰ/εἰ, plantea si una acción es preferible a otra, y la parcial, con τίνι, busca la divinidad a la que hay que dirigirse (Frank 2026: 10; Méndez Dosuna 2008: 70). Piccinini (2013a: 72) añade un tercer esquema, la pregunta reducida a περί y el genitivo del asunto, como περὶ γενεᾶς, que ya había advertido Lhôte (2006: 343). Según el recuento de Frank (2026: 10-12), el esquema de ἦ aparece en unas 880 inscripciones, el de περί en unas 530 y el de τίνι en unas 200."],
-  ["Los textos de una laminilla", "En la cara que queda al exterior de la laminilla plegada, la consulta puede ir acompañada de las anotaciones que Lhôte (2006: 350-358) llama inscripciones anexas, como el nombre del consultante, un título que resume el asunto, como Πὲρ προβατείας en I.Dodone Lhôte 80 (primera mitad del s. IV a.C.), o una letra aislada, que se interpreta desde Robert (1883) como número de orden. Su identificación no siempre es segura, porque un texto reducido a περί y el genitivo puede ser tanto un título como una pregunta, y un nombre aislado puede ser lo único que se escribió. Algunas consultas ocupan las dos caras, como la de Esquitas en I.Dodone DVC 194A y 195B (ambas del s. IV a.C.)."],
-  ["Las respuestas", "Son muy escasas, porque muchos textos que se habían tomado por respuestas son en realidad preguntas o títulos. Martín González (2021: 221-223) descarta buena parte de las que proponen los editores, y entre las pocas que pueden tenerse por respuestas sin objeciones textuales concluyentes cuenta la de I.Dodone DVC 108B (segundo cuarto del s. IV a.C.), Ἐπὶ γῆι σχέθε̣ : τελέο̅ς, que considera el paradigma de la respuesta oracular de Dodona."],
-], [
-  ["Material, shape and size", "Thin, more or less rectangular sheets, which usually measure between about 2 and 16.5 cm in length and between 1 and 7 cm in width (Papadopoulou and Vasileiou 2021: 227). Some long and narrow ones exceed that length, such as that of I.Dodone DVC 172A (late 5th c. BC), of 19.3 by 0.8 cm (Lhôte 2006: 179; Bowden 2026: 70). Almost all are of lead and a few of bronze (Chapinal-Heras 2021: 34). Lead has been linked to its magical associations, but recent studies put its choice down, as Parke (1967: 101) already did, to practical reasons, because it was cheap, easy to incise and reusable, and could be folded to conceal and carry the text (Bowden 2026: 60-63; Angliker 2026: 86-87). In Epirus it had to be imported, probably from the mines of Laurion, the source of the lead of three of the four Berlin lamellae that have been analysed (Frank 2026: 51)."],
-  ["Writing and folding", "The inquiries usually take up between two and four lines, with small letters whose size is debated. Papadopoulou and Vasileiou (2021: 232) maintain that they were no more than 1-1.5 mm high, but Tselikas (2018: 250) gives that figure only for some texts, in which the size of the letters makes reading difficult, and the autopsies carried out at the Archaeological Museum of Ioannina, on a small sample, point in the same direction. Once written, the lamella was folded or rolled up with the text inwards, and many have been found still in that state (Papadopoulou and Vasileiou 2021: 229)."],
-  ["Reuse and preservation", "Reuse is the rule. Many lamellae are palimpsests, and it is not unusual for a single piece to preserve three or four superimposed inscriptions on each side, by different hands (Méndez Dosuna 2024, §2). According to Bowden's count (2026: 63-64), two is the most frequent number, the average is 3.3 and one lamella has as many as thirteen, whereas the longest and narrowest were used only once, probably because they were hard to erase without breaking them (Bowden 2026: 71)."],
-  ["The formulary", "The inquiries usually open with an invocation of the type θεὸς τύχα ἀγαθά, followed by the name of the inquirer, a verb of asking and the names of the gods. The yes-no question, with ἦ, πότερον or αἰ/εἰ, asks whether one course of action is preferable to another, and the wh-question, with τίνι, asks which deity should be addressed (Frank 2026: 10; Méndez Dosuna 2008: 70). Piccinini (2013a: 72) adds a third scheme, the question reduced to περί and the genitive of the matter, as in περὶ γενεᾶς, which Lhôte (2006: 343) had already noted. According to Frank's count (2026: 10-12), the scheme with ἦ appears in some 880 inscriptions, that with περί in some 530 and that with τίνι in some 200."],
-  ["The texts on a lamella", "On the side left outside when the lamella was folded, the inquiry may be accompanied by the notes that Lhôte (2006: 350-358) calls annexed inscriptions, such as the name of the inquirer, a title summing up the matter, such as Πὲρ προβατείας in I.Dodone Lhôte 80 (first half of the 4th c. BC), or an isolated letter, interpreted since Robert (1883) as a serial number. Their identification is not always certain, because a text reduced to περί and the genitive may be either a title or a question, and an isolated name may be all that was written. Some inquiries take up both sides, like that of Skythas in I.Dodone DVC 194A and 195B (both 4th c. BC)."],
-  ["The answers", "They are very rare, because many texts that had been taken for answers are in fact questions or titles. Martín González (2021: 221-223) rejects a good many of those proposed by the editors, and among the few that can be regarded as answers without conclusive textual objections is that of I.Dodone DVC 108B (second quarter of the 4th c. BC), Ἐπὶ γῆι σχέθε̣ : τελέο̅ς, which Martín González considers the paradigm of the oracular answer at Dodona."],
-]);
-const DESTINO = tr([
-  ["Su papel en la consulta", "Como las fuentes literarias no mencionan las laminillas, su papel solo puede deducirse de los propios textos. Según Bonnechere (2026: 133-135), las que conservan solo un nombre o unas pocas palabras demuestran que al menos una parte de las preguntas se formulaba de viva voz, y escribir la consulta habría sido una costumbre local y quizá una garantía para no olvidarla ante el profeta. Esas laminillas admiten, con todo, otras explicaciones, porque Laes (2020: 184 n. 6) piensa que podían acompañar también una pregunta que no llegaba a pronunciarse y Chaniotis (2017: 51) propone que algunas fueran fichas para designar a alguien por sorteo."],
-  ["Después de la consulta", "Tampoco hay acuerdo sobre lo que se hacía con ellas. Como no aparecieron en un depósito ritual, Chapinal-Heras (2021: 117-118) deduce que se desechaban tras varios usos y se fundían para aprovechar el plomo. Lhôte (2006: XI, XV, 359-362) había propuesto, en cambio, que se enterraban al pie del roble sagrado, lo que Méndez Dosuna (2008: 56) considera poco verosímil, y Bonnechere (2026: 127-129) descarta que el santuario las archivara."],
-  ["La propuesta de Bowden", "Bowden (2026: 66-71), a partir de paralelos modernos como los árboles de monedas, propone que los consultantes dejaban las laminillas a la vista como testimonio de su visita y que el personal las retiraba de vez en cuando a una zona sin uso, de donde se tomaba el plomo para reutilizarlo. Así explica la acumulación de laminillas en la zona de la basílica paleocristiana, pero este argumento choca con los datos de las excavaciones de Evangelidis, en las que aparecieron sobre todo en el área de la Ἱερὰ οἰκία."],
-], [
-  ["Their role in the consultation", "Since the literary sources do not mention the lamellae, their role can only be inferred from the texts themselves. According to Bonnechere (2026: 133-135), those that preserve only a name or a few words show that at least some of the questions were put orally, and writing the inquiry would have been a local custom and perhaps a safeguard against forgetting it before the prophet. These lamellae nevertheless admit other explanations, since Laes (2020: 184 n. 6) thinks that they could also accompany a question that was never spoken aloud, and Chaniotis (2017: 51) suggests that some were tokens for designating someone by lot."],
-  ["After the inquiry", "Nor is there agreement on what was done with them. Since they were not found in a ritual deposit, Chapinal-Heras (2021: 117-118) infers that they were discarded after several uses and melted down to reuse the lead. Lhôte (2006: XI, XV, 359-362) had proposed, by contrast, that they were buried at the foot of the sacred oak, which Méndez Dosuna (2008: 56) considers unlikely, and Bonnechere (2026: 127-129) rejects the idea that the sanctuary archived them."],
-  ["Bowden's proposal", "On the basis of modern parallels such as coin trees, Bowden (2026: 66-71) proposes that inquirers left the lamellae on display as a record of their visit and that the staff removed them from time to time to a disused area, from which the lead was taken for reuse. The proposal thus explains the accumulation of lamellae in the area of the Early Christian basilica, but this argument clashes with the data from Evangelidis' excavations, in which they were found mainly in the area of the Ἱερὰ οἰκία."],
-]);
+const Debates = () => (
+  <div style={{ display: "grid", gap: 20 }}>
+    {DEBATES.map((q) => (
+      <div key={q.t}>
+        <h3 style={{ ...TITULO, fontSize: 17, margin: "0 0 8px" }}>{q.t}</h3>
+        <Rejilla min={250}>
+          {q.posturas.map(([t, quien, si, no]) => (
+            <Card key={t} style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <div style={{ padding: "13px 16px 12px", flex: 1 }}>
+                <div style={{ ...TITULO, color: COLOR }}>{t}</div>
+                <div style={{ fontSize: 12, color: C.muted, margin: "2px 0 7px", lineHeight: 1.4 }}>{quien}</div>
+                <p style={TEXTO}>{renderDesc(si)}</p>
+              </div>
+              <div style={{ padding: "10px 16px 12px", background: fade(C.terra, 0.08), borderTop: `1px solid ${fade(C.terra, 0.25)}` }}>
+                <p style={TEXTO}><b style={{ color: C.terra }}>{tr("Reserva.", "Caveat.")}</b> {renderDesc(no)}</p>
+              </div>
+            </Card>
+          ))}
+        </Rejilla>
+      </div>
+    ))}
+  </div>
+);
 
-// Parte I, cap. 4.
+// ── Cap. 4 ──
 const EDICIONES = tr([
   { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, con la ayuda de Foucart",
-    desc: "Dio a conocer un procedimiento oracular sin paralelos. Sus transcripciones han quedado anticuadas, pero las láminas de facsímiles del segundo volumen, en general fieles, siguen siendo indispensables, porque buena parte de la colección se ha perdido desde entonces (Lhôte 2006: 2-3, 6)." },
-  { event: "Reseñas y primeras reediciones", date: "1883-1899", agent: "Pomtow; Robert; O. Hoffmann",
-    desc: "Pomtow (1883) reeditó el conjunto, con la división de Carapanos entre consultas públicas y privadas y estas agrupadas por temas, y Robert (1883) interpretó las letras aisladas como números de orden. En 1899, Hoffmann incluyó los textos en la <i>Sammlung der griechischen Dialekt-Inschriften</i> (<i>SGDI</i> 1557-1598) y los ordenó por dialectos (cap. 5.4). Su edición quedó superada, según Lhôte (2006: 4), por tres razones ajenas a Hoffmann, porque después se publicaron muchas laminillas, la <i>Sammlung</i> no podía reproducir los facsímiles y la lingüística y la epigrafía han progresado mucho." },
+    desc: "Dio a conocer un procedimiento oracular sin paralelos. Sus facsímiles siguen siendo indispensables, porque buena parte de la colección se ha perdido desde entonces (Lhôte 2006: 2-3, 6)." },
+  { event: <>De Pomtow a la <i>Sammlung</i></>, date: "1883-1899", agent: "Pomtow; O. Hoffmann",
+    desc: "Pomtow reeditó las consultas por temas y Hoffmann, por dialectos (<i>SGDI</i> 1557-1598). La edición de Hoffmann fue durante más de un siglo el mejor corpus de las laminillas (Lhôte 2006: 4)." },
   { event: "Publicaciones selectivas", date: "s. XX", agent: "Evangelidis, Dakaris, Vokotopoulou, Christidis",
-    desc: "Evangelidis solo publicó una selección de sus laminillas, de forma muy sumaria y a menudo sin facsímil, y la serie más importante apareció en 1935 en los <i>Epeirotika Chronika</i> (Lhôte 2006: 4-5; Tselikas 2018: 249). Las inéditas se acumularon en el museo de Ioánina, y Dakaris se asoció para estudiarlas con Vokotopoulou y después con Christidis, que adelantaron algunos textos (Lhôte 2006: 5-6). Otras se conocieron por los estudios de Parke (1967) y Eidinow (2007). Méndez Dosuna (1985: 19) reclamó con urgencia una edición del corpus con textos seguros." },
+    desc: "Los hallazgos aumentaron mucho más deprisa que las publicaciones, y las laminillas inéditas se acumularon en el museo de Ioánina. Méndez Dosuna (1985: 19) reclamó con urgencia un corpus con textos seguros." },
   { event: <i>I.Dodone Lhôte</i>, date: "2006", agent: "É. Lhôte",
-    desc: "<i>Les lamelles oraculaires de Dodone</i> reúne todas las laminillas publicadas hasta entonces, 167 números, más tres <i>bis</i>, con unos doscientos textos. Se limitó a ellas porque Christidis se había reservado los inéditos de Ioánina, y ambos acordaron que sus trabajos se complementaran (Lhôte 2006: 6-7). Es una edición crítica que revisa las lecturas, en muchos casos sobre los originales, reproduce los facsímiles, ordena el corpus por temas y lo completa con estudios de conjunto (Lhôte 2006: 22-25, 327-422; Méndez Dosuna 2008: 54-55)." },
+    desc: "La primera edición de conjunto desde la de Hoffmann, con 167 números, más tres <i>bis</i>, y unos doscientos textos. Revisa las lecturas, cuando fue posible sobre los originales, y reproduce los facsímiles (Lhôte 2006: 6-7, 22-23)." },
   { event: <i>I.Dodone DVC</i>, date: "2013", agent: "S. Dakaris, I. Vokotopoulou y A.-Ph. Christidis; la completó S. Tselikas",
-    desc: "Estaba en preparación desde 1976 (Martín González 2021: 204), y la muerte de los tres editores retrasó la obra. Recoge sobre todo las laminillas de las campañas de 1929-1932 y 1935, en torno a la mitad del material según los editores, unas 1.250 laminillas con 4.216 textos (Tselikas 2017: 35; 2018: 249-250). Carece de la introducción de los editores, de modo que se desconocen sus criterios, y de fotografías, y solo indica la campaña en que se halló cada laminilla (Tselikas 2017: 36; 2018: 249 n. 2). Sus fechas no se justifican y tienden a ser demasiado altas (Lhôte 2017b: 41; Méndez Dosuna 2016: 119; 2024, §3), y Bonnechere (2014: 395-396) señala además la inconstancia de las restituciones y un comentario en griego moderno, sin traducción, que la hizo pasar casi inadvertida en sus primeros años." },
+    desc: "Los tres editores murieron antes de verla impresa. Recoge unas 1.250 laminillas, casi todas de las campañas de 1929-1932 y 1935, con 4.216 textos. Sus facsímiles se han elogiado, pero faltan la introducción de los editores y las fotografías (Tselikas 2017: 36; 2018: 249 n. 2), y las fechas no se justifican y tienden a ser demasiado altas (Lhôte 2017b: 41; Méndez Dosuna 2016: 119)." },
   { event: "Dodona Online", date: "en curso", agent: "P. Bonnechere y un equipo internacional",
-    desc: "Una reedición crítica de las laminillas, en la línea de la “edición evolutiva” que había previsto Lhôte (2006: 7-8). Se divide hoy en una selección comentada de textos, <i>CIOD</i>, a cargo de Lhôte y J.-M. Carbon, que ya puede consultarse en línea, y una reedición completa, I.Dodone Online (Méndez Dosuna 2016: 119 n. 4; Bonnechere 2026: 123 n. 1; Frank 2026: 7 n. 13)." },
+    desc: "El proyecto de una reedición colectiva de todas las laminillas está suspendido, pero continúa en dos trabajos que pueden consultarse en línea, <i>CIOD</i>, una selección comentada de Lhôte y J.-M. Carbon, e I.Dodone Online, la reedición de trescientas inscripciones que dirige Elena Martín González en la Universidad de Valladolid (Martín González 2024: 76-77)." },
 ], [
   { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, with the help of Foucart",
-    desc: "It made known an oracular procedure without parallel. Its transcriptions are now outdated, but the plates of facsimiles in the second volume, generally faithful, remain indispensable, because much of the collection has been lost since then (Lhôte 2006: 2-3, 6)." },
-  { event: "Reviews and first re-editions", date: "1883-1899", agent: "Pomtow; Robert; O. Hoffmann",
-    desc: "Pomtow (1883) re-edited the collection, keeping Carapanos' division between public and private inquiries and grouping the latter by subject, and Robert (1883) interpreted the isolated letters as serial numbers. In 1899, Hoffmann included the texts in the <i>Sammlung der griechischen Dialekt-Inschriften</i> (<i>SGDI</i> 1557-1598) and arranged them by dialect (ch. 5.4). That edition was superseded, according to Lhôte (2006: 4), for three reasons unrelated to Hoffmann, because many lamellae were published afterwards, the <i>Sammlung</i> could not reproduce the facsimiles, and linguistics and epigraphy have made great progress." },
+    desc: "It made known an oracular procedure without parallel. Its facsimiles remain indispensable, because much of the collection has been lost since then (Lhôte 2006: 2-3, 6)." },
+  { event: <>From Pomtow to the <i>Sammlung</i></>, date: "1883-1899", agent: "Pomtow; O. Hoffmann",
+    desc: "Pomtow re-edited the inquiries by subject and Hoffmann by dialect (<i>SGDI</i> 1557-1598). For more than a century Hoffmann's edition was the best corpus of the lamellae (Lhôte 2006: 4)." },
   { event: "Selective publications", date: "20th c.", agent: "Evangelidis, Dakaris, Vokotopoulou, Christidis",
-    desc: "Only a selection of Evangelidis' lamellae was published, very summarily and often without a facsimile, and the most important series appeared in 1935 in the <i>Epeirotika Chronika</i> (Lhôte 2006: 4-5; Tselikas 2018: 249). The unpublished ones accumulated in the Ioannina museum, and to study them Dakaris joined forces with Vokotopoulou and later with Christidis, who published some texts in advance (Lhôte 2006: 5-6). Others became known through the studies of Parke (1967) and Eidinow (2007). Méndez Dosuna (1985: 19) urgently called for an edition of the corpus with reliable texts." },
+    desc: "The finds grew much faster than the publications, and the unpublished lamellae accumulated in the Ioannina museum. Méndez Dosuna (1985: 19) urgently called for a corpus with reliable texts." },
   { event: <i>I.Dodone Lhôte</i>, date: "2006", agent: "É. Lhôte",
-    desc: "<i>Les lamelles oraculaires de Dodone</i> brings together all the lamellae published until then, 167 numbers, plus three <i>bis</i>, with some two hundred texts. It was limited to them because Christidis had reserved the unpublished texts in Ioannina, and the two agreed that their work should be complementary (Lhôte 2006: 6-7). It is a critical edition that revises the readings, in many cases on the originals, reproduces the facsimiles, arranges the corpus by subject and completes it with overall studies (Lhôte 2006: 22-25, 327-422; Méndez Dosuna 2008: 54-55)." },
+    desc: "The first comprehensive edition since Hoffmann's, with 167 numbers, plus three <i>bis</i>, and some two hundred texts. It revises the readings, where possible on the originals, and reproduces the facsimiles (Lhôte 2006: 6-7, 22-23)." },
   { event: <i>I.Dodone DVC</i>, date: "2013", agent: "S. Dakaris, I. Vokotopoulou and A.-Ph. Christidis; completed by S. Tselikas",
-    desc: "It had been in preparation since 1976 (Martín González 2021: 204), and the death of the three editors delayed the work. It contains above all the lamellae of the campaigns of 1929-1932 and 1935, about half of the material according to the editors, some 1,250 lamellae with 4,216 texts (Tselikas 2017: 35; 2018: 249-250). It lacks the editors' introduction, so that their criteria are unknown, and photographs, and it gives only the campaign in which each lamella was found (Tselikas 2017: 36; 2018: 249 n. 2). Its dates are not justified and tend to be too high (Lhôte 2017b: 41; Méndez Dosuna 2016: 119; 2024, §3), and Bonnechere (2014: 395-396) also points to the inconsistency of the restorations and to a commentary in Modern Greek, without translation, which made it go almost unnoticed in its first years." },
+    desc: "The three editors died before seeing it in print. It contains some 1,250 lamellae, almost all from the campaigns of 1929-1932 and 1935, with 4,216 texts. Its facsimiles have been praised, but the editors' introduction and photographs are missing (Tselikas 2017: 36; 2018: 249 n. 2), and the dates are not justified and tend to be too high (Lhôte 2017b: 41; Méndez Dosuna 2016: 119)." },
   { event: "Dodona Online", date: "in progress", agent: "P. Bonnechere and an international team",
-    desc: "A critical re-edition of the lamellae, along the lines of the “évolutive edition” that Lhôte (2006: 7-8) had envisaged. It is now divided into an annotated selection of texts, <i>CIOD</i>, by Lhôte and J.-M. Carbon, which can already be consulted online, and a complete re-edition, I.Dodone Online (Méndez Dosuna 2016: 119 n. 4; Bonnechere 2026: 123 n. 1; Frank 2026: 7 n. 13)." },
+    desc: "The project of a collective re-edition of all the lamellae is suspended, but it continues in two works that can be consulted online, <i>CIOD</i>, an annotated selection by Lhôte and J.-M. Carbon, and I.Dodone Online, the re-edition of three hundred inscriptions directed by Elena Martín González at the University of Valladolid (Martín González 2024: 76-77)." },
 ]);
 const INVESTIGACION = tr([
-  ["Dos orientaciones", "Según Frank (2026: 4-6), la investigación ha tratado las laminillas de dos maneras. Unos trabajos las han estudiado por sí mismas, como el corpus de Lhôte (2006) y el libro de Eidinow (2007), y otros las han empleado como fuente auxiliar para la historia del santuario y del oráculo, de Parke (1967) a Dieterle (2007), Piccinini (2017) y Chapinal-Heras (2021), cuya monografía es hoy la obra de referencia (Angliker 2026: 81 n. 7)."],
-  ["Después de la edición de 2013", "La edición de 2013 multiplicó por veinte el material conocido y dio un nuevo impulso a los estudios (Parker 2016: 71-72; Frank 2026: 6-7), con estudios de conjunto (Parker 2015; 2016; Chaniotis 2017), el volumen coordinado por Soueref (2017) y los trabajos sobre el Epiro que reunió Domínguez Monedero en 2018. Los dos libros más recientes abren líneas nuevas, porque el volumen de Bowden y Eidinow (2026) estudia la experiencia de la visita al oráculo y el de Frank (2026), la vida cotidiana y la religiosidad que reflejan las consultas."],
-  ["Una fuente histórica", "Donde más ha avanzado la investigación es en la lectura de las consultas como fuente histórica, que ha permitido estudiar la economía (Hinsch 2022), la infancia y la familia (Laes 2020), las mujeres (Katsadima 2017; Frank 2026), la agricultura y la relación con el medio natural (Schliephake 2026) o los motivos y la experiencia de quienes peregrinaban al santuario (Chapinal-Heras 2026). Otros trabajos se han ocupado de la forma de las preguntas y de las respuestas, como Piccinini (2026), que contrasta la claridad de las de Zeus dodoneo con la oscuridad proverbial del Apolo délfico."],
+  ["El santuario y el oráculo", "La mayoría de los estudios han empleado las laminillas como fuente auxiliar para la historia del santuario (Frank 2026: 4-6), de Parke (1967) a las monografías de Dieterle (2007), Piccinini (2017) y Chapinal-Heras (2021), esta última, el trabajo más reciente y completo según Angliker (2026: 81 n. 7)."],
+  ["Las consultas por sí mismas", "Es una orientación más reciente, que impulsaron Lhôte (2006) y Eidinow (2007). Desde 2013, las consultas se han leído como testimonio de las preocupaciones de las mujeres (Katsadima 2017), la infancia y la familia (Laes 2020), la economía (Hinsch 2022) o la vida cotidiana y la religiosidad (Frank 2026)."],
+  ["Las dos a la vez", "El volumen coordinado por Bowden y Eidinow (2026) reconstruye, a partir del santuario y de las laminillas, la experiencia de quienes visitaban el oráculo."],
 ], [
-  ["Two approaches", "According to Frank (2026: 4-6), research has treated the lamellae in two ways. Some works have studied them in their own right, such as Lhôte's corpus (2006) and Eidinow's book (2007), while others have used them as an auxiliary source for the history of the sanctuary and the oracle, from Parke (1967) to Dieterle (2007), Piccinini (2017) and Chapinal-Heras (2021), whose monograph is now the standard work (Angliker 2026: 81 n. 7)."],
-  ["After the 2013 edition", "The 2013 edition multiplied the known material twentyfold and gave fresh impetus to research (Parker 2016: 71-72; Frank 2026: 6-7), with overall studies (Parker 2015; 2016; Chaniotis 2017), the volume edited by Soueref (2017) and the studies on Epirus that Domínguez Monedero brought together in 2018. The two most recent books open new lines, since the volume of Bowden and Eidinow (2026) studies the experience of visiting the oracle and that of Frank (2026) the everyday life and religiosity reflected in the inquiries."],
-  ["A historical source", "Where research has advanced most is in reading the inquiries as a historical source, which has made it possible to study the economy (Hinsch 2022), childhood and the family (Laes 2020), women (Katsadima 2017; Frank 2026), agriculture and the relationship with the natural environment (Schliephake 2026), or the motives and experience of those who made the pilgrimage to the sanctuary (Chapinal-Heras 2026). Other works have dealt with the form of the questions and of the answers, such as Piccinini (2026), who contrasts the clarity of those of Dodonaean Zeus with the proverbial obscurity of Delphic Apollo."],
+  ["The sanctuary and the oracle", "Most studies have used the lamellae as an auxiliary source for the history of the sanctuary (Frank 2026: 4-6), from Parke (1967) to the monographs of Dieterle (2007), Piccinini (2017) and Chapinal-Heras (2021), the last of which is the most recent and complete work according to Angliker (2026: 81 n. 7)."],
+  ["The inquiries in their own right", "This is a more recent approach, driven by Lhôte (2006) and Eidinow (2007). Since 2013, the inquiries have been read as evidence for the concerns of women (Katsadima 2017), childhood and the family (Laes 2020), the economy (Hinsch 2022) or everyday life and religiosity (Frank 2026)."],
+  ["Both at once", "The volume edited by Bowden and Eidinow (2026) reconstructs, from the sanctuary and the lamellae, the experience of those who visited the oracle."],
 ]);
+
+// ── Cap. 5 ──
+const PARADOJA = tr("El dialecto que con más probabilidad está representado en el corpus es el más difícil de reconocer en él.",
+  "The dialect most likely to be represented in the corpus is the hardest to recognize in it.");
+const MARCO = tr([
+  ["Los dialectos griegos y su estudio", "La investigación los reúne en cuatro grandes grupos, el jónico-ático, el arcadio-chipriota, el eólico y el griego occidental. El lugar del noroccidental es lo más discutido, porque para Méndez Dosuna (1985: 508-510) es un área de convergencia y para García Ramón (2018: 73-74), un subgrupo con estatuto propio. La tesis adopta esa clasificación como marco, sin perder de vista sus límites."],
+  ["El dialecto del Epiro", "Debía de ser el de la mayoría de los consultantes y el del propio santuario, pero es uno de los peor conocidos. Fuera de Dodona y de las colonias, la epigrafía anterior al s. IV a.C. es una rareza en la región, y en su variedad dórica, del grupo noroccidental, no ha podido aislarse ningún rasgo exclusivo de los epirotas (Filos 2018a: 222-224, 233-234)."],
+], [
+  ["The Greek dialects and their study", "Scholarship groups them into four large sets, Attic-Ionic, Arcado-Cypriot, Aeolic and West Greek. The place of Northwest Greek is the most debated issue, since for Méndez Dosuna (1985: 508-510) it is an area of convergence and for García Ramón (2018: 73-74) a subgroup in its own right. The thesis adopts that classification as a framework, without losing sight of its limits."],
+  ["The dialect of Epirus", "It must have been that of most inquirers and of the sanctuary itself, but it is one of the least known. Outside Dodona and the colonies, epigraphy earlier than the 4th c. BC is a rarity in the region, and within its Doric variety, of the Northwest group, no feature exclusive to the Epirotes has been isolated (Filos 2018a: 222-224, 233-234)."],
+]);
+const APORTAN = tr([
+  ["Las variedades peor documentadas", "Entre ellas se cuentan el griego del Epiro, el tesalio de Histiótide y el dórico de la Magna Grecia y de Sicilia."],
+  ["El alfabeto y el dialecto", "Una parte de las consultas está escrita en el alfabeto de una región, que no siempre se corresponde con el dialecto del texto."],
+  ["La difusión de la koiné", "Puede seguirse en textos privados, y no solo en los documentos oficiales (Giannakis 2024a: 52-53)."],
+  ["El contacto entre dialectos", "Las mezclas se han interpretado como reflejo de la convergencia lingüística en un santuario panhelénico (Poccetti 2017: 85, 93; Giannakis 2024a: 52-53). La tesis propone otra explicación para la mayoría de ellas (cap. 7.5, §5)."],
+], [
+  ["The least documented varieties", "Among them are the Greek of Epirus, the Thessalian of Histiaeotis and the Doric of Magna Graecia and Sicily."],
+  ["Alphabet and dialect", "Some of the inquiries are written in the alphabet of a particular region, which does not always match the dialect of the text."],
+  ["The spread of the Koine", "It can be followed in private texts, and not only in official documents (Giannakis 2024a: 52-53)."],
+  ["Dialect contact", "The mixtures have been interpreted as a reflection of linguistic convergence in a Panhellenic sanctuary (Poccetti 2017: 85, 93; Giannakis 2024a: 52-53). The thesis proposes another explanation for most of them (ch. 7.5, §5)."],
+]);
+const ESTUDIOS = tr([
+  ["1878-1883", "Carapanos y Pomtow", "Las primeras ediciones se centran en la lectura de los textos. Su variedad dialectal fue, desde el principio, una dificultad y un atractivo (Lhôte 2006: 2).", "ed"],
+  ["1899", "Hoffmann", "El primer estudio de la lengua. Ordena las consultas por dialectos y atribuye al Epiro la mayoría de las dóricas de procedencia indeterminada, un supuesto que la investigación posterior ha corregido (Lhôte 2006: 22, 363).", "dial"],
+  ["1985", "Méndez Dosuna", "El noroccidental es una variedad dórica conservadora, en la que no puede aislarse un dialecto epirota. La lengua de las laminillas necesita, advierte, un estudio por sí misma.", "dial"],
+  ["2006", "Lhôte", "El primer estudio de conjunto desde el de Hoffmann. El jónico-ático, el tesalio y el beocio se reconocen con facilidad, pero ningún rasgo opone el dórico de los epirotas al de las colonias corintias.", "dial"],
+  ["2013", "I.Dodone DVC", "La edición de 4.216 textos transforma la investigación.", "ed"],
+  ["2016-2024", "Méndez Dosuna", "Discute las lecturas más problemáticas, describe las consultas dóricas y las no dóricas y examina los criterios que permiten reconocer un texto dórico.", "dial"],
+  ["2018-2025", "Filos", "Reúne los posibles rasgos epirotas, aunque no sean exclusivos, y estudia los étnicos y la koineización de los nombres.", "dial"],
+  ["2019-2024", "Crespo y Giannakis", "Reúnen más de un centenar de consultas con mezcla de dialectos (2019), y Giannakis (2024a) interpreta el avance de la koiné como un proceso de convergencia.", "dial"],
+  ["2021", "Johnston", "Revisa los alfabetos epicóricos del corpus y rechaza que Dodona tuviera uno propio, como había propuesto Lhôte.", "dial"],
+  ["Esta tesis", "La primera clasificación dialectal completa", "Todas las inscripciones, con unos mismos criterios explícitos y un grado de certeza para cada adscripción.", "tesis"],
+], [
+  ["1878-1883", "Carapanos and Pomtow", "The first editions concentrate on reading the texts. Their dialectal variety was, from the start, both a difficulty and an attraction (Lhôte 2006: 2).", "ed"],
+  ["1899", "Hoffmann", "The first study of the language. It arranges the inquiries by dialect and ascribes to Epirus most of the Doric ones of undetermined provenance, an assumption that later research has corrected (Lhôte 2006: 22, 363).", "dial"],
+  ["1985", "Méndez Dosuna", "Northwest Greek is a conservative Doric variety, within which no Epirote dialect can be isolated. The language of the lamellae, Méndez Dosuna warns, needs to be studied in its own right.", "dial"],
+  ["2006", "Lhôte", "The first comprehensive study since Hoffmann's. Attic-Ionic, Thessalian and Boeotian are easy to recognize, but no feature sets the Doric of the Epirotes against that of the Corinthian colonies.", "dial"],
+  ["2013", "I.Dodone DVC", "The edition of 4,216 texts transforms research.", "ed"],
+  ["2016-2024", "Méndez Dosuna", "Discusses the most problematic readings, describes the Doric and the non-Doric inquiries and examines the criteria by which a Doric text can be recognized.", "dial"],
+  ["2018-2025", "Filos", "Gathers the possible Epirote features, even if they are not exclusive, and studies the ethnics and the koineization of the names.", "dial"],
+  ["2019-2024", "Crespo and Giannakis", "They gather more than a hundred inquiries with a mixture of dialects (2019), and Giannakis (2024a) interprets the advance of the Koine as a process of convergence.", "dial"],
+  ["2021", "Johnston", "Reviews the epichoric alphabets of the corpus and rejects the idea, proposed by Lhôte, that Dodona had one of its own.", "dial"],
+  ["This thesis", "The first complete dialectal classification", "All the inscriptions, with the same explicit criteria and a degree of certainty for each ascription.", "tesis"],
+]);
+
+// ── Cap. 6 ──
+const TRES_PASOS = tr([
+  ["Revisar las lecturas", "Sobre las ediciones, los facsímiles y, cuando ha sido posible, la propia laminilla. Una lectura nueva puede cambiar el dialecto de un texto."],
+  ["Aplicar unos mismos criterios", "Una inscripción solo se atribuye a un dialecto con una prueba positiva. Si falta, se hace constar lo que el texto permite excluir."],
+  ["Medir la certeza", "Cada adscripción es segura, dudosa o de solo nombre o alfabeto."],
+], [
+  ["Revise the readings", "On the editions, the facsimiles and, where possible, the lamella itself. A new reading may change the dialect of a text."],
+  ["Apply the same criteria", "An inscription is ascribed to a dialect only on positive evidence. If there is none, what the text allows to be ruled out is recorded."],
+  ["Measure the certainty", "Each ascription is secure, uncertain or based on a name or the alphabet only."],
+]);
+const TresPasos = () => (
+  <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
+    {TRES_PASOS.map(([t, d], i) => (
+      <li key={t} style={{ display: "flex", gap: 14, alignItems: "flex-start", background: fade(COLOR, 0.07), border: `1px solid ${fade(COLOR, 0.25)}`, borderRadius: 10, padding: "14px 16px" }}>
+        <span aria-hidden="true" style={{ fontFamily: "var(--fh)", fontSize: 38, fontWeight: 700, color: COLOR, lineHeight: 0.95 }}>{i + 1}</span>
+        <span><span style={{ ...TITULO, display: "block", marginBottom: 3 }}>{t}</span><span style={{ ...TEXTO, display: "block" }}>{d}</span></span>
+      </li>
+    ))}
+  </ol>
+);
+// Caps. 6.3 y 6.4: qué se acepta como prueba.
+const PRUEBAS = tr([
+  ["Cuenta como prueba", "✓", C.green, [
+    "Un rasgo visible en una palabra que puede identificarse.",
+    "Una restitución cuando es la única posible, como γαορ[- en I.Dodone DVC 4037A (primera mitad del s. IV a.C.), de la familia de γαοργέω.",
+    "El lugar de una palabra dentro de la fórmula. En I.Dodone DVC 3273A (mediados del s. III a.C.), -τῆ ante Δία Νᾶον solo puede ser el verbo de la pregunta.",
+    "La combinación de varios rasgos, cuando solo deja abierto un dialecto."]],
+  ["No cuenta", "×", C.terra, [
+    "Lo que restituye o corrige el editor, por verosímil que sea.",
+    "Una forma que también podría ser jónico-ática, como αὐτᾶς en I.Dodone DVC 2995B (s. IV a.C.), quizá un acusativo plural.",
+    "La apócope πέρ ante una laguna, que puede ser el comienzo de περί.",
+    "El dialecto de otro texto de la misma laminilla, aunque sea de la misma mano."]],
+], [
+  ["Counts as evidence", "✓", C.green, [
+    "A visible feature in a word that can be identified.",
+    "A restoration when it is the only possible one, like γαορ[- in I.Dodone DVC 4037A (first half of the 4th c. BC), from the family of γαοργέω.",
+    "The position of a word in the formula. In I.Dodone DVC 3273A (mid-3rd c. BC), -τῆ before Δία Νᾶον can only be the verb of asking.",
+    "The combination of several features, when it leaves only one dialect open."]],
+  ["Does not count", "×", C.terra, [
+    "What the editor restores or corrects, however plausible.",
+    "A form that could also be Attic-Ionic, like αὐτᾶς in I.Dodone DVC 2995B (4th c. BC), perhaps an accusative plural.",
+    "The apocope πέρ before a gap, which may be the beginning of περί.",
+    "The dialect of another text on the same lamella, even if it is by the same hand."]],
+]);
+const Pruebas = () => (
+  <Rejilla min={320}>
+    {PRUEBAS.map(([t, signo, col, xs]) => (
+      <Card key={t} style={{ borderTop: `4px solid ${col}`, borderRadius: "0 0 10px 10px" }}>
+        <div style={{ ...TITULO, fontSize: 16, color: col, marginBottom: 8 }}>{t}</div>
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
+          {xs.map((x) => (
+            <li key={x} style={{ display: "flex", gap: 10 }}>
+              <span aria-hidden="true" style={{ color: col, fontWeight: 700, fontSize: 16, lineHeight: 1.3 }}>{signo}</span><span style={TEXTO}>{renderDesc(x)}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ))}
+  </Rejilla>
+);
+// Cap. 6.5: nombre, color, inscripciones, rasgos que justifican la adscripción y cautelas.
+const n = (nombre) => nDialecto([nombre]);
+const CRITERIOS = tr([
+  ["Dórico general", "dorico", n("Dórico general"), ["ἐσσεῖται", "-μες", "-ντι", "ἕρπω", "πάομαι", "τοί", "-ει", "-κα", "ὀπτίλλος"], "Exige un rasgo que excluya los dialectos eólicos, porque la ᾱ, κα, αἰ o la apócope no distinguen el dórico del beocio o del tesalio. El alfabeto corintio, unido a un rasgo no jónico-ático, también los excluye."],
+  ["Dórico noroccidental", "doricoNO", n("Dórico noroccidental"), ["εο > ου", "ἰς", "ἐν + acusativo", "στ por σθ", "dativo en -οι", "σαμῆον"], "La procedencia epirota no basta, porque no se conoce ningún rasgo exclusivo de los epirotas. Tres consultas sin ninguno de estos rasgos, I.Dodone DVC 1078B (finales del s. V a.C.), 2552A (mediados del s. IV a.C.) y 3030A (segunda mitad del s. V a.C.), se mantienen como dudosas por el estudio de Filos (2025: 267-268)."],
+  ["Doris severior", "severior", n("Doris severior"), ["Η por ΕΙ", "Ω por ΟΥ"], "Se define por un único rasgo, la notación con Η y Ω de las vocales medias largas secundarias. Permite reconocer a un consultante foráneo, pero no precisar su procedencia."],
+  ["Tesalio", "tesalio", n("Tesalio"), ["ΕΙ y ΟΥ por Η y Ω", "-νν-", "κε", "κίς", "infinitivo en -μεν", "τᾶμον"], "La combinación de κε y κίς apunta a la Pelasgiótide; la de κε y τίς, a la Tesaliótide, y κα o la negación μά, a la Histiótide. La apócope πέρ no basta por sí sola, porque es también délfica y, con la forma πάρ, elea."],
+  ["Beocio", "beocio", n("Beocio"), ["αι > η", "ε > ι ante vocal", "δ(δ) por ζ"], "Ocho consultas tienen una doble adscripción, siete entre el tesalio y el beocio, casi todas por el verbo γίνυμαι, y una entre el tesalio y el jónico. Cada una se cuenta una sola vez."],
+  ["Jónico-ático y koiné", "jonicoAtico", n("Jónico-ático-koiné"), ["η por ᾱ", "εἰ", "ἄν", "ἔσται", "-σι", "-ναι"], "Forman un solo grupo, porque en la mayoría de las consultas no pueden distinguirse. La adscripción es dudosa si el único rasgo es ἐπερωτᾶι, que también es tesalio, o εἰ desde el s. IV a.C. La koiné solo se reconoce por un rasgo propio o por una fecha desde finales de ese siglo."],
+  ["Mezcla dialectal", "mezcla", n("Mezcla dialectal"), ["κα + εἰ", "τύχα + ἔσται"], "Rasgos visibles que no pueden convivir en un único dialecto, sin presuponer una explicación. Si las dos formas se leen bien, la mezcla es segura aunque una pertenezca a la fórmula, como θεὸς τύχα junto a ἐρωτᾶι en I.Dodone DVC 2423B (mediados del s. IV a.C.)."],
+  ["Otros dialectos", "otros", n("Otros"), ["macedonio", "eleo", "aqueo", "rodio"], "Ninguna adscripción es segura, porque descansan en un rasgo que comparten otros dialectos, en un nombre o en el alfabeto. Se incluye, como dudosa, la única inscripción que no parece escrita en griego, I.Dodone DVC 27A (principios del s. V a.C.)."],
+  ["No jónico-áticas", "noJonAt", n("No jónico-ático (sin precisar)"), ["ᾱ", "κα", "αἰ", "πέρ", "ϝ"], "Un grupo definido por un criterio negativo. Es verosímil que la mayoría procedan de consultantes dorios, pero sus rasgos son compatibles también con el beocio, con el tesalio o con cualquier dialecto distinto del jónico-ático."],
+], [
+  ["General Doric", "dorico", n("Dórico general"), ["ἐσσεῖται", "-μες", "-ντι", "ἕρπω", "πάομαι", "τοί", "-ει", "-κα", "ὀπτίλλος"], "It requires a feature that rules out the Aeolic dialects, because the ᾱ, κα, αἰ or apocope do not distinguish Doric from Boeotian or Thessalian. The Corinthian alphabet, together with a non-Attic-Ionic feature, also rules them out."],
+  ["Northwest Doric", "doricoNO", n("Dórico noroccidental"), ["εο > ου", "ἰς", "ἐν + accusative", "στ for σθ", "dative in -οι", "σαμῆον"], "An Epirote origin is not enough, because no feature exclusive to the Epirotes is known. Three inquiries with none of these features, I.Dodone DVC 1078B (late 5th c. BC), 2552A (mid-4th c. BC) and 3030A (second half of the 5th c. BC), are kept as uncertain on the basis of Filos' study (2025: 267-268)."],
+  ["Doris severior", "severior", n("Doris severior"), ["Η for ΕΙ", "Ω for ΟΥ"], "It is defined by a single feature, the notation of the secondary long mid vowels with Η and Ω. It makes it possible to recognize a foreign inquirer, but not to specify the provenance."],
+  ["Thessalian", "tesalio", n("Tesalio"), ["ΕΙ and ΟΥ for Η and Ω", "-νν-", "κε", "κίς", "infinitive in -μεν", "τᾶμον"], "The combination of κε and κίς points to Pelasgiotis; that of κε and τίς, to Thessaliotis, and κα or the negative μά, to Histiaeotis. The apocope πέρ is not enough on its own, because it is also Delphian and, in the form πάρ, Elean."],
+  ["Boeotian", "beocio", n("Beocio"), ["αι > η", "ε > ι before a vowel", "δ(δ) for ζ"], "Eight inquiries have a double ascription, seven between Thessalian and Boeotian, almost all because of the verb γίνυμαι, and one between Thessalian and Ionic. Each is counted only once."],
+  ["Attic-Ionic and the Koine", "jonicoAtico", n("Jónico-ático-koiné"), ["η for ᾱ", "εἰ", "ἄν", "ἔσται", "-σι", "-ναι"], "They form a single group, because in most inquiries they cannot be told apart. The ascription is uncertain if the only feature is ἐπερωτᾶι, which is also Thessalian, or εἰ from the 4th c. BC onwards. The Koine is recognized only by a feature of its own or by a date from the end of that century onwards."],
+  ["Dialectal mixture", "mezcla", n("Mezcla dialectal"), ["κα + εἰ", "τύχα + ἔσται"], "Visible features that cannot coexist in a single dialect, without presupposing an explanation. If both forms are clearly read, the mixture is secure even if one of them belongs to the formula, like θεὸς τύχα alongside ἐρωτᾶι in I.Dodone DVC 2423B (mid-4th c. BC)."],
+  ["Other dialects", "otros", n("Otros"), ["Macedonian", "Elean", "Achaean", "Rhodian"], "No ascription is secure, because they rest on a feature shared by other dialects, on a name or on the alphabet. The only inscription that does not seem to be written in Greek, I.Dodone DVC 27A (early 5th c. BC), is included as uncertain."],
+  ["Non-Attic-Ionic", "noJonAt", n("No jónico-ático (sin precisar)"), ["ᾱ", "κα", "αἰ", "πέρ", "ϝ"], "A group defined by a negative criterion. It is likely that most of them come from Dorian inquirers, but their features are also compatible with Boeotian, with Thessalian or with any dialect other than Attic-Ionic."],
+]);
+const Criterios = () => (
+  <Rejilla min={320}>
+    {CRITERIOS.map(([t, k, total, rasgos, d]) => (
+      <Card key={t} accent={DIALECT_COLORS[k]} style={{ padding: "14px 16px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+          <span style={{ ...TITULO, fontSize: 16, color: DIALECT_INK[k] || DIALECT_COLORS[k] }}>{conCursivas(t)}</span>
+          <span style={{ fontSize: 12.5, color: C.muted, whiteSpace: "nowrap" }}><b style={{ fontFamily: "var(--fh)", fontSize: 16, color: C.heading }}>{total}</b> {tr("inscripciones", "inscriptions")}</span>
+        </div>
+        <ul aria-label={tr("Rasgos", "Features")} style={{ listStyle: "none", margin: "9px 0 10px", padding: 0, display: "flex", flexWrap: "wrap", gap: 5 }}>
+          {rasgos.map((r) => <li key={r} style={{ fontSize: 13.5, color: C.heading, background: fade(DIALECT_COLORS[k], 0.16), borderRadius: 5, padding: "2px 9px", lineHeight: 1.5 }}>{renderGreekText(r)}</li>)}
+        </ul>
+        <p style={TEXTO}>{renderDesc(d)}</p>
+      </Card>
+    ))}
+  </Rejilla>
+);
+// Caps. 6.6 y 6.7.
+const INDICIOS = tr([
+  ["Un alfabeto muy característico", "Ningún otro reúne, como el aqueo, la iota de tres trazos, la san y la delta redondeada. Sin un rasgo visible en la lengua, solo el aqueo, el tesalio y el beocio han permitido una adscripción, en siete inscripciones, que se cuentan aparte."],
+  ["Un alfabeto compartido", "El de la Élide no ha bastado en ningún caso, porque la mayoría de sus letras son comunes a otros alfabetos “rojos”."],
+  ["Los nombres propios", "Un antropónimo puede heredarse sin hablar el dialecto, y un topónimo suele ser el destino de un viaje, no la patria. La consulta sobre un traslado a Corinto de I.Dodone DVC 3220A (mediados del s. III a.C.) está en dórico noroccidental."],
+  ["La procedencia declarada", "Solo unos nueve particulares indican su étnico o su procedencia en todo el corpus (cf. Georgoulas 2023: 56). Casi todos vienen de lejos o de las colonias de la costa jónica y de Occidente."],
+  ["El léxico", "Se sigue la tipología de García Ramón (2018: 58-60), que separa las palabras propias de un dialecto de las que comparten varios. El tesalio tiene un léxico característico, como λιμήν “mercado”, y del dórico hay pocos ejemplos seguros, como ὀπτίλλος."],
+  ["La sintaxis", "Casi todas las consultas siguen unos mismos esquemas, y las diferencias se reducen, en lo esencial, a las partículas que introducen las preguntas (Nieto Izquierdo 2019) y a los modos que se construyen con κα."],
+], [
+  ["A very distinctive alphabet", "No other combines, as the Achaean does, three-stroke iota, san and rounded delta. Without a visible feature in the language, only the Achaean, the Thessalian and the Boeotian have allowed an ascription, in seven inscriptions, which are counted separately."],
+  ["A shared alphabet", "That of Elis has not been enough in any case, because most of its letters are common to other “red” alphabets."],
+  ["Proper names", "A personal name may be inherited without speaking the dialect, and a place name is usually the destination of a journey, not the homeland. The inquiry about a move to Corinth in I.Dodone DVC 3220A (mid-3rd c. BC) is in Northwest Doric."],
+  ["Declared provenance", "Only some nine private individuals give their ethnic or provenance in the whole corpus (cf. Georgoulas 2023: 56). Almost all of them come from afar or from the colonies of the Ionian coast and the West."],
+  ["The vocabulary", "The typology of García Ramón (2018: 58-60) is followed, which separates the words peculiar to one dialect from those shared by several. Thessalian has a characteristic vocabulary, such as λιμήν ‘market’, and there are few certain examples from Doric, such as ὀπτίλλος."],
+  ["The syntax", "Almost all the inquiries follow the same schemes, and the differences come down, essentially, to the particles that introduce the questions (Nieto Izquierdo 2019) and to the moods used with κα."],
+]);
+const REVISION = tr([
+  ["Varias revisiones del corpus", "El punto de partida fueron las atribuciones de los editores y de los estudios previos. Al aplicarles estos criterios, las inscripciones dóricas se redujeron de manera drástica y se formó el grupo de las no jónico-áticas. Después se examinaron las que seguían sin clasificar y, una a una, las mezclas y las dudosas."],
+  ["Una base de datos", "Procede del proyecto internacional <i>Dodona Online</i> y registra, para cada inscripción, la adscripción, su grado de certeza, los rasgos en que descansa, el alfabeto, la fecha y el tema. Las herramientas digitales cuentan y comprueban, pero cada adscripción se ha decidido con argumentos filológicos."],
+  ["Unas cifras abiertas", "Una nueva lectura, una autopsia o un argumento más sólido pueden cambiar la adscripción de cualquier inscripción. La incertidumbre no es un defecto del análisis, sino una propiedad del corpus que el análisis debe medir."],
+], [
+  ["Several revisions of the corpus", "The starting point was the ascriptions of the editors and of previous studies. When these criteria were applied to them, the Doric inscriptions were drastically reduced and the group of the non-Attic-Ionic inscriptions was formed. Those still unclassified were then examined and, one by one, the mixtures and the uncertain ones."],
+  ["A database", "It originates in the international project <i>Dodona Online</i> and records, for each inscription, the ascription, its degree of certainty, the features on which it rests, the alphabet, the date and the subject. The digital tools count and check, but each ascription has been decided on philological grounds."],
+  ["Open figures", "A new reading, an autopsy or a stronger argument may change the ascription of any inscription. Uncertainty is not a flaw of the analysis, but a property of the corpus that the analysis must measure."],
+]);
+// Cap. 1.4, último párrafo.
+const ARCO = tr("Las laminillas más antiguas son de mediados del s. VI a.C., y no se ha hallado ninguna que pueda fecharse con seguridad después del 167 a.C. Más de nueve de cada diez pertenecen a los ss. V y IV a.C. o a la transición entre ambos. Las fechas son las de las ediciones, que descansan sobre todo en la forma de las letras y han de manejarse con cautela.",
+  "The earliest lamellae date from the mid-6th c. BC, and none has been found that can be securely dated after 167 BC. More than nine in ten belong to the 5th and 4th c. BC or to the transition between the two. The dates are those of the editions, which rest above all on letter forms and must be handled with caution.");
 
 export default function Introduccion({ switcher }) {
   const [tab, setTab] = useState("introduccion");
+  const [estudio, setEstudio] = useState("estado");
   const [sub, setSub] = useState("grupos");
   const nSiglo = (k) => CHRONO_INT.find((d) => d.siglo === k).n;
   const s4 = nSiglo("IV"), s5 = nSiglo("V");
@@ -354,8 +521,8 @@ export default function Introduccion({ switcher }) {
     <ChapterLayout switcher={switcher} color={COLOR} accent={[C.terra, COLOR, C.gold, C.green]}
       title={tr(<>Las variedades dialectales de las <em style={{ fontWeight: 700, color: COLOR }}>laminillas oraculares</em> de Dodona</>,
         <>The dialectal varieties of the <em style={{ fontWeight: 700, color: COLOR }}>oracular lamellae</em> of Dodona</>)}
-      subtitle={tr("Introducción y Parte I · El santuario, el oráculo, las laminillas y sus ediciones, la metodología y el corpus en cifras",
-        "Introduction and Part I · The sanctuary, the oracle, the lamellae and their editions, the method and the corpus in figures")}
+      subtitle={tr("Introducción, Parte I y caps. 5 y 6 · El santuario, el oráculo, las laminillas y sus ediciones, el estado de la cuestión, la metodología y el corpus en cifras",
+        "Introduction, Part I and chs. 5 and 6 · The sanctuary, the oracle, the lamellae and their editions, the state of research, the method and the corpus in figures")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={miles(TOTAL_INSCRIPCIONES)} sub={tr("I.Dodone DVC e I.Dodone Lhôte", "I.Dodone DVC and I.Dodone Lhôte")} accent={COLOR} />
         <Stat label={tr("Con rasgos dialectales", "With dialectal features")} value={miles(CLAS)}
@@ -368,11 +535,13 @@ export default function Introduccion({ switcher }) {
       tabs={TABS} tab={tab} onTab={setTab}>
 
       {tab === "introduccion" && <>
-        <Sec title={tr("Introducción", "Introduction")} sub={tr("Un corpus epigráfico singular para estudiar la variación dialectal del griego antiguo",
-          "A unique epigraphic corpus for the study of dialect variation in ancient Greek")}>
-          <Card style={{ padding: "18px 22px", display: "grid", gap: 12 }}>
-            {INTRO_TXT.map((p) => <p key={p.slice(0, 50)} style={BIG}>{renderDesc(p)}</p>)}
-          </Card>
+        <Sec title={tr("El corpus, inscripción a inscripción", "The corpus, inscription by inscription")}
+          sub={tr(`Las ${miles(TOTAL_INSCRIPCIONES)} inscripciones de las dos ediciones de referencia, y lo que este estudio permite decir de su dialecto`,
+            `The ${miles(TOTAL_INSCRIPCIONES)} inscriptions of the two reference editions, and what this study allows us to say about their dialect`)}>
+          <CorpusEnPuntos />
+        </Sec>
+        <Sec title={tr("Qué estudia esta tesis", "What this thesis studies")} sub={tr("La Introducción, en cuatro ideas", "The Introduction, in four ideas")}>
+          <Fichas items={PROPOSITO} min={320} />
         </Sec>
         <Sec title={tr("La estructura de la tesis", "The structure of the thesis")}
           sub={tr("Tres partes; las secciones de los grupos dialectales enlazan con su parte del atlas", "Three parts; the sections on the dialectal groups link to their part of the atlas")}
@@ -382,36 +551,36 @@ export default function Introduccion({ switcher }) {
       </>}
 
       {tab === "santuario" && <>
-        <Sec title={tr("El santuario de Dodona", "The sanctuary of Dodona")} sub={tr("Parte I, cap. 1", "Part I, ch. 1")}>
-          <Fichas items={SANTUARIO} />
+        <Sec title={tr("Once siglos de santuario, cuatro de laminillas", "Eleven centuries of sanctuary, four of lamellae")} sub={tr("caps. 1.3 y 1.4", "chs. 1.3 and 1.4")}>
+          <Cronograma />
         </Sec>
-        <Sec title={tr("El oráculo de Dodona", "The oracle of Dodona")} sub={tr("Parte I, cap. 2", "Part I, ch. 2")}>
-          <Fichas items={ORACULO} />
+        <Sec title={tr("El santuario de Dodona", "The sanctuary of Dodona")} sub={tr("caps. 1.1 y 1.2", "chs. 1.1 and 1.2")}>
+          <Fichas items={SANTUARIO} min={320} />
+        </Sec>
+        <Sec title={tr("El oráculo de Dodona", "The oracle of Dodona")} sub={tr("cap. 2", "ch. 2")}>
+          <Fichas items={ORACULO} min={320} />
         </Sec>
         <Sec title={tr("Νάϊος y Νᾶος en las consultas de Dodona", "Νάϊος and Νᾶος in the Dodona inquiries")}
           sub={tr("Figuras 1 y 2 de la tesis (cap. 2.2) · Formas del epíteto de Zeus legibles, según la datación de la edición",
             "Figures 1 and 2 of the thesis (ch. 2.2) · Legible forms of the epithet of Zeus, according to the dating of the edition")}
-          note={tr("Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100 % de su periodo o de su casilla, y en la figura 1 la línea discontinua marca el 50 %. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
-            "The forms in which the epithet can be read are counted, even if the ending is restored. Each bar adds up to 100% of its period or cell, and in figure 1 the dashed line marks 50%. Hovering over a bar shows its figures and percentages.")}>
+          note={tr("El epíteto se escribe con <i>iota</i> en 94 formas y sin ella en 75, desde el s. V a.C. y sin diferencias entre los grupos dialectales. La alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100 % de su periodo o de su casilla, y en la figura 1 la línea discontinua marca el 50 %. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
+            "The epithet is written with <i>iota</i> in 94 forms and without it in 75, from the 5th c. BC onwards and with no differences between the dialectal groups. The alternation is explained by the loss of the <i>iota</i> of diphthongs before a vowel, common to many dialects. The forms in which the epithet can be read are counted, even if the ending is restored. Each bar adds up to 100% of its period or cell, and in figure 1 the dashed line marks 50%. Hovering over a bar shows its figures and percentages.")}>
           <LeyendaNaios />
           <Card accent={COLOR}>
-            <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: C.heading, marginBottom: 12 }}>{tr("En total y por periodos (fig. 1)", "In total and by period (fig. 1)")}</div>
+            <div style={{ ...TITULO, marginBottom: 12 }}>{tr("En total y por periodos (fig. 1)", "In total and by period (fig. 1)")}</div>
             <NaiosPeriodos />
           </Card>
           <div style={{ marginTop: 12 }}>
             <Card accent={COLOR}>
-              <div style={{ fontFamily: "var(--fh)", fontSize: 14.5, fontWeight: 700, color: C.heading, marginBottom: 12 }}>{tr("Por grupo dialectal y periodo (fig. 2)", "By dialectal group and period (fig. 2)")}</div>
+              <div style={{ ...TITULO, marginBottom: 12 }}>{tr("Por grupo dialectal y periodo (fig. 2)", "By dialectal group and period (fig. 2)")}</div>
               <NaiosCruce />
             </Card>
           </div>
         </Sec>
-        <Sec title={tr("Los capítulos 1 y 2, apartado por apartado", "Chapters 1 and 2, section by section")} sub={DESPLIEGA}>
-          <Apartados caps={[1, 2]} />
-        </Sec>
       </>}
 
       {tab === "laminillas" && <>
-        <Sec title={tr("Características de las laminillas", "The lamellae and their features")} sub={tr("Parte I, cap. 3", "Part I, ch. 3")}>
+        <Sec title={tr("Las laminillas", "The lamellae")} sub={tr("Características, textos y contexto (caps. 3.1-3.4)", "Features, texts and context (chs. 3.1-3.4)")}>
           <Stats>
             <Stat label={tr("Laminillas halladas", "Lamellae found")} value={tr("Más de 2.500", "Over 2,500")}
               sub={tr("muchas, pequeños fragmentos, según los cálculos de Vokotopoulou (1987: 82-85)", "many of them small fragments, according to Vokotopoulou's estimates (1987: 82-85)")} accent={COLOR} />
@@ -422,111 +591,81 @@ export default function Introduccion({ switcher }) {
             <Stat label={tr("Laminillas completas", "Complete lamellae")} value={tr("10 %", "10%")}
               sub={tr("en torno a esa proporción (Tselikas 2017: 36)", "roughly that proportion (Tselikas 2017: 36)")} accent={C.green} />
           </Stats>
+          <Fichas items={LAMINILLA} />
         </Sec>
-        <Sec title={tr("Las excavaciones", "The excavations")} sub={tr("De la identificación del yacimiento a las excavaciones recientes (cap. 3.1)", "From the identification of the site to the recent excavations (ch. 3.1)")}>
+        <Sec title={tr("Las excavaciones", "The excavations")} sub={tr("cap. 3.1", "ch. 3.1")}>
           <EventTable rows={EXCAVACIONES} color={COLOR} />
-          <div style={{ marginTop: 12 }}><Fichas items={HALLAZGOS} /></div>
         </Sec>
-        <Sec title={tr("Un corpus sin contexto arqueológico", "A corpus without archaeological context")}
-          sub={tr("Lo que se ha perdido y lo que el estudio material puede recuperar (cap. 3.2)", "What has been lost and what the material study can recover (ch. 3.2)")}>
-          <Fichas items={CONTEXTO} />
+        <Sec title={tr("Dos preguntas sin respuesta segura", "Two questions without a certain answer")}
+          sub={tr("Las fuentes literarias no mencionan las laminillas, y su uso solo puede deducirse de los textos y de los hallazgos (cap. 3.5)", "The literary sources do not mention the lamellae, and their use can only be inferred from the texts and the finds (ch. 3.5)")}
+          note={tr("Mientras no se conozca mejor el contexto de los hallazgos, ninguna de estas propuestas puede darse por demostrada.", "Until the context of the finds is better known, none of these proposals can be regarded as proven.")}>
+          <Debates />
         </Sec>
-        <Sec title={tr("Material, forma y textos", "Material, shape and texts")}
-          sub={tr("El soporte, los textos de una laminilla y el formulario de las consultas (caps. 3.3 y 3.4)", "The writing support, the texts on a lamella and the formulary of the inquiries (chs. 3.3 and 3.4)")}>
-          <Fichas items={CARACTERISTICAS} />
-        </Sec>
-        <Sec title={tr("El uso de las laminillas y su destino", "The use and fate of the lamellae")} sub={tr("cap. 3.5", "ch. 3.5")}>
-          <Fichas items={DESTINO} />
-        </Sec>
-        <Sec title={tr("Ediciones y córpora", "Editions and corpora")} sub={tr("De los facsímiles de 1878 a la reedición en curso (Parte I, cap. 4)", "From the facsimiles of 1878 to the re-edition in progress (Part I, ch. 4)")}
-          note={tr("Quedan inéditas, además de las laminillas de Berlín, las de la segunda serie de campañas de Evangelidis, las de Dakaris y las de las excavaciones posteriores, así como una parte de las de Carapanos (Tselikas 2017: 35-36). Su número no se conoce, porque las estimaciones divergen. Los editores de I.Dodone DVC calculaban que su edición recogía en torno a la mitad del material, pero los datos de la Eforía de Antigüedades de Ioánina que recoge Frank (2026: 6 n. 11) reducen las inéditas a unas decenas, mientras que Bonnechere (2026: 124 n. 5), que cita también a la Eforía, habla de unas 4.000.",
-            "Besides the Berlin lamellae, those of Evangelidis' second series of campaigns, those of Dakaris and those of the later excavations remain unpublished, as does part of those of Carapanos (Tselikas 2017: 35-36). Their number is unknown, because the estimates diverge. The editors of I.Dodone DVC reckoned that their edition contained about half of the material, but the figures of the Ephorate of Antiquities of Ioannina cited by Frank (2026: 6 n. 11) reduce the unpublished lamellae to a few dozen, whereas Bonnechere (2026: 124 n. 5), who also cites the Ephorate, speaks of some 4,000.")}>
+        <Sec title={tr("Ediciones y córpora", "Editions and corpora")} sub={tr("De los facsímiles de 1878 a la reedición en curso (cap. 4)", "From the facsimiles of 1878 to the re-edition in progress (ch. 4)")}
+          note={tr("No se sabe cuántas laminillas quedan inéditas. Si la edición de 2013 recoge cerca de la mitad de las que calculaba Vokotopoulou, serían más de un millar, pero Bonnechere (2026: 124) habla de unas 4.000 y Frank (2026: 6 n. 11), de unas decenas.",
+            "It is not known how many lamellae remain unpublished. If the 2013 edition contains nearly half of those estimated by Vokotopoulou, there would be more than a thousand, but Bonnechere (2026: 124) speaks of some 4,000 and Frank (2026: 6 n. 11) of a few dozen.")}>
           <EventTable rows={EDICIONES} color={COLOR} />
         </Sec>
         <Sec title={tr("Las laminillas en la investigación histórica", "The lamellae in historical research")} sub={tr("cap. 4.6", "ch. 4.6")}>
-          <Fichas items={INVESTIGACION} />
-        </Sec>
-        <Sec title={tr("Los capítulos 3 y 4, apartado por apartado", "Chapters 3 and 4, section by section")} sub={DESPLIEGA}>
-          <Apartados caps={[3, 4]} />
+          <Fichas items={INVESTIGACION} min={260} />
         </Sec>
       </>}
 
-      {tab === "estado" && <>
-        <Sec title={tr("Estado de la cuestión", "State of research")} sub={tr("cap. 5 · De las primeras ediciones a los estudios posteriores a la edición de 2013", "ch. 5 · From the first editions to the studies after the 2013 edition")}>
-          <Fichas items={ESTADO} />
+      {tab === "estudio" && <SubNav color={COLOR} value={estudio} onChange={setEstudio} items={tr([
+        ["estado", "Estado de la cuestión", "cap. 5 · los dialectos griegos, el del Epiro y siglo y medio de estudios"],
+        ["metodo", "Metodología", "cap. 6 · de la lectura del plomo a la adscripción dialectal"],
+      ], [
+        ["estado", "State of research", "ch. 5 · the Greek dialects, that of Epirus and a century and a half of research"],
+        ["metodo", "Method", "ch. 6 · from reading the lead to the dialectal ascription"],
+      ])} />}
+
+      {tab === "estudio" && estudio === "estado" && <>
+        <Sec title={tr("De unos doscientos textos al corpus completo", "From some two hundred texts to the complete corpus")}
+          sub={tr("La superficie de cada cuadrado es proporcional al número de textos estudiados", "The area of each square is proportional to the number of texts studied")}>
+          <SaltoDeEscala />
         </Sec>
-        <Sec title={tr("El capítulo 5, apartado por apartado", "Chapter 5, section by section")} sub={DESPLIEGA}>
-          <Apartados caps={[5]} />
+        <Sec title={tr("Siglo y medio de estudios", "A century and a half of research")} sub={tr("Los trabajos que han marcado el estudio de la lengua de las laminillas (caps. 5.4-5.6)", "The works that have shaped the study of the language of the lamellae (chs. 5.4-5.6)")}>
+          <LineaEstudios items={ESTUDIOS} />
+        </Sec>
+        <Sec title={tr("El problema de fondo", "The underlying problem")} sub={tr("caps. 5.1 y 5.2", "chs. 5.1 and 5.2")}>
+          <Destacado>{PARADOJA}</Destacado>
+          <div style={{ marginTop: 16 }}><Fichas items={MARCO} min={320} /></div>
+        </Sec>
+        <Sec title={tr("Lo que aportan las laminillas", "What the lamellae contribute")}
+          sub={tr("Textos privados en prosa, más próximos a la lengua hablada que la epigrafía oficial, y casi todos de los ss. V y IV a.C. (cap. 5.3)", "Private prose texts, closer to the spoken language than official epigraphy, and almost all of the 5th and 4th c. BC (ch. 5.3)")}>
+          <Fichas items={APORTAN} min={320} />
         </Sec>
       </>}
 
-      {tab === "metodo" && <>
-        <Sec title={tr("Metodología y criterios de adscripción", "Method and criteria of ascription")}
-          sub={tr("cap. 6 · Una inscripción solo se atribuye a un dialecto con una prueba positiva", "ch. 6 · An inscription is ascribed to a dialect only on positive evidence")}>
-          <Card style={{ padding: "18px 22px" }}>
-            {EN ? <p style={BIG}>
-              Ascription is not a datum that the corpus offers in advance, but the result of deciding, inscription by inscription, what is
-              read, which features are visible, what weight they carry and which dialects they leave open. A feature is attested when it is
-              visible in the text and is not confined to a personal name; what the editor restores does not count, and the evidence must be
-              found in the text itself, even if another side of the lamella reveals the dialect of another of its texts. All the readings
-              have been checked against the editions, the facsimiles and, whenever possible, the lamellae themselves: the direct examination
-              of the originals in the Archaeological Museum of Ioannina (Ephorate of Antiquities) has made it possible to rule out, for
-              instance, the mixture in <Ref src="DVC" id="2160" /> (second half of the 4th c. BC), which was the result of a misreading.
-            </p> : <p style={BIG}>
-              La adscripción no es un dato que el corpus ofrezca de antemano, sino el resultado de decidir, inscripción por inscripción, qué se
-              lee, qué rasgos son visibles, qué valor tienen y qué dialectos dejan abiertos. Un rasgo está atestiguado cuando es visible en el
-              texto y no se limita a un antropónimo; lo restituido por el editor no cuenta, y la prueba ha de hallarse en el propio texto, aunque
-              otra cara de la laminilla permita conocer el dialecto de otro de sus textos. Todas las lecturas se han revisado sobre las ediciones,
-              los facsímiles y, cuando ha sido posible, las propias laminillas: el examen directo de los originales en el Museo Arqueológico de
-              Ioánina (Eforía de Antigüedades) ha permitido descartar, por ejemplo, la mezcla de <Ref src="DVC" id="2160" /> (segunda mitad del
-              s. IV a.C.), que resultaba de una lectura equivocada.
-            </p>}
-          </Card>
+      {tab === "estudio" && estudio === "metodo" && <>
+        <Sec title={tr("El dialecto no viene dado", "The dialect is not given in advance")}
+          sub={tr("En la epigrafía de una ciudad suele conocerse de antemano; en Dodona hay que decidirlo inscripción por inscripción (cap. 6.1)", "In the epigraphy of a city it is usually known beforehand; at Dodona it has to be decided inscription by inscription (ch. 6.1)")}>
+          <TresPasos />
         </Sec>
-        <Sec title={tr("Criterios por grupo dialectal", "Criteria by dialectal group")} sub={tr("cap. 6.5", "ch. 6.5")}>
-          <Rejilla>
-            {CRITERIOS.map(([t, k, d]) => <Bloque key={t} t={t} accent={DIALECT_COLORS[k]}>{d}</Bloque>)}
-          </Rejilla>
+        <Sec title={tr("Del plomo al dialecto", "From lead to dialect")} sub={tr("Seis consultas, de la lectura a la adscripción (caps. 6.3-6.8)", "Six inquiries, from the reading to the ascription (chs. 6.3-6.8)")}>
+          <PasoAPaso />
         </Sec>
-        <Sec title={tr("Alfabeto, grados de certeza y revisión", "Alphabet, degrees of certainty and revision")} sub={tr("caps. 6.6, 6.8 y 6.9", "chs. 6.6, 6.8 and 6.9")}>
-          {EN ? <Rejilla>
-            <Bloque t="The alphabet">
-              It has been used as a clue to ascription, with a weight that depends on each script. Above all, it supports a visible feature:
-              with a non-Attic-Ionic feature, the Corinthian alphabet, alien to the Aeolic dialects, takes the inquiry to General Doric. Without
-              a visible feature, only the most distinctive alphabets, such as the Achaean, the Thessalian or the Boeotian, allow an ascription,
-              which is counted in the third degree of certainty; the Corinthian, used in Corinth and in its colonies, is not enough on its own.
-            </Bloque>
-            <Bloque t="Degrees of certainty">
-              Secure, when the feature is visible, admits no other reasonable interpretation and does not depend on a disputed reading;
-              uncertain, when it rests on an insecure letter, an alternative reading or a form without context; and name or alphabet only, when
-              its sole basis is a personal name, an ethnic or the script.
-            </Bloque>
-            <Bloque t="A process of revision">
-              The classification is the result of several complete revisions of the corpus: the criteria drastically reduced the number of
-              Doric inscriptions and gave rise to the group of the non-Attic-Ionic inscriptions, and the revision of the unclassified
-              inscriptions raised those with dialectal characteristics from 946 to 1,438.
-            </Bloque>
-          </Rejilla> : <Rejilla>
-            <Bloque t="El alfabeto">
-              Se ha empleado como indicio de adscripción, con un valor que depende de cada escritura. Apoya, ante todo, un rasgo visible:
-              con un rasgo no jónico-ático, el alfabeto corintio, ajeno a los dialectos eólicos, lleva la consulta al dórico general. Sin
-              un rasgo visible, solo los alfabetos más característicos, como el aqueo, el tesalio o el beocio, permiten una adscripción, que
-              se cuenta en la tercera categoría de certeza; el corintio, que se empleaba en Corinto y en sus colonias, no basta por sí solo.
-            </Bloque>
-            <Bloque t="Grados de certeza">
-              Segura, cuando el rasgo es visible, no admite otra interpretación razonable y no depende de una lectura discutida; dudosa, cuando
-              descansa en una letra insegura, una lectura alternativa o una forma sin contexto; y de solo nombre o alfabeto, cuando su única base
-              es un antropónimo, un étnico o la escritura.
-            </Bloque>
-            <Bloque t="Un proceso de revisión">
-              La clasificación resulta de varias revisiones completas del corpus: los criterios redujeron de forma drástica el número de
-              inscripciones dóricas y dieron lugar al grupo de las no jónico-áticas, y la revisión de las inscripciones sin clasificar elevó las
-              que tienen características dialectales de 946 a 1.438.
-            </Bloque>
-          </Rejilla>}
+        <Sec title={tr("Qué se acepta como prueba", "What is accepted as evidence")} sub={tr("caps. 6.3 y 6.4", "chs. 6.3 and 6.4")}>
+          <Pruebas />
         </Sec>
-        <Sec title={tr("El capítulo 6, apartado por apartado", "Chapter 6, section by section")} sub={DESPLIEGA}>
-          <Apartados caps={[6]} />
+        <Sec title={tr("Qué dialectos deja abiertos cada rasgo", "Which dialects each feature leaves open")}
+          sub={tr("Casi todos los rasgos son comunes a varios dialectos, y solo su combinación reduce las posibilidades (cap. 6.4)", "Almost all the features are common to several dialects, and only their combination narrows the possibilities (ch. 6.4)")}
+          note={tr("Es una simplificación con los rasgos más frecuentes (cap. 7.6, §3 y §4). La adscripción depende también de la lectura, del contexto y, en algunos casos, del alfabeto. La apócope πέρ se documenta, dentro del griego occidental, en Delfos.",
+            "This is a simplification with the most frequent features (ch. 7.6, §3 and §4). The ascription also depends on the reading, on the context and, in some cases, on the alphabet. Within West Greek, the apocope πέρ is attested at Delphi.")}>
+          <DialectosAbiertos />
+        </Sec>
+        <Sec title={tr("Los criterios de cada grupo", "The criteria for each group")} sub={tr("Los rasgos que justifican la adscripción y sus cautelas (cap. 6.5)", "The features that justify the ascription and their caveats (ch. 6.5)")}>
+          <Criterios />
+        </Sec>
+        <Sec title={tr("Otros indicios", "Other clues")} sub={tr("El alfabeto, los nombres, la procedencia, el léxico y la sintaxis (caps. 6.6 y 6.7)", "The alphabet, names, provenance, vocabulary and syntax (chs. 6.6 and 6.7)")}>
+          <Fichas items={INDICIOS} />
+        </Sec>
+        <Sec title={tr("Tres grados de certeza", "Three degrees of certainty")}
+          sub={tr("En las no jónico-áticas, una adscripción segura significa que el jónico-ático queda excluido, no que se conozca el dialecto (cap. 6.8)", "In the non-Attic-Ionic inscriptions, a secure ascription means that Attic-Ionic is ruled out, not that the dialect is known (ch. 6.8)")}>
+          <Certeza {...CERTEZA_INT} />
+        </Sec>
+        <Sec title={tr("Un trabajo abierto a la revisión", "A work open to revision")} sub={tr("caps. 6.9 y 6.10", "chs. 6.9 and 6.10")}>
+          <Fichas items={REVISION} min={280} />
         </Sec>
       </>}
 
@@ -547,12 +686,12 @@ export default function Introduccion({ switcher }) {
             <Bars horizontal data={CORPUS_INT} keys={["con", "sin"]} indexBy="name" height={200} left={170}
               colors={{ con: COLOR, sin: SIN }} labels={tr({ con: "Con características dialectales", sin: "Sin rasgo dialectal visible" }, { con: "With dialectal characteristics", sin: "No visible dialectal feature" })} />
             <Card style={{ marginTop: 8 }}>
-              {EN ? <p style={PROSE}>
+              {EN ? <p style={TEXTO}>
                 The proportion is much higher among the inscriptions included only in <i>I.Dodone Lhôte</i> (
                 {pct(CORPUS_INT[2].con, CORPUS_INT[2].con + CORPUS_INT[2].sin)}%) than among those of <i>I.Dodone DVC</i> (
                 {pct(CORPUS_INT[1].con, CORPUS_INT[1].con + CORPUS_INT[1].sin)}%). Only about 10% of the lamellae of the 2013 edition are
                 preserved complete (Tselikas 2017: 36; Giannakis 2024a: 37).
-              </p> : <p style={PROSE}>
+              </p> : <p style={TEXTO}>
                 La proporción es mucho más alta entre las inscripciones que solo recoge <i>I.Dodone Lhôte</i> (el{" "}
                 {pct(CORPUS_INT[2].con, CORPUS_INT[2].con + CORPUS_INT[2].sin)} %) que entre las de <i>I.Dodone DVC</i> (el{" "}
                 {pct(CORPUS_INT[1].con, CORPUS_INT[1].con + CORPUS_INT[1].sin)} %). Solo alrededor del 10 % de las laminillas de la edición de
@@ -569,21 +708,21 @@ export default function Introduccion({ switcher }) {
                 sub={tr(`el ${pct(DEMOSTRADO, CLAS)} %; probable, 348-512`, `${pct(DEMOSTRADO, CLAS)}%; probable, 348-512`)} accent={C.terra} />
             </Stats>
             <Card>
-              {EN ? <p style={PROSE}>
+              {EN ? <p style={TEXTO}>
                 The non-Attic-Ionic inscriptions account for almost six in ten of the classified inscriptions: they are not a dialect, but a
                 reflection of the conditions of the corpus. Proven Doric, with features that rule out the Aeolic dialects or with a
                 non-Attic-Ionic feature supported by the alphabet, amounts to {DEMOSTRADO} inscriptions, and probable Doric, which adds part of
                 the non-Attic-Ionic inscriptions, lies between 348 and 512. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
                 represented dialect, far above Boeotian ({nDialecto(["Beocio"])}), even though the literary tradition links Boeotia with the
-                sanctuary more strongly. The proportion of uncertain ascriptions grows with their precision: the more precise the ascription,
-                the narrower the textual basis that supports it.
-              </p> : <p style={PROSE}>
+                sanctuary more strongly. The most precise ascriptions are also those that most often remain uncertain, because they require
+                more specific evidence.
+              </p> : <p style={TEXTO}>
                 Las no jónico-áticas reúnen casi seis de cada diez inscripciones clasificadas: no son un dialecto, sino el reflejo de las
                 condiciones del corpus. El dórico demostrado, con rasgos que excluyen los dialectos eólicos o con un rasgo no jónico-ático apoyado
                 por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 348 y
                 512. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
-                ({nDialecto(["Beocio"])}), pese a que la tradición literaria vincula a Beocia con el santuario con más fuerza. La proporción de
-                dudosas crece con la precisión de la adscripción: cuanto más precisa es, menor es la base textual que la sostiene.
+                ({nDialecto(["Beocio"])}), pese a que la tradición literaria vincula a Beocia con el santuario con más fuerza. Las
+                adscripciones más precisas son también las que con más frecuencia quedan en duda, porque exigen una prueba más específica.
               </p>}
             </Card>
           </Sec>
@@ -613,13 +752,13 @@ export default function Introduccion({ switcher }) {
               height={300} rotate={-30} format={miles} />
           </Sec>
           <Sec title={tr("El arco del corpus", "The time span of the corpus")} sub={tr("cap. 1.4; la fiabilidad de las fechas se discute en el cap. 9.4", "ch. 1.4; the reliability of the dates is discussed in ch. 9.4")}>
-            <Card><p style={PROSE}>{renderDesc(ARCO_TXT)}</p></Card>
+            <Card><p style={TEXTO}>{ARCO}</p></Card>
           </Sec>
         </>}
         {sub === "alfabetos" && (
           <Sec title={tr("Alfabetos epicóricos identificados en el corpus", "Epichoric alphabets identified in the corpus")}
-            note={tr("El alfabeto apoya un rasgo visible, pero por sí solo no basta para la adscripción; el resto del corpus emplea el alfabeto jónico reformado o uno que no puede identificarse.",
-              "The alphabet supports a visible feature, but on its own it is not enough for an ascription; the rest of the corpus uses the reformed Ionic alphabet or one that cannot be identified.")}>
+            note={tr("El alfabeto apoya, ante todo, un rasgo visible. Por sí solos, únicamente el aqueo, el tesalio y el beocio han permitido una adscripción, en siete inscripciones. El resto del corpus emplea el alfabeto jónico reformado o uno que no se ha identificado.",
+              "The alphabet supports, above all, a visible feature. On their own, only the Achaean, the Thessalian and the Boeotian have allowed an ascription, in seven inscriptions. The rest of the corpus uses the reformed Ionic alphabet or one that has not been identified.")}>
             <Bars horizontal data={ALFABETOS_INT.map((a) => ({ ...a, color: ALFABETO_COLORS[a.clave] }))} height={380} left={180} />
           </Sec>
         )}
