@@ -283,9 +283,9 @@ function ConceptoMez() {
     <Sec title={tr("El criterio de la tesis", "The criterion of the thesis")} sub="§2.3">
       <Card style={{ padding: "18px 22px", marginBottom: 12 }}>
         <p style={BIG}>
-          {tr(<>Hay mezcla cuando una inscripción presenta rasgos visibles de dos grupos que no pueden convivir en un mismo dialecto,
+          {tr(<>Hay mezcla cuando una inscripción presenta rasgos visibles de dos dialectos que no pueden convivir en uno solo, aunque pertenezcan al mismo grupo,
           como {g("κα")} junto a {g("εἰ")} o {g("τύχα ἀγαθά")} junto a {g("ἐπερωτᾶι")}. El rasgo no puede descansar en lo
-          restituido, y cada texto se clasifica por sus propios rasgos aunque comparta laminilla con otro.</>, <>There is mixture when an inscription shows visible features of two groups that cannot coexist in a single dialect,
+          restituido, y cada texto se clasifica por sus propios rasgos aunque comparta laminilla con otro.</>, <>There is mixture when an inscription shows visible features of two dialects that cannot coexist in a single one, even if they belong to the same group,
           such as {g("κα")} alongside {g("εἰ")} or {g("τύχα ἀγαθά")} alongside {g("ἐπερωτᾶι")}. The feature cannot rest on what is
           restored, and each text is classified by its own features even if it shares a lamella with another.</>)}
         </p>
@@ -295,7 +295,7 @@ function ConceptoMez() {
           <>{tr(<>La vacilación gráfica dentro de un dialecto, como ΕΙ y ΟΥ junto a Η y Ω en las consultas tesalias.</>, <>Graphic variation within a dialect, such as ΕΙ and ΟΥ alongside Η and Ω in the Thessalian inquiries.</>)}</>,
           <>{tr(<>Una pregunta y una respuesta en caras o de manos distintas, que se clasifican por separado.</>, <>A question and a response on different faces or by different hands, which are classified separately.</>)}</>,
           <>{tr(<>La alternancia de alfabetos, como en <Ref src="DVC" id="135A" />.</>, <>The alternation of alphabets, as in <Ref src="DVC" id="135A" />.</>)}</>,
-          <>{tr(<>Las variedades de un mismo grupo, como el jónico y la koiné.</>, <>Varieties of the same group, such as Ionic and the Koine.</>)}</>,
+          <>{tr(<>La combinación de jónico y koiné, que no suelen poder distinguirse.</>, <>The combination of Ionic and the Koine, which usually cannot be told apart.</>)}</>,
           <>{tr(<>Los rasgos comunes a los dos dialectos, como las contracciones que el noroccidental comparte con la koiné.</>, <>Features common to both dialects, such as the contractions that Northwest Doric shares with the Koine.</>)}</>,
         ]} />
         <Lista titulo={tr("Entran con su calificación", "Included, with their qualification")} color={MEZ_INK} items={[
@@ -357,7 +357,7 @@ export function Mezcla({ switcher, subnav = null }) {
   return (
     <ChapterLayout switcher={switcher} subnav={subnav} color={MEZ_INK} accent={[C.terra, MEZ, C.blue, C.green]}
       title={tr(<>La <em style={{ fontWeight: 700, color: MEZ_INK }}>mezcla dialectal</em> en las laminillas oraculares de Dodona</>, <><em style={{ fontWeight: 700, color: MEZ_INK }}>Dialectal mixture</em> in the oracular lamellae of Dodona</>)}
-      subtitle={tr("Rasgos de dos grupos dialectales que no pueden convivir en uno solo · Tipología, explicaciones e inscripciones sin mezcla", "Features of two dialectal groups that cannot coexist in a single one · Typology, explanations and inscriptions without mixture")}
+      subtitle={tr("Rasgos de dos dialectos que no pueden convivir en uno solo · Tipología, explicaciones e inscripciones sin mezcla", "Features of two dialects that cannot coexist in a single one · Typology, explanations and inscriptions without mixture")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_MEZ)} sub={tr("ss. V–II a.C.", "5th–2nd c. BC")} accent={MEZ_INK} />
         <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_MEZ)} %`, `${pct(TOTAL_MEZ)}%`)} sub={tr(`${TOTAL_MEZ} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_MEZ} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />

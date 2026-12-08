@@ -36,7 +36,8 @@ import { EN } from "../i18n/index.js";
 // Fila 222, 3/12/2026 (autopsias sin citar): 941B pasa al dórico general (dudosa) y 3355B a NO JON-ÁT (segura): dórico general 191,
 // NO JON-ÁT 837 (757/78/2); global 1.464 (1.111/325/28).
 // Fila 223, 3/12/2026: 3813A pasa de sin clasificar a la Doris severior, dudosa (17: 11/6/0); global 1.465 (1.111/326/28).
-export const TOTAL_CORPUS = 1465;
+// Fila 224, 8/12/2026: 450A (dudosa) y 3140A (segura) pasan de sin clasificar a NO JON-ÁT (839: 758/79/2); global 1.467 (1.112/327/28).
+export const TOTAL_CORPUS = 1467;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 81; // fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -59,7 +60,7 @@ export const TOTAL_DOR_NO = 75;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 837, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 839, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },

@@ -17,7 +17,7 @@ para la terminología, Filos (2018a; 2025), Méndez Dosuna (2007a; 2014; 2016; 2
 | grupo dialectal; clasificación dialectal | dialectal group; dialectal classification |
 | segura / dudosa / de solo nombre o alfabeto | secure / uncertain / name or alphabet only |
 | sin clasificar | unclassified |
-| corpus dialectal (las 1.465 con rasgos) | dialect corpus |
+| corpus dialectal (las 1.467 con rasgos) | dialect corpus |
 | dórico general / noroccidental | General Doric / Northwest Doric (sin guion) |
 | griego noroccidental | Northwest Greek |
 | *Doris mitior*, *Doris severior* | *Doris mitior*, *Doris severior* (cursiva) |
