@@ -37,10 +37,11 @@ import { EN } from "../i18n/index.js";
 // NO JON-ÁT 837 (757/78/2); global 1.464 (1.111/325/28).
 // Fila 223, 3/12/2026: 3813A pasa de sin clasificar a la Doris severior, dudosa (17: 11/6/0); global 1.465 (1.111/326/28).
 // Fila 224, 8/12/2026: 450A (dudosa) y 3140A (segura) pasan de sin clasificar a NO JON-ÁT (839: 758/79/2); global 1.467 (1.112/327/28).
-export const TOTAL_CORPUS = 1467;
+// Fila 225, 8/12/2026: 995A (antes tesalia dudosa) y 644A (sin clasificar) pasan a NO JON-ÁT, seguras (841: 760/79/2); tesalio 80 (48/29/3); global 1.468 (1.114/326/28).
+export const TOTAL_CORPUS = 1468;
 
 // Inscripciones de cada capítulo.
-export const TOTAL_TES = 81; // fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
+export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
 export const TOTAL_BEOC = 16; // fila 216, 30/11/2026: sale 1060A (al tesalio)
 export const TOTAL_SEV = 17; // fila 223, 3/12/2026: entra 3813A (dudosa)
 // Dórico general: Doris mitior 171 + Dórico Magna Grecia 2 (DIALECTO_SUB); dórico noroccidental: Dórico NO (fila 166 de Resúmenes).
@@ -60,7 +61,7 @@ export const TOTAL_DOR_NO = 75;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 839, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 841, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },

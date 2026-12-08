@@ -1,21 +1,21 @@
 // Generado por scripts/datos_introduccion.py: no editar a mano.
 // Introducción, Parte I y caps. 5 y 6 de la tesis: las cifras de las figuras int_1 a int_4 (graficos_introduccion.py), con
-// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con INTRODUCCIÓN Y PARTE I_v55.docx y CAPS. 5 Y 6. ESTADO DE LA CUESTIÓN Y METODOLOGÍA_v13.docx.
+// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con INTRODUCCIÓN Y PARTE I_v56.docx y CAPS. 5 Y 6. ESTADO DE LA CUESTIÓN Y METODOLOGÍA_v16.docx.
 
 export const TOTAL_INSCRIPCIONES = 4418;
 export const TOTAL_EPICORICAS = 189;
 // int_1: inscripciones con y sin características dialectales, por edición.
-export const CORPUS_INT = [{"name": "Corpus completo", "con": 1467, "sin": 2951}, {"name": "I.Dodone DVC", "con": 1340, "sin": 2876}, {"name": "Solo en I.Dodone Lhôte", "con": 127, "sin": 75}];
+export const CORPUS_INT = [{"name": "Corpus completo", "con": 1468, "sin": 2950}, {"name": "I.Dodone DVC", "con": 1341, "sin": 2875}, {"name": "Solo en I.Dodone Lhôte", "con": 127, "sin": 75}];
 // int_2: grupos dialectales (orden de la antigua tabla 1) con su certeza y el color de su macrogrupo.
-export const GRUPOS_INT = [{"name": "No jónico-áticas", "segura": 758, "dudosa": 79, "nombre": 2, "color": "#b5a58a"}, {"name": "Dórico (Doris mitior y Magna Grecia)", "segura": 131, "dudosa": 57, "nombre": 3, "color": "#c0392b"}, {"name": "Dórico noroccidental", "segura": 36, "dudosa": 38, "nombre": 1, "color": "#e07a5f"}, {"name": "Doris severior", "segura": 11, "dudosa": 6, "nombre": 0, "color": "#7b2d26"}, {"name": "Jónico-ático y koiné", "segura": 75, "dudosa": 62, "nombre": 2, "color": "#2a6a8e"}, {"name": "Mezcla dialectal", "segura": 44, "dudosa": 40, "nombre": 11, "color": "#c08a2e"}, {"name": "Tesalio", "segura": 48, "dudosa": 30, "nombre": 3, "color": "#2e7d46"}, {"name": "Beocio", "segura": 9, "dudosa": 5, "nombre": 2, "color": "#7b5ea7"}, {"name": "Otros dialectos", "segura": 0, "dudosa": 10, "nombre": 4, "color": "#7d8a99"}];
-export const CERTEZA_INT = {"seguras": 1112, "dudosas": 327, "nombre": 28};
+export const GRUPOS_INT = [{"name": "No jónico-áticas", "segura": 760, "dudosa": 79, "nombre": 2, "color": "#b5a58a"}, {"name": "Dórico (Doris mitior y Magna Grecia)", "segura": 131, "dudosa": 57, "nombre": 3, "color": "#c0392b"}, {"name": "Dórico noroccidental", "segura": 36, "dudosa": 38, "nombre": 1, "color": "#e07a5f"}, {"name": "Doris severior", "segura": 11, "dudosa": 6, "nombre": 0, "color": "#7b2d26"}, {"name": "Jónico-ático y koiné", "segura": 75, "dudosa": 62, "nombre": 2, "color": "#2a6a8e"}, {"name": "Mezcla dialectal", "segura": 44, "dudosa": 40, "nombre": 11, "color": "#c08a2e"}, {"name": "Tesalio", "segura": 48, "dudosa": 29, "nombre": 3, "color": "#2e7d46"}, {"name": "Beocio", "segura": 9, "dudosa": 5, "nombre": 2, "color": "#7b5ea7"}, {"name": "Otros dialectos", "segura": 0, "dudosa": 10, "nombre": 4, "color": "#7d8a99"}];
+export const CERTEZA_INT = {"seguras": 1114, "dudosas": 326, "nombre": 28};
 // int_3: alfabetos epicóricos (ALFABETO_GRUPO_v2); clave: color de ALFABETO_COLORS.
 export const ALFABETOS_INT = [{"name": "Corintio", "value": 91, "clave": "corintio"}, {"name": "Local de Dodona", "value": 16, "clave": "dodona"}, {"name": "Magna Grecia o Sicilia", "value": 16, "clave": "magnaGrecia"}, {"name": "Tesalio o beocio", "value": 11, "clave": "tesalio"}, {"name": "Euboico", "value": 11, "clave": "eubea"}, {"name": "Élide", "value": 10, "clave": "elide"}, {"name": "Acaya", "value": 10, "clave": "otros"}, {"name": "Epirota", "value": 7, "clave": "epirota"}, {"name": "Otros", "value": 6, "clave": "otros"}, {"name": "Mégara o Sición", "value": 6, "clave": "otros"}, {"name": "Occidental o calcídico", "value": 5, "clave": "occidental"}];
 // int_4: cronología por siglos y transiciones; siglo: clave de SIGLO_COLORS.
 export const CHRONO_INT = [{"period": "s. VI", "n": 35, "siglo": "VI"}, {"period": "Transición VI–V", "n": 11, "siglo": "VI-V"}, {"period": "s. V", "n": 1432, "siglo": "V"}, {"period": "Transición V–IV", "n": 392, "siglo": "V-IV"}, {"period": "s. IV", "n": 2226, "siglo": "IV"}, {"period": "Transición IV–III", "n": 57, "siglo": "IV-III"}, {"period": "s. III", "n": 50, "siglo": "III"}, {"period": "Transición III–II", "n": 25, "siglo": "III-II"}, {"period": "s. II", "n": 3, "siglo": "II"}, {"period": "Sin datar", "n": 187, "siglo": "Sin datar"}];
 // No jónico-áticas de cada conjunto de dialectos compatibles (cap. 7.6, §4): D, griego occidental; B, beocio; H, tesalio de
 // Histiótide; T, resto del tesalio; L, lesbio; A, arcadio-chipriota.
-export const COMPAT_INT = {"DBHTLA": 329, "DBH": 160, "DHT": 95, "DB": 65, "DBHTL": 65, "DBHTA": 47, "DBHT": 33, "DH": 4};
+export const COMPAT_INT = {"DBHTLA": 330, "DBH": 160, "DHT": 95, "DB": 66, "DBHTL": 65, "DBHTA": 47, "DBHT": 33, "DH": 4};
 // Figuras 1 y 2 de la tesis (cap. 2.2; grafico_naios.py): formas del epíteto con iota (Νάϊος) y sin ella (Νᾶος), en total
 // y por periodos (int_5_naios), y por grupo dialectal y periodo (int_7_naios_cruce), según la datación de la edición.
 export const NAIOS_INT = [{"name": "Total del corpus", "con": 94, "sin": 75}, {"name": "s. V a.C.", "con": 11, "sin": 10}, {"name": "Transición V–IV", "con": 8, "sin": 3}, {"name": "s. IV a.C.", "con": 67, "sin": 39}, {"name": "Desde la transición IV–III", "con": 8, "sin": 23}];

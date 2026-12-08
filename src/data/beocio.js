@@ -20,14 +20,14 @@ export const CHRONO_DETAIL_BEOC = [
 
 // Cronología comparada tesalio/beocio sobre periodos comunes: agrupa los tramos de
 // ambas cronologías (princ. + 1ª mit.; 2ª mit. + finales) para hacerlos comparables.
-// Cada serie suma su total (tesalio: TOTAL_TES = 81; beocio: TOTAL_BEOC = 16).
+// Cada serie suma su total (tesalio: TOTAL_TES = 80; beocio: TOTAL_BEOC = 16).
 export const CHRONO_COMPARE_TES_BEOC = [
   { period: "1ª mit. s. V",   tes: 9,  beoc: 1 },
   { period: "Med. s. V",      tes: 6,  beoc: 1 },
   { period: "2ª mit. s. V",   tes: 14, beoc: 5 },
   { period: "s. V (gen.)",    tes: 3,  beoc: 2 },
-  { period: "Trans. V–IV",    tes: 7,  beoc: 2 },
-  { period: "1ª mit. s. IV",  tes: 17, beoc: 1 },
+  { period: "Trans. V–IV",    tes: 8,  beoc: 2 },
+  { period: "1ª mit. s. IV",  tes: 16, beoc: 1 },
   { period: "Med. s. IV",     tes: 7,  beoc: 1 },
   { period: "2ª mit. s. IV",  tes: 7,  beoc: 0 },
   { period: "s. IV (gen.)",   tes: 8,  beoc: 2 },

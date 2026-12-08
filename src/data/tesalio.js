@@ -83,7 +83,7 @@ export const CHRONO_DETAIL_TES = [
   { period: "s. V (gen.)", n: 3 },
   { period: "Transición V–IV", n: 8 },
   { period: "Princ. s. IV", n: 4 },
-  { period: "1ª mit. s. IV", n: 13 },
+  { period: "1ª mit. s. IV", n: 12 },   // − 995A (8/12/2026, fila 225)
   { period: "Med. s. IV", n: 7 },
   { period: "2ª mit. s. IV", n: 3 },
   { period: "Finales s. IV", n: 4 },
@@ -95,7 +95,7 @@ export const CHRONO_DETAIL_TES = [
 export const THEMES_TES = [
   { name: "Desconocido / Sin clasificar", value: 17 },
   { name: "Religión", value: 14 },
-  { name: "Oficio / Comercio", value: 12 },
+  { name: "Oficio / Comercio", value: 11 },   // − 995A
   { name: "Amor / Familia / Matrimonio", value: 12 },
   { name: "Vida / Salud", value: 10 },
   { name: "Dinero / Patrimonio", value: 7 },   // + 1060A
@@ -301,8 +301,8 @@ export const RASGOS_TES = [
     cat: "Fonología", dvcs: ["1351A","2587B","2000B","3113A"] },
   // §3.1.2.2  -αε- > ᾱ
   { id: 3, name: "Contracción de -αε- en ᾱ", short: "-αε- > ᾱ",
-    desc: "La secuencia -αε- contrae en η en griego occidental (dórico ἐπερωτῆι, ἐπικοινῆται), mientras que en tesalio, como en jónico-ático y en los demás dialectos eolios, da ᾱ (νικᾶν, IG IX2 234; ἐρωτᾶι, IG IX2 517). Dentro del corpus, el rasgo tiene valor diagnóstico frente al dórico local, aunque no frente a la koiné, que comparte ἐρωτᾶι. Los seis testimonios presentan la forma contracta: ἐρωτᾶι en I.Dodone DVC 556A (Pelasgiótide, finales del s. IV a.C.) y 992A (Tesaliótide, segunda mitad del s. IV a.C.), Ἐρουτᾶι en I.Dodone Lhôte 80A (ca. 375 a.C.), que combina la contracción con la notación ⟨ΟΥ⟩, ἐπικοινᾶται en I.Dodone Lhôte 8B (Pelasgiótide, ss. III-II a.C.) y, en dos consultas de adscripción dudosa, ἐπερωτᾶ[ι] en I.Dodone DVC 3034B (s. IV a.C.), junto a la apócope πέρ y τᾶς, aunque con ἐκ ante consonante, y [ἐπερω]τᾶι en 995A (primera mitad del s. IV a.C.), junto a γᾶν, que podría ser también una mezcla de dórico y koiné. Como recuerda Méndez Dosuna (2018a: 282), para Pelasgiótide se ha postulado un presente atemático *ἐρώταμι (3ª sg. ἐρώτᾰι), de modo que el ἐρωτᾶι de 556A podría no reflejar contracción; pero ἐρωτᾶι aparece también en 992A, de Tesaliótide (con las reservas que plantea su adscripción), y la convergencia de ambos datos indica que la contracción es el mecanismo regular del tesalio.",
-    cat: "Fonología", dvcs: ["556A","992A","LOD 8B","LOD 80A","3034B","995A"] },
+    desc: "La secuencia -αε- contrae en η en griego occidental (dórico ἐπερωτῆι, ἐπικοινῆται), mientras que en tesalio, como en jónico-ático y en los demás dialectos eolios, da ᾱ (νικᾶν, IG IX2 234; ἐρωτᾶι, IG IX2 517). Dentro del corpus, el rasgo tiene valor diagnóstico frente al dórico local, aunque no frente a la koiné, que comparte ἐρωτᾶι. Los cinco testimonios presentan la forma contracta: ἐρωτᾶι en I.Dodone DVC 556A (Pelasgiótide, finales del s. IV a.C.) y 992A (Tesaliótide, segunda mitad del s. IV a.C.), Ἐρουτᾶι en I.Dodone Lhôte 80A (ca. 375 a.C.), que combina la contracción con la notación ⟨ΟΥ⟩, ἐπικοινᾶται en I.Dodone Lhôte 8B (Pelasgiótide, ss. III-II a.C.) y, en una consulta de adscripción dudosa, ἐπερωτᾶ[ι] en I.Dodone DVC 3034B (s. IV a.C.), junto a la apócope πέρ y τᾶς, aunque con ἐκ ante consonante. No se cuenta entre ellos I.Dodone DVC 995A (primera mitad del s. IV a.C.), porque del verbo, que los editores restituyen como [ἐπερω]τᾶι, solo se lee ΤΑΙ, que puede ser también el final de αἰτεῖται o de ἐπιστορεῖται: la consulta figura entre las no jónico-áticas por γᾶν. Como recuerda Méndez Dosuna (2018a: 282), para Pelasgiótide se ha postulado un presente atemático *ἐρώταμι (3ª sg. ἐρώτᾰι), de modo que el ἐρωτᾶι de 556A podría no reflejar contracción; pero ἐρωτᾶι aparece también en 992A, de Tesaliótide (con las reservas que plantea su adscripción), y la convergencia de ambos datos indica que la contracción es el mecanismo regular del tesalio.",
+    cat: "Fonología", dvcs: ["556A","992A","LOD 8B","LOD 80A","3034B"] },
   // §3.1.3  Síncopa de vocales átonas
   { id: 4, name: "Síncopa de vocales átonas", short: "Síncopa",
     desc: "La síncopa de vocales átonas es uno de los rasgos más característicos del tesalio, invocado a menudo como indicio de un acento intensivo inicial. El testimonio más claro es Ἄπλον (= ático Ἄπολλον) en I.Dodone DVC 224A (mediados del s. IV a.C.), consulta que combina rasgos tesalios con otros jónico-áticos: la forma sincopada del teónimo es una de las isoglosas tesalias más reconocibles (Ἄπλουνι, IG IX2 1025.5, Feras; Ἄπλουνος, SEG 56:635.31, Larisa). Los editores restituyen también Ἄπλο̅[νι] en I.Dodone DVC 2726A (segunda mitad del s. V a.C.), pero la secuencia visible admite igualmente una forma de ἁπλόος, de modo que esta consulta no se cuenta entre las tesalias. Otros dos posibles testimonios son ἄσστα (= ἄριστα) en 3921 (primera mitad del s. IV a.C.), con pérdida de /i/ y asimilación de /r/ a la sibilante, y ἄστα̣ en 4128B (primera mitad del s. IV a.C.), con sibilante simple, aunque el estado fragmentario de esta última impide una adscripción segura. La interpretación se apoya en los numerosos antropónimos tesalios en ἀσ(σ)το- (< ἀριστο-), como Ἀστόμαχος o Ἀσστοκράτειος; la forma plena ἄριστα de 992A (Tesaliótide) refleja la misma coexistencia de variantes que la epigrafía tesalia.",

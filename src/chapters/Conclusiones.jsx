@@ -14,12 +14,12 @@ const DEMOSTRADO = nDialecto(["Dórico general", "Dórico noroccidental", "Doris
 // Lo que el estudio permite medir: cifra, rótulo, texto, color y parte del atlas.
 const MEDIDA = tr([
   [miles(CLAS), "inscripciones con una adscripción dialectal", `La primera clasificación completa del corpus con criterios explícitos. Hasta ahora, el análisis más amplio era el de las 167 laminillas de Lhôte (2006).`, C.terra, null],
-  [String(DEMOSTRADO), "consultas dóricas demostradas", "Entre 348 y 512 si se suman las probables. El dórico predomina, pero en la mayoría de los textos no puede demostrarse.", DIALECT_COLORS.dorico, "dorico"],
+  [String(DEMOSTRADO), "consultas dóricas demostradas", "Entre 349 y 513 si se suman las probables. El dórico predomina, pero en la mayoría de los textos no puede demostrarse.", DIALECT_COLORS.dorico, "dorico"],
   [String(nDialecto(["No jónico-ático (sin precisar)"])), "solo permiten excluir el jónico-ático", "Son más de la mitad de las clasificadas. El grupo separa lo que un texto demuestra de lo que solo hace probable.", DIALECT_INK.noJonAt, "minoritarios"],
   [String(nDialecto(["Mezcla dialectal"])), "mezclas dialectales", "Consultas con rasgos que no pueden convivir en un único dialecto, ordenadas según el elemento que se aparta del dialecto del texto.", DIALECT_INK.mezcla, "mezcla"],
 ], [
   [miles(CLAS), "inscriptions with a dialectal ascription", `The first complete classification of the corpus with explicit criteria. Until now, the broadest analysis was that of Lhôte's 167 lamellae (2006).`, C.terra, null],
-  [String(DEMOSTRADO), "proven Doric inquiries", "Between 348 and 512 if the probable ones are added. Doric predominates, but in most of the texts it cannot be proved.", DIALECT_COLORS.dorico, "dorico"],
+  [String(DEMOSTRADO), "proven Doric inquiries", "Between 349 and 513 if the probable ones are added. Doric predominates, but in most of the texts it cannot be proved.", DIALECT_COLORS.dorico, "dorico"],
   [String(nDialecto(["No jónico-ático (sin precisar)"])), "only allow Attic-Ionic to be ruled out", "They are more than half of those classified. The group separates what a text proves from what it merely makes probable.", DIALECT_INK.noJonAt, "minoritarios"],
   [String(nDialecto(["Mezcla dialectal"])), "dialectal mixtures", "Inquiries with features that cannot coexist in a single dialect, arranged by the element that departs from the dialect of the text.", DIALECT_INK.mezcla, "mezcla"],
 ]);
