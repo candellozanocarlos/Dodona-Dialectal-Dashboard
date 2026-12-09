@@ -23,13 +23,13 @@
   "es": "Alfabeto epicórico con un rasgo compartido",
   "en": "Epichoric alphabet with a shared feature"
  },
+ "19r5mdf7q1b": {
+  "es": "Antropónimo en Θεο-, Θευ-, Κλεο- o Κλευ- sin rasgo noroccidental",
+  "en": "Personal name in Θεο-, Θευ-, Κλεο- or Κλευ- without a Northwest Doric feature"
+ },
  "1yf5smy14h1": {
   "es": "Antropónimo o alfabeto",
   "en": "Personal name or alphabet"
- },
- "217z4pyd9am": {
-  "es": "Antropónimo o étnico con la caracterización del texto",
-  "en": "Personal name or ethnic with the features of the text"
  },
  "2bh9t7d3abe": {
   "es": "Antropónimo restituido (Ἐσκύ[λος])",
@@ -63,6 +63,10 @@
   "es": "dórico general",
   "en": "General Doric"
  },
+ "105tjjpg2wf": {
+  "es": "dórico general; <i>Doris severior</i> (2552A); no jónico-áticas (1078B, 2050A)",
+  "en": "General Doric; <i>Doris severior</i> (2552A); non-Attic-Ionic (1078B, 2050A)"
+ },
  "1aekmh0qur8": {
   "es": "dórico general; no jónico-ática (4016A, atamanes)",
   "en": "General Doric; non-Attic-Ionic (4016A, Athamanians)"
@@ -82,6 +86,10 @@
  "2dqrhm0urdd": {
   "es": "dudosa (doble)",
   "en": "uncertain (double)"
+ },
+ "1t0y3j7b9y7": {
+  "es": "Étnico Χεμάριοι, sin rasgo noroccidental",
+  "en": "Ethnic Χεμάριοι, without a Northwest Doric feature"
  },
  "1s711d644a5": {
   "es": "Forma diagnóstica restituida",
@@ -126,6 +134,10 @@
  "1cfwpdlu7ey": {
   "es": "Rasgo no exclusivo, elemento ajeno al tesalio u otra adscripción",
   "en": "Non-exclusive feature, element alien to Thessalian or another ascription"
+ },
+ "do99tvtwpq": {
+  "es": "Rasgo noroccidental solo en un antropónimo (Αἰσκίνας)",
+  "en": "Northwest Doric feature only in a personal name (Αἰσκίνας)"
  },
  "1gw6vs45wq": {
   "es": "Rasgo noroccidental visible y sin otra interpretación",

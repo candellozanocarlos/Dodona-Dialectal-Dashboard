@@ -446,7 +446,7 @@ const Pruebas = () => (
 const n = (nombre) => nDialecto([nombre]);
 const CRITERIOS = tr([
   ["Dórico general", "dorico", n("Dórico general"), ["ἐσσεῖται", "-μες", "-ντι", "ἕρπω", "πάομαι", "τοί", "-ει", "-κα", "ὀπτίλλος"], "Exige un rasgo que excluya los dialectos eólicos, porque la ᾱ, κα, αἰ o la apócope no distinguen el dórico del beocio o del tesalio. El alfabeto corintio, unido a un rasgo no jónico-ático, también los excluye."],
-  ["Dórico noroccidental", "doricoNO", n("Dórico noroccidental"), ["εο > ου", "ἰς", "ἐν + acusativo", "στ por σθ", "dativo en -οι", "σαμῆον"], "La procedencia epirota no basta, porque no se conoce ningún rasgo exclusivo de los epirotas. Tres consultas sin ninguno de estos rasgos, I.Dodone DVC 1078B (finales del s. V a.C.), 2552A (mediados del s. IV a.C.) y 3030A (segunda mitad del s. V a.C.), se mantienen como dudosas por el estudio de Filos (2025: 267-268)."],
+  ["Dórico noroccidental", "doricoNO", n("Dórico noroccidental"), ["εο > ου", "ἰς", "ἐν + acusativo", "στ por σθ", "dativo en -οι", "σαμῆον"], "La procedencia epirota no basta, porque no se conoce ningún rasgo exclusivo de los epirotas. Cinco consultas sin ninguno de estos rasgos se cuentan en el grupo por indicios menos precisos, y ninguna es segura. La onomástica no basta si el texto conserva otros rasgos, porque los nombres en Θευ- y Κλευ- no se limitan a los textos noroccidentales (Filos 2025: 266-270)."],
   ["Doris severior", "severior", n("Doris severior"), ["Η por ΕΙ", "Ω por ΟΥ"], "Se define por un único rasgo, la notación con Η y Ω de las vocales medias largas secundarias. Permite reconocer a un consultante foráneo, pero no precisar su procedencia."],
   ["Tesalio", "tesalio", n("Tesalio"), ["ΕΙ y ΟΥ por Η y Ω", "-νν-", "κε", "κίς", "infinitivo en -μεν", "τᾶμον"], "La combinación de κε y κίς apunta a la Pelasgiótide; la de κε y τίς, a la Tesaliótide, y κα o la negación μά, a la Histiótide. La apócope πέρ no basta por sí sola, porque es también délfica y, con la forma πάρ, elea."],
   ["Beocio", "beocio", n("Beocio"), ["αι > η", "ε > ι ante vocal", "δ(δ) por ζ"], "Ocho consultas tienen una doble adscripción, siete entre el tesalio y el beocio, casi todas por el verbo γίνυμαι, y una entre el tesalio y el jónico. Cada una se cuenta una sola vez."],
@@ -456,7 +456,7 @@ const CRITERIOS = tr([
   ["No jónico-áticas", "noJonAt", n("No jónico-ático (sin precisar)"), ["ᾱ", "κα", "αἰ", "πέρ", "ϝ"], "Un grupo definido por un criterio negativo. Es verosímil que la mayoría procedan de consultantes dorios, pero sus rasgos son compatibles también con el beocio, con el tesalio o con cualquier dialecto distinto del jónico-ático."],
 ], [
   ["General Doric", "dorico", n("Dórico general"), ["ἐσσεῖται", "-μες", "-ντι", "ἕρπω", "πάομαι", "τοί", "-ει", "-κα", "ὀπτίλλος"], "It requires a feature that rules out the Aeolic dialects, because the ᾱ, κα, αἰ or apocope do not distinguish Doric from Boeotian or Thessalian. The Corinthian alphabet, together with a non-Attic-Ionic feature, also rules them out."],
-  ["Northwest Doric", "doricoNO", n("Dórico noroccidental"), ["εο > ου", "ἰς", "ἐν + accusative", "στ for σθ", "dative in -οι", "σαμῆον"], "An Epirote origin is not enough, because no feature exclusive to the Epirotes is known. Three inquiries with none of these features, I.Dodone DVC 1078B (late 5th c. BC), 2552A (mid-4th c. BC) and 3030A (second half of the 5th c. BC), are kept as uncertain on the basis of Filos' study (2025: 267-268)."],
+  ["Northwest Doric", "doricoNO", n("Dórico noroccidental"), ["εο > ου", "ἰς", "ἐν + accusative", "στ for σθ", "dative in -οι", "σαμῆον"], "An Epirote origin is not enough, because no feature exclusive to the Epirotes is known. Five inquiries with none of these features are counted in the group on less precise evidence, and none is secure. Onomastics is not enough if the text preserves other features, because names in Θευ- and Κλευ- are not limited to Northwest Doric texts (Filos 2025: 266-270)."],
   ["Doris severior", "severior", n("Doris severior"), ["Η for ΕΙ", "Ω for ΟΥ"], "It is defined by a single feature, the notation of the secondary long mid vowels with Η and Ω. It makes it possible to recognize a foreign inquirer, but not to specify the provenance."],
   ["Thessalian", "tesalio", n("Tesalio"), ["ΕΙ and ΟΥ for Η and Ω", "-νν-", "κε", "κίς", "infinitive in -μεν", "τᾶμον"], "The combination of κε and κίς points to Pelasgiotis; that of κε and τίς, to Thessaliotis, and κα or the negative μά, to Histiaeotis. The apocope πέρ is not enough on its own, because it is also Delphian and, in the form πάρ, Elean."],
   ["Boeotian", "beocio", n("Beocio"), ["αι > η", "ε > ι before a vowel", "δ(δ) for ζ"], "Eight inquiries have a double ascription, seven between Thessalian and Boeotian, almost all because of the verb γίνυμαι, and one between Thessalian and Ionic. Each is counted only once."],
@@ -486,24 +486,24 @@ const INDICIOS = tr([
   ["Un alfabeto muy característico", "Ningún otro reúne, como el aqueo, la iota de tres trazos, la san y la delta redondeada. Sin un rasgo visible en la lengua, solo el aqueo, el tesalio y el beocio han permitido una adscripción, en siete inscripciones, que se cuentan aparte."],
   ["Un alfabeto compartido", "El de la Élide no ha bastado en ningún caso, porque la mayoría de sus letras son comunes a otros alfabetos “rojos”."],
   ["Los nombres propios", "Un antropónimo puede heredarse sin hablar el dialecto, y un topónimo suele ser el destino de un viaje, no la patria. La consulta sobre un traslado a Corinto de I.Dodone DVC 3220A (mediados del s. III a.C.) está en dórico noroccidental."],
-  ["La procedencia declarada", "Solo unos nueve particulares indican su étnico o su procedencia en todo el corpus (cf. Georgoulas 2023: 56). Casi todos vienen de lejos o de las colonias de la costa jónica y de Occidente."],
+  ["La procedencia declarada", "Solo unos nueve particulares indican su étnico o su procedencia en todo el corpus, y ninguno es con seguridad un epirota del interior, un tesalio o un beocio, aunque los epirotas y los tesalios son los consultantes de origen identificable más numerosos (cf. Georgoulas 2023: 56). Para la gran mayoría de las consultas privadas, la procedencia ha de deducirse, por tanto, del texto, y en primer lugar de su dialecto."],
   ["El léxico", "Se sigue la tipología de García Ramón (2018: 58-60), que separa las palabras propias de un dialecto de las que comparten varios. El tesalio tiene un léxico característico, como λιμήν “mercado”, y del dórico hay pocos ejemplos seguros, como ὀπτίλλος."],
   ["La sintaxis", "Casi todas las consultas siguen unos mismos esquemas, y las diferencias se reducen, en lo esencial, a las partículas que introducen las preguntas (Nieto Izquierdo 2019) y a los modos que se construyen con κα."],
 ], [
   ["A very distinctive alphabet", "No other combines, as the Achaean does, three-stroke iota, san and rounded delta. Without a visible feature in the language, only the Achaean, the Thessalian and the Boeotian have allowed an ascription, in seven inscriptions, which are counted separately."],
   ["A shared alphabet", "That of Elis has not been enough in any case, because most of its letters are common to other “red” alphabets."],
   ["Proper names", "A personal name may be inherited without speaking the dialect, and a place name is usually the destination of a journey, not the homeland. The inquiry about a move to Corinth in I.Dodone DVC 3220A (mid-3rd c. BC) is in Northwest Doric."],
-  ["Declared provenance", "Only some nine private individuals give their ethnic or provenance in the whole corpus (cf. Georgoulas 2023: 56). Almost all of them come from afar or from the colonies of the Ionian coast and the West."],
+  ["Declared provenance", "Only some nine private individuals give their ethnic or provenance in the whole corpus, and none of them is with certainty an Epirote from the interior, a Thessalian or a Boeotian, although Epirotes and Thessalians are the most numerous inquirers of identifiable origin (cf. Georgoulas 2023: 56). For the great majority of the private inquiries, provenance must therefore be inferred from the text, and in the first place from its dialect."],
   ["The vocabulary", "The typology of García Ramón (2018: 58-60) is followed, which separates the words peculiar to one dialect from those shared by several. Thessalian has a characteristic vocabulary, such as λιμήν ‘market’, and there are few certain examples from Doric, such as ὀπτίλλος."],
   ["The syntax", "Almost all the inquiries follow the same schemes, and the differences come down, essentially, to the particles that introduce the questions (Nieto Izquierdo 2019) and to the moods used with κα."],
 ]);
 const REVISION = tr([
   ["Varias revisiones del corpus", "El punto de partida fueron las atribuciones de los editores y de los estudios previos. Al aplicarles estos criterios, las inscripciones dóricas se redujeron de manera drástica y se formó el grupo de las no jónico-áticas. Después se examinaron las que seguían sin clasificar y, una a una, las mezclas y las dudosas."],
-  ["Una base de datos", "Procede del proyecto internacional <i>Dodona Online</i> y registra, para cada inscripción, la adscripción, su grado de certeza, los rasgos en que descansa, el alfabeto, la fecha y el tema. Las herramientas digitales cuentan y comprueban, pero cada adscripción se ha decidido con argumentos filológicos."],
+  ["Una base de datos", "Procede del proyecto internacional <i>Dodona Online</i> y se ha completado con la ayuda de Stavroula Konstantopoulou y Elena Martín González. Las herramientas digitales registran, cuentan y representan, pero cada adscripción se ha decidido con argumentos filológicos. Las listas completas de las inscripciones clasificadas se publican en Zenodo junto con el atlas."],
   ["Unas cifras abiertas", "Una nueva lectura, una autopsia o un argumento más sólido pueden cambiar la adscripción de cualquier inscripción. La incertidumbre no es un defecto del análisis, sino una propiedad del corpus que el análisis debe medir."],
 ], [
   ["Several revisions of the corpus", "The starting point was the ascriptions of the editors and of previous studies. When these criteria were applied to them, the Doric inscriptions were drastically reduced and the group of the non-Attic-Ionic inscriptions was formed. Those still unclassified were then examined and, one by one, the mixtures and the uncertain ones."],
-  ["A database", "It originates in the international project <i>Dodona Online</i> and records, for each inscription, the ascription, its degree of certainty, the features on which it rests, the alphabet, the date and the subject. The digital tools count and check, but each ascription has been decided on philological grounds."],
+  ["A database", "It originates in the international project <i>Dodona Online</i> and has been completed with the help of Stavroula Konstantopoulou and Elena Martín González. The digital tools record, count and represent, but each ascription has been decided on philological grounds. The complete lists of the classified inscriptions are published on Zenodo together with the atlas."],
   ["Open figures", "A new reading, an autopsy or a stronger argument may change the ascription of any inscription. Uncertainty is not a flaw of the analysis, but a property of the corpus that the analysis must measure."],
 ]);
 // Cap. 1.4, último párrafo.
@@ -705,22 +705,22 @@ export default function Introduccion({ switcher }) {
               <Stat label={tr("Dudosas", "Uncertain")} value={String(CERTEZA_INT.dudosas)} sub={porc(CERTEZA_INT.dudosas, CLAS)} accent={ORO} />
               <Stat label={tr("De solo nombre o alfabeto", "Name or alphabet only")} value={String(CERTEZA_INT.nombre)} sub={porc(CERTEZA_INT.nombre, CLAS)} accent={C.muted} />
               <Stat label={tr("Dórico demostrado", "Proven Doric")} value={String(DEMOSTRADO)}
-                sub={tr(`el ${pct(DEMOSTRADO, CLAS)} %; probable, 349-513`, `${pct(DEMOSTRADO, CLAS)}%; probable, 349-513`)} accent={C.terra} />
+                sub={tr(`el ${pct(DEMOSTRADO, CLAS)} %; probable, 347-512`, `${pct(DEMOSTRADO, CLAS)}%; probable, 347-512`)} accent={C.terra} />
             </Stats>
             <Card>
               {EN ? <p style={TEXTO}>
                 The non-Attic-Ionic inscriptions account for almost six in ten of the classified inscriptions: they are not a dialect, but a
                 reflection of the conditions of the corpus. Proven Doric, with features that rule out the Aeolic dialects or with a
                 non-Attic-Ionic feature supported by the alphabet, amounts to {DEMOSTRADO} inscriptions, and probable Doric, which adds part of
-                the non-Attic-Ionic inscriptions, lies between 349 and 513. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
+                the non-Attic-Ionic inscriptions, lies between 347 and 512. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
                 represented dialect, far above Boeotian ({nDialecto(["Beocio"])}), even though the literary tradition links Boeotia with the
                 sanctuary more strongly. The most precise ascriptions are also those that most often remain uncertain, because they require
                 more specific evidence.
               </p> : <p style={TEXTO}>
                 Las no jónico-áticas reúnen casi seis de cada diez inscripciones clasificadas: no son un dialecto, sino el reflejo de las
                 condiciones del corpus. El dórico demostrado, con rasgos que excluyen los dialectos eólicos o con un rasgo no jónico-ático apoyado
-                por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 349 y
-                513. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
+                por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 347 y
+                512. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
                 ({nDialecto(["Beocio"])}), pese a que la tradición literaria vincula a Beocia con el santuario con más fuerza. Las
                 adscripciones más precisas son también las que con más frecuencia quedan en duda, porque exigen una prueba más específica.
               </p>}

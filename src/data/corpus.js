@@ -38,12 +38,15 @@ import { EN } from "../i18n/index.js";
 // Fila 223, 3/12/2026: 3813A pasa de sin clasificar a la Doris severior, dudosa (17: 11/6/0); global 1.465 (1.111/326/28).
 // Fila 224, 8/12/2026: 450A (dudosa) y 3140A (segura) pasan de sin clasificar a NO JON-ÁT (839: 758/79/2); global 1.467 (1.112/327/28).
 // Fila 225, 8/12/2026: 995A (antes tesalia dudosa) y 644A (sin clasificar) pasan a NO JON-ÁT, seguras (841: 760/79/2); tesalio 80 (48/29/3); global 1.468 (1.114/326/28).
+// Fila 226, 8/12/2026 (noroccidentales sin rasgo propio): 2012A y 3030A pasan al dórico general (seguras), 1078B, 2050A y Lhôte 95A a NO JON-ÁT (seguras)
+// y 2552A a la Doris severior (dudosa): dórico general 193, noroccidental 69, Doris severior 18, NO JON-ÁT 844 (763/79/2); global 1.468 (1.119/321/28).
+// Fila 227, 9/12/2026: 264A, 442A, 531A y 3297A (dórico general, 129/61/3) y 4105A (jónico-ático, 74/63/2) pasan a dudosas; global 1.468 (1.114/326/28).
 export const TOTAL_CORPUS = 1468;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
 export const TOTAL_BEOC = 16; // fila 216, 30/11/2026: sale 1060A (al tesalio)
-export const TOTAL_SEV = 17; // fila 223, 3/12/2026: entra 3813A (dudosa)
+export const TOTAL_SEV = 18; // fila 226, 8/12/2026: entra 2552A (dudosa); fila 223, 3/12/2026: entra 3813A (dudosa)
 // Dórico general: Doris mitior 171 + Dórico Magna Grecia 2 (DIALECTO_SUB); dórico noroccidental: Dórico NO (fila 166 de Resúmenes).
 // Fila 173, 27/10/2026: 1673B, 3612B y 3871 pasan de Doris mitior a NO JON-ÁT (dórico general 176 → 173; no jónico-áticas 839 → 842).
 // Fila 182, 2/11/2026: entra 1993A (-μες; antes eleo): Doris mitior 172 + Dórico Magna Grecia 2 = 174.
@@ -53,15 +56,16 @@ export const TOTAL_SEV = 17; // fila 223, 3/12/2026: entra 3813A (dudosa)
 // Filas 216-217, 30/11/2026: entran 558B, 1616B y 2229A: Doris mitior 186 + Dórico Magna Grecia 2 = 188.
 // Fila 218, 30/11/2026: vuelven 848 y 3174A: Doris mitior 188 + Dórico Magna Grecia 2 = 190.
 // Fila 222, 3/12/2026: entra 941B: Doris mitior 189 + Dórico Magna Grecia 2 = 191.
-export const TOTAL_DOR = 191;
-export const TOTAL_DOR_NO = 75;
+// Fila 226, 8/12/2026: entran 2012A y 3030A: Doris mitior 191 + Dórico Magna Grecia 2 = 193; noroccidental, 69.
+export const TOTAL_DOR = 193;
+export const TOTAL_DOR_NO = 69;
 
 // Macrogrupos dialectales del corpus (suman TOTAL_CORPUS), de mayor a menor; DIALECTO_MACRO del Excel (30/11/2026, fila 217).
 // Como en los gráficos de la tesis, el macrogrupo Dórico (265) se divide según DIALECTO_SUB en dórico general
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 841, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 844, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },

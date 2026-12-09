@@ -1,6 +1,6 @@
 // Generado por scripts/datos_dorico_noroccidental.py: no editar a mano.
 // Fuentes: DVC_v5_FINAL.xlsx (hoja Datos; DIALECTO_SUB “Dórico NO”, 76 inscripciones, Resúmenes fila 165),
-// PARTE II. LOS DIALECTOS DÓRICOS REVISADO 77 (cap. 5, §2-§7) y graficos_dorico_noroccidental_rasgos.py (tabla dno_9 y matrices dno_10-dno_11).
+// PARTE II. LOS DIALECTOS DÓRICOS REVISADO 82 (cap. 5, §2-§7) y graficos_dorico_noroccidental_rasgos.py (tabla dno_9 y matrices dno_10-dno_11).
 
 export const INTRO_FON_NO = "Las consultas del capítulo comparten con el resto del dórico la práctica totalidad de sus rasgos fonéticos, descritos en el cap. 7.1.1, de modo que los apartados que siguen se limitan a reunir sus testimonios y a valorar su alcance. Solo unos pocos tratamientos separan el noroccidental del dórico propio y de ellos solo dos son frecuentes en las laminillas: la contracción de εο y εω en ου y ω (§4.1.2.3) y la grafía ἰς por εἰς (§4.1.4); los demás, la contracción de εα en η (§4.1.2.4), el diptongo ηι sin abreviar (§4.1.5), στ por σθ (§4.2.5) y la pérdida de la nasal ante ϝ (§4.2.7), aparecen en unas pocas consultas. Varios se comparten, además, con el ático o con la koiné, de modo que su valor diagnóstico depende también de la fecha del texto y de los rasgos que lo acompañan.";
 export const INTRO_MORF_NO = "Como en la fonética, la mayor parte de los rasgos morfológicos de las consultas del capítulo son comunes a todo el dórico y se han descrito en el cap. 7.1.1. Los que separan el noroccidental del dórico propio, ἐν con acusativo (§5.1.4), παρά con acusativo de situación (§5.1.5), el optativo de tercera persona del plural en -οιν (§5.2.6), el dativo singular temático en -οι (§5.3.4) y el dativo plural atemático en -οις (§5.3.5), son escasos, varios dependen de lecturas inseguras y casi todos se comparten con otros dialectos, de modo que, como los fonéticos, solo identifican una consulta noroccidental en combinación con otros indicios.";
@@ -13,7 +13,7 @@ export const RASGOS_NO = [
   "name": "Conservación de la ᾱ heredada",
   "short": "Conservación de la ᾱ heredada",
   "cat": "Fonología",
-  "desc": "La ᾱ heredada (cf. cap. 7.1.1, §4.1.1) se conserva en todas las inscripciones del capítulo en que la vocal es visible, tanto en las fórmulas (τύχα ἀγαθά, Διώναν) como en el léxico corriente (γενεά, παμπασία), por ejemplo en ἀποδαμῶ y ἀποδαμοῦν[τ]ι de I.Dodone DVC 3220A (mediados del s. III a.C.), σαμῆον de 1089B (ss. V-IV a.C.) y 2519B (principios del s. III a.C.), πανκλαρίας de 331B (primera mitad del s. IV a.C.) o τᾶς σκυτικᾶς τέχν̣[ας] de 2271A (mediados del s. IV a.C.), así como en los antropónimos masculinos en -ας, como Ἀγίας en 56A (último cuarto del s. V a.C.), Αἰσκίνας en 331B, Σκιδάρ̣κας en 3132A (mediados del s. IV a.C.) o Θεοκλείδας en 3030A (segunda mitad del s. V a.C.). Ninguna inscripción del capítulo, como cabe esperar, presenta η en lugar de la ᾱ heredada.",
+  "desc": "La ᾱ heredada (cf. cap. 7.1.1, §4.1.1) se conserva en todas las inscripciones del capítulo en que la vocal es visible, tanto en las fórmulas (τύχα ἀγαθά, Διώναν) como en el léxico corriente (γενεά, παμπασία), por ejemplo en ἀποδαμῶ y ἀποδαμοῦν[τ]ι de I.Dodone DVC 3220A (mediados del s. III a.C.), σαμῆον de 1089B (ss. V-IV a.C.) y 2519B (principios del s. III a.C.), πανκλαρίας de 331B (primera mitad del s. IV a.C.) o τᾶς σκυτικᾶς τέχν̣[ας] de 2271A (mediados del s. IV a.C.), así como en los antropónimos masculinos en -ας, como Ἀγίας en 56A (último cuarto del s. V a.C.), Αἰσκίνας en 331B o Σκιδάρ̣κας en 3132A (mediados del s. IV a.C.). Ninguna inscripción del capítulo, como cabe esperar, presenta η en lugar de la ᾱ heredada.",
   "dvcs": [
    "3220A",
    "1089B",
@@ -21,8 +21,7 @@ export const RASGOS_NO = [
    "331B",
    "2271A",
    "56A",
-   "3132A",
-   "3030A"
+   "3132A"
   ]
  },
  {
@@ -31,11 +30,10 @@ export const RASGOS_NO = [
   "name": "La contracción de α + ε > η",
   "short": "La contracción de α + ε > η",
   "cat": "Fonología",
-  "desc": "La contracción de α + ε en η (cf. cap. 7.1.1, §4.1.2.1) se documenta en ἐπικοινῆται de I.Dodone Lhôte 8A (ss. III-II a.C.) y 113 (ss. IV-III a.C.), en ἐρωτῆι de I.Dodone DVC 2050A (finales del s. IV a.C.) y ἐπερωτῆι de I.Dodone Lhôte 47 (ss. III-II a.C.), en ἐπ̣ερωτῆ, sin <i>iota</i>, de I.Dodone DVC 3480B (mediados del s. IV a.C.) y 3690B (primera mitad del s. IV a.C.) y, con la abreviación del diptongo, en ἐπερωτεῖ de 471A (segunda mitad del s. III a.C.), que repite la forma. En la tercera persona del plural, la secuencia α + ο da ω, como en ἐπερωτῶντι de I.Dodone DVC 1368A y de I.Dodone Lhôte 9 (primera mitad del s. II a.C.), ἐ[π]ερωτ<ῶ>ν[τ]ι de la consulta de los dodoneos I.Dodone DVC 2519B y ἐπικοινῶνται de 311A (ss. V-IV a.C.). Frente a estas formas, ἐπ̣ερωτέοντι de la consulta de Onquesmo, I.Dodone Lhôte 13 (primera mitad del s. IV a.C.), y ἐπικοινεῖται de I.Dodone DVC 3030A (segunda mitad del s. V a.C.) muestran el paso de estos verbos a la flexión en -έω (§5.2.5). La grafía -εῖ de I.Dodone DVC 471A no lo prueba, en cambio, porque puede resultar de la abreviación del diptongo largo de ἐπερωτῆι, como ha mostrado Méndez Dosuna (2018b: 44) para las formas semejantes del dórico general (cf. cap. 7.1.1, §4.1.2.1).",
+  "desc": "La contracción de α + ε en η (cf. cap. 7.1.1, §4.1.2.1) se documenta en ἐπικοινῆται de I.Dodone Lhôte 8A (ss. III-II a.C.) y 113 (ss. IV-III a.C.), en ἐπερωτῆι de I.Dodone Lhôte 47 (ss. III-II a.C.), en ἐπ̣ερωτῆ, sin <i>iota</i>, de I.Dodone DVC 3480B (mediados del s. IV a.C.) y 3690B (primera mitad del s. IV a.C.) y, con la abreviación del diptongo, en ἐπερωτεῖ de 471A (segunda mitad del s. III a.C.), que repite la forma. En la tercera persona del plural, la secuencia α + ο da ω, como en ἐπερωτῶντι de I.Dodone DVC 1368A y de I.Dodone Lhôte 9 (primera mitad del s. II a.C.), ἐ[π]ερωτ<ῶ>ν[τ]ι de la consulta de los dodoneos I.Dodone DVC 2519B y ἐπικοινῶνται de 311A (ss. V-IV a.C.). Frente a estas formas, ἐπ̣ερωτέοντι de la consulta de Onquesmo, I.Dodone Lhôte 13 (primera mitad del s. IV a.C.), muestra el paso de estos verbos a la flexión en -έω (§5.2.5). La grafía -εῖ de I.Dodone DVC 471A no lo prueba, en cambio, porque puede resultar de la abreviación del diptongo largo de ἐπερωτῆι, como ha mostrado Méndez Dosuna (2018b: 44) para las formas semejantes del dórico general (cf. cap. 7.1.1, §4.1.2.1).",
   "dvcs": [
    "LOD 8A",
    "LOD 113",
-   "2050A",
    "LOD 47",
    "3480B",
    "3690B",
@@ -44,8 +42,7 @@ export const RASGOS_NO = [
    "LOD 9",
    "2519B",
    "311A",
-   "LOD 13",
-   "3030A"
+   "LOD 13"
   ]
  },
  {
@@ -96,14 +93,12 @@ export const RASGOS_NO = [
   "name": "Otros tratamientos de las vocales en contacto",
   "short": "Otros tratamientos de las vocales en contacto",
   "cat": "Fonología",
-  "desc": "El hiato, que es el tratamiento más frecuente en las consultas dóricas (cf. cap. 7.1.1, §4.1.2.3), se mantiene en οἰκέο<ι>μές y [οἰ]κέον[τες] de I.Dodone DVC 1228A (mediados del s. V a.C.), que presenta, sin embargo, [πρά]ξομες, quizá con contracción [πρα]ξο͂μες (§4.1.2.3), en ϝοικέων de 463A (principios del s. IV a.C.) y en ἐπ̣ερωτέοντι de I.Dodone Lhôte 13 (primera mitad del s. IV a.C.), así como en los antropónimos en Θεο- y Κλεο-, como Θεοκλείδας de I.Dodone DVC 3030A (segunda mitad del s. V a.C.), Κλεόκ[ρι]τος de 311A (ss. V-IV a.C.) y Κλεοξενος de 1078B (finales del s. V a.C.). La sinicesis εο > ευ, común a todo el dórico y documentada con cierta frecuencia en epirota, acarnanio y etolio, aparece en el participio ο̄̓νευμένου̣ς de I.Dodone DVC 305B (mediados del s. IV a.C.), en ἱστορεῦ[ν]τι de la consulta de los dodoneos 1089B (ss. V-IV a.C.) y en tres antropónimos, Θευκλεῖ de 1678B (segunda mitad del s. V a.C.), Θεύπομπος de 2050A (finales del s. IV a.C.) y Κλευν<ί>κα de 2552A (mediados del s. IV a.C.). Los nombres en Θευ- y Κλευ-, que se han tenido por distintivos del noroccidental, no se asocian, sin embargo, de forma exclusiva a los textos de rasgos noroccidentales, como ha mostrado Filos (2025: 259, 266-270) y la alternancia de Θεοκλείδας y Θευκλεῖ en inscripciones adscritas al dórico noroccidental confirma que el rasgo no basta por sí solo para identificar a un consultante del noroeste. La cronología de la sinicesis merece un comentario. Buck (1955: §42.5) sostenía que la grafía ευ por εο no aparece en las inscripciones antes del s. IV a.C. y que se difundió desde el jónico a las islas dóricas, donde es frecuente a partir del s. III a.C., y por esas fechas también a la Grecia continental. El Θευκλεῖ de I.Dodone DVC 1678B, de la segunda mitad del s. V a.C., obliga a adelantar esa fecha, en consonancia con el Θευφάν[εος] de un epitafio de Ambracia de finales del s. V a.C., (<i>SEG</i> 24:414) que Méndez Dosuna (1985: 80) consideraba ya epicórico. Más claro aún es el ἱστορεῦ[ν]τι de la consulta de los dodoneos I.Dodone DVC 1089B (ss. V-IV a.C.) que prueba que el rasgo estaba presente en el dialecto epirota de época clásica, frente a lo que sostenía Buck. La contracción de εα en η, por último, que el resto del dórico evita salvo en ejemplos esporádicos, debidos en parte a la influencia de la koiné, se lee en el neutro plural τἄνθη de I.Dodone DVC 311A (ss. V-IV a.C.), en el ἀσφαλῆ de la consulta del <i>koinon</i> de I.Dodone Lhôte 9 (primera mitad del s. II a.C.) y en el acusativo εὐτελῆν de I.Dodone DVC 2782A (ss. V-IV a.C.), con una -ν analógica. Giannakis (2024a: 49), siguiendo a Crespo y Giannakis (2019: 52 n. 3), relaciona las dos primeras formas y considera que ἀσφαλῆ puede ser tanto noroccidental como de la koiné, pero mantiene 311A entre las inscripciones con mezcla dialectal (Crespo y Giannakis 2019: 50 y n. 3; Giannakis 2024a: 39 y n. 6). Como la contracción es un rasgo del dórico noroccidental, la inscripción se cuenta aquí entre las noroccidentales.",
+  "desc": "El hiato, que es el tratamiento más frecuente en las consultas dóricas (cf. cap. 7.1.1, §4.1.2.3), se mantiene en οἰκέο<ι>μές y [οἰ]κέον[τες] de I.Dodone DVC 1228A (mediados del s. V a.C.), que presenta, sin embargo, [πρά]ξομες, quizá con contracción [πρα]ξο͂μες (§4.1.2.3), en ϝοικέων de 463A (principios del s. IV a.C.) y en ἐπ̣ερωτέοντι de I.Dodone Lhôte 13 (primera mitad del s. IV a.C.), así como en el antropónimo Κλεόκ[ρι]τος de I.Dodone DVC 311A (ss. V-IV a.C.). La sinicesis εο > ευ, común a todo el dórico y documentada con cierta frecuencia en epirota, acarnanio y etolio, aparece en el participio ο̄̓νευμένου̣ς de I.Dodone DVC 305B (mediados del s. IV a.C.), en ἱστορεῦ[ν]τι de la consulta de los dodoneos 1089B (ss. V-IV a.C.) y en el antropónimo Θευκλεῖ de 1678B (segunda mitad del s. V a.C.). Otros dos nombres del mismo tipo, Θεύπομπος en 2050A (finales del s. IV a.C.) y Κλευν<ί>κα en 2552A (mediados del s. IV a.C.), figuran en consultas sin ningún rasgo propio del noroccidental, que se cuentan en otros grupos (§3). Los nombres en Θευ- y Κλευ-, que se han tenido por distintivos del noroccidental, no se asocian, en efecto, de forma exclusiva a los textos de rasgos noroccidentales, como ha mostrado Filos (2025: 259, 266-270), y que Κλεόκ[ρι]τος aparezca en 311A, que sí los presenta, confirma que la forma del nombre no basta por sí solo para identificar a un consultante del noroeste. La cronología de la sinicesis merece un comentario. Buck (1955: §42.5) sostenía que la grafía ευ por εο no aparece en las inscripciones antes del s. IV a.C. y que se difundió desde el jónico a las islas dóricas, donde es frecuente a partir del s. III a.C., y por esas fechas también a la Grecia continental. El Θευκλεῖ de I.Dodone DVC 1678B, de la segunda mitad del s. V a.C., obliga a adelantar esa fecha, en consonancia con el Θευφάν[εος] de un epitafio de Ambracia de finales del s. V a.C., (<i>SEG</i> 24:414) que Méndez Dosuna (1985: 80) consideraba ya epicórico. Más claro aún es el ἱστορεῦ[ν]τι de la consulta de los dodoneos I.Dodone DVC 1089B (ss. V-IV a.C.) que prueba que el rasgo estaba presente en el dialecto epirota de época clásica, frente a lo que sostenía Buck. La contracción de εα en η, por último, que el resto del dórico evita salvo en ejemplos esporádicos, debidos en parte a la influencia de la koiné, se lee en el neutro plural τἄνθη de I.Dodone DVC 311A (ss. V-IV a.C.), en el ἀσφαλῆ de la consulta del <i>koinon</i> de I.Dodone Lhôte 9 (primera mitad del s. II a.C.) y en el acusativo εὐτελῆν de I.Dodone DVC 2782A (ss. V-IV a.C.), con una -ν analógica. Giannakis (2024a: 49), siguiendo a Crespo y Giannakis (2019: 52 n. 3), relaciona las dos primeras formas y considera que ἀσφαλῆ puede ser tanto noroccidental como de la koiné, pero mantiene 311A entre las inscripciones con mezcla dialectal (Crespo y Giannakis 2019: 50 y n. 3; Giannakis 2024a: 39 y n. 6). Como la contracción es un rasgo del dórico noroccidental, la inscripción se cuenta aquí entre las noroccidentales.",
   "dvcs": [
    "1228A",
    "463A",
    "LOD 13",
-   "3030A",
    "311A",
-   "1078B",
    "305B",
    "1089B",
    "1678B",
@@ -135,7 +130,7 @@ export const RASGOS_NO = [
   "name": "La grafía ἰς por εἰς",
   "short": "La grafía ἰς por εἰς",
   "cat": "Fonología",
-  "desc": "Las inscripciones del Epiro y de Acarnania escriben con frecuencia ἰς en lugar de εἰς. Lhôte (2006: 385-387) interpretó la grafía como resultado de un cierre general de /eː/ en /iː/, que creía reconocer también en las grafías ultracorrectas de βέλτειον, προξενείαν o Διεί, pero Méndez Dosuna (2018b: 47 y n. 156) observa que esos ejemplos aparecen ante vocal o con /i/ breve y no prueban el cambio, y explica ἰς como un “iotacismo precursor” limitado a una palabra gramatical. La frecuencia de la forma excluye, en todo caso, un simple error de escritura. En el capítulo, ἰς se lee en dieciséis inscripciones. Acompaña a topónimos en ἰ̣ς Ἐπίδαμνον de I.Dodone DVC 3 (= I.Dodone Lhôte 98, finales del s. VI a.C.), ἰς Κρ<ό>το̄να de 24A (= I.Dodone Lhôte 114, finales del s. V a.C.), ἰς Φάρον de 463A (principios del s. IV a.C.), ἰς Καρχαδόνα de 1363A y ἰς Φαρκ[αδόνα] de 92A (ss. IV-III a.C.), y a sustantivos comunes en ἰς δία̣ιταν de 1015A (= I.Dodone Lhôte 159, finales del s. V a.C.), ἰς [χ]ο̄́ραν de 1365A (primera mitad del s. V a.C.), ἰς τὸ πρυτανῆον de la consulta de los διαιτοί, 1368A (ss. V-IV a.C.), que repite la expresión, e ἰς ἥβας τέλος de 251A (primera mitad del s. IV a.C.); en las demás forma parte de la fórmula ἰς τὸν ἔπειτα χρόνον, muy común en el corpus, como en 337B (primera mitad del s. IV a.C.), 2057A (mediados del s. V a.C.), 2297A (segunda mitad del s. IV a.C.), 3048A (primera mitad del s. IV a.C.) y 3480B (mediados del s. IV a.C.), o de sus variantes ἰς τὸν ὕστερον χρόνον, en I.Dodone Lhôte 82 (principios del s. IV a.C.), e ἰς τὸν ἅπαντα χρόνον, en I.Dodone Lhôte 8A (ss. III-II a.C.). Los datos del capítulo se ajustan a la explicación de Méndez Dosuna, puesto que la grafía Ι por ΕΙ se concentra en la preposición, documentada desde finales del s. VI a.C., mientras que en los mismos textos aparecen formas con ΕΙ conservada, como ἄμεινον en I.Dodone DVC 337B o ἔπειτα en la fórmula temporal. Las excepciones son escasas y de valor desigual: I.Dodone DVC 3480B escribe ἔπιτα en la misma fórmula, I.Dodone Lhôte 82, ἄμινον junto a ἰς, e I.Dodone Lhôte 47 (ss. III-II a.C.), τίνει por τίνι, mientras que el Διεί de I.Dodone Lhôte 8A podría ser, según Méndez Dosuna (2018b: 47 n. 156), una forma arcaica. En las inscripciones de los ss. III-II a.C., por otra parte, las grafías con Ι pueden deberse ya al itacismo de la koiné, y por esa razón I.Dodone Lhôte 8A, cuyo único rasgo noroccidental es ἰς, se cuenta como dudosa. Otras consultas del capítulo conservan, en cambio, εἰς, como εἰς Φάρον de I.Dodone DVC 3030A, εἰς Κόρινθον de 3220A y εἰς Ἐλίναν y εἰς Ἀνακτόριον de I.Dodone Lhôte 46Bb (cf. §5.1.4).",
+  "desc": "Las inscripciones del Epiro y de Acarnania escriben con frecuencia ἰς en lugar de εἰς. Lhôte (2006: 385-387) interpretó la grafía como resultado de un cierre general de /eː/ en /iː/, que creía reconocer también en las grafías ultracorrectas de βέλτειον, προξενείαν o Διεί, pero Méndez Dosuna (2018b: 47 y n. 156) observa que esos ejemplos aparecen ante vocal o con /i/ breve y no prueban el cambio, y explica ἰς como un “iotacismo precursor” limitado a una palabra gramatical. La frecuencia de la forma excluye, en todo caso, un simple error de escritura. En el capítulo, ἰς se lee en dieciséis inscripciones. Acompaña a topónimos en ἰ̣ς Ἐπίδαμνον de I.Dodone DVC 3 (= I.Dodone Lhôte 98, finales del s. VI a.C.), ἰς Κρ<ό>το̄να de 24A (= I.Dodone Lhôte 114, finales del s. V a.C.), ἰς Φάρον de 463A (principios del s. IV a.C.), ἰς Καρχαδόνα de 1363A y ἰς Φαρκ[αδόνα] de 92A (ss. IV-III a.C.), y a sustantivos comunes en ἰς δία̣ιταν de 1015A (= I.Dodone Lhôte 159, finales del s. V a.C.), ἰς [χ]ο̄́ραν de 1365A (primera mitad del s. V a.C.), ἰς τὸ πρυτανῆον de la consulta de los διαιτοί, 1368A (ss. V-IV a.C.), que repite la expresión, e ἰς ἥβας τέλος de 251A (primera mitad del s. IV a.C.); en las demás forma parte de la fórmula ἰς τὸν ἔπειτα χρόνον, muy común en el corpus, como en 337B (primera mitad del s. IV a.C.), 2057A (mediados del s. V a.C.), 2297A (segunda mitad del s. IV a.C.), 3048A (primera mitad del s. IV a.C.) y 3480B (mediados del s. IV a.C.), o de sus variantes ἰς τὸν ὕστερον χρόνον, en I.Dodone Lhôte 82 (principios del s. IV a.C.), e ἰς τὸν ἅπαντα χρόνον, en I.Dodone Lhôte 8A (ss. III-II a.C.). Los datos del capítulo se ajustan a la explicación de Méndez Dosuna, puesto que la grafía Ι por ΕΙ se concentra en la preposición, documentada desde finales del s. VI a.C., mientras que en los mismos textos aparecen formas con ΕΙ conservada, como ἄμεινον en I.Dodone DVC 337B o ἔπειτα en la fórmula temporal. Las excepciones son escasas y de valor desigual: I.Dodone DVC 3480B escribe ἔπιτα en la misma fórmula, I.Dodone Lhôte 82, ἄμινον junto a ἰς, e I.Dodone Lhôte 47 (ss. III-II a.C.), τίνει por τίνι, mientras que el Διεί de I.Dodone Lhôte 8A podría ser, según Méndez Dosuna (2018b: 47 n. 156), una forma arcaica. En las inscripciones de los ss. III-II a.C., por otra parte, las grafías con Ι pueden deberse ya al itacismo de la koiné, y por esa razón I.Dodone Lhôte 8A, cuyo único rasgo noroccidental es ἰς, se cuenta como dudosa. Otras consultas del capítulo conservan, en cambio, εἰς, como εἰς Κόρινθον de I.Dodone DVC 3220A y εἰς Ἐλίναν y εἰς Ἀνακτόριον de I.Dodone Lhôte 46Bb (cf. §5.1.4).",
   "dvcs": [
    "3",
    "24A",
@@ -154,7 +149,6 @@ export const RASGOS_NO = [
    "LOD 82",
    "LOD 8A",
    "LOD 47",
-   "3030A",
    "3220A",
    "LOD 46Bb"
   ]
@@ -237,12 +231,11 @@ export const RASGOS_NO = [
   "name": "-σσ- y la simplificación de las geminadas",
   "short": "-σσ- y la simplificación de las geminadas",
   "cat": "Fonología",
-  "desc": "La geminada -σσ- (cf. cap. 7.1.1, §4.2.4) se escribe en πράσσοι de I.Dodone DVC 337B (primera mitad del s. IV a.C.) y 2271A (mediados del s. IV a.C.), en πράσσοιεν de I.Dodone Lhôte 8A (ss. III-II a.C.) y en θάλασσαν y ὅσσον de I.Dodone Lhôte 95A (principios del s. IV a.C.), mientras que aparece la forma simple en πράσ<σ>οι de I.Dodone DVC 2242A, 353B (principios del s. IV a.C.) y 2297A (segunda mitad del s. IV a.C.), en πράσ<σ>οιμες de 2782A, en πράσ<σ>ο[ιεν] de 3625A, en πράσ<σ>ω de 3741B (s. IV a.C.) y en νά<σ>σας de I.Dodone Lhôte 82 (principios del s. IV a.C.). Como en las consultas del dórico general, la <i>sigma</i> simple es frecuente en las formas de πρᾱσσω y en las inscripciones antiguas.",
+  "desc": "La geminada -σσ- (cf. cap. 7.1.1, §4.2.4) se escribe en πράσσοι de I.Dodone DVC 337B (primera mitad del s. IV a.C.) y 2271A (mediados del s. IV a.C.) y en πράσσοιεν de I.Dodone Lhôte 8A (ss. III-II a.C.), mientras que aparece la forma simple en πράσ<σ>οι de I.Dodone DVC 2242A, 353B (principios del s. IV a.C.) y 2297A (segunda mitad del s. IV a.C.), en πράσ<σ>οιμες de 2782A, en πράσ<σ>ο[ιεν] de 3625A, en πράσ<σ>ω de 3741B (s. IV a.C.) y en νά<σ>σας de I.Dodone Lhôte 82 (principios del s. IV a.C.). Como en las consultas del dórico general, la <i>sigma</i> simple es frecuente en las formas de πρᾱσσω y en las inscripciones antiguas.",
   "dvcs": [
    "337B",
    "2271A",
    "LOD 8A",
-   "LOD 95A",
    "2242A",
    "353B",
    "2297A",
@@ -258,7 +251,7 @@ export const RASGOS_NO = [
   "name": "στ por σθ",
   "short": "στ por σθ",
   "cat": "Fonología",
-  "desc": "El griego noroccidental, como el eleo, tiende a ensordecer las oclusivas precedidas de una silbante y atestigua στ por σθ y, con menor frecuencia, σκ por σχ, y conoce las grafías ultracorrectas σθ por στ y σχ por σκ. Méndez Dosuna (2018b: 47 y n. 160) interpreta στ y σκ como notación de [stʰ] y [skʰ] en un período en que φ, θ y χ notaban ya las fricativas /f θ x/, y el mismo autor (2014: 520) atribuye a esa fricatización las excepciones a la ley de Grassmann que se documentan en el Noroeste, como ἀνεθέθη, frente al ático ἀνετέθη. En las inscripciones del capítulo solo hay un ejemplo seguro, ἐ̣πιμελε͂σται (= ἐπιμελεῖσθαι) de I.Dodone DVC 3625A (segunda mitad del s. V a.C.), junto a ἔμπροσθ[εν] en el mismo texto. Se documentan, además, la ultracorrección σθ por στ de μα̣σθεύειν (= μαστεύειν), en I.Dodone DVC 2228 (mediados del s. III a.C.), la de σχ por σκ de Ἀσχλα[πιῶι], en 3741B (s. IV a.C.), y el σκ por σχ del antropónimo Αἰσκίνας, en 331B (primera mitad del s. IV a.C.). Los editores leen, por otra parte, [- - -] ἀνῆσσται en I.Dodone DVC 63B (finales del s. V a.C.) y lo interpretan como un infinitivo de ἀνίημι con la <i>sigma</i> duplicada, frecuente en muchos dialectos, y con στ por σθ. Méndez Dosuna (2018b: 47 n. 158) la juzga improbable, pero como la laminilla no conserva ningún contexto que permita interpretarla, también imposible de comprobar. El único rasgo noroccidental de la consulta depende, por tanto, de una lectura aislada y discutida, y por esa razón se cuenta como dudosa (§3). Por último, cabe destacar, en este sentido, la excepción a la ley de Grassmann, que se documenta en el οὐκ ἀνεθέθη de la consulta de Sátiro (I.Dodone Lhôte 113, ss. IV-III a.C.), una forma que Lhôte (2006: 238) explica por la extensión de la aspiración a la sílaba contigua, pero que se registra también en inscripciones del Epiro, de Etolia y de Acarnania, por lo que podría tratarse de un rasgo del dórico noroccidental. El rasgo, característico del noroccidental y del eleo, aunque no exclusivo de ellos, tiene en el corpus un solo ejemplo seguro, del s. V a.C., que convive con ἔμπροσθ[εν] en el mismo texto, mientras que las demás consultas del capítulo escriben σθ, como γενέσθαι de I.Dodone DVC 2552A (mediados del s. IV a.C.). Junto al Αἰσκίνας de I.Dodone DVC 331B y a las ultracorrecciones de 2228 y 3741B, que presuponen la misma pronunciación, el corpus confirma que el rasgo existía en el noroccidental de los ss. V y IV a.C., pero no permite valorar su extensión.",
+  "desc": "El griego noroccidental, como el eleo, tiende a ensordecer las oclusivas precedidas de una silbante y atestigua στ por σθ y, con menor frecuencia, σκ por σχ, y conoce las grafías ultracorrectas σθ por στ y σχ por σκ. Méndez Dosuna (2018b: 47 y n. 160) interpreta στ y σκ como notación de [stʰ] y [skʰ] en un período en que φ, θ y χ notaban ya las fricativas /f θ x/, y el mismo autor (2014: 520) atribuye a esa fricatización las excepciones a la ley de Grassmann que se documentan en el Noroeste, como ἀνεθέθη, frente al ático ἀνετέθη. En las inscripciones del capítulo solo hay un ejemplo seguro, ἐ̣πιμελε͂σται (= ἐπιμελεῖσθαι) de I.Dodone DVC 3625A (segunda mitad del s. V a.C.), junto a ἔμπροσθ[εν] en el mismo texto. Se documentan, además, la ultracorrección σθ por στ de μα̣σθεύειν (= μαστεύειν), en I.Dodone DVC 2228 (mediados del s. III a.C.), la de σχ por σκ de Ἀσχλα[πιῶι], en 3741B (s. IV a.C.), y el σκ por σχ del antropónimo Αἰσκίνας, en 331B (primera mitad del s. IV a.C.). Los editores leen, por otra parte, [- - -] ἀνῆσσται en I.Dodone DVC 63B (finales del s. V a.C.) y lo interpretan como un infinitivo de ἀνίημι con la <i>sigma</i> duplicada, frecuente en muchos dialectos, y con στ por σθ. Méndez Dosuna (2018b: 47 n. 158) la juzga improbable, pero como la laminilla no conserva ningún contexto que permita interpretarla, también imposible de comprobar. El único rasgo noroccidental de la consulta depende, por tanto, de una lectura aislada y discutida, y por esa razón se cuenta como dudosa (§3). Por último, cabe destacar, en este sentido, la excepción a la ley de Grassmann, que se documenta en el οὐκ ἀνεθέθη de la consulta de Sátiro (I.Dodone Lhôte 113, ss. IV-III a.C.), una forma que Lhôte (2006: 238) explica por la extensión de la aspiración a la sílaba contigua, pero que se registra también en inscripciones del Epiro, de Etolia y de Acarnania, por lo que podría tratarse de un rasgo del dórico noroccidental. El rasgo, característico del noroccidental y del eleo, aunque no exclusivo de ellos, tiene en el corpus un solo ejemplo seguro, del s. V a.C., que convive con ἔμπροσθ[εν] en el mismo texto, mientras que las demás consultas del capítulo escriben σθ, como ἐμ[π]ορεύεσθαι de I.Dodone Lhôte 95B (principios del s. IV a.C.). Junto al Αἰσκίνας de I.Dodone DVC 331B y a las ultracorrecciones de 2228 y 3741B, que presuponen la misma pronunciación, el corpus confirma que el rasgo existía en el noroccidental de los ss. V y IV a.C., pero no permite valorar su extensión.",
   "dvcs": [
    "3625A",
    "2228",
@@ -266,7 +259,7 @@ export const RASGOS_NO = [
    "331B",
    "63B",
    "LOD 113",
-   "2552A"
+   "LOD 95B"
   ]
  },
  {
@@ -297,7 +290,7 @@ export const RASGOS_NO = [
   "name": "Apócope de preposiciones",
   "short": "Apócope de preposiciones",
   "cat": "Morfología",
-  "desc": "La apócope (cf. cap. 7.1.1, §5.1.1) afecta a παρά en πὰρ Λύκωνα de I.Dodone DVC 353B (principios del s. IV a.C.), πὰρ τὸν δεσπότα de 3690B (primera mitad del s. IV a.C.), πὰρ τὸν βασιλῆ de 471A (segunda mitad del s. III a.C.), τὰ πὰρ τᾶς πόλιος de 1368A (ss. V-IV a.C.) y τὸ πὰρ τὸ Δαμάτριον de I.Dodone Lhôte 109 (principios del s. IV a.C.), y a κατά en el κὰτ ΤΟΥΤΟΝ del mismo texto, ante dental, la única posición en que κατά y ποτί se apocopan en el dórico noroccidental. Por esa razón resulta dudoso el πὸτ ξενοδόκαν de I.Dodone DVC 3032 (ss. V-IV a.C.). Las formas plenas aparecen, por lo demás, en la fórmula κατὰ γ[ᾶ]ν καὶ κατὰ θάλασσαν de I.Dodone Lhôte 95A y 95B (principios del s. IV a.C.). La apócope de ἀνά se documenta, además, en dos consultas con una construcción arcaica que Méndez Dosuna (2018b: 34-35) considera una pervivencia epirota. En I.Dodone DVC 2228 (mediados del s. III a.C.), ἐ͂ ἂν Λάδο̄νι δεῖ μα̣σθεύειν, el autor no reconoce la partícula modal ἄν del jónico-ático, inesperada en un texto dórico, sino ἀνά con dativo, un arcaísmo poético que sobrevivió en el Epiro, como muestra el ἄρουραν ἂγ Κοσσῶι de una inscripción de Dodona (cf. §2), y que en los demás dialectos se sustituyó por ἐπί con dativo o genitivo. En I.Dodone Lhôte 113 (ss. IV-III a.C.), ἂν τὸν κέλητα τὸν Δωριλάου, la preposición aparece en un contexto más habitual junto a un acusativo de dirección. Esta construcción, que Méndez Dosuna (2018b: 34-35) considera también una pervivencia epirota, es, junto con la excepción a la ley de Grassmann de ἀνεθέθη (§4.2.3), el indicio que permite contar la consulta en este capítulo, aunque como dudosa (§3).",
+  "desc": "La apócope (cf. cap. 7.1.1, §5.1.1) afecta a παρά en πὰρ Λύκωνα de I.Dodone DVC 353B (principios del s. IV a.C.), πὰρ τὸν δεσπότα de 3690B (primera mitad del s. IV a.C.), πὰρ τὸν βασιλῆ de 471A (segunda mitad del s. III a.C.), τὰ πὰρ τᾶς πόλιος de 1368A (ss. V-IV a.C.) y τὸ πὰρ τὸ Δαμάτριον de I.Dodone Lhôte 109 (principios del s. IV a.C.), y a κατά en el κὰτ ΤΟΥΤΟΝ del mismo texto, ante dental, la única posición en que κατά y ποτί se apocopan en el dórico noroccidental. Por esa razón resulta dudoso el πὸτ ξενοδόκαν de I.Dodone DVC 3032 (ss. V-IV a.C.). Las formas plenas aparecen, por lo demás, en la fórmula κατὰ γᾶν καὶ κατὰ θάλασ[σα]ν de I.Dodone Lhôte 95B (principios del s. IV a.C.). La apócope de ἀνά se documenta, además, en dos consultas con una construcción arcaica que Méndez Dosuna (2018b: 34-35) considera una pervivencia epirota. En I.Dodone DVC 2228 (mediados del s. III a.C.), ἐ͂ ἂν Λάδο̄νι δεῖ μα̣σθεύειν, el autor no reconoce la partícula modal ἄν del jónico-ático, inesperada en un texto dórico, sino ἀνά con dativo, un arcaísmo poético que sobrevivió en el Epiro, como muestra el ἄρουραν ἂγ Κοσσῶι de una inscripción de Dodona (cf. §2), y que en los demás dialectos se sustituyó por ἐπί con dativo o genitivo. En I.Dodone Lhôte 113 (ss. IV-III a.C.), ἂν τὸν κέλητα τὸν Δωριλάου, la preposición aparece en un contexto más habitual junto a un acusativo de dirección. Esta construcción, que Méndez Dosuna (2018b: 34-35) considera también una pervivencia epirota, es, junto con la excepción a la ley de Grassmann de ἀνεθέθη (§4.2.3), el indicio que permite contar la consulta en este capítulo, aunque como dudosa (§3).",
   "dvcs": [
    "353B",
    "3690B",
@@ -305,7 +298,6 @@ export const RASGOS_NO = [
    "1368A",
    "LOD 109",
    "3032",
-   "LOD 95A",
    "LOD 95B",
    "2228",
    "LOD 113"
@@ -341,7 +333,7 @@ export const RASGOS_NO = [
   "name": "ἐν con acusativo",
   "short": "ἐν con acusativo",
   "cat": "Morfología",
-  "desc": "En el griego noroccidental, ἐν se construye también con acusativo para expresar la dirección, frente al εἰς o ἐς de la mayoría de los dialectos, un arcaísmo sintáctico que comparten el tesalio, el beocio, el eleo y el arcadochipriota. En el Epiro y en Acarnania, sin embargo, predominaba ya en el s. IV a.C. εἰς o ἐς con acusativo, según muestran las inscripciones que reúne Méndez Dosuna (1985: 234-235), quien sugiere que epirotas y acarnanios evitaron esta construcción, como el dativo plural en -οις, para distanciarse de los etolios. En las inscripciones del capítulo, la construcción se documenta en ἐν τὸ<ν> πρ̣[ότ]ερον χρό[νον] de I.Dodone DVC 1245A (segunda mitad del s. V a.C.), en alfabeto corintio, con valor temporal, en ἐν Παδή̣αν ἕρπων de 3032 (ss. V-IV a.C.), en ἐ̣ν ἄλλαν̣ de 981A (finales del s. V a.C.) y en ἐν τὰν αὐτῶ̣ν en I.Dodone Lhôte 13 (primera mitad del s. IV a.C.). No se cuenta, en cambio, el ἐν Ἐλέα<ν> de I.Dodone Lhôte 113 (ss. IV-III a.C.) que propone Méndez Dosuna (2018b: 46-47), porque la autopsia de 2025 muestra con claridad la <i>iota</i> final de Ἐλέαι, grabada en el hueco de la laminilla, que ya estaba partida, de modo que la corrección no tiene apoyo en la lectura. Se cuenta también el καὶ αὐτίκα καὶ ἐν τ̣[ὸν ἔπειτα χρόνον] de I.Dodone DVC 3116A (primera mitad del s. IV a.C.), con valor temporal, porque, aunque el acusativo está restituido, la secuencia reproduce la fórmula καὶ αὐτίκα καὶ ἰς τὸν ἔπειτα χρόνον de 337B (primera mitad del s. IV a.C.) o καὶ αὐτίκα καὶ εἰς τὸν ἔπειτα χρόνον de 3294A (s. IV a.C.), en la que el corpus no ofrece nunca el dativo, de modo que la τ que sigue a ἐν solo puede ser la del artículo. Frente a ellas, εἰς con acusativo aparece en εἰς Φάρον de I.Dodone DVC 3030A (segunda mitad del s. V a.C.), en εἰς Κόρινθον de 3220A (mediados del s. III a.C.) y en εἰς Ἐλίναν y εἰς Ἀνακτόριον de I.Dodone Lhôte 46Bb (segunda mitad del s. IV a.C.) y en εἰς Κ[ο]ρ[- - -] de la propia I.Dodone DVC 3116A, además de en las dieciséis inscripciones con ἰς (§4.1.4). La convivencia de las dos construcciones concuerda, en líneas generales, con esa distribución: εἰς aparece en las consultas que se refieren al Epiro y a Acarnania, como I.Dodone DVC 3220A, que Méndez Dosuna (2016: 134-136) atribuye por esa razón a esa área, y ἐν, en las demás. Un testimonio matiza, con todo, el reparto: I.Dodone Lhôte 13 (primera mitad del s. IV a.C.), la consulta pública de Onquesmo, actual Sarandë en Epiro, emplea ἐν con acusativo. La de Sátiro, que según el mismo autor (2007e: 185) sería el primer indicio de esa construcción en Acarnania si el consultante procedía de la región de Accio, no puede aducirse, porque la autopsia no confirma la corrección en que se basa. Ni siquiera el valor de la expresión parece condicionar la elección: tanto en las expresiones temporales (ἐν τὸν πρότερον χρόνον y καὶ ἐν τὸν ἔπειτα χρόνον frente a καὶ αὐτίκα καὶ ἰς τὸν ἔπειτα χρόνον) como en las locales (ἐν Παδήαν frente a εἰς Φάρον) alternan ἐν y εἰς, y no parece haber ninguna explicación que subyazca a la distribución. En resumen, el corpus confirma que ἐν con acusativo seguía vivo en el noroccidental de los ss. V y IV a.C., pero no permite trazar su distribución regional.",
+  "desc": "En el griego noroccidental, ἐν se construye también con acusativo para expresar la dirección, frente al εἰς o ἐς de la mayoría de los dialectos, un arcaísmo sintáctico que comparten el tesalio, el beocio, el eleo y el arcadochipriota. En el Epiro y en Acarnania, sin embargo, predominaba ya en el s. IV a.C. εἰς o ἐς con acusativo, según muestran las inscripciones que reúne Méndez Dosuna (1985: 234-235), quien sugiere que epirotas y acarnanios evitaron esta construcción, como el dativo plural en -οις, para distanciarse de los etolios. En las inscripciones del capítulo, la construcción se documenta en ἐν τὸ<ν> πρ̣[ότ]ερον χρό[νον] de I.Dodone DVC 1245A (segunda mitad del s. V a.C.), en alfabeto corintio, con valor temporal, en ἐν Παδή̣αν ἕρπων de 3032 (ss. V-IV a.C.), en ἐ̣ν ἄλλαν̣ de 981A (finales del s. V a.C.) y en ἐν τὰν αὐτῶ̣ν en I.Dodone Lhôte 13 (primera mitad del s. IV a.C.). No se cuenta, en cambio, el ἐν Ἐλέα<ν> de I.Dodone Lhôte 113 (ss. IV-III a.C.) que propone Méndez Dosuna (2018b: 46-47), porque la autopsia de 2025 muestra con claridad la <i>iota</i> final de Ἐλέαι, grabada en el hueco de la laminilla, que ya estaba partida, de modo que la corrección no tiene apoyo en la lectura. Se cuenta también el καὶ αὐτίκα καὶ ἐν τ̣[ὸν ἔπειτα χρόνον] de I.Dodone DVC 3116A (primera mitad del s. IV a.C.), con valor temporal, porque, aunque el acusativo está restituido, la secuencia reproduce la fórmula καὶ αὐτίκα καὶ ἰς τὸν ἔπειτα χρόνον de 337B (primera mitad del s. IV a.C.) o καὶ αὐτίκα καὶ εἰς τὸν ἔπειτα χρόνον de 3294A (s. IV a.C.), en la que el corpus no ofrece nunca el dativo, de modo que la τ que sigue a ἐν solo puede ser la del artículo. Frente a ellas, εἰς con acusativo aparece en εἰς Κόρινθον de I.Dodone DVC 3220A (mediados del s. III a.C.), en εἰς Ἐλίναν y εἰς Ἀνακτόριον de I.Dodone Lhôte 46Bb (segunda mitad del s. IV a.C.) y en εἰς Κ[ο]ρ[- - -] de la propia I.Dodone DVC 3116A, además de en las dieciséis inscripciones con ἰς (§4.1.4). La convivencia de las dos construcciones concuerda, en líneas generales, con esa distribución: εἰς aparece en las consultas que se refieren al Epiro y a Acarnania, como I.Dodone DVC 3220A, que Méndez Dosuna (2016: 134-136) atribuye por esa razón a esa área, y ἐν, en las demás. Un testimonio matiza, con todo, el reparto: I.Dodone Lhôte 13 (primera mitad del s. IV a.C.), la consulta pública de Onquesmo, actual Sarandë en Epiro, emplea ἐν con acusativo. La de Sátiro, que según el mismo autor (2007e: 185) sería el primer indicio de esa construcción en Acarnania si el consultante procedía de la región de Accio, no puede aducirse, porque la autopsia no confirma la corrección en que se basa. Ni siquiera el valor de la expresión parece condicionar la elección: tanto en las expresiones temporales (ἐν τὸν πρότερον χρόνον y καὶ ἐν τὸν ἔπειτα χρόνον frente a καὶ αὐτίκα καὶ ἰς τὸν ἔπειτα χρόνον) como en las locales (ἐν Παδήαν frente a εἰς Ἐλίναν) alternan ἐν y εἰς, y no parece haber ninguna explicación que subyazca a la distribución. En resumen, el corpus confirma que ἐν con acusativo seguía vivo en el noroccidental de los ss. V y IV a.C., pero no permite trazar su distribución regional.",
   "dvcs": [
    "1245A",
    "3032",
@@ -351,7 +343,6 @@ export const RASGOS_NO = [
    "3116A",
    "337B",
    "3294A",
-   "3030A",
    "3220A",
    "LOD 46Bb"
   ]
@@ -405,9 +396,8 @@ export const RASGOS_NO = [
   "name": "El futuro dórico",
   "short": "El futuro dórico",
   "cat": "Morfología",
-  "desc": "El futuro de εἰμί se lee en ἐσσεῖται de I.Dodone DVC 3030A (segunda mitad del s. V a.C.) y ἐσσε[ῖ]ται de 3220A (mediados del s. III a.C.), y con la <i>sigma</i> simple en ἐσεῖται de 2228. En ἀφιξε͂ται de I.Dodone DVC 251A (primera mitad del s. IV a.C.), la Ε admite tanto el futuro dórico ἀφιξεῖται como el no contracto ἀφίξεται (cf. cap. 7.1.1, §5.2.3). La mayoría de los futuros del capítulo presentan, sin embargo, la contracción noroccidental de εο en ου examinada en §4.1.2.3, que convierte las desinencias -σέομαι, -σέομες y -σέοντι en -σοῦμαι, -σοῦμες y -σοῦντι: λαψοῦμαι de I.Dodone DVC 143A, ’πολαψοῦ[μαι] de 1989A, δικαξοῦμαι de 3132A, [π]ο̣ρ̣ευσοῦμαι de 2361B, πραξοῦντι de 2364A, πραξοῦ[μες] de 2251B y [πρα]ξοῦμες de 3479A, a los que se suman el participio μαντευσούμενος de 2242A y, si se aceptan las lecturas de Méndez Dosuna (2018b: 44, 49), [πρα]ξο͂μες de 1228A y ἐσσο͂<ν>ται de 2507. El futuro λαψοῦμαι corresponde al presente λάζομαι, que se emplea por λαμβάνω y cuya distribución dialectal se examina, junto con el λάζεται de I.Dodone Lhôte 73A (ss. IV-III a.C.) y los demás testimonios del corpus, en el cap. 7.1.1, §5.2.6. El futuro δικαξοῦμαι admite también, aunque con menos probabilidad, la lectura de un subjuntivo tesalio δικάξουμαι (= ático δικάξωμαι). Estos futuros prueban a la vez el carácter dórico y el noroccidental de las consultas, puesto que el futuro en -σέω es la única innovación exclusiva del griego occidental (cf. cap. 7.1.1, §5.2.3) y la contracción de su desinencia es propia del noroeste.",
+  "desc": "El futuro de εἰμί se lee en ἐσσε[ῖ]ται de I.Dodone DVC 3220A (mediados del s. III a.C.) y, con la <i>sigma</i> simple, en ἐσεῖται de 2228. En ἀφιξε͂ται de I.Dodone DVC 251A (primera mitad del s. IV a.C.), la Ε admite tanto el futuro dórico ἀφιξεῖται como el no contracto ἀφίξεται (cf. cap. 7.1.1, §5.2.3). La mayoría de los futuros del capítulo presentan, sin embargo, la contracción noroccidental de εο en ου examinada en §4.1.2.3, que convierte las desinencias -σέομαι, -σέομες y -σέοντι en -σοῦμαι, -σοῦμες y -σοῦντι: λαψοῦμαι de I.Dodone DVC 143A, ’πολαψοῦ[μαι] de 1989A, δικαξοῦμαι de 3132A, [π]ο̣ρ̣ευσοῦμαι de 2361B, πραξοῦντι de 2364A, πραξοῦ[μες] de 2251B y [πρα]ξοῦμες de 3479A, a los que se suman el participio μαντευσούμενος de 2242A y, si se aceptan las lecturas de Méndez Dosuna (2018b: 44, 49), [πρα]ξο͂μες de 1228A y ἐσσο͂<ν>ται de 2507. El futuro λαψοῦμαι corresponde al presente λάζομαι, que se emplea por λαμβάνω y cuya distribución dialectal se examina, junto con el λάζεται de I.Dodone Lhôte 73A (ss. IV-III a.C.) y los demás testimonios del corpus, en el cap. 7.1.1, §5.2.6. El futuro δικαξοῦμαι admite también, aunque con menos probabilidad, la lectura de un subjuntivo tesalio δικάξουμαι (= ático δικάξωμαι). Estos futuros prueban a la vez el carácter dórico y el noroccidental de las consultas, puesto que el futuro en -σέω es la única innovación exclusiva del griego occidental (cf. cap. 7.1.1, §5.2.3) y la contracción de su desinencia es propia del noroeste.",
   "dvcs": [
-   "3030A",
    "3220A",
    "2228",
    "251A",
@@ -442,10 +432,9 @@ export const RASGOS_NO = [
   "name": "El paso de los verbos en -άω a la flexión en -έω",
   "short": "El paso de los verbos en -άω a la flexión en -έω",
   "cat": "Morfología",
-  "desc": "El paso de los verbos en -άω a la flexión en -έω (cf. cap. 7.1.1, §5.2.5) está asegurado en ἐπ̣ερωτέοντι de I.Dodone Lhôte 13 (primera mitad del s. IV a.C.) y en ἐπικοινεῖται de I.Dodone DVC 3030A (segunda mitad del s. V a.C.). El ἐπερωτεῖ de I.Dodone DVC 471A no lo prueba, en cambio, por las razones expuestas en §4.1.2.1, y las formas contractas en -ῶντι, como el ἐπερωτῶντι de I.Dodone DVC 1368A y de I.Dodone Lhôte 9, conservan la flexión en -άω. El participio medio de tipo noroccidental en -είμενος, que presupone el mismo cambio, no se documenta en el capítulo; su único testimonio del corpus, el hορμημένωι de I.Dodone DVC 1432 (segunda mitad del s. IV a.C.), aparece en una consulta siciliana de <i>Doris severior</i>.",
+  "desc": "El paso de los verbos en -άω a la flexión en -έω (cf. cap. 7.1.1, §5.2.5) está asegurado en ἐπ̣ερωτέοντι de I.Dodone Lhôte 13 (primera mitad del s. IV a.C.). El ἐπερωτεῖ de I.Dodone DVC 471A no lo prueba, en cambio, por las razones expuestas en §4.1.2.1, y las formas contractas en -ῶντι, como el ἐπερωτῶντι de I.Dodone DVC 1368A y de I.Dodone Lhôte 9, conservan la flexión en -άω. El participio medio de tipo noroccidental en -είμενος, que presupone el mismo cambio, no se documenta en el capítulo; su único testimonio del corpus, el hορμημένωι de I.Dodone DVC 1432 (segunda mitad del s. IV a.C.), aparece en una consulta siciliana de <i>Doris severior</i>.",
   "dvcs": [
    "LOD 13",
-   "3030A",
    "471A",
    "1368A",
    "LOD 9",
@@ -483,11 +472,10 @@ export const RASGOS_NO = [
   "name": "Pronombres personales y anafóricos",
   "short": "Pronombres personales y anafóricos",
   "cat": "Morfología",
-  "desc": "Las formas pronominales dóricas (cf. cap. 7.1.1, §5.3.2) se documentan en el acusativo τυ de ἰστορέω τυ, en I.Dodone DVC 143A (primera mitad del s. IV a.C.), con la /t/ originaria, en el anafórico νιν de λοῖόν νιν, en 471A (segunda mitad del s. III a.C.), y en el dativo οἱ de τέκνα{ν} οἱ γενέσθαι, en 2552A (mediados del s. IV a.C.). El reflexivo compuesto α[ὐ]τ<ο>ιαυτοῖς que Méndez Dosuna (2007b: 137-139) lee en la consulta del <i>koinon</i> de I.Dodone Lhôte 9 se examina con la sintaxis (§6.2).",
+  "desc": "Las formas pronominales dóricas (cf. cap. 7.1.1, §5.3.2) se documentan en el acusativo τυ de ἰστορέω τυ, en I.Dodone DVC 143A (primera mitad del s. IV a.C.), con la /t/ originaria, y en el anafórico νιν de λοῖόν νιν, en 471A (segunda mitad del s. III a.C.). El reflexivo compuesto α[ὐ]τ<ο>ιαυτοῖς que Méndez Dosuna (2007b: 137-139) lee en la consulta del <i>koinon</i> de I.Dodone Lhôte 9 se examina con la sintaxis (§6.2).",
   "dvcs": [
    "143A",
    "471A",
-   "2552A",
    "LOD 9"
   ]
  },
@@ -497,11 +485,10 @@ export const RASGOS_NO = [
   "name": "El demostrativo οὗτος",
   "short": "El demostrativo οὗτος",
   "cat": "Morfología",
-  "desc": "El tema τουτ- generalizado, que Lhôte (2006: 396-397) consideró epirota y Méndez Dosuna (2018b: 44) tiene por un rasgo dórico general (cf. cap. 7.1.1, §5.3.3), aparece en τοῦτα de la consulta de los διαιτοί, I.Dodone DVC 1368A (ss. V-IV a.C.), y en τού[τ]αν de 3132A (mediados del s. IV a.C.), frente al ταῦτα de I.Dodone Lhôte 95A (principios del s. IV a.C.). El corpus documenta, así, el tema generalizado a mediados del s. IV a.C., en I.Dodone DVC 3132A, pero no permite remontarlo con seguridad al s. V a.C., porque la fecha de 1368A, que Lhôte sitúa en los ss. IV-III a.C., es discutida (cf. §2).",
+  "desc": "El tema τουτ- generalizado, que Lhôte (2006: 396-397) consideró epirota y Méndez Dosuna (2018b: 44) tiene por un rasgo dórico general (cf. cap. 7.1.1, §5.3.3), aparece en τοῦτα de la consulta de los διαιτοί, I.Dodone DVC 1368A (ss. V-IV a.C.), y en τού[τ]αν de 3132A (mediados del s. IV a.C.). El corpus documenta, así, el tema generalizado a mediados del s. IV a.C., en I.Dodone DVC 3132A, pero no permite remontarlo con seguridad al s. V a.C., porque la fecha de 1368A, que Lhôte sitúa en los ss. IV-III a.C., es discutida (cf. §2).",
   "dvcs": [
    "1368A",
-   "3132A",
-   "LOD 95A"
+   "3132A"
   ]
  },
  {
@@ -556,13 +543,12 @@ export const RASGOS_NO = [
   "name": "La partícula modal κα y la conjunción αἰ",
   "short": "La partícula modal κα y la conjunción αἰ",
   "cat": "Morfología",
-  "desc": "La partícula κα (cf. cap. 7.1.1, §5.5) se lee en una veintena de inscripciones del capítulo, como κα λο̄́ϊον̣ de I.Dodone DVC 1228A, τίνι κα θεῶν de 2050A o ἰς Καρχαδόνα κα τυγ[χ]άνοιμι de 1363A, y se elide ante vocal en Αἴ κ’ ἰς δία̣ιταν de 1015A y en ὅσσον κ’ αὐτὸς de I.Dodone Lhôte 95A. La conjunción αἰ aparece en ocho, como αἰ ϝοικο͂σι de I.Dodone DVC 1958B, αἰ τάδε βέντατα de 2271A, αἰ δεκάτα{ν} ἀποδίδοται de 2782A o αἰ Μεννίσκο̣<ς> de 3032, y en la combinación αἴ κα, en 3048A y en αἴ κ[α] τὰ χωρία de 3220A. Como en el dórico general, ninguna de las dos excluye por sí sola el eolio. Su empleo como introductor de las interrogativas totales se examina con la sintaxis (§6.1).",
+  "desc": "La partícula κα (cf. cap. 7.1.1, §5.5) se lee en una veintena de inscripciones del capítulo, como κα λο̄́ϊον̣ de I.Dodone DVC 1228A, ἰς Καρχαδόνα κα τυγ[χ]άνοιμι de 1363A o τίνει κα θεῶν de I.Dodone Lhôte 47, y se elide ante vocal en Αἴ κ’ ἰς δία̣ιταν de I.Dodone DVC 1015A. La conjunción αἰ aparece en ocho, como αἰ ϝοικο͂σι de I.Dodone DVC 1958B, αἰ τάδε βέντατα de 2271A, αἰ δεκάτα{ν} ἀποδίδοται de 2782A o αἰ Μεννίσκο̣<ς> de 3032, y en la combinación αἴ κα, en 3048A y en αἴ κ[α] τὰ χωρία de 3220A. Como en el dórico general, ninguna de las dos excluye por sí sola el eolio. Su empleo como introductor de las interrogativas totales se examina con la sintaxis (§6.1).",
   "dvcs": [
    "1228A",
-   "2050A",
    "1363A",
+   "LOD 47",
    "1015A",
-   "LOD 95A",
    "1958B",
    "2271A",
    "2782A",
@@ -577,7 +563,7 @@ export const RASGOS_NO = [
   "name": "ἦ y αἰ en las interrogativas totales",
   "short": "ἦ y αἰ en las interrogativas totales",
   "cat": "Sintaxis",
-  "desc": "Las consultas del capítulo se ajustan a la distribución que Nieto Izquierdo (2019) ha establecido para el dominio dórico (cf. cap. 7.1.1, §6.1): ἦ introduce tanto las interrogativas directas como las indirectas, y αἰ conserva su valor condicional. La partícula ἦ sigue a un verbo de consulta en las consultas públicas, como ἐπερωτῶντι τοὶ διαιτοὶ τὸν Δία τὸν Ναῖον … ἦ βέλτιον de I.Dodone DVC 1368A (ss. V-IV a.C.), ἐπ̣ερωτέοντι [- - -]εσμαῖοι ἦ ’στι αὐτοῖς de I.Dodone Lhôte 13 (primera mitad del s. IV a.C.) o ἐπερωτῶντι τὸ κοινὸν … ἦ α[ὐ]τ<ο>ιαυτοῖς συμπολειτεύουσι de I.Dodone Lhôte 9 (primera mitad del s. II a.C.), y también en las privadas, como ἐπερωτεῖ Μνασικλ[ῆ]ς τὸν Δία … ἦ λοῖόν νιν … ἐστι στρατεῦσαι de I.Dodone DVC 471A (segunda mitad del s. III a.C.) o [ἐπικ]οινε̣[ῖται] … ἦ τοκίζη τὰ χρήματα de 2297A (segunda mitad del s. IV a.C.). El testimonio más claro de su valor subordinado es ἰστορέω τυ ἦ λαψοῦμαι ἴκατι λ[ίτρας] de I.Dodone DVC 143A (primera mitad del s. IV a.C.), en el que la pregunta, con el futuro de indicativo, depende de un verbo de consulta en primera persona. En I.Dodone DVC 3030A (segunda mitad del s. V a.C.), en cambio, el consultante pasa de la tercera persona de ἐπικοινεῖται Θεοκλείδας a la primera de ἦ εἰς Φάρον πλεύσας εὐτυχοῖμί κα, uno de los anacolutos frecuentes en el corpus (cf. cap. 7.1.1, §6.1). La conjunción αἰ se lee en ocho inscripciones del capítulo y se restituye en otra, y en ninguna introduce con seguridad una interrogativa indirecta. En las que permiten analizar la construcción admite siempre la interpretación condicional: con κα y subjuntivo forma la prótasis eventual de αἴ κ[α] τὰ χωρία […] εἰς Κόρινθον ἀποδαμῶ, en I.Dodone DVC 3220A (mediados del s. III a.C.), cuya apódosis es la propia pregunta (ἦ λοῖόν μο̣[ί] κ̣α καὶ ἄμειν[ον]), y pueden entenderse del mismo modo αἰ δεκάτα{ν} ἀποδίδοται, en 2782A (ss. V-IV a.C.), y αἰ τάδε βέντατα, en 2271A (mediados del s. IV a.C.). En I.Dodone DVC 3032 (ss. V-IV a.C.), αἰ Μεννίσκο̣<ς> … ἐν Παδή̣αν ἕρπων abre una consulta que menciona la suerte (τὸγ κλᾶρομ), como las instrucciones condicionales del dórico general (cf. cap. 7.1.1, §6.1), y en I.Dodone DVC 1015A (finales del s. V a.C.), 1958B (mediados del s. V a.C.) y 3048A (primera mitad del s. IV a.C.) el texto es demasiado breve para analizarla. La única excepción aparente depende de una restitución: en la consulta de los dodoneos de I.Dodone DVC 1089B (ss. V-IV a.C.), los editores restituyen [αἰ] tras ἱστορεῦ[ν]τι, si bien en otra consulta de los dodoneos I.Dodone DVC 2519B (principios del s. III a.C.), que plantea una pregunta semejante los editores restituyen, en cambio, ἦ ([ἦ ἐ]ν τῶι δρυῒ σαμῆον ἔστι), de modo que la distribución de Nieto Izquierdo aconseja restituir también ἦ en 1089B.",
+  "desc": "Las consultas del capítulo se ajustan a la distribución que Nieto Izquierdo (2019) ha establecido para el dominio dórico (cf. cap. 7.1.1, §6.1): ἦ introduce tanto las interrogativas directas como las indirectas, y αἰ conserva su valor condicional. La partícula ἦ sigue a un verbo de consulta en las consultas públicas, como ἐπερωτῶντι τοὶ διαιτοὶ τὸν Δία τὸν Ναῖον … ἦ βέλτιον de I.Dodone DVC 1368A (ss. V-IV a.C.), ἐπ̣ερωτέοντι [- - -]εσμαῖοι ἦ ’στι αὐτοῖς de I.Dodone Lhôte 13 (primera mitad del s. IV a.C.) o ἐπερωτῶντι τὸ κοινὸν … ἦ α[ὐ]τ<ο>ιαυτοῖς συμπολειτεύουσι de I.Dodone Lhôte 9 (primera mitad del s. II a.C.), y también en las privadas, como ἐπερωτεῖ Μνασικλ[ῆ]ς τὸν Δία … ἦ λοῖόν νιν … ἐστι στρατεῦσαι de I.Dodone DVC 471A (segunda mitad del s. III a.C.) o [ἐπικ]οινε̣[ῖται] … ἦ τοκίζη τὰ χρήματα de 2297A (segunda mitad del s. IV a.C.). El testimonio más claro de su valor subordinado es ἰστορέω τυ ἦ λαψοῦμαι ἴκατι λ[ίτρας] de I.Dodone DVC 143A (primera mitad del s. IV a.C.), en el que la pregunta, con el futuro de indicativo, depende de un verbo de consulta en primera persona. La conjunción αἰ se lee en ocho inscripciones del capítulo y se restituye en otra, y en ninguna introduce con seguridad una interrogativa indirecta. En las que permiten analizar la construcción admite siempre la interpretación condicional: con κα y subjuntivo forma la prótasis eventual de αἴ κ[α] τὰ χωρία […] εἰς Κόρινθον ἀποδαμῶ, en I.Dodone DVC 3220A (mediados del s. III a.C.), cuya apódosis es la propia pregunta (ἦ λοῖόν μο̣[ί] κ̣α καὶ ἄμειν[ον]), y pueden entenderse del mismo modo αἰ δεκάτα{ν} ἀποδίδοται, en 2782A (ss. V-IV a.C.), y αἰ τάδε βέντατα, en 2271A (mediados del s. IV a.C.). En I.Dodone DVC 3032 (ss. V-IV a.C.), αἰ Μεννίσκο̣<ς> … ἐν Παδή̣αν ἕρπων abre una consulta que menciona la suerte (τὸγ κλᾶρομ), como las instrucciones condicionales del dórico general (cf. cap. 7.1.1, §6.1), y en I.Dodone DVC 1015A (finales del s. V a.C.), 1958B (mediados del s. V a.C.) y 3048A (primera mitad del s. IV a.C.) el texto es demasiado breve para analizarla. La única excepción aparente depende de una restitución: en la consulta de los dodoneos de I.Dodone DVC 1089B (ss. V-IV a.C.), los editores restituyen [αἰ] tras ἱστορεῦ[ν]τι, si bien en otra consulta de los dodoneos I.Dodone DVC 2519B (principios del s. III a.C.), que plantea una pregunta semejante los editores restituyen, en cambio, ἦ ([ἦ ἐ]ν τῶι δρυῒ σαμῆον ἔστι), de modo que la distribución de Nieto Izquierdo aconseja restituir también ἦ en 1089B.",
   "dvcs": [
    "1368A",
    "LOD 13",
@@ -585,7 +571,6 @@ export const RASGOS_NO = [
    "471A",
    "2297A",
    "143A",
-   "3030A",
    "3220A",
    "2782A",
    "2271A",
@@ -603,13 +588,12 @@ export const RASGOS_NO = [
   "name": "El reflexivo indirecto y los modos de la pregunta",
   "short": "El reflexivo indirecto y los modos de la pregunta",
   "cat": "Sintaxis",
-  "desc": "El reflexivo indirecto, que remite al sujeto de la oración principal y es el único indicio seguro del carácter subordinado de una pregunta (cf. cap. 7.1.1, §6.1), tiene en este capítulo su testimonio más claro, la consulta del <i>koinon</i> de I.Dodone Lhôte 9 (primera mitad del s. II a.C.), ἦ α[ὐ]τ<ο>ιαυτοῖς συμπολειτεύουσι μετὰ Μολοσσῶν ἀσφαλῆ ἦι. Lhôte (2006: 397) leía en ella el adverbio αὐτί (α[ὐ]τὶ αὐτοῖς), pero Méndez Dosuna (2007b: 137-139) reconoce el reflexivo compuesto α[ὐ]τ<ο>ιαυτοῖς, un compuesto aglutinado como el αὐτοσαυτῶν que el mismo autor (2014: 523) documenta en Delfos en el s. II a.C., y Nieto Izquierdo (2019: 111-112) observa que concuerda con el plural del verbo ἐπερωτῶντι y no con su sujeto gramatical, τὸ κοινόν, de modo que la pregunta es con seguridad indirecta. Del mismo tipo es el αὐτοῖς de la consulta de Onquesmo, ἦ ’στι αὐτοῖς [- - -]ὸς ἐν τὰν αὐτῶ̣ν (I.Dodone Lhôte 13, primera mitad del s. IV a.C.), que remite a la comunidad que pregunta, aunque, como el de la consulta de los dodoneos I.Dodone DVC 2425A, puede deberse también a una pregunta directa reformulada en tercera persona. En las consultas privadas cumplen la misma función el αὑτῶι de τί κα ποι[έων] … ἔστι αὑτῶι [παραμο]νὰ πὰρ τὸν δεσπότα, en I.Dodone DVC 3690B (primera mitad del s. IV a.C.), y el anafórico οἱ de [τ]έκνα{ν} οἱ γενέσθαι, en 2552A (mediados del s. IV a.C.), que remite a la consultante, Κλευν<ί>κα. En los modos, las consultas del capítulo siguen el uso del dórico general (cf. cap. 7.1.1, §6.2). El optativo potencial con κα se emplea en la fórmula τίνι κα θεῶν, como en τίνι κ[α θεο͂]ν καὶ hε̄ρο̄́ο̄ν θύο̄ν λο̄́ϊον πράσ<σ>οι de I.Dodone DVC 2242A (primera mitad del s. V a.C.) o τίνει κα θεῶν εὐχόμενος πράξαιμι de I.Dodone Lhôte 47 (ss. III-II a.C.), y en las preguntas con ἦ, como ἦ οἰκέο<ι>μές κα λο̄́ϊον de I.Dodone DVC 1228A (mediados del s. V a.C.), y alterna con el optativo sin partícula, como en λο̄́ϊον καὶ ἄμεινον πράσσοι de 337B (primera mitad del s. IV a.C.). Se aparta de ese uso la consulta de los bilíones, τίν<ι> θεῶι θύοντες βέλτιστα πραξοῦντι (I.Dodone DVC 2364A, primera mitad del s. IV a.C.), que sustituye el optativo de la fórmula por el futuro de indicativo, con la contracción noroccidental de su desinencia (cf. §5.2.3).",
+  "desc": "El reflexivo indirecto, que remite al sujeto de la oración principal y es el único indicio seguro del carácter subordinado de una pregunta (cf. cap. 7.1.1, §6.1), tiene en este capítulo su testimonio más claro, la consulta del <i>koinon</i> de I.Dodone Lhôte 9 (primera mitad del s. II a.C.), ἦ α[ὐ]τ<ο>ιαυτοῖς συμπολειτεύουσι μετὰ Μολοσσῶν ἀσφαλῆ ἦι. Lhôte (2006: 397) leía en ella el adverbio αὐτί (α[ὐ]τὶ αὐτοῖς), pero Méndez Dosuna (2007b: 137-139) reconoce el reflexivo compuesto α[ὐ]τ<ο>ιαυτοῖς, un compuesto aglutinado como el αὐτοσαυτῶν que el mismo autor (2014: 523) documenta en Delfos en el s. II a.C., y Nieto Izquierdo (2019: 111-112) observa que concuerda con el plural del verbo ἐπερωτῶντι y no con su sujeto gramatical, τὸ κοινόν, de modo que la pregunta es con seguridad indirecta. Del mismo tipo es el αὐτοῖς de la consulta de Onquesmo, ἦ ’στι αὐτοῖς [- - -]ὸς ἐν τὰν αὐτῶ̣ν (I.Dodone Lhôte 13, primera mitad del s. IV a.C.), que remite a la comunidad que pregunta, aunque, como el de la consulta de los dodoneos I.Dodone DVC 2425A, puede deberse también a una pregunta directa reformulada en tercera persona. En las consultas privadas cumple la misma función el αὑτῶι de τί κα ποι[έων] … ἔστι αὑτῶι [παραμο]νὰ πὰρ τὸν δεσπότα, en I.Dodone DVC 3690B (primera mitad del s. IV a.C.). En los modos, las consultas del capítulo siguen el uso del dórico general (cf. cap. 7.1.1, §6.2). El optativo potencial con κα se emplea en la fórmula τίνι κα θεῶν, como en τίνι κ[α θεο͂]ν καὶ hε̄ρο̄́ο̄ν θύο̄ν λο̄́ϊον πράσ<σ>οι de I.Dodone DVC 2242A (primera mitad del s. V a.C.) o τίνει κα θεῶν εὐχόμενος πράξαιμι de I.Dodone Lhôte 47 (ss. III-II a.C.), y en las preguntas con ἦ, como ἦ οἰκέο<ι>μές κα λο̄́ϊον de I.Dodone DVC 1228A (mediados del s. V a.C.), y alterna con el optativo sin partícula, como en λο̄́ϊον καὶ ἄμεινον πράσσοι de 337B (primera mitad del s. IV a.C.). Se aparta de ese uso la consulta de los bilíones, τίν<ι> θεῶι θύοντες βέλτιστα πραξοῦντι (I.Dodone DVC 2364A, primera mitad del s. IV a.C.), que sustituye el optativo de la fórmula por el futuro de indicativo, con la contracción noroccidental de su desinencia (cf. §5.2.3).",
   "dvcs": [
    "LOD 9",
    "LOD 13",
    "2425A",
    "3690B",
-   "2552A",
    "2242A",
    "LOD 47",
    "1228A",
@@ -663,7 +647,6 @@ export const RASGO_TEXTS_NO = {
  "1": "Ἦ ἄλλαν μαστεύων;",
  "1015A": "Αἴ κ' ἰς δία̣ιταν ;",
  "1070A": "θεὸς τύχαν· Πα[- - - ἐπερωτῆι] \nτὸν θεὸν τί κα [ποιέων - - -] \nΔεξαιρ̣εᾶται",
- "1078B": "[θεὸς τύ]χ̣αν ἀγαθάν· Κλεοξενος [ἐπερωτᾶι - - -]\n[- - -]ΣΥ̣ΝΑΟΚΕΘΟΝΤΟΣ καὶ τᾶς θυ[σίας - - -]",
  "1087B": "ἐ͂ τοῖς θε[οῖς] \nκαὶ ἑ̅ρό̅οις [θύο̅];",
  "1089B": "θεὸς τ̣ύχα̣• Δωδω[ναῖοι ἱ]στορεῦ[ν]-\nτ̣ι Δία Νάϊον καὶ Διώ[ναν αἰ] τὸ σαμῆόν \nἐστι παιδὶ κλάριο[ν . . . .]Ν",
  "110A": "Μολοσ[- - -]",
@@ -711,7 +694,6 @@ export const RASGO_TEXTS_NO = {
  "295B": "ἐπερω<ν>τῶντι Δωδων̣[αῖοι - - -]-\nΝΟΝ Δία Νάϊον καὶ Δ[ι]ώνα[ν - - -] \nΔαματρίων ε(ὐ)χό[μ]ε̣ν̣οι [- - -]",
  "3": "[περὶ] ἐμπορίας ἰ̣ς Ἐπίδαμνον.",
  "3026A": "[- - -] σαμεῖον [- - -];",
- "3030A": "θεὸς τύχα· ἐπικοινεῖται Θεοκλείδας τῶι Διὶ τῶι Ναΐωι καὶ τᾶι Δι(ώ)να \nΠΡΑΣΣΑΜΟΙ ἦ εἰς Φάρον πλεύσας εὐτυχοῖμί κα καὶ χρημάτων \nὄνασις ἐσσεῖται",
  "3032": "αἰ Μεννίσκο̣(ς) ΗΝΝΕΙ[. .] ἐν Παδή̣αν ἕρπων\nκαὶ ΔΙΑ[. .]ΙΑΛ[. . .]Η[. .] πὸτ ξενοδόκαν κα λώϊ-\nον [. .]ΑΣ[. .]ΕΙΝ τόνδε̣ [. . .] μοι τὸγ κλᾶρομ",
  "3048A": "θεὸς τύχα· [ἡ δεῖνα ἐπικοινῆται Διὶ Νά]-\nωι αἴ κα [. .][- - -]\nκαὶ σὺν ἀνδ[ρὶ - - -]\nἰς τὸν ἔπειτ[α χρόνον]",
  "305B": "ἦ γᾶν ὀ̅νευμένου̣ς;",
@@ -878,11 +860,11 @@ export const TABLA_RASGOS_NO = [
  {
   "sec": "§3",
   "rasgo": "Otros indicios de adscripción",
-  "forma": "Ποτειδᾶν, ἔχην,\nἀμφίπολος, Θευ-, Κλευ-",
+  "forma": "Ποτειδᾶν, ἔχην,\nἀμφίπολος, Θευ-",
   "resto": "rasgos comunes o no exclusivos",
   "otros": "varios",
   "seg": 0,
-  "dud": 11
+  "dud": 5
  }
 ];
 // Matrices de valor diagnóstico (dno_10 y dno_11): 2 = lo excluye; 1 = en parte; 0 = rasgo compartido; -1 = no se trata.
@@ -1093,11 +1075,11 @@ export const CHRONO_DETAIL_NO = [
  },
  {
   "period": "2ª mit. s. V",
-  "n": 7
+  "n": 6
  },
  {
   "period": "Finales s. V",
-  "n": 10
+  "n": 9
  },
  {
   "period": "Transición V–IV",
@@ -1105,15 +1087,15 @@ export const CHRONO_DETAIL_NO = [
  },
  {
   "period": "Princ. s. IV",
-  "n": 8
+  "n": 7
  },
  {
   "period": "1ª mit. s. IV",
-  "n": 12
+  "n": 11
  },
  {
   "period": "Med. s. IV",
-  "n": 8
+  "n": 7
  },
  {
   "period": "2ª mit. s. IV",
@@ -1121,7 +1103,7 @@ export const CHRONO_DETAIL_NO = [
  },
  {
   "period": "Finales s. IV",
-  "n": 3
+  "n": 2
  },
  {
   "period": "s. IV (gen.)",
@@ -1155,23 +1137,19 @@ export const CHRONO_DETAIL_NO = [
 export const THEMES_NO = [
  {
   "name": "Religión",
-  "value": 12
- },
- {
-  "name": "Viaje / Migración",
-  "value": 12
- },
- {
-  "name": "Dinero / Patrimonio",
   "value": 11
  },
  {
-  "name": "Oficio / Comercio",
-  "value": 9
+  "name": "Viaje / Migración",
+  "value": 11
  },
  {
-  "name": "Amor / Familia / Matrimonio",
-  "value": 6
+  "name": "Dinero / Patrimonio",
+  "value": 10
+ },
+ {
+  "name": "Oficio / Comercio",
+  "value": 8
  },
  {
   "name": "Desconocido / Sin clasificar",
@@ -1184,6 +1162,10 @@ export const THEMES_NO = [
  {
   "name": "Otros",
   "value": 5
+ },
+ {
+  "name": "Amor / Familia / Matrimonio",
+  "value": 4
  },
  {
   "name": "Esclavitud",
@@ -1232,7 +1214,6 @@ export const ALF_NO = {
   "473B",
   "548B",
   "981A",
-  "1078B",
   "1087B",
   "1089B",
   "1363A",
@@ -1240,8 +1221,6 @@ export const ALF_NO = {
   "1678B",
   "1958B",
   "1989A",
-  "2012A",
-  "2050A",
   "2057A",
   "2228",
   "2251B",
@@ -1250,10 +1229,8 @@ export const ALF_NO = {
   "2361B",
   "2364A",
   "2519B",
-  "2552A",
   "2782A",
   "2882B",
-  "3030A",
   "3048A",
   "3116A",
   "3132A",
@@ -1271,7 +1248,6 @@ export const ALF_NO = {
   "LOD 8A",
   "LOD 82",
   "LOD 9",
-  "LOD 95A",
   "LOD 95B",
   "3032",
   "LOD 113"
@@ -1282,7 +1258,7 @@ export const ALF_NO = {
  ]
 };
 export const CERTEZA_NO = {
- "Dudoso": 38,
+ "Dudoso": 32,
  "Seguro": 36,
  "Solo nombre o alfabeto": 1
 };
@@ -1456,13 +1432,6 @@ export const INSCRIPCIONES_NO = [
   "cert": "Seguro"
  },
  {
-  "ref": "1078B",
-  "date": "finales del s. V a.C.",
-  "tema": "Religión",
-  "alf": "Reformado / Desconocido",
-  "cert": "Dudoso"
- },
- {
   "ref": "1087B",
   "date": "principios del s. IV a.C.",
   "tema": "Religión",
@@ -1529,20 +1498,6 @@ export const INSCRIPCIONES_NO = [
   "ref": "1989A",
   "date": "mediados del s. IV a.C.",
   "tema": "Dinero / Patrimonio",
-  "alf": "Reformado / Desconocido",
-  "cert": "Dudoso"
- },
- {
-  "ref": "2012A",
-  "date": "primera mitad del s. IV a.C.",
-  "tema": "Viaje / Migración",
-  "alf": "Reformado / Desconocido",
-  "cert": "Dudoso"
- },
- {
-  "ref": "2050A",
-  "date": "finales del s. IV a.C.",
-  "tema": "Amor / Familia / Matrimonio",
   "alf": "Reformado / Desconocido",
   "cert": "Dudoso"
  },
@@ -1617,13 +1572,6 @@ export const INSCRIPCIONES_NO = [
   "cert": "Seguro"
  },
  {
-  "ref": "2552A",
-  "date": "mediados del s. IV a.C.",
-  "tema": "Amor / Familia / Matrimonio",
-  "alf": "Reformado / Desconocido",
-  "cert": "Dudoso"
- },
- {
   "ref": "2782A",
   "date": "ss. V-IV a.C.",
   "tema": "Dinero / Patrimonio",
@@ -1636,13 +1584,6 @@ export const INSCRIPCIONES_NO = [
   "tema": "Desconocido",
   "alf": "Reformado / Desconocido",
   "cert": "Seguro"
- },
- {
-  "ref": "3030A",
-  "date": "segunda mitad del s. V a.C.",
-  "tema": "Dinero / Patrimonio",
-  "alf": "Reformado / Desconocido",
-  "cert": "Dudoso"
  },
  {
   "ref": "3032",
@@ -1775,13 +1716,6 @@ export const INSCRIPCIONES_NO = [
   "date": "tercer cuarto del s. V a.C.",
   "tema": "Oficio / Comercio",
   "alf": "Corintio",
-  "cert": "Dudoso"
- },
- {
-  "ref": "LOD 95A",
-  "date": "principios del s. IV a.C.",
-  "tema": "Oficio / Comercio",
-  "alf": "Reformado / Desconocido",
   "cert": "Dudoso"
  },
  {

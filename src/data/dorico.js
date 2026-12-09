@@ -33,14 +33,14 @@ export const SEV_GROUPS = [
   { id: "d", n: 1, color: "#9a8e78",
     name: "Vocalismo compatible con el severior, pero no diagnóstico",
     short: "Compatible, no diagnóstico",
-    desc: "El único testimonio del grupo ocupa una posición singular, hasta el punto de que su vocalismo apunta más a la variedad intermedia que a la Doris severior plena: la ⟨Η⟩ del primer alargamiento excluye el mitior, pero la ⟨Ε⟩ de la contracción admite una lectura arcaizante o de tipo Doris media. Figura entre las diecisiete porque su vocalismo descarta el mitior, no porque documente de forma positiva el severior." },
-  { id: "e", n: 4, color: "#a89c8c",
+    desc: "El único testimonio del grupo ocupa una posición singular, hasta el punto de que su vocalismo apunta más a la variedad intermedia que a la Doris severior plena: la ⟨Η⟩ del primer alargamiento excluye el mitior, pero la ⟨Ε⟩ de la contracción admite una lectura arcaizante o de tipo Doris media. Figura entre las dieciocho porque su vocalismo descarta el mitior, no porque documente de forma positiva el severior." },
+  { id: "e", n: 5, color: "#a89c8c",
     name: "Vocalismo severior dudoso",
     short: "Vocalismo dudoso",
-    desc: "En estas cuatro laminillas la adscripción dialectal provoca dudas, ya sea porque la forma admite una explicación fonética alternativa, ya porque el argumento que la sostiene resulta circular." },
+    desc: "En estas cinco laminillas la adscripción dialectal provoca dudas, ya sea porque la forma admite una explicación fonética alternativa, ya porque el argumento que la sostiene resulta circular." },
 ];
 
-// Las 17 inscripciones (3813A, fila 223, 3/12/2026). text = lectura de la edición; period = tramo cronológico;
+// Las 18 inscripciones (3813A, fila 223, 3/12/2026; 2552A, fila 226, 8/12/2026). text = lectura de la edición; period = tramo cronológico;
 // group = clasificación del capítulo (§4.1.2).
 // crit = criterios de §4.1.1-4.1.3 para la matriz:
 //   voc: "s" seguro / "d" dudoso · media: true si el vocalismo excluye la doris media
@@ -158,6 +158,13 @@ export const INSCRIPCIONES_SEV = [
       + "\n[Petrovic apud DOL, ll. 1-2]\n… ἁ πόλις \n[(ἁ) τῶν - - -]Ι̣ΩΝ …",
     note: "Es el caso más instructivo del grupo y su interés excede lo vocálico. La secuencia {{[τ]ῶ σαμείω}}, de lectura confirmada en la autopsia llevada a cabo en el Museo Arqueológico de Ioánina (Eforía de Antigüedades) en 2024, parece ofrecer dos genitivos de vocalismo severior. La forma σαμεῖον está atestiguada únicamente en Mesenia (IG V¹ 1390; IG V¹ 1430), lo que refuerza la interpretación severior y apunta, en principio, a un ámbito peloponesio, si bien el poblamiento mesenio de Regio y Mesina impide descartar un origen italiano. El problema reside en la restitución del sujeto de la consulta: los editores reconstruyen {{ἁ πόλις [τῶν Δωδωνα]ίων}}, lo que convertiría el texto en una consulta de la propia comunidad del santuario, mientras que Carbon y Lhôte apud CIOD, apoyándose en el carácter severior de {{τῶ σαμείω}}, restituyen {{[Ταραντί]νων}} y atribuyen la consulta a los tarentinos. Petrovic, que también la clasifica como Doris severior, observa que la restitución de los editores excede el espacio disponible en la laguna y que el trazo vertical leído como iota podría pertenecer a una ny o a una eta, por lo que propone {{ἁ πόλις [(ἁ) τῶν - - -]Ι̣ΩΝ}} sin pronunciarse sobre el etnónimo. La cuestión permanece abierta, pero cabe recordar que conservamos una consulta de los tarentinos (I.Dodone Lhôte 5) con una formulación semejante.",
     refs: "Chapinal-Heras (2021: 46 n. 315); Petrovic apud DOL" },
+  { id: "2552A", group: "e", date: "mediados del s. IV a.C.", period: "Med. s. IV",
+    tema: "Amor / Familia / Matrimonio", alf: "Reformado / Desconocido",
+    crit: { voc: "d", media: true, dor: true, alf: false, proc: null },
+    forms: ["ἄλλω"],
+    text: "θεός· αἰτ[εῖ]ται Κλευν(ί)κα [τ]ὸ̣ν Δία τὸν Νάϊο[ν] καὶ τὰν \nΔιώναν [τ]έκνα<ν> οἱ γενέσθαι ἐξ ἄλλω [ἀ]νδρὸς \nκαὶ τίνα κα θεῶν θεραπευο(ύ)σα(ι) γένοιτο τέκνα.",
+    note: "Presenta el genitivo {{ἄλλω}}, con vocalismo severior. Lhôte y Carbon, en CIOD, que fechan la consulta hacia el 375-350 a.C., no ven razones para suponer un texto en Doris severior y atribuyen la forma a la transición alfabética, cuando lo que antes se escribía Ο podía escribirse con Ο, Ω u ΟΥ. En favor de esa explicación cabe aducir que, según la lectura de los editores, el mismo texto nota con Ο la /oː/ de {{θεραπευο(ύ)σα(ι)}}, también secundaria. El nombre de la consultante, {{Κλευν(ί)κα}}, por el que la inscripción se ha relacionado con el noroccidental, no basta para adscribirla a ese dialecto. La consulta se cuenta en este capítulo porque {{ἄλλω}} es el único rasgo que precisa el dialecto del texto, pero, como en 3354A, la adscripción es dudosa.",
+    refs: "Filos (2025: 267-268)" },
   { id: "3354A", group: "e", date: "finales del s. V a.C.", period: "Finales s. V",
     tema: "Esclavitud", alf: "Reformado / Desconocido", autopsia: 2024,
     crit: { voc: "d", media: true, dor: false, alf: false, proc: null },
@@ -192,7 +199,7 @@ export const THEMES_SEV = Object.entries(INSCRIPCIONES_SEV.reduce((acc, i) => {
 
 // Alfabeto (§3; suma: TOTAL_SEV).
 export const ALF_SEV_PIE = [
-  { id: "milesio", label: "Reformado o no identificado", value: 13, color: C.milesio },
+  { id: "milesio", label: "Reformado o no identificado", value: 14, color: C.milesio },
   { id: "italo", label: "Magna Grecia / Sicilia (I.Dodone DVC 1432, 2367, 2409A · I.Dodone Lhôte 5)", value: 4, color: ALFABETO_COLORS.magnaGrecia },
 ];
 
@@ -394,6 +401,7 @@ export const DIAGNOSTIC_FORMS_SEV = [
   { form: "θύωσα", ids: ["3461B"], proc: "Segundo alargamiento", diag: "si" },
   { form: "[ἐ]σ̣ῆτ[αι]", ids: ["212B"], proc: "Contracción (futuro), lectura dudosa", diag: "si", doubtful: true },
   { form: "[τ]ῶ σαμείω", ids: ["268A"], proc: "Contracción (gen. temático), lectura dudosa", diag: "si", doubtful: true },
+  { form: "ἐξ ἄλλω", ids: ["2552A"], proc: "Contracción (gen. temático), transición alfabética", diag: "si", doubtful: true },
   { form: "Παρμενίσκω", ids: ["3354A"], proc: "Contracción (gen. temático), lectura dudosa", diag: "si", doubtful: true },
   { form: "αὐτῶ", ids: ["3813A"], proc: "Contracción (gen. temático), transición alfabética", diag: "si", doubtful: true },
 ];

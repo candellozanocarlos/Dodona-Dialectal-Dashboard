@@ -87,7 +87,7 @@ n_v_iv = sum(d["n"] for d in CRONO if d["siglo"] in ("V", "V-IV", "IV"))
 assert n_v_iv / I.N["total"] > 0.9, n_v_iv
 for frase in ("más de nueve de cada diez inscripciones", "la mediana es de dos palabras legibles",
               "unas 880 inscripciones", "unas 530", "unas 200", f"{miles(I.N['total'])} inscripciones", f"solo {miles(I.N['clasificadas'])} (el",
-              f"{I.N['epicoricos']} (el 4,3 %)", "De las 389 inscripciones", "solo 98 conservaban"):
+              f"{I.N['epicoricos']} (el 4,3 %)"):
     assert frase in todo, frase
 
 # Dialectos compatibles (cap. 6.4; cap. 7.6, §4, tabla 42): no jónico-áticas de cada conjunto. D, griego occidental; B, beocio;

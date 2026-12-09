@@ -1,7 +1,7 @@
 """Genera src/data/doricoNO.js (vista del dórico noroccidental) y completa src/data/inscriptions.json.
 
 Fuentes:
-  · DVC_v5_FINAL.xlsx, hoja Datos (inscripciones del capítulo: DIALECTO_SUB “Dórico NO”, 75).
+  · DVC_v5_FINAL.xlsx, hoja Datos (inscripciones del capítulo: DIALECTO_SUB “Dórico NO”, 69).
   · PARTE II. LOS DIALECTOS DÓRICOS REVISADO <n>.docx (la de número más alto), cap. 5: los rasgos son los apartados de §4-§7
     con su texto y las inscripciones que citan.
   · PYTHON/SEABORN-ALTAIR/graficos_dorico_noroccidental_rasgos.py: tabla de rasgos (dno_9) y matrices (dno_10, dno_11).
@@ -24,7 +24,7 @@ INSC = Path(os.environ.get("INSC_NO", DATOS / "inscriptions.json"))
 ex = Excel()
 EX, LH2DVC, col = ex.filas, ex.lh2dvc, ex.col
 CAP = {k: r for k, r in EX.items() if col(r, "DIALECTO_SUB") == "Dórico NO"}
-assert len(CAP) == 75, len(CAP)   # 76 hasta el 26/10/2026 (424B pasa al ático, fila 166)
+assert len(CAP) == 69, len(CAP)   # 75 hasta el 8/12/2026 (fila 226: salen 1078B, 2012A, 2050A, 2552A, 3030A y Lhôte 95A); 76 hasta el 26/10/2026 (424B pasa al ático, fila 166)
 
 
 def etiqueta(r):
@@ -50,7 +50,7 @@ for r in CAP.values():
     c = parse_fecha(col(r, "Date"))
     crono[c] = crono.get(c, 0) + 1
 CHRONO = [{"period": c, "n": crono[c]} for c in ORDEN_CRONO if c in crono]
-assert sum(c["n"] for c in CHRONO) == 75
+assert sum(c["n"] for c in CHRONO) == 69
 temas = {}
 for r in CAP.values():
     t = col(r, "TEMA_MACRO") or "Desconocido"
@@ -66,7 +66,7 @@ for r in CAP.values():
     c = col(r, "DIALECTO_CERTEZA")
     c = "Solo nombre o alfabeto" if c and c.startswith("Solo") else c
     cert[c] = cert.get(c, 0) + 1
-assert cert == {"Seguro": 36, "Dudoso": 38, "Solo nombre o alfabeto": 1}, cert   # 26/10: 2364A y 3048A, seguras
+assert cert == {"Seguro": 36, "Dudoso": 32, "Solo nombre o alfabeto": 1}, cert   # 26/10: 2364A y 3048A, seguras
 
 # ── Tabla de rasgos y matrices (graficos_dorico_noroccidental_rasgos.py) ───────
 TABLA = [{"sec": "§" + s, "rasgo": n.replace("\n", " "), "forma": f, "resto": re_.replace("\n", " "),

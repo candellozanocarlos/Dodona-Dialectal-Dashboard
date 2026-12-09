@@ -33,7 +33,7 @@ const TABS = tr([
   { id: "anexo", l: "The inscriptions", i: "Ψ" },
 ]);
 
-// Mapa de los topónimos y etnónimos (cap. 9, §2), con la ventana de la figura de la tesis (jak_8_mapa_procedencias).
+// Mapa de los topónimos y etnónimos (cap. 7.3.1, §2), con la ventana de la figura de la tesis (jak_8_mapa_procedencias).
 const VISTA_JAK = { lon0: 14.0, lon1: 24.6, lat0: 35.0, lat1: 42.5 };
 const MARES_JAK = [{ t: tr("Mar Jónico", "Ionian Sea"), lon: 18.3, lat: 38.2 }, { t: tr("Mar Egeo", "Aegean Sea"), lon: 24.3, lat: 36.4 }];
 const REGIONES_JAK = [{ t: tr("EPIRO", "EPIRUS"), lon: 20.9, lat: 39.95 }, { t: tr("PELOPONESO", "PELOPONNESE"), lon: 22.2, lat: 37.45 },
@@ -67,7 +67,7 @@ const n = (s) => SUBGRUPOS_JAK.find((x) => x.name === s).value;
 // Capítulos 10-12: datos de cada subgrupo y una síntesis de su comentario.
 const SUBGRUPOS = {
   jon: {
-    nombre: "jónico", cap: "Capítulo 10", titulo: tr("Capítulo 10. El jónico", "Chapter 10. Ionic"), color: "#3c9d8f", total: n("Jónico"), adscripcion: ADSCRIPCION_JON, crono: CHRONO_JON,
+    nombre: "jónico", cap: "Cap. 7.3.2", titulo: tr("Cap. 7.3.2. El jónico", "Ch. 7.3.2. Ionic"), color: "#3c9d8f", total: n("Jónico"), adscripcion: ADSCRIPCION_JON, crono: CHRONO_JON,
     temas: THEMES_JON, secciones: SECCIONES_JON,
     texto: <>
       {tr(<>Se separa del ático por la η tras ε, ι y ρ, el hiato de εο, εω y εε, la geminada σσ, las desinencias -αται, -ατο y, en el
@@ -88,7 +88,7 @@ const SUBGRUPOS = {
     </>,
   },
   ati: {
-    nombre: "ático", cap: "Capítulo 11", titulo: tr("Capítulo 11. El ático", "Chapter 11. Attic"), color: "#4a4e7a", total: n("Ático"), adscripcion: ADSCRIPCION_ATI, crono: CHRONO_ATI,
+    nombre: "ático", cap: "Cap. 7.3.3", titulo: tr("Cap. 7.3.3. El ático", "Ch. 7.3.3. Attic"), color: "#4a4e7a", total: n("Ático"), adscripcion: ADSCRIPCION_ATI, crono: CHRONO_ATI,
     temas: THEMES_ATI, secciones: SECCIONES_ATI,
     texto: <>
       {tr(<>Lo identifican la ᾱ tras ε, ι y ρ, la contracción de εο y εω y, en algunas consultas, ττ, οὖν y la monoptongación de ηι en ει.
@@ -109,7 +109,7 @@ const SUBGRUPOS = {
     </>,
   },
   koi: {
-    nombre: "koiné", cap: "Capítulo 12", titulo: tr("Capítulo 12. La koiné", "Chapter 12. The Koine"), color: "#8a3a6a", total: n("Koiné"), adscripcion: ADSCRIPCION_KOI, crono: CHRONO_KOI,
+    nombre: "koiné", cap: "Cap. 7.3.4", titulo: tr("Cap. 7.3.4. La koiné", "Ch. 7.3.4. The Koine"), color: "#8a3a6a", total: n("Koiné"), adscripcion: ADSCRIPCION_KOI, crono: CHRONO_KOI,
     temas: THEMES_KOI, secciones: SECCIONES_KOI,
     texto: <>
       {tr(<>Solo se cuenta como koiné la consulta con un rasgo propio o fechada desde finales del s. IV a.C. sin rasgos exclusivos del
@@ -130,11 +130,11 @@ const SUBGRUPOS = {
   },
 };
 
-// ── Contexto histórico (§2 de los capítulos 9-12): síntesis, testimonios literarios y acontecimientos ──
+// ── Contexto histórico (§2 de los caps. 7.3.1-7.3.4): síntesis, testimonios literarios y acontecimientos ──
 const BIG = { ...PROSE, fontSize: 13, color: C.text, lineHeight: 1.8 };
 const CONTEXTO = {
   grupo: {
-    nav: tr("El grupo jónico-ático", "The Attic-Ionic group"), navSub: tr("capítulo 9 · la unidad del grupo y unos consultantes lejanos", "chapter 9 · the unity of the group and inquirers from afar"), color: COLOR,
+    nav: tr("El grupo jónico-ático", "The Attic-Ionic group"), navSub: tr("cap. 7.3.1 · la unidad del grupo y unos consultantes lejanos", "ch. 7.3.1 · the unity of the group and inquirers from afar"), color: COLOR,
     titulo: tr("El jónico, el ático y la koiné", "Ionic, Attic and the Koine"), sub: tr("Un grupo dialectal unitario de fronteras difusas", "A unitary dialectal group with blurred boundaries"),
     intro: <>
       {tr(<>El jónico y el ático forman un grupo dialectal unitario, que Buck (1955: 8) incluye, junto al eolio y al arcadochipriota, en la
@@ -178,7 +178,7 @@ const CONTEXTO = {
     ],
   },
   jon: {
-    nav: tr("El jónico", "Ionic"), navSub: tr("capítulo 10 · Eubea, Jonia y Dodona", "chapter 10 · Euboea, Ionia and Dodona"), color: "#3c9d8f",
+    nav: tr("El jónico", "Ionic"), navSub: tr("cap. 7.3.2 · Eubea, Jonia y Dodona", "ch. 7.3.2 · Euboea, Ionia and Dodona"), color: "#3c9d8f",
     titulo: tr("Eubea, Jonia y Dodona", "Euboea, Ionia and Dodona"), sub: tr("Una relación antigua, pero indirecta", "An ancient but indirect relationship"),
     intro: <>
       {tr(<>Los eubeos fueron, según Piccinini (2017: 45-49), los primeros griegos de fuera del Epiro que entraron en contacto con el santuario,
@@ -229,7 +229,7 @@ const CONTEXTO = {
     ],
   },
   ati: {
-    nav: tr("El ático", "Attic"), navSub: tr("capítulo 11 · Atenas y Dodona", "chapter 11 · Athens and Dodona"), color: "#4a4e7a",
+    nav: tr("El ático", "Attic"), navSub: tr("cap. 7.3.3 · Atenas y Dodona", "ch. 7.3.3 · Athens and Dodona"), color: "#4a4e7a",
     titulo: tr("Atenas y Dodona", "Athens and Dodona"), sub: tr("La relación mejor documentada de un estado de habla jónico-ática con el santuario", "The best documented relationship between an Attic-Ionic-speaking state and the sanctuary"),
     intro: <>
       {tr(<>Atenas es el estado de habla jónico-ática cuya relación con Dodona mejor puede seguirse, desde el s. V a.C. hasta época
@@ -303,7 +303,7 @@ const CONTEXTO = {
     ],
   },
   koi: {
-    nav: tr("La koiné", "The Koine"), navSub: tr("capítulo 12 · formación y llegada al Epiro", "chapter 12 · formation and arrival in Epirus"), color: "#8a3a6a",
+    nav: tr("La koiné", "The Koine"), navSub: tr("cap. 7.3.4 · formación y llegada al Epiro", "ch. 7.3.4 · formation and arrival in Epirus"), color: "#8a3a6a",
     titulo: tr("La formación de la koiné y su llegada al Epiro", "The formation of the Koine and its arrival in Epirus"), sub: tr("Del gran ático a la lengua común de los griegos", "From Great Attic to the common language of the Greeks"),
     intro: <>
       {tr(<>La koiné es, en esencia, una variedad ampliada e internacional del ático, con una fuerte influencia jonia (Colvin 2007: 65). Sus
@@ -420,7 +420,7 @@ export default function JonicoAtico({ switcher }) {
       {tab === "map" && <>
         <Sec title={tr("Topónimos y etnónimos en las consultas jónico-áticas y de koiné", "Toponyms and ethnics in the Attic-Ionic and Koine inquiries")}
           sub={tr(`Lugares citados en las inscripciones del capítulo, no territorios de habla jónico-ática: ${MENCIONES_JAK.length} menciones de ${TOPONYMS_JAK.length} lugares, ${SEG_JAK} de ellas seguras`, `Places cited in the inscriptions of the chapter, not Attic-Ionic-speaking territories: ${MENCIONES_JAK.length} mentions of ${TOPONYMS_JAK.length} places, ${SEG_JAK} of them secure`)}>
-          {/* Cap. 9, §2: a diferencia de los demás capítulos, el mapa no muestra dónde se hablaba el dialecto. */}
+          {/* Cap. 7.3.1, §2: a diferencia de los demás capítulos, el mapa no muestra dónde se hablaba el dialecto. */}
           <Card accent={COLOR} style={{ marginBottom: 14 }}>
             <p style={PROSE}>
               {tr(<>Los lugares de este mapa no son los de las regiones donde se hablaban estas variedades, como Jonia, Eubea o el Ática, sino los citados
@@ -550,11 +550,11 @@ export default function JonicoAtico({ switcher }) {
         </>}
         {sub === "rasgos" && <>
           <Sec title={tr("Rasgos del jónico-ático y de la koiné en el corpus", "Features of Attic-Ionic and the Koine in the corpus")} sub={tr("Formas que distinguen una consulta jónico-ática y su documentación en el capítulo", "Forms that distinguish an Attic-Ionic inquiry and their documentation in the chapter")}
-            note={tr(`Cada fila es un rasgo que separa el jónico-ático de los demás dialectos del corpus, con el apartado del capítulo 9. En la última columna, el total de consultas con el rasgo visible y, entre paréntesis, las de adscripción segura y las dudosas. Una consulta puede tener varios rasgos, de modo que la suma supera las ${TOTAL_JAK} del capítulo.`, `Each row is a feature that separates Attic-Ionic from the other dialects of the corpus, with the section of chapter 9. The last column gives the total number of inquiries in which the feature is visible and, in brackets, those of secure and of uncertain ascription. An inquiry may have several features, so that the sum exceeds the ${TOTAL_JAK} of the chapter.`)}>
+            note={tr(`Cada fila es un rasgo que separa el jónico-ático de los demás dialectos del corpus, con el apartado del cap. 7.3.1. En la última columna, el total de consultas con el rasgo visible y, entre paréntesis, las de adscripción segura y las dudosas. Una consulta puede tener varios rasgos, de modo que la suma supera las ${TOTAL_JAK} del capítulo.`, `Each row is a feature that separates Attic-Ionic from the other dialects of the corpus, with the section of ch. 7.3.1. The last column gives the total number of inquiries in which the feature is visible and, in brackets, those of secure and of uncertain ascription. An inquiry may have several features, so that the sum exceeds the ${TOTAL_JAK} of the chapter.`)}>
             <TablaRasgos color={COLOR} cabeceras={tr(["Forma\njónico-ática", "Forma de\nlos demás", "Otros dialectos\ncon el rasgo"], ["Attic-Ionic\nform", "Form in\nthe others", "Other dialects\nwith the feature"])}
               filas={RASGOS_TABLA_JAK.map((r) => ({ sec: `§${r.sec}`, rasgo: r.rasgo, celdas: [r.jak, r.otros, r.comparten], seg: r.seguras, dud: r.dudosas }))} />
           </Sec>
-          <Sec title={tr("Los rasgos, uno a uno", "The features, one by one")} sub={tr(`Los ${RASGOS_JAK.length} apartados del capítulo 9 (§4-§7), con su explicación y las inscripciones que citan`, `The ${RASGOS_JAK.length} sections of chapter 9 (§4-§7), with their explanation and the inscriptions they cite`)}>
+          <Sec title={tr("Los rasgos, uno a uno", "The features, one by one")} sub={tr(`Los ${RASGOS_JAK.length} apartados del cap. 7.3.1 (§4-§7), con su explicación y las inscripciones que citan`, `The ${RASGOS_JAK.length} sections of ch. 7.3.1 (§4-§7), with their explanation and the inscriptions they cite`)}>
             <RasgoExplorer rasgos={RASGOS_JAK} texts={RASGO_TEXTS_JAK} color={COLOR} />
           </Sec>
         </>}
@@ -562,13 +562,13 @@ export default function JonicoAtico({ switcher }) {
 
       {tab === "subgrupos" && <>
         <SubNav color={g.color} value={grupo} onChange={setGrupo} items={tr([
-          ["jon", "El jónico", `capítulo 10 · ${n("Jónico")} inscripciones`],
-          ["ati", "El ático", `capítulo 11 · ${n("Ático")} inscripciones`],
-          ["koi", "La koiné", `capítulo 12 · ${n("Koiné")} inscripciones`],
+          ["jon", "El jónico", `cap. 7.3.2 · ${n("Jónico")} inscripciones`],
+          ["ati", "El ático", `cap. 7.3.3 · ${n("Ático")} inscripciones`],
+          ["koi", "La koiné", `cap. 7.3.4 · ${n("Koiné")} inscripciones`],
         ], [
-          ["jon", "Ionic", `chapter 10 · ${n("Jónico")} inscriptions`],
-          ["ati", "Attic", `chapter 11 · ${n("Ático")} inscriptions`],
-          ["koi", "The Koine", `chapter 12 · ${n("Koiné")} inscriptions`],
+          ["jon", "Ionic", `ch. 7.3.2 · ${n("Jónico")} inscriptions`],
+          ["ati", "Attic", `ch. 7.3.3 · ${n("Ático")} inscriptions`],
+          ["koi", "The Koine", `ch. 7.3.4 · ${n("Koiné")} inscriptions`],
         ])} />
         <Sec title={g.titulo}>
           <Stats>
@@ -586,7 +586,7 @@ export default function JonicoAtico({ switcher }) {
         <Sec title={tr("Temática", "Subject matter")}>
           <Temas data={g.temas} color={g.color} height={260} />
         </Sec>
-        <Sec title={tr("Las inscripciones", "The inscriptions")} sub={tr(`Los apartados de §4 del ${g.cap.toLowerCase()}; cada uno se despliega al pulsarlo`, `The sections of §4 of ${g.cap.replace("Capítulo", "chapter")}; each one expands when clicked`)}>
+        <Sec title={tr("Las inscripciones", "The inscriptions")} sub={tr(`Los apartados de §4 del ${g.cap.toLowerCase()}; cada uno se despliega al pulsarlo`, `The sections of §4 of ${g.cap.replace("Cap.", "ch.")}; each one expands when clicked`)}>
           <Secciones items={g.secciones} color={g.color} />
         </Sec>
       </>}

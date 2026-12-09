@@ -213,7 +213,7 @@ for nombre, grupos in MEZ.T4.items():
 assert len(APARENTES_MEZ) == 52 + 3, len(APARENTES_MEZ)   # las 52 de la bibliografía y tres que solo comentan los editores
 
 # La antigua tabla 14 (§7.3): las divergencias con Crespo y Giannakis. Bloque A, las 52 mezclas de los autores que la tesis
-# clasifica de otro modo, bajo una fila de banda por motivo (§4.1-§4.5: 12, 7, 5, 10 y 18); bloque B, las 34 que no recogen.
+# clasifica de otro modo, bajo una fila de banda por motivo (§4.1-§4.5: 12, 7, 5, 9 y 19); bloque B, las 34 que no recogen.
 DIV = [f * 5 if len(f) == 1 else f for f in nfc(CYG["divergencias"])]   # las filas de banda tienen una sola celda
 iB = next(i for i, f in enumerate(DIV) if f[0].startswith("B."))
 assert DIV[0][0].startswith("A.")
@@ -228,7 +228,7 @@ for ins, fecha_, cyg, tes, mot in DIV[1:iB]:
 _n = {}
 for d in DIVERGENCIAS_MEZ:
     _n[d["grupo"]] = _n.get(d["grupo"], 0) + 1
-assert list(_n.values()) == [12, 7, 5, 10, 18], _n
+assert list(_n.values()) == [12, 7, 5, 9, 19], _n
 NO_RECOGIDAS_MEZ = [{"ref": a, "date": b, "autores": c, "tesis": tesis_de(a, d), "motivo": e} for a, b, c, d, e in DIV[iB + 1:]]
 assert len(NO_RECOGIDAS_MEZ) == 34 and len(DIVERGENCIAS_MEZ) == 52
 # Las 113 de la bibliografía: las 61 coincidencias y las 52 divergencias.

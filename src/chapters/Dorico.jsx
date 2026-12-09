@@ -227,12 +227,12 @@ export default function Dorico({ switcher }) {
             <p style={PROSE}>
               {tr(<>Un topónimo puede figurar en la pregunta de un consultante ajeno a la ciudad mencionada, y el alfabeto epicórico, aunque
               remite de forma inequívoca a un área (signo Ͱ para la aspiración y gamma en forma de C; LSAG²: 183), informa sobre la
-              tradición gráfica del texto y no sobre la variedad del consultante. A esas diecisiete laminillas se suma{" "}
+              tradición gráfica del texto y no sobre la variedad del consultante. A esas dieciocho laminillas se suma{" "}
               <Ref src="DVC" id="312B" />, atribuida a Sicilia por el término {renderGreekText(sevForm("γάναν"))} (át. γυνή). El criterio
               que organiza la tesis es el dialectal y, en este caso, se reduce a un rasgo único: la Magna Grecia es el marco del capítulo
               porque ninguna otra región de habla severior reúne en Dodona tradición literaria, nómina toponímica y repertorio alfabético propio.</>, <>A toponym may appear in the question of an inquirer unconnected with the city mentioned, and the epichoric alphabet,
               although it points unambiguously to an area (the sign Ͱ for aspiration and <i>gamma</i> in the shape of C; LSAG²: 183),
-              tells us about the graphic tradition of the text and not about the variety of the inquirer. To these seventeen lamellae
+              tells us about the graphic tradition of the text and not about the variety of the inquirer. To these eighteen lamellae
               must be added{" "}<Ref src="DVC" id="312B" />, ascribed to Sicily on the strength of the term {renderGreekText(sevForm("γάναν"))}
               (Att. γυνή). The criterion that structures the thesis is the dialectal one and, in this case, it comes down to a single
               feature: Magna Graecia frames the chapter because no other severior-speaking region combines at Dodona a literary
@@ -404,10 +404,10 @@ export default function Dorico({ switcher }) {
           <Bars data={CHRONO_DETAIL_SEV.map((d) => ({ ...d, color: colorSiglo(d.period) }))} indexBy="period" keys={["n"]} height={280} rotate={-35} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 4 }}>
             {tr(<>Dos inscripciones del s. V (<Ref src="DVC" id="429B" /> y <Ref src="DVC" id="3354A" />), una de transición V-IV
-            (<Ref src="DVC" id="268A" />), doce del s. IV, una de transición IV-III (<Ref src="Lhôte" id="5" />) y una de la primera
+            (<Ref src="DVC" id="268A" />), trece del s. IV, una de transición IV-III (<Ref src="Lhôte" id="5" />) y una de la primera
             mitad del s. III (<Ref src="DVC" id="3842" />), en una posición comparable a la del testimonio tardío aislado que cierra
             las series del beocio y del tesalio.</>, <>Two inscriptions from the 5th c. (<Ref src="DVC" id="429B" /> and <Ref src="DVC" id="3354A" />), one from the 5th–4th c.
-            transition (<Ref src="DVC" id="268A" />), twelve from the 4th c., one from the 4th–3rd c. transition (<Ref src="Lhôte" id="5" />)
+            transition (<Ref src="DVC" id="268A" />), thirteen from the 4th c., one from the 4th–3rd c. transition (<Ref src="Lhôte" id="5" />)
             and one from the first half of the 3rd c. (<Ref src="DVC" id="3842" />), in a position comparable to that of the isolated late
             testimony that closes the Boeotian and Thessalian series.</>)}
           </p>
@@ -416,23 +416,23 @@ export default function Dorico({ switcher }) {
         <Sec title={tr("Temática de las consultas", "Subject matter of the inquiries")} sub={tr(`Temas de consulta (n = ${TOTAL_SEV})`, `Subjects of inquiry (n = ${TOTAL_SEV})`)}>
           <Temas data={THEMES_SEV} color={C.severior} height={310} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8 }}>
-            {tr(<>Solo una de las diecisiete inscripciones (el 5,9 %), <Ref src="DVC" id="212B" />, no ha podido clasificarse. Destacan las consultas
-            religiosas y las relativas a la vida familiar o matrimonial, con tres testimonios cada una; la consulta pública de los tarentinos
-            (<Ref src="Lhôte" id="5" />) es la única de tema político.</>, <>Only one of the seventeen inscriptions (5.9%), <Ref src="DVC" id="212B" />, could not be classified. Religious inquiries
-            and those about family or married life stand out, with three testimonies each; the public inquiry of the Tarentines
+            {tr(<>Solo una de las dieciocho inscripciones (el 5,6 %), <Ref src="DVC" id="212B" />, no ha podido clasificarse. Destacan las consultas
+            relativas a la vida familiar o matrimonial, con cuatro testimonios, y las religiosas, con tres; la consulta pública de los tarentinos
+            (<Ref src="Lhôte" id="5" />) es la única de tema político.</>, <>Only one of the eighteen inscriptions (5.6%), <Ref src="DVC" id="212B" />, could not be classified. Inquiries
+            about family or married life, with four testimonies, and religious ones, with three, stand out; the public inquiry of the Tarentines
             (<Ref src="Lhôte" id="5" />) is the only one on a political subject.</>)}
           </p>
         </Sec>
 
         <Sec title={tr("Alfabeto", "Alphabet")}
-          note={tr("El 76,5 % de las inscripciones (13 de 17) emplean el alfabeto jónico reformado o un alfabeto que no puede identificarse. Las cuatro excepciones están escritas en alfabetos de la Magna Grecia y Sicilia: I.Dodone DVC 1432 e I.Dodone Lhôte 5, las dos únicas en las que el vocalismo severior se combina con un dato onomástico o toponímico inequívoco, e I.Dodone DVC 2367 y 2409A, con el signo de aspiración Ͱ propio de esa zona.", "In 76.5% of the inscriptions (13 of 17) the reformed Ionic alphabet or an alphabet that cannot be identified is used. The four exceptions are written in alphabets of Magna Graecia and Sicily: I.Dodone DVC 1432 and I.Dodone Lhôte 5, the only two in which the severior vocalism is combined with an unambiguous onomastic or toponymic datum, and I.Dodone DVC 2367 and 2409A, with the aspiration sign Ͱ characteristic of that area.")}>
+          note={tr("El 77,8 % de las inscripciones (14 de 18) emplean el alfabeto jónico reformado o un alfabeto que no puede identificarse. Las cuatro excepciones están escritas en alfabetos de la Magna Grecia y Sicilia: I.Dodone DVC 1432 e I.Dodone Lhôte 5, las dos únicas en las que el vocalismo severior se combina con un dato onomástico o toponímico inequívoco, e I.Dodone DVC 2367 y 2409A, con el signo de aspiración Ͱ propio de esa zona.", "In 77.8% of the inscriptions (14 of 18) the reformed Ionic alphabet or an alphabet that cannot be identified is used. The four exceptions are written in alphabets of Magna Graecia and Sicily: I.Dodone DVC 1432 and I.Dodone Lhôte 5, the only two in which the severior vocalism is combined with an unambiguous onomastic or toponymic datum, and I.Dodone DVC 2367 and 2409A, with the aspiration sign Ͱ characteristic of that area.")}>
           <DonutLegend data={ALF_SEV_PIE} height={220} valueColor={C.severior} />
         </Sec>
 
         </>}
         {perfil === "rasgos" && <>
         <Sec title={tr("Rasgo dialectal: el vocalismo severior", "Dialectal feature: the severior vocalism")}
-          sub={tr("Único rasgo diagnóstico del conjunto; las diecisiete inscripciones se agrupan según la solidez del testimonio (§4.1.2)", "The only diagnostic feature of the group; the seventeen inscriptions are grouped according to the strength of the evidence (§4.1.2)")}>
+          sub={tr("Único rasgo diagnóstico del conjunto; las dieciocho inscripciones se agrupan según la solidez del testimonio (§4.1.2)", "The only diagnostic feature of the group; the eighteen inscriptions are grouped according to the strength of the evidence (§4.1.2)")}>
           <Card style={{ marginBottom: 14, padding: "16px 20px" }}>
             <div style={{ fontFamily: "var(--fh)", fontSize: 17, fontWeight: 600, color: C.heading, marginBottom: 8 }}>
               {tr("Vocalismo severior: ⟨Η⟩ y ⟨Ω⟩ en las vocales medias largas secundarias", "Severior vocalism: ⟨Η⟩ and ⟨Ω⟩ for the secondary long mid vowels")}
@@ -441,18 +441,18 @@ export default function Dorico({ switcher }) {
               {tr(<>Las vocales medias largas secundarias, surgidas de contracción y de los alargamientos compensatorios, conservan el grado
               de apertura de las heredadas, /ɛː/ y /ɔː/, y se notan con ⟨Η⟩ y ⟨Ω⟩, frente a los dígrafos ⟨ΕΙ⟩ y ⟨ΟΥ⟩ del <i>mitior</i>.
               A diferencia del tesalio y del beocio, este conjunto carece de morfología, sintaxis o léxico privativos: los demás rasgos
-              que concurren con el vocalismo confirman la filiación dórica sin precisarla, y la adscripción de las diecisiete laminillas
+              que concurren con el vocalismo confirman la filiación dórica sin precisarla, y la adscripción de las dieciocho laminillas
               descansa por entero en este rasgo.</>, <>The secondary long mid vowels, which arose from contraction and compensatory lengthening, keep the degree of aperture of
               the inherited ones, /ɛː/ and /ɔː/, and are written ⟨Η⟩ and ⟨Ω⟩, as against the digraphs ⟨ΕΙ⟩ and ⟨ΟΥ⟩ of the <i>mitior</i>.
               Unlike Thessalian and Boeotian, this group has no morphology, syntax or vocabulary of its own: the other features that
               occur alongside the vocalism confirm the Doric affiliation without narrowing it down, and the ascription of the
-              seventeen lamellae rests entirely on this feature.</>)}
+              eighteen lamellae rests entirely on this feature.</>)}
             </p>
           </Card>
 
           <Bars horizontal data={GROUP_BARS_SEV} height={220} left={230} maxValue={8} />
           <p style={{ ...PROSE, fontSize: 11.5, margin: "4px 0 14px" }}>
-            {tr(<>Las diecisiete laminillas no sostienen su adscripción con la misma fuerza, y esa desigualdad organiza la clasificación.</>, <>The seventeen lamellae do not support their ascription with equal strength, and this unevenness structures the classification.</>)}
+            {tr(<>Las dieciocho laminillas no sostienen su adscripción con la misma fuerza, y esa desigualdad organiza la clasificación.</>, <>The eighteen lamellae do not support their ascription with equal strength, and this unevenness structures the classification.</>)}
           </p>
 
           <div style={{ marginBottom: 16 }}>
@@ -644,12 +644,12 @@ export default function Dorico({ switcher }) {
           </div>
           <Card style={{ marginTop: 12, borderColor: fade(C.severior, 0.3) }}>
             <p style={{ ...PROSE, color: C.text }}>
-              {tr(<>Quince de las diecisiete laminillas presentan formas que excluyen la variedad intermedia. En I.Dodone Lhôte 5 el
+              {tr(<>Dieciséis de las dieciocho laminillas presentan formas que excluyen la variedad intermedia. En I.Dodone Lhôte 5 el
               vocalismo, apoyado solo en el primer alargamiento, no bastaría por sí mismo, aunque el alfabeto y la identificación de
               Tarento aseguran la procedencia. Solo <Ref src="DVC" id="3128" /> apunta de forma positiva a la <i>Doris media</i>, al oponer dos
               grafías a dos vocales de origen distinto. El conjunto corresponde, pues, al <b style={{ color: C.severior }}>severior pleno</b>,
               con la única excepción posible de 3128; si se recuerda que entre los colonos de Sicilia hubo rodios y cretenses de
-              vocalismo intermedio, la presencia de consultantes de esa procedencia no es inverosímil, aunque el material apenas permita identificarla.</>, <>Fifteen of the seventeen lamellae have forms that rule out the intermediate variety. In I.Dodone Lhôte 5 the vocalism,
+              vocalismo intermedio, la presencia de consultantes de esa procedencia no es inverosímil, aunque el material apenas permita identificarla.</>, <>Sixteen of the eighteen lamellae have forms that rule out the intermediate variety. In I.Dodone Lhôte 5 the vocalism,
               which rests only on the first lengthening, would not be enough on its own, although the alphabet and the identification
               of Taras secure the provenance. Only <Ref src="DVC" id="3128" /> points positively to the <i>Doris media</i>, by assigning
               two spellings to two vowels of different origin. The group therefore corresponds to the <b style={{ color: C.severior }}>full
@@ -666,8 +666,8 @@ export default function Dorico({ switcher }) {
               <div style={{ fontFamily: "var(--fh)", fontWeight: 700, color: C.severior, marginBottom: 4 }}>{tr("Cautela material", "Material caveat")}</div>
               <p style={{ ...PROSE, fontSize: 12 }}>
                 {tr(<>El rasgo solo es visible cuando la inscripción contiene alguna vocal media larga secundaria: un texto breve o mutilado
-                puede ser severior sin que su vocalismo aflore. Las diecisiete inscripciones son, por tanto, un <b>límite inferior</b>.</>, <>The feature is visible only when the inscription contains a secondary long mid vowel: a short or damaged text may be
-                severior without its vocalism coming to the surface. The seventeen inscriptions are therefore a <b>lower limit</b>.</>)}
+                puede ser severior sin que su vocalismo aflore. Las dieciocho inscripciones son, por tanto, un <b>límite inferior</b>.</>, <>The feature is visible only when the inscription contains a secondary long mid vowel: a short or damaged text may be
+                severior without its vocalism coming to the surface. The eighteen inscriptions are therefore a <b>lower limit</b>.</>)}
               </p>
             </Card>
             <Card accent={C.blue}>
@@ -686,9 +686,9 @@ export default function Dorico({ switcher }) {
             labels={Object.fromEntries(SEV_GROUPS.map((g) => [g.id, `${g.id}) ${T(g.short)}`]))}
             bands={[{ from: "Finales s. V", to: "Transición V–IV", label: tr("Franja menos fiable", "Least reliable range") }]} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 4 }}>
-            {tr(<>Tres de las diecisiete laminillas (<Ref src="DVC" id="429B" />, <Ref src="DVC" id="3354A" /> y <Ref src="DVC" id="268A" />) se
+            {tr(<>Tres de las dieciocho laminillas (<Ref src="DVC" id="429B" />, <Ref src="DVC" id="3354A" /> y <Ref src="DVC" id="268A" />) se
             datan en el s. V o en la transición al s. IV y caen en la franja en que el criterio resulta menos fiable; dos de ellas
-            (3354A y 268A) pertenecen además al grupo e).</>, <>Three of the seventeen lamellae (<Ref src="DVC" id="429B" />, <Ref src="DVC" id="3354A" /> and <Ref src="DVC" id="268A" />) are
+            (3354A y 268A) pertenecen además al grupo e).</>, <>Three of the eighteen lamellae (<Ref src="DVC" id="429B" />, <Ref src="DVC" id="3354A" /> and <Ref src="DVC" id="268A" />) are
             dated to the 5th c. or to the transition to the 4th c. and fall within the range in which the criterion is least reliable;
             two of them (3354A and 268A) also belong to group e).</>)}
           </p>
