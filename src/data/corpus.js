@@ -41,6 +41,7 @@ import { EN } from "../i18n/index.js";
 // Fila 226, 8/12/2026 (noroccidentales sin rasgo propio): 2012A y 3030A pasan al dórico general (seguras), 1078B, 2050A y Lhôte 95A a NO JON-ÁT (seguras)
 // y 2552A a la Doris severior (dudosa): dórico general 193, noroccidental 69, Doris severior 18, NO JON-ÁT 844 (763/79/2); global 1.468 (1.119/321/28).
 // Fila 227, 9/12/2026: 264A, 442A, 531A y 3297A (dórico general, 129/61/3) y 4105A (jónico-ático, 74/63/2) pasan a dudosas; global 1.468 (1.114/326/28).
+// Fila 228, 9/12/2026: 1635B, ática, pasa a dudosa (hιεράν no excluye el tesalio): jónico-ático 73/64/2, ático 9/8; global 1.468 (1.113/327/28).
 export const TOTAL_CORPUS = 1468;
 
 // Inscripciones de cada capítulo.

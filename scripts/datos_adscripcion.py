@@ -127,7 +127,8 @@ def claves_indice(filas):
 def clave_excel(r):
     if pd.notna(r["No DVC"]):
         return "DVC " + str(r["No DVC"]).split("\n")[0].strip()
-    m = re.search(r"Lhôte, no (\d+)\s*(?:\(Face ([A-Za-z]+)\))?", str(r["Editions"] or ""))
+    # también «no 166 (inscription c)» y «no 42a (Face A)», como en los anexos (datos_anexos.py, datos_frontera.py)
+    m = re.search(r"Lhôte, no (\d+[a-z]?)\s*(?:\((?:Face|[Ii]nscription) ([A-Za-z]+)\))?", str(r["Editions"] or ""))
     return "Lhôte " + m.group(1) + (m.group(2) or "") if m else None
 
 
