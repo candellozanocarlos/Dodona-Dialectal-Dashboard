@@ -27,11 +27,11 @@ def capitulos():
     return eval(compile(ast.Expression(nodo.value), str(FUENTE), "eval"), {"dict": dict})
 
 
-CURSIVA = ("Doris severior", "Doris media")
+CURSIVA = ("Doris severior", "Doris media")   # koiné, en redonda (convenciones de la tesis)
 
 
-def _cursiva(t, koine=False):
-    for x in CURSIVA + (("koiné",) if koine else ()):
+def _cursiva(t):
+    for x in CURSIVA:
         t = re.sub(r"(?<![>\w])" + x, f"<i>{x}</i>", t)
     return t
 
@@ -68,7 +68,7 @@ def _nota(t):
     return re.sub(r"\bDVC (?=\d)", "I.Dodone DVC ", t)
 
 
-def filas_js(clave, koine=False):
+def filas_js(clave):
     """Filas del dashboard ({base, dvcs | nota, clas, n, tipo}) de la tabla `clave` de la tesis."""
     out = []
     for base, insc, clas, n, tipo in capitulos()[clave]["filas"]:
@@ -99,8 +99,8 @@ def filas_js(clave, koine=False):
             fila["dvcs"] = dvcs
         else:
             fila["nota"] = _nota(insc)
-        fila["base"] = _cursiva(fila["base"], koine)
-        fila.update(clas=_cursiva(clas, koine), n=n, tipo=tipo)
+        fila["base"] = _cursiva(fila["base"])
+        fila.update(clas=_cursiva(clas), n=n, tipo=tipo)
         out.append(fila)
     return out
 
@@ -208,7 +208,7 @@ def main():
     ]
     caps = capitulos()
     for clave, nombre in nombres.items():
-        filas = filas_js(clave, koine=clave in ("dor", "sev"))
+        filas = filas_js(clave)
         dentro = sum(f["n"] for f in filas if f["tipo"] != "exc")
         assert dentro == caps[clave]["total"], (clave, dentro, caps[clave]["total"])
         partes.append(f"export const ADSCRIPCION_{nombre} = {json.dumps(filas, ensure_ascii=False)};")
