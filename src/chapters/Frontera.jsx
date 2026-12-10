@@ -776,11 +776,11 @@ function NoJonAt({ switcher, subnav }) {
       {tab === "profile" && <>
         <SubNav color={NJA_INK} value={sub} onChange={setSub} items={tr([
           ["cifras", "Las inscripciones no jónico-áticas en números", "adscripción, cronología, temática y alfabeto"],
-          ["rasgos", "Rasgos no jónico-áticos", `${RASGOS_NJA.length} rasgos y su ámbito dialectal según Buck (1955)`],
+          ["rasgos", "Rasgos no jónico-áticos", `${RASGOS_NJA.length} rasgos y su ámbito dialectal`],
           ["compatibles", "Los dialectos compatibles", "cruce de los rasgos de cada inscripción"],
         ], [
           ["cifras", "The non-Attic-Ionic inscriptions in numbers", "ascription, chronology, subject matter and alphabet"],
-          ["rasgos", "Non-Attic-Ionic features", `${RASGOS_NJA.length} features and their dialect range according to Buck (1955)`],
+          ["rasgos", "Non-Attic-Ionic features", `${RASGOS_NJA.length} features and their dialect range`],
           ["compatibles", "Compatible dialects", "cross-tabulation of the features of each inscription"],
         ])} />
         {sub === "cifras" && <>
@@ -814,10 +814,10 @@ function NoJonAt({ switcher, subnav }) {
         </>}
         {sub === "rasgos" && (
           <Sec title={tr("Rasgos no jónico-áticos visibles en el grupo", "Visible non-Attic-Ionic features in the group")} sub={tr(`Ámbito dialectal de cada rasgo y su documentación en las ${TOTAL_NJA} inscripciones`, `Dialect range of each feature and its documentation in the ${TOTAL_NJA} inscriptions`)}
-            note={tr("Sección de Buck (1955) en la primera columna; el ámbito de περ' y de τουτ- se discute en el capítulo. En los ejemplos, el número remite a I.Dodone DVC salvo indicación. Una inscripción puede figurar en varias filas, a diferencia de la tabla de dialectos compatibles (subpestaña siguiente), en la que cada inscripción figura en una sola.", "Section of Buck (1955) in the first column; the range of περ' and of τουτ- is discussed in the chapter. In the examples, the number refers to I.Dodone DVC unless otherwise indicated. An inscription may appear in several rows, unlike the table of compatible dialects (next subtab), in which each inscription appears in only one.")}>
-            <Table color={NJA_INK} rowHeader={1} head={tr(["§", "Rasgo", "Ámbito dialectal", "Ejemplos", "Inscripciones"], ["§", "Feature", "Dialect range", "Examples", "Inscriptions"])}
+            note={tr("El ámbito de περ' y de τουτ- se discute en el capítulo. En los ejemplos, el número remite a I.Dodone DVC salvo indicación. Una inscripción puede figurar en varias filas, a diferencia de la tabla de dialectos compatibles (subpestaña siguiente), en la que cada inscripción figura en una sola.", "The range of περ' and of τουτ- is discussed in the chapter. In the examples, the number refers to I.Dodone DVC unless otherwise indicated. An inscription may appear in several rows, unlike the table of compatible dialects (next subtab), in which each inscription appears in only one.")}>
+            <Table color={NJA_INK} rowHeader={0} head={tr(["Rasgo", "Ámbito dialectal", "Ejemplos", "Inscripciones"], ["Feature", "Dialect range", "Examples", "Inscriptions"])}
               rows={RASGOS_NJA.map((r) => [
-                <span style={{ color: C.muted }}>{r.sec}</span>, <span style={{ fontFamily: "var(--fh)" }}>{renderGreekText(r.rasgo)}</span>,
+                <span style={{ fontFamily: "var(--fh)" }}>{renderGreekText(r.rasgo)}</span>,
                 <span style={{ color: C.muted }}>{T(r.ambito)}</span>, g(r.ejemplos),
                 <span><b style={{ color: NJA_INK }}>{r.n}</b> <span style={{ color: C.dim, fontSize: 11 }}>({pct(r.n, TOTAL_NJA)}{tr(" %", "%")})</span></span>,
               ])} />
@@ -825,7 +825,7 @@ function NoJonAt({ switcher, subnav }) {
           </Sec>
         )}
         {sub === "compatibles" && <>
-          <Sec title={tr("Dialectos compatibles con los rasgos de cada inscripción", "Dialects compatible with the features of each inscription")} sub={tr("Cruce de la distribución dialectal (Buck 1955) de todos los rasgos visibles de cada consulta", "Cross-tabulation of the dialect distribution (Buck 1955) of all the visible features of each inquiry")}
+          <Sec title={tr("Dialectos compatibles con los rasgos de cada inscripción", "Dialects compatible with the features of each inscription")} sub={tr("Cruce de la distribución dialectal de todos los rasgos visibles de cada consulta", "Cross-tabulation of the dialect distribution of all the visible features of each inquiry")}
             note={tr(`Se consideran los dialectos con presencia segura en el corpus o en su entorno: el dórico en todas sus variedades, el beocio, el tesalio (la Histiótide aparte, por κα), el lesbio y el arcadio-chipriota. Cada inscripción figura en una sola fila, la que resulta de cruzar los ámbitos de todos sus rasgos. Por eso, de las ${ALFA_COMPAT_NJA.total} inscripciones con ᾱ de la subpestaña anterior, solo ${ALFA_COMPAT_NJA.filas[0].n} quedan en la primera fila (${ALFA_COMPAT_NJA.sola} en que la ᾱ es el único rasgo y ${ALFA_COMPAT_NJA.conPer} en que la acompaña περί elidido, a las que se suman ${ALFA_COMPAT_NJA.soloPer} con solo περί elidido). Las ${ALFA_COMPAT_NJA.total - ALFA_COMPAT_NJA.filas[0].n} restantes tienen además otro rasgo más restrictivo, como κα o πέρ, y figuran en la fila de ese rasgo.`, `The dialects considered are those securely present in the corpus or in its surroundings: Doric in all its varieties, Boeotian, Thessalian (Histiaeotis apart, because of κα), Lesbian and Arcado-Cypriot. Each inscription appears in a single row, the one resulting from crossing the ranges of all its features. That is why, of the ${ALFA_COMPAT_NJA.total} inscriptions with ᾱ in the previous subtab, only ${ALFA_COMPAT_NJA.filas[0].n} remain in the first row (${ALFA_COMPAT_NJA.sola} in which ᾱ is the only feature and ${ALFA_COMPAT_NJA.conPer} in which it is accompanied by elided περί, to which are added ${ALFA_COMPAT_NJA.soloPer} with only elided περί). The remaining ${ALFA_COMPAT_NJA.total - ALFA_COMPAT_NJA.filas[0].n} also have another, more restrictive feature, such as κα or πέρ, and appear in the row of that feature.`)}>
             <Bars horizontal data={COMPATIBLES_NJA.map((d) => ({ name: d.dialectos, value: d.n, color: NJA }))} height={440} left={280} />
           </Sec>

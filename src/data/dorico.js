@@ -317,9 +317,9 @@ export const TOPONYMS_SEV = [
     ] },
   { id: "bari", name: "Bari", greek: "Βάριον", lon: 16.872, lat: 41.117, off: [0.18, 0.10],
     filiacion: "",
-    note: "El {{Βαρί[ωι - - -]}} de I.Dodone DVC 562B podría corresponder con la actual Bari (Giannakis 2024b: 110).",
+    note: "El {{Βαρί[ωι - - -]}} de I.Dodone DVC 562A podría corresponder con la actual Bari (Giannakis 2024b: 110).",
     mentions: [
-      { ref: "562B", form: "ἐν Βαρί[ωι]", date: "segunda mitad del s. IV a.C.", type: "topónimo", certain: false },
+      { ref: "562A", form: "ἐν Βαρί[ωι]", date: "segunda mitad del s. IV a.C.", type: "topónimo", certain: false },
     ] },
   { id: "sicilia", name: "Sicilia", greek: "Σικελία", lon: 14.05, lat: 37.55, off: [0, -0.288], region: true,
     filiacion: "",

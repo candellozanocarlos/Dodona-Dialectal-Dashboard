@@ -269,7 +269,7 @@ const CASOS = [
       "La lengua no excluye ninguno, pero ese alfabeto es propio de Acaya y de sus colonias.", "Se cuenta aparte, en la categoría de las que solo se apoyan en un nombre o en el alfabeto."],
     ["The beginning of three lines.", "None in the language. The script, however, combines san, three-stroke iota and rounded delta.",
       "The language rules out none, but that alphabet is peculiar to Achaea and its colonies.", "It is counted separately, in the category of those that rest only on a name or on the alphabet."]) },
-  { id: "1047", k: null, texto: "πὲρ [- - -]", glosa: tr("Sobre…", "On…"),
+  { id: "1047A", k: null, texto: "πὲρ [- - -]", glosa: tr("Sobre…", "On…"),
     fecha: tr("primera mitad del s. V a.C.", "first half of the 5th c. BC"), t: tr("Una laguna decisiva", "A decisive gap"), res: tr("Sin clasificar", "Unclassified"), cert: "",
     p: tr(["Tres letras y una laguna.", "Ninguno seguro. Puede ser la apócope πέρ o el comienzo de περί, porque falta la letra siguiente.",
       "Cualquiera, porque περί es común a todos.", "Lo que restituye el editor no cuenta, y la inscripción queda fuera del recuento."],

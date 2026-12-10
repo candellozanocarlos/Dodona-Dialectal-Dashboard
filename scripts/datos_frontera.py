@@ -267,7 +267,7 @@ ALF_PIE = [f'  {{ id: "milesio", label: "Reformado o no identificado", value: {i
 ALF_PIE += [f'  {{ id: "{COLOR_ALF[k]}-{i}", label: "{ALF_NJA[k]}", value: {int(c_alf[k])}, color: ALFABETO_COLORS.{COLOR_ALF[k]} }},'
             for i, k in enumerate(sorted((k for k in c_alf.index if k in ALF_NJA), key=lambda k: -c_alf[k]))]
 assert sum(int(c_alf[k]) for k in c_alf.index) == NJA.N["total"] and set(c_alf.index) <= set(ALF_NJA) | {"Reformado / Desconocido"}
-RASGOS = [{"sec": s, "rasgo": L(r), "ambito": L(a), "ejemplos": L(e), "n": n} for s, r, a, e, n in NJA.RASGOS]
+RASGOS = [{"rasgo": L(r), "ambito": L(a), "ejemplos": L(e), "n": n} for _, r, a, e, n in NJA.RASGOS]   # 9 dic. 2026: sin la sección de Buck, como la tabla 41
 COMPAT = [{"dialectos": L(d).replace("de la tabla 41", "de los anteriores"), "rasgos": L(r), "n": n} for d, r, n in NJA.COMPATIBLES]
 
 # Tabla de adscripción: los treinta y un πέρ ante laguna, que la tesis remite al §3, salen del Excel (columna Carlos);
@@ -457,7 +457,7 @@ partes = [
     f"export const CHRONO_NJA = {J(DA.crono(G['nja']))};",
     f"export const THEMES_NJA = {J(DA.temas(G['nja']))};",
     "export const ALF_NJA_PIE = [", *ALF_PIE, "];",
-    "// Rasgos visibles (nja_9; sección de Buck 1955) y dialectos compatibles (nja_10): número de inscripciones.",
+    "// Rasgos visibles (nja_9) y dialectos compatibles (nja_10): número de inscripciones.",
     f"export const RASGOS_NJA = {J(RASGOS)};",
     f"export const COMPATIBLES_NJA = {J(COMPAT)};",
     "// Las inscripciones con ᾱ según su fila en la tabla de dialectos compatibles (columna de rasgos del anexo).",

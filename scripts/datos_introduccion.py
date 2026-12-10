@@ -79,7 +79,7 @@ CRONO = [{"period": ROTULO_SIGLO[k], "n": int(serie[k]), "siglo": k} for k in RO
 
 # Capítulos vigentes: las cifras que cita el resumen del atlas han de estar en el texto (si cambian allí, hay que revisarlo).
 DOCX = ultima("PARTE I. INTRODUCCIÓN", "**/INTRODUCCIÓN Y PARTE I_v*.docx")
-DOCX56 = ultima("PARTE I. INTRODUCCIÓN", "CAPS. 5 Y 6*_v*.docx")
+DOCX56 = ultima("PARTE I. INTRODUCCIÓN", "**/CAPS. 5 Y 6*_v*.docx")
 textos = [re.sub(r"</?i>", "", t) for d in (DOCX, DOCX56) for _, t in parrafos(d)]
 todo = "\n".join(textos)
 miles = lambda n: f"{n:,}".replace(",", ".")

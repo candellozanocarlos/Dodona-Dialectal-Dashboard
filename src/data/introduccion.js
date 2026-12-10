@@ -1,6 +1,6 @@
 // Generado por scripts/datos_introduccion.py: no editar a mano.
 // Introducción, Parte I y caps. 5 y 6 de la tesis: las cifras de las figuras int_1 a int_4 (graficos_introduccion.py), con
-// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con INTRODUCCIÓN Y PARTE I_v57.docx y CAPS. 5 Y 6. ESTADO DE LA CUESTIÓN Y METODOLOGÍA_v20.docx.
+// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con INTRODUCCIÓN Y PARTE I_v66.docx y CAPS. 5 Y 6. ESTADO DE LA CUESTIÓN Y METODOLOGÍA_v21.docx.
 
 export const TOTAL_INSCRIPCIONES = 4418;
 export const TOTAL_EPICORICAS = 189;
@@ -12,7 +12,7 @@ export const CERTEZA_INT = {"seguras": 1113, "dudosas": 327, "nombre": 28};
 // int_3: alfabetos epicóricos (ALFABETO_GRUPO_v2); clave: color de ALFABETO_COLORS.
 export const ALFABETOS_INT = [{"name": "Corintio", "value": 91, "clave": "corintio"}, {"name": "Local de Dodona", "value": 16, "clave": "dodona"}, {"name": "Magna Grecia o Sicilia", "value": 16, "clave": "magnaGrecia"}, {"name": "Tesalio o beocio", "value": 11, "clave": "tesalio"}, {"name": "Euboico", "value": 11, "clave": "eubea"}, {"name": "Élide", "value": 10, "clave": "elide"}, {"name": "Acaya", "value": 10, "clave": "otros"}, {"name": "Epirota", "value": 7, "clave": "epirota"}, {"name": "Otros", "value": 6, "clave": "otros"}, {"name": "Mégara o Sición", "value": 6, "clave": "otros"}, {"name": "Occidental o calcídico", "value": 5, "clave": "occidental"}];
 // int_4: cronología por siglos y transiciones; siglo: clave de SIGLO_COLORS.
-export const CHRONO_INT = [{"period": "s. VI", "n": 35, "siglo": "VI"}, {"period": "Transición VI–V", "n": 11, "siglo": "VI-V"}, {"period": "s. V", "n": 1432, "siglo": "V"}, {"period": "Transición V–IV", "n": 392, "siglo": "V-IV"}, {"period": "s. IV", "n": 2226, "siglo": "IV"}, {"period": "Transición IV–III", "n": 57, "siglo": "IV-III"}, {"period": "s. III", "n": 50, "siglo": "III"}, {"period": "Transición III–II", "n": 25, "siglo": "III-II"}, {"period": "s. II", "n": 3, "siglo": "II"}, {"period": "Sin datar", "n": 187, "siglo": "Sin datar"}];
+export const CHRONO_INT = [{"period": "s. VI", "n": 35, "siglo": "VI"}, {"period": "Transición VI–V", "n": 11, "siglo": "VI-V"}, {"period": "s. V", "n": 1432, "siglo": "V"}, {"period": "Transición V–IV", "n": 392, "siglo": "V-IV"}, {"period": "s. IV", "n": 2227, "siglo": "IV"}, {"period": "Transición IV–III", "n": 57, "siglo": "IV-III"}, {"period": "s. III", "n": 51, "siglo": "III"}, {"period": "Transición III–II", "n": 25, "siglo": "III-II"}, {"period": "s. II", "n": 3, "siglo": "II"}, {"period": "Sin datar", "n": 185, "siglo": "Sin datar"}];
 // No jónico-áticas de cada conjunto de dialectos compatibles (cap. 7.6, §4): D, griego occidental; B, beocio; H, tesalio de
 // Histiótide; T, resto del tesalio; L, lesbio; A, arcadio-chipriota.
 export const COMPAT_INT = {"DBHTLA": 331, "DBH": 161, "DHT": 95, "DB": 67, "DBHTL": 65, "DBHTA": 47, "DBHT": 33, "DH": 4};
