@@ -216,8 +216,8 @@ const NaiosCruce = () => (
 const EXCAVACIONES = tr([
   { event: "Identificación del yacimiento", date: "s. XIX", agent: "T. L. Donaldson, C. Wordsworth",
     desc: "Donaldson reconoció las ruinas a partir de su gran teatro, y Wordsworth, que visitó el lugar en 1832, defendió poco después la misma propuesta (Chapinal-Heras 2021: 8)." },
-  { event: "Primeras excavaciones", date: "1875-1877", agent: "Constantin Carapanos",
-    desc: "Unos sondeos, excavaciones clandestinas y, en 1876 y 1877, la excavación sistemática. Las laminillas aparecieron dispersas, a unos tres metros de profundidad, en la zona de la basílica paleocristiana, que Carapanos tomaba por el templo de Zeus (Lhôte 2006: 1-2; Chapinal-Heras 2021: 8)." },
+  { event: "Primeras excavaciones", date: "1875-1876", agent: "Constantin Carapanos",
+    desc: "Unos sondeos, excavaciones clandestinas y, en 1876, la excavación sistemática. Las laminillas aparecieron dispersas, a unos tres metros de profundidad, en la zona de la basílica paleocristiana, que Carapanos tomaba por el templo de Zeus (Chapinal-Heras 2021: 8; Martín González, en prensa)." },
   { event: "Excavaciones de Evangelidis", date: "1929-1959", agent: "D. Evangelidis, con la Sociedad Arqueológica de Atenas",
     desc: "De sus campañas procede el grueso del material, con más de 1.600 laminillas entre 1929 y 1935 y otras 420 entre 1952 y 1959. Aparecieron sobre todo en el área de la Ἱερὰ οἰκία, en un depósito situado al oeste de ella y en la zona de la basílica (Tselikas 2017: 35-36; Papadopoulou y Vasileiou 2021: 234 n. 4)." },
   { event: "Excavaciones posteriores", date: "desde 1959", agent: "S. Dakaris; Ch. Tzouvara-Souli, A. Vlachopoulou y K. Gravani",
@@ -227,8 +227,8 @@ const EXCAVACIONES = tr([
 ], [
   { event: "Identification of the site", date: "19th c.", agent: "T. L. Donaldson, C. Wordsworth",
     desc: "Donaldson recognized the ruins from its great theatre, and Wordsworth, who visited the site in 1832, argued for the same identification shortly afterwards (Chapinal-Heras 2021: 8)." },
-  { event: "First excavations", date: "1875-1877", agent: "Constantin Carapanos",
-    desc: "Some soundings, clandestine digging and, in 1876 and 1877, the systematic excavation. The lamellae were found scattered, at a depth of about three metres, in the area of the Early Christian basilica, which Carapanos took for the temple of Zeus (Lhôte 2006: 1-2; Chapinal-Heras 2021: 8)." },
+  { event: "First excavations", date: "1875-1876", agent: "Constantin Carapanos",
+    desc: "Some soundings, clandestine digging and, in 1876, the systematic excavation. The lamellae were found scattered, at a depth of about three metres, in the area of the Early Christian basilica, which Carapanos took for the temple of Zeus (Chapinal-Heras 2021: 8; Martín González, forthcoming)." },
   { event: "Evangelidis' excavations", date: "1929-1959", agent: "D. Evangelidis, with the Archaeological Society at Athens",
     desc: "These campaigns yielded the bulk of the material, with more than 1,600 lamellae between 1929 and 1935 and another 420 between 1952 and 1959. They were found mainly in the area of the Ἱερὰ οἰκία, in a deposit to the west of it and in the area of the basilica (Tselikas 2017: 35-36; Papadopoulou and Vasileiou 2021: 234 n. 4)." },
   { event: "Later excavations", date: "since 1959", agent: "S. Dakaris; Ch. Tzouvara-Souli, A. Vlachopoulou and K. Gravani",
