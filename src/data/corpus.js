@@ -42,6 +42,7 @@ import { EN } from "../i18n/index.js";
 // y 2552A a la Doris severior (dudosa): dórico general 193, noroccidental 69, Doris severior 18, NO JON-ÁT 844 (763/79/2); global 1.468 (1.119/321/28).
 // Fila 227, 9/12/2026: 264A, 442A, 531A y 3297A (dórico general, 129/61/3) y 4105A (jónico-ático, 74/63/2) pasan a dudosas; global 1.468 (1.114/326/28).
 // Fila 228, 9/12/2026: 1635B, ática, pasa a dudosa (hιεράν no excluye el tesalio): jónico-ático 73/64/2, ático 9/8; global 1.468 (1.113/327/28).
+// Fila 233, 10/12/2026: 998B, 1366B, 1591A, 2639B, 2802B, 3222B, 3261B, 3330A, 3336A, 3677A y 4092A (solo la familia de πάομαι) y 1060A (tesalia) pasan a dudosas: dórico general 118/72/3, tesalio 47/30/3; global 1.468 (1.101/339/28).
 export const TOTAL_CORPUS = 1468;
 
 // Inscripciones de cada capítulo.
