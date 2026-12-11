@@ -80,7 +80,7 @@ const nContraccion = CONTRACCION_NO.reduce((a, c) => a + c.seguras + c.dudosas, 
 const ALF_PIE = [
   { id: "reformado", label: tr("Reformado o no identificado", "Reformed or unidentified"), value: (ALF_NO["Reformado / Desconocido"] || []).length, color: C.milesio },
   { id: "corintio", label: tr("Corintio (cf. la pestaña “Escritura y contracción”)", "Corinthian (see the “Writing and contraction” tab)"), value: (ALF_NO.Corintio || []).length, color: ALFABETO_COLORS.corintio },
-  { id: "dodona", label: tr("Local de Dodona", "Local alphabet of Dodona"), value: (ALF_NO.Dodona || []).length, color: ALFABETO_COLORS.dodona },
+  { id: "dodona", label: tr("Local de Dodona (Lhôte)", "Local alphabet of Dodona (Lhôte)"), value: (ALF_NO.Dodona || []).length, color: ALFABETO_COLORS.dodona },
 ];
 const ESTADO = {
   2: { g: "●", bg: NO, fg: "#fff", l: tr("Lo excluye", "Rules it out") }, 1: { g: "◐", bg: "#f2b8a6", fg: C.heading, l: tr("Lo excluye en parte", "Rules it out in part") },
@@ -338,7 +338,7 @@ export default function DoricoNO({ switcher, subnav }) {
           </Card>
         </Sec>
 
-        <Sec title={tr("El alfabeto corintio y el alfabeto local", "The Corinthian alphabet and the local alphabet")} sub={tr("Las nueve inscripciones del capítulo en alfabeto corintio y las dos del alfabeto local de Dodona, con el rasgo que las adscribe (§2-§3)", "The nine inscriptions of the chapter in the Corinthian alphabet and the two in the local alphabet of Dodona, with the feature that ascribes them (§2-§3)")}>
+        <Sec title={tr("El alfabeto corintio y el alfabeto local", "The Corinthian alphabet and the local alphabet")} sub={tr("Las nueve inscripciones del capítulo en alfabeto corintio y las dos del alfabeto local de Dodona (Lhôte), con el rasgo que las adscribe (§2-§3)", "The nine inscriptions of the chapter in the Corinthian alphabet and the two in the local alphabet of Dodona (Lhôte), with the feature that ascribes them (§2-§3)")}>
           <Grid min={300}>
             {ESCRITURA_NO.map((e) => {
               const col = e.alf === "Dodona" ? ALFABETO_COLORS.dodona : ALFABETO_COLORS.corintio;
@@ -348,7 +348,7 @@ export default function DoricoNO({ switcher, subnav }) {
                     <span style={{ fontSize: 12.5, color: C.heading }}>{renderDesc(fmtDvc(e.ref))}</span>
                     {certChip(e.cert)}
                   </div>
-                  <div style={{ fontSize: 10.5, color: C.dim, marginBottom: 6 }}>{T(e.date)} · {e.alf === "Dodona" ? tr("alfabeto local de Dodona", "local alphabet of Dodona") : tr("alfabeto corintio", "Corinthian alphabet")}</div>
+                  <div style={{ fontSize: 10.5, color: C.dim, marginBottom: 6 }}>{T(e.date)} · {e.alf === "Dodona" ? tr("alfabeto local de Dodona (Lhôte)", "local alphabet of Dodona (Lhôte)") : tr("alfabeto corintio", "Corinthian alphabet")}</div>
                   <div className="greek" style={{ fontSize: 14, color: C.heading, marginBottom: 6 }}>{renderGreekText(e.rasgo)}</div>
                   <P style={{ fontSize: 11.5 }}>{e.note}</P>
                 </Card>

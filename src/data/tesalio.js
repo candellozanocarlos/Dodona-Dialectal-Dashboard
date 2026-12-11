@@ -17,7 +17,7 @@ export const ALF_TES = {
 export const ALF_TES_PIE = [
   { id: "milesio", label: "Reformado o no identificado", value: ALF_TES.milesio, color: C.milesio },
   { id: "tesalio", label: "Tesalio", value: ALF_TES.tesalio, color: ALFABETO_COLORS.tesalio },
-  { id: "dodona", label: "Dodona", value: ALF_TES.dodona, color: ALFABETO_COLORS.dodona },
+  { id: "dodona", label: "Local de Dodona (Lhôte)", value: ALF_TES.dodona, color: ALFABETO_COLORS.dodona },
   { id: "eubea", label: "Eubea", value: ALF_TES.eubea, color: ALFABETO_COLORS.eubea },
   { id: "occidental", label: "Occidental", value: ALF_TES.otros, color: ALFABETO_COLORS.occidental },
 ];

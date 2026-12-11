@@ -77,7 +77,7 @@ const ALF_PIE = [
   { id: "mg", label: `${tr("Magna Grecia / Sicilia", "Magna Graecia / Sicily")} (${ALF_DOR["Magna Grecia / Sicilia"].map(fmtDvc).join(", ").replace(/, I\.Dodone DVC /g, ", ")})`,
     value: ALF_DOR["Magna Grecia / Sicilia"].length, color: ALFABETO_COLORS.magnaGrecia },
   { id: "epirota", label: `${tr("Epirota", "Epirote")} (${ALF_DOR.Epirota.map(fmtDvc).join(", ")})`, value: ALF_DOR.Epirota.length, color: ALFABETO_COLORS.epirota },
-  { id: "dodona", label: `${tr("Local de Dodona", "Local alphabet of Dodona")} (${ALF_DOR.Dodona.map(fmtDvc).join(", ")})`, value: ALF_DOR.Dodona.length, color: ALFABETO_COLORS.dodona },
+  { id: "dodona", label: `${tr("Local de Dodona (Lhôte)", "Local alphabet of Dodona (Lhôte)")}, ${ALF_DOR.Dodona.map(fmtDvc).join(", ")}`, value: ALF_DOR.Dodona.length, color: ALFABETO_COLORS.dodona },
   // 1993A, con -μες, pasa del eleo al dórico general (Resúmenes, fila 182, 2 nov. 2026).
   ...(ALF_DOR["Élide"] ? [{ id: "elide", label: `${tr("Élide", "Elis")} (${ALF_DOR["Élide"].map(fmtDvc).join(", ")})`, value: ALF_DOR["Élide"].length, color: ALFABETO_COLORS.elide }] : []),
 ];

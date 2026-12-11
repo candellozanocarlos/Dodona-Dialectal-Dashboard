@@ -100,7 +100,7 @@ ESCRITURA = [  # clave, rasgo noroccidental que sostiene la adscripción, nota
     ("DVC 3179B", "σαμε͂ον (ηι sin abreviar)", "Solo si la Ε nota σαμῆον; la lectura no es segura."),
     ("DVC 3625A", "ἐ̣πιμελε͂σται (στ por σθ)", "El único ejemplo seguro de στ por σθ; la épsilon corintia alterna de forma vacilante con Ε."),
     ("Lhôte 88", "ἀποδάμο̅ν (εο > ου)", "Lhôte lee ἀποδάμον, con hiféresis; solo la épsilon corintia es característica. La autopsia de 2025 confirmó la lectura y el facsímil de Evangelidis."),
-    ("DVC 1015A", "ἰς δία̣ιταν (ἰς por εἰς)", "Una de las dos del capítulo en el alfabeto local de Dodona, con 1368A."),
+    ("DVC 1015A", "ἰς δία̣ιταν (ἰς por εἰς)", "Una de las dos del capítulo en el alfabeto local de Dodona (Lhôte), con 1368A."),
     ("DVC 1368A", "ἰς τὸ πρυτανῆον (ἰς por εἰς; ηι sin abreviar)", "La consulta de los διαιτοί, en el alfabeto local de Dodona según Lhôte (2006: 367), que lo tiene por garantía del origen epirota del consultante, y Antonello y Equestri (2018: 102)."),
 ]
 assert {k for k, *_ in ESCRITURA} == set(alf["Corintio"]) | set(alf["Dodona"]), set(alf["Corintio"]) | set(alf["Dodona"])
