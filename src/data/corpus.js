@@ -43,7 +43,8 @@ import { EN } from "../i18n/index.js";
 // Fila 227, 9/12/2026: 264A, 442A, 531A y 3297A (dórico general, 129/61/3) y 4105A (jónico-ático, 74/63/2) pasan a dudosas; global 1.468 (1.114/326/28).
 // Fila 228, 9/12/2026: 1635B, ática, pasa a dudosa (hιεράν no excluye el tesalio): jónico-ático 73/64/2, ático 9/8; global 1.468 (1.113/327/28).
 // Fila 233, 10/12/2026: 998B, 1366B, 1591A, 2639B, 2802B, 3222B, 3261B, 3330A, 3336A, 3677A y 4092A (solo la familia de πάομαι) y 1060A (tesalia) pasan a dudosas: dórico general 118/72/3, tesalio 47/30/3; global 1.468 (1.101/339/28).
-export const TOTAL_CORPUS = 1468;
+// Fila 237, 11/12/2026: 4214A (ἐμὰν, con ᾱ) pasa a NO JON-ÁT, dudosa: no jónico-áticas 845 (763/80/2); global 1.469 (1.101/340/28).
+export const TOTAL_CORPUS = 1469;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -67,7 +68,7 @@ export const TOTAL_DOR_NO = 69;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 844, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 845, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },

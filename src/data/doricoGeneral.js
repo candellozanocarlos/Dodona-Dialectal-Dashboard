@@ -1,6 +1,6 @@
 // Generado por scripts/datos_dorico_general.py: no editar a mano.
 // Fuentes: DVC_v5_FINAL.xlsx (hoja Datos; DIALECTO_SUB “Doris mitior” y “Dórico Magna Grecia”, 185 inscripciones,
-// Resúmenes fila 188), PARTE II. LOS DIALECTOS DÓRICOS REVISADO 83 (cap. 4, §2-§7) y graficos_dorico_fonetica.py (matrices y listas de §4).
+// Resúmenes fila 188), PARTE II. LOS DIALECTOS DÓRICOS REVISADO 93 (cap. 4, §2-§7) y graficos_dorico_fonetica.py (matrices y listas de §4).
 
 export const INTRO_FON_DOR = "Los rasgos fonéticos que el dórico comparte con el resto del griego occidental están bien representados en las laminillas, pero, en la línea de lo expuesto en el apartado anterior, rara vez bastan para atribuir una consulta al grupo. La mayoría son arcaísmos que el dórico conserva junto con otros dialectos no jónico-áticos, como la conservación de ᾱ heredada o de /t/ ante /i/, de modo que solo excluyen el jónico-ático; otros, como la contracción de α + ε en η, separan el dórico del tesalio y del lesbio, pero no del beocio. Entre ellos, solo la desinencia -ντι de tercera persona del plural, que se examina aquí junto con el resto de los casos de /t/ conservada ante /i/, excluye todo el grupo eólico, y por esa razón los criterios de adscripción expuestos en §3 descansan sobre todo en rasgos morfológicos y léxicos. Su interés reside, ante todo, en lo que revelan sobre la cronología de la escritura y la diversidad de las manos. Los tratamientos propios del griego noroccidental, como la contracción de εο en ου, la grafía ἰς por εἰς, στ por σθ o la abreviación de -ωι en -οι, y el vocalismo <i>severior</i> se estudian en sus respectivos capítulos.";
 export const INTRO_MORF_DOR = "Como en la fonética, la mayor parte de los rasgos morfológicos del dórico son arcaísmos heredados o selecciones que comparte con otros dialectos, y entre los que sirven para identificar las consultas solo el futuro dórico es una innovación exclusiva del griego occidental. Su valor para la clasificación depende, en consecuencia, de los dialectos con los que se compartan: la desinencia -μες separa el dórico del jónico-ático y del eolio, mientras que el infinitivo atemático en -μεν, el artículo τοί o la partícula κα solo lo separan del jónico-ático. La desinencia -ντι de tercera persona del plural y la flexión contracta de ἐπερωτάω y κοινάομαι se han examinado con la fonética (cf. §4.2.1 y §4.1.2.1).";
@@ -76,7 +76,7 @@ export const RASGOS_DOR = [
   "name": "Vocales en hiato",
   "short": "Vocales en hiato",
   "cat": "Fonología",
-  "desc": "A diferencia de las contracciones isovocálicas εε y οο, comunes a la mayoría de los dialectos, las de vocales de timbre distinto se limitan con frecuencia al ático. El dórico no contrae en general εο y εα en ου y η, como hace el ático, sino que conoce varios tratamientos: en el noroccidental, en corintio, en megarense y en aqueo se conservan en hiato, mientras que en buena parte del dórico, como el laconio, el heracleota, el argivo o el cretense, predomina la sinicesis de la primera vocal seguida de la formación de una <i>yod</i>, que da grafías como ιο, ια y, con alargamiento compensatorio, ιω en heracleota. Otros dialectos conocen la sinicesis de la segunda vocal: εο > ευ, frecuente en las islas dóricas y documentada también en el continente, y la hiféresis de una de las dos vocales. La contracción de εο en ου se examina en el cap. 7.1.2. El hiato es el tratamiento más frecuente en las inscripciones dóricas del corpus. Se mantiene en los participios ναυκλαρέο̄ν de I.Dodone DVC 1182A y ϝοικέο̄ν̣ de 1380A, ambos de la primera mitad del s. V a.C., en los presentes ϝο̣ικέω de 3315A (ss. V-IV a.C.), συνϝοικέω de 1193A (principios del s. IV a.C.) y ποέο̄μες de 2747A (segunda mitad del s. V a.C.), en el futuro νικασέω de 2521A (primera mitad del s. IV a.C.), en los dativos de participio πλέοντι de 228B (principios del s. IV a.C.), 1244 (segunda mitad del s. IV a.C.) y 3946B (segunda mitad del s. IV a.C.), [α]ἰτέοντι de 3517A (segunda mitad del s. IV a.C.) y [ἐπ]ερωτέο̣ντι de 3777, en οἰκ[έ]ωντι de 2012A (primera mitad del s. IV a.C.), con la <i>épsilon</i> restituida, en πωλέω<ν>τι de I.Dodone Lhôte 101B (s. IV a.C.), en el optativo ϝοικέοιε[ν] de la consulta pública de los corcirenses, I.Dodone Lhôte 1 (primera mitad del s. IV a.C.), en ἀδελφεόν de I.Dodone Lhôte 56 (s. IV a.C.), en el adverbio ἀσφαλέω[ς] de la consulta de los dodoneos I.Dodone DVC 2425A (primera mitad del s. IV a.C.), frente al ático ἀσφαλῶς, y en los genitivos de temas en -s Ἀριστοκλέος de I.Dodone Lhôte 123 y θέρεος de I.Dodone DVC 228B. La sinicesis εο > ευ, que está documentada en todo el dominio dórico, solo aparece en el participio ὠνεύμενοι de I.Dodone DVC 2593A (primera mitad del s. IV a.C.). Del mismo proceso da testimonio indirecto la grafía ultracorrecta εὀχομένοις por εὐχομένοις de I.Dodone DVC 3363B (primera mitad del s. IV a.C.). Según Méndez Dosuna (2016: 137), Delfos y sobre todo Corcira son las procedencias más probables de esta consulta. Ambos testimonios se ajustan, por lo demás, a la cronología de Buck (1955: §42.5), que no encontraba la grafía ευ por εο en las inscripciones antes del s. IV a.C. Más compleja es la grafía ηυ por εω del participio ἐποικοδομῆυν de I.Dodone Lhôte 118B (s. IV a.C.), que tiene dos paralelos en el corpus, el subjuntivo χρῆυνται de I.Dodone DVC 172A (= I.Dodone Lhôte 144, finales del s. V a.C.) y ν[α]<υ>κλαρη[ῦ]ν̣ de I.Dodone Lhôte 93 (ss. IV-III a.C.). Lhôte (2006: 392-393) atribuyó estas grafías a una “metátesis de cantidad inversa” (εω > ηο) seguida del cierre del segundo elemento (ηο > ηυ), un cambio sin paralelos que Méndez Dosuna (2008: 66; 2018b: 42) y Alonso Déniz (2017: 129-130) consideran inverosímil. El propio Alonso Déniz (2017: 130-131), siguiendo a Bechtel, propone en su lugar una analogía morfológica: en un dialecto en que -εοντ- había pasado a -ευντ-, el nominativo del participio se habría rehecho sobre el modelo v̄ν : v̆ντος de φέρων : φέροντος, con vocal larga en el nominativo y breve en los demás casos, de modo que ἐποικοδομεῦντος habría generado un nominativo análogo ἐποικοδομῆυν, como los nominativos Τιμοκρηῦν y Ἑρμοκρηῦν de Telos; para χρῆυνται supone una remodelación semejante del subjuntivo (2017: 134-135). La propuesta explica que dos de las tres formas sean nominativos de participio, pero exige un dialecto con -ευντ- por -εοντ-. En las inscripciones noroccidentales la sinicesis εο > ευ apenas sale de los antropónimos y de algún término religioso, y la flexión verbal conserva el hiato o contrae en ου, mientras que, en las islas dóricas, como Rodas, Cos o Tera, la grafía ευ por εο es frecuente desde el s. III a.C.; a ese ámbito remiten los nominativos de Telos y la atribución de I.Dodone Lhôte 118B a Rodas que propone Striano (2017: 143-144). Las laminillas matizan, con todo, ese reparto, puesto que la consulta de los dodoneos I.Dodone DVC 1089B (ss. V-IV a.C.), que se cuenta en el cap. 7.1.2, escribe [ἱ]στορεῦ[ν]τ̣ι, con la misma secuencia, de modo que tampoco puede descartarse la procedencia epirota que Lhôte (2006: 368) proponía con dudas. Lo único seguro es que se trata de una consulta dórica (cf. §2). La sinicesis por la izquierda, por su parte, solo podría documentarse, con alargamiento compensatorio de tipo heracleota, en ἐπαιτίωντι de I.Dodone Lhôte 126 (s. IV a.C.), si se acepta la interpretación de Lhôte (2006: 260-261) como variante de ἐπαιτέοντι. La hiféresis, por último, afecta al primer miembro de los compuestos en Θεο-, como Θέλυτος en I.Dodone DVC 15A (= I.Dodone Lhôte 36, s. V a.C.), y al antropónimo femenino Κλεπο̄̀ι de I.Dodone DVC 2448A (primera mitad del s. V a.C.). Los datos confirman la diversidad de tratamientos que Lhôte (2006: 394) ya había advertido en su corpus. Ninguno es sistemático ni privativo de una región, y pueden convivir en textos de una misma comunidad: las tres consultas públicas en que intervienen los corcirenses, todas del s. IV a.C., escriben el optativo de tres maneras distintas: con hiato, ϝοικέοιε[ν] en I.Dodone Lhôte 1; con contracción, ὁμονοοῖεν en 3 (primera mitad del s. IV a.C.); y con sinicesis, οἰκεῦεγ en 2 (segunda mitad del s. IV a.C.). Con todo, el predominio del hiato concuerda con lo que cabe esperar en el entorno del santuario, el Noroeste y las colonias corintias, donde la sinicesis con formación de <i>yod</i> es rara, de modo que, si la interpretación de Lhôte es correcta, I.Dodone Lhôte 126 procedería de otra zona del dominio dórico.",
+  "desc": "A diferencia de las contracciones isovocálicas εε y οο, comunes a la mayoría de los dialectos, las de vocales de timbre distinto se limitan con frecuencia al ático. El dórico no contrae en general εο y εα en ου y η, como hace el ático, sino que conoce varios tratamientos: en el noroccidental, en corintio, en megarense y en aqueo se conservan en hiato, mientras que en buena parte del dórico, como el laconio, el heracleota, el argivo o el cretense, predomina la sinicesis de la primera vocal seguida de la formación de una <i>yod</i>, que da grafías como ιο, ια y, con alargamiento compensatorio, ιω en heracleota. Otros dialectos conocen la sinicesis de la segunda vocal: εο > ευ, frecuente en las islas dóricas y documentada también en el continente, y la hiféresis de una de las dos vocales. La contracción de εο en ου se examina en el cap. 7.1.2. El hiato es el tratamiento más frecuente en las inscripciones dóricas del corpus. Se mantiene en los participios ναυκλαρέο̄ν de I.Dodone DVC 1182A y ϝοικέο̄ν̣ de 1380A, ambos de la primera mitad del s. V a.C., en los presentes ϝο̣ικέω de 3315A (ss. V-IV a.C.), συνϝοικέω de 1193A (principios del s. IV a.C.) y ποέο̄μες de 2747A (segunda mitad del s. V a.C.), en el futuro νικασέω de 2521A (primera mitad del s. IV a.C.), en los dativos de participio πλέοντι de 228B (principios del s. IV a.C.), 1244 (segunda mitad del s. IV a.C.) y 3946B (segunda mitad del s. IV a.C.), [α]ἰτέοντι de 3517A (segunda mitad del s. IV a.C.) y [ἐπ]ερωτέο̣ντι de 3777, en οἰκ[έ]ωντι de 2012A (primera mitad del s. IV a.C.), con la <i>épsilon</i> restituida, en πωλέω<ν>τι de I.Dodone Lhôte 101B (s. IV a.C.), en el optativo ϝοικέοιε[ν] de la consulta pública de los corcirenses, I.Dodone Lhôte 1 (primera mitad del s. IV a.C.), en ἀδελφεόν de I.Dodone Lhôte 56 (s. IV a.C.), en el adverbio ἀσφαλέω[ς] de la consulta de los dodoneos I.Dodone DVC 2425A (primera mitad del s. IV a.C.), frente al ático ἀσφαλῶς, y en los genitivos de temas en -s Ἀριστοκλέος de I.Dodone Lhôte 123 y θέρεος de I.Dodone DVC 228B. La sinicesis εο > ευ, que está documentada en todo el dominio dórico, solo aparece en el participio ὠνεύμενοι de I.Dodone DVC 2593A (primera mitad del s. IV a.C.). Del mismo proceso da testimonio indirecto la grafía ultracorrecta εὀχομένοις por εὐχομένοις de I.Dodone DVC 3363B (primera mitad del s. IV a.C.). Según Méndez Dosuna (2016: 137), Delfos y sobre todo Corcira son las procedencias más probables de esta consulta. Ambos testimonios se ajustan, por lo demás, a la cronología de Buck (1955: §42.5), que no encontraba la grafía ευ por εο en las inscripciones antes del s. IV a.C. Los testimonios noroccidentales Θευκλεῖ, en I.Dodone DVC 1678B (segunda mitad del s. V a.C.), e ἱστορεῦ[ν]τι, en 1089B (ss. V-IV a.C.), obligan, en cambio, a adelantar esa fecha (cap. 7.1.2, §4.1.2.4). Más compleja es la grafía ηυ por εω del participio ἐποικοδομῆυν de I.Dodone Lhôte 118B (s. IV a.C.), que tiene dos paralelos en el corpus, el subjuntivo χρῆυνται de I.Dodone DVC 172A (= I.Dodone Lhôte 144, finales del s. V a.C.) y ν[α]<υ>κλαρη[ῦ]ν̣ de I.Dodone Lhôte 93 (ss. IV-III a.C.). Lhôte (2006: 392-393) atribuyó estas grafías a una “metátesis de cantidad inversa” (εω > ηο) seguida del cierre del segundo elemento (ηο > ηυ), un cambio sin paralelos que Méndez Dosuna (2008: 66; 2018b: 42) y Alonso Déniz (2017: 129-130) consideran inverosímil. El propio Alonso Déniz (2017: 130-131), siguiendo a Bechtel, propone en su lugar una analogía morfológica: en un dialecto en que -εοντ- había pasado a -ευντ-, el nominativo del participio se habría rehecho sobre el modelo v̄ν : v̆ντος de φέρων : φέροντος, con vocal larga en el nominativo y breve en los demás casos, de modo que ἐποικοδομεῦντος habría generado un nominativo análogo ἐποικοδομῆυν, como los nominativos Τιμοκρηῦν y Ἑρμοκρηῦν de Telos; para χρῆυνται supone una remodelación semejante del subjuntivo (2017: 134-135). La propuesta explica que dos de las tres formas sean nominativos de participio, pero exige un dialecto con -ευντ- por -εοντ-. En las inscripciones noroccidentales la sinicesis εο > ευ apenas sale de los antropónimos y de algún término religioso, y la flexión verbal conserva el hiato o contrae en ου, mientras que, en las islas dóricas, como Rodas, Cos o Tera, la grafía ευ por εο es frecuente desde el s. III a.C.; a ese ámbito remiten los nominativos de Telos y la atribución de I.Dodone Lhôte 118B a Rodas que propone Striano (2017: 143-144). Las laminillas matizan, con todo, ese reparto, puesto que la consulta de los dodoneos I.Dodone DVC 1089B (ss. V-IV a.C.), que se cuenta en el cap. 7.1.2, escribe [ἱ]στορεῦ[ν]τ̣ι, con la misma secuencia, de modo que tampoco puede descartarse la procedencia epirota que Lhôte (2006: 368) proponía con dudas. Lo único seguro es que se trata de una consulta dórica (cf. §2). La sinicesis por la izquierda, por su parte, solo podría documentarse, con alargamiento compensatorio de tipo heracleota, en ἐπαιτίωντι de I.Dodone Lhôte 126 (s. IV a.C.), si se acepta la interpretación de Lhôte (2006: 260-261) como variante de ἐπαιτέοντι. La hiféresis, por último, afecta al primer miembro de los compuestos en Θεο-, como Θέλυτος en I.Dodone DVC 15A (= I.Dodone Lhôte 36, s. V a.C.), y al antropónimo femenino Κλεπο̄̀ι de I.Dodone DVC 2448A (primera mitad del s. V a.C.). Los datos confirman la diversidad de tratamientos que Lhôte (2006: 394) ya había advertido en su corpus. Ninguno es sistemático ni privativo de una región, y pueden convivir en textos de una misma comunidad: las tres consultas públicas en que intervienen los corcirenses, todas del s. IV a.C., escriben el optativo de tres maneras distintas: con hiato, ϝοικέοιε[ν] en I.Dodone Lhôte 1; con contracción, ὁμονοοῖεν en 3 (primera mitad del s. IV a.C.); y con sinicesis, οἰκεῦεγ en 2 (segunda mitad del s. IV a.C.). Con todo, el predominio del hiato concuerda con lo que cabe esperar en el entorno del santuario, el Noroeste y las colonias corintias, donde la sinicesis con formación de <i>yod</i> es rara, de modo que, si la interpretación de Lhôte es correcta, I.Dodone Lhôte 126 procedería de otra zona del dominio dórico.",
   "dvcs": [
    "1182A",
    "1380A",
@@ -97,10 +97,11 @@ export const RASGOS_DOR = [
    "LOD 123",
    "2593A",
    "3363B",
+   "1678B",
+   "1089B",
    "LOD 118B",
    "172A",
    "LOD 93",
-   "1089B",
    "LOD 126",
    "15A",
    "2448A",
@@ -720,9 +721,10 @@ export const RASGOS_DOR = [
    "3336A",
    "941B",
    "1060A",
-   "4054B",
    "2110A",
+   "2268A",
    "3316A",
+   "4054B",
    "313A"
   ]
  },
@@ -854,6 +856,7 @@ export const RASGO_TEXTS_DOR = {
  "15A": "Θέλυτος πότερά κα κατὰ χόραν \nἔχον τὰν γυναῖκα ἔχον κὀδοί\nhάπερ νῦν ἒ καὶ ἔϜον ;",
  "160A": "[ὁ δεῖνα ἐπερωτ]ᾶι τίνι κα θε[ῶν θύων - - -] \n[- - - h]ωραῖοι hυε̣το̣[ὶ - - -]\n[- - -] κ̣αρποὶ ἔ[σσονται - - -]\n[- - -]ΝⱵΗ",
  "1616B": "ἦ ἀπονοῆσ̣αι περ̣ὶ τού-\nτας τᾶς γυναικὸς ΑΕΡΜΕΝ̣[- - -];",
+ "1678B": "Θευκλεῖ καὶ [.]ΑΗΑ̣[- - -]-\nΣΟΙΝΑ[.]ΛΛΑΘΗ[- - -]\nΔΟ[. .][- - -]",
  "172A": "[οἱ δεῖνες ἐπικοινῶνται τῶι Διὶ] τῶι Νάωι καὶ τᾶι Διώναι ἦ μὴ \nχρῆυνται Δωρίωι τῶ[ι] ψυχαγωγῶι ;",
  "1768A": "Λ̣ΛΟΥΙ[- - - εἰ]-\nς Κόρκ[υραν - - -] \nσὺν Ε[- - -]",
  "1770B": "[περὶ ἐμ]π̣ορία[ς] \n[εἰς Ἐ]πίδ̣[αμνον] \n[- - -][.]ΤΩΝ[. . .]",
@@ -885,6 +888,7 @@ export const RASGO_TEXTS_DOR = {
  "2238A": "[- - - ἐ]πέπατο [- - -]",
  "2243B": "πότερ(ά) κα τύχο(ι)μι ΑΤΙΕΙΚΙΟ;",
  "2265B": "ἐπερ[ω]τᾶ[ι ὁ δεῖνα Δί]-\nα Νᾶον κα[ὶ τὴν Διώ]-\n[νη]ν κατὰ [- - -]\nΝΟ[.] Ἀπρα[κίαν ἐλ]-\nθό̅ν",
+ "2268A": "θεὸς τύχαν ἀγαθάν· πε[ρ]ὶ π(α)-\nνπασίας φάτνης̣ πόας̣ βί(ου)",
  "2286A": "(παμ)πασίαν ὑπὸ ΚΑ \nΣ̣ΟΜ̣ΙΔ̣Α τὰ̣ν ἐν\n[- - - - - - - -]",
  "228B": "θεὸς τύχα ἀγαθά• \nἈριστόδαμος ἐπ[ικ]οινῆται Διὶ \nΝαΐωι καὶ Διώναι καὶ θεῶν <ἦ> \nἦ λώϊον καὶ ἄμεινον ΣΑΤΕΙ \nπλέοντι [κατὰ θάλασσ]αν καὶ ἐς \nΦάρον \nτοῦ θέρεος",
  "2291A": "ἐπερωτῆ (τ)ὸν Δία καὶ Διώ̣[ναν ὁ δεῖνα ἦ τὰν] \nγᾶν γεωργῶ",
@@ -1769,8 +1773,8 @@ export const ALF_DOR = {
  ]
 };
 export const CERTEZA_DOR = {
- "Seguro": 129,
- "Dudoso": 61,
+ "Seguro": 118,
+ "Dudoso": 72,
  "Solo nombre o alfabeto": 3
 };
 export const INSCRIPCIONES_DOR = [
@@ -2179,7 +2183,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "finales del s. IV a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2307,7 +2311,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "primera mitad del s. V a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2403,7 +2407,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "primera mitad del s. IV a.C.",
   "tema": "Esclavitud",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2691,7 +2695,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "ss. V-IV a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2731,7 +2735,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "primera mitad del s. IV a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2851,7 +2855,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "sin datación",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2859,7 +2863,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "finales del s. V a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2891,7 +2895,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "ss. V-IV a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2907,7 +2911,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "finales del s. V a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -2979,7 +2983,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "segunda mitad del s. V a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {
@@ -3035,7 +3039,7 @@ export const INSCRIPCIONES_DOR = [
   "date": "segunda mitad del s. V a.C.",
   "tema": "Dinero / Patrimonio",
   "alf": "Reformado / Desconocido",
-  "cert": "Seguro",
+  "cert": "Dudoso",
   "sub": "Doris mitior"
  },
  {

@@ -12,12 +12,12 @@ Las inscripciones de cada grupo dialectal de la tesis doctoral *Las variedades d
 | `jonico_atico_koine.csv` | Jónico, ático, koiné y jónico-ático sin precisar (139) |
 | `otros_dialectos.csv` | Macedonio, eleo, aqueo, rodio y textos no griegos (14) |
 | `mezcla_dialectal.csv` | Mezcla dialectal, con los grupos que se combinan (95) |
-| `no_jonico_aticas.csv` | Inscripciones no jónico-áticas, con los rasgos que excluyen el jónico-ático y, en las dudosas, el motivo de la duda (844) |
+| `no_jonico_aticas.csv` | Inscripciones no jónico-áticas, con los rasgos que excluyen el jónico-ático y, en las dudosas, el motivo de la duda (845) |
 
-Las nueve listas suman las 1.468 inscripciones clasificadas; cada inscripción figura una sola vez, en su grupo principal. Las referencias siguen las ediciones (*I.Dodone DVC* 123A, *I.Dodone Lhôte* 89Aa), y los textos y las fechas se reproducen tal como figuran en ellas. La certeza es segura, dudosa o de solo nombre o alfabeto. Los archivos están en UTF-8 y separados por comas; los textos conservan los saltos de línea de la edición.
+Las nueve listas suman las 1.469 inscripciones clasificadas; cada inscripción figura una sola vez, en su grupo principal. Las referencias siguen las ediciones (*I.Dodone DVC* 123A, *I.Dodone Lhôte* 89Aa), y los textos y las fechas se reproducen tal como figuran en ellas. La certeza es segura, dudosa o de solo nombre o alfabeto. Los archivos están en UTF-8 y separados por comas; los textos conservan los saltos de línea de la edición.
 
 Se generan con `scripts/listas_zenodo.py` a partir de los datos del atlas (`src/data`). Licencia: CC BY-NC-ND 4.0; los textos de las inscripciones conservan las condiciones de sus ediciones.
 
 ---
 
-**Inscription lists.** The inscriptions of each dialectal group of the PhD thesis, with their text and date as given in the editions and their dialect attribution and degree of certainty (UTF-8 CSV). The nine lists add up to the 1,468 classified inscriptions. Figures follow the state of the thesis at the date of each version.
+**Inscription lists.** The inscriptions of each dialectal group of the PhD thesis, with their text and date as given in the editions and their dialect attribution and degree of certainty (UTF-8 CSV). The nine lists add up to the 1,469 classified inscriptions. Figures follow the state of the thesis at the date of each version.
