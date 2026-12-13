@@ -122,7 +122,7 @@ def ptext(p, cursiva=False):
     """Texto de un párrafo; con `cursiva`, las cursivas como <i> (renderDesc ya pone las de I.Dodone DVC y Lhôte, y necesita esas citas sin marcas)."""
     out = []
     for r in p.iter(W + "r"):
-        t = "".join((ch.text or "") if ch.tag == W + "t" else " " if ch.tag == W + "tab" else "" for ch in r)
+        t = "".join((ch.text or "") if ch.tag == W + "t" else " " if ch.tag == W + "tab" else "-" if ch.tag == W + "noBreakHyphen" else "" for ch in r)
         i = r.find(f"{W}rPr/{W}i")
         if cursiva and t.strip() and i is not None and i.get(W + "val") not in ("0", "false"):
             t = f"<i>{t}</i>"

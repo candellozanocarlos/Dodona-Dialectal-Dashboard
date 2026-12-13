@@ -7,9 +7,9 @@
   "es": "<i>Doris severior</i>",
   "en": "<i>Doris severior</i>"
  },
- "1rajkamwg": {
-  "es": "38 inscripciones",
-  "en": "38 inscriptions"
+ "17e7049t8hs": {
+  "es": "36 inscripciones",
+  "en": "36 inscriptions"
  },
  "116zryjcdtb": {
   "es": "Alfabeto corintio sin rasgo no jónico-ático visible",
@@ -27,10 +27,6 @@
   "es": "Antropónimo en Θεο-, Θευ-, Κλεο- o Κλευ- sin rasgo noroccidental",
   "en": "Personal name in Θεο-, Θευ-, Κλεο- or Κλευ- without a Northwest Doric feature"
  },
- "1yf5smy14h1": {
-  "es": "Antropónimo o alfabeto",
-  "en": "Personal name or alphabet"
- },
  "2bh9t7d3abe": {
   "es": "Antropónimo restituido (Ἐσκύ[λος])",
   "en": "Restored personal name (Ἐσκύ[λος])"
@@ -38,6 +34,10 @@
  "1fqq7in8zo9": {
   "es": "Antropónimo, étnico o alfabeto",
   "en": "Personal name, ethnic or alphabet"
+ },
+ "1t6nbsecu6a": {
+  "es": "Aspiración con el signo Ͱ y partícula κα",
+  "en": "Aspiration with the sign Ͱ and the particle κα"
  },
  "mv6rox7z3o": {
   "es": "ático (dudosa)",
@@ -147,12 +147,12 @@
   "es": "Rasgo propio del noroccidental",
   "en": "Feature peculiar to Northwest Doric"
  },
- "nnhcqp0rm1": {
-  "es": "Rasgo que excluye el eolio (futuro dórico, -μες, -ντι, ἕρπω…)",
+ "24upo6x1obe": {
+  "es": "Rasgo que excluye el eólico (futuro dórico, -μες, -ντι, ἕρπω…)",
   "en": "Feature that excludes Aeolic (Doric future, -μες, -ντι, ἕρπω…)"
  },
- "v8zj6a27gj": {
-  "es": "Rasgo que no excluye el eolio u otra interpretación posible",
+ "1oz24pui4qd": {
+  "es": "Rasgo que no excluye el eólico u otra interpretación posible",
   "en": "Feature that does not exclude Aeolic, or another possible interpretation"
  },
  "q5o76phgun": {
@@ -171,9 +171,13 @@
   "es": "solo nombre",
   "en": "name only"
  },
- "1i7ksr0wg70": {
-  "es": "Solo rasgos compartidos con el eolio",
+ "1k3togm63ro": {
+  "es": "Solo rasgos compartidos con el eólico",
   "en": "Only features shared with Aeolic"
+ },
+ "1isr864s68x": {
+  "es": "Solo un antropónimo (Ϝάσον̣ι)",
+  "en": "Only a personal name (Ϝάσον̣ι)"
  },
  "2cietzyb3a6": {
   "es": "Solo un antropónimo (Θευκλεῖ)",

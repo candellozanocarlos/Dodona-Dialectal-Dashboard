@@ -90,6 +90,9 @@ def filas_js(clave):
                 vis = [k.replace("LOD ", "Lhôte ") for k in d2] + n2
                 partes.append(f"{c} ({', '.join(vis)})")
             clas = "; ".join(partes)
+            m = re.match(r"\(([^;]+); (.+)\)$", cl[-1])
+            if m:   # una sola clasificación con certezas distintas: «dórico general (segura; dudosas 848 y 3174A)»
+                clas = f"{cl[0]} ({m[1]}; {m[2]} {re.sub(r', ([^,]+)$', r' y \1', ', '.join(vis))})"
         else:
             clas = clas.replace("\n", " ")
         if dvcs:

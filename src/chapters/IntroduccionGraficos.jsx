@@ -33,7 +33,7 @@ const cuadros = (desde, n) => {
 };
 const grupo = (inicio) => GRUPOS_INT.find((g) => g.name.startsWith(inicio));
 const GRUPOS = [
-  ["Dórico (", "dorico", tr("Dórico general", "General Doric"), "dorico"],
+  ["Dórico general", "dorico", tr("Dórico general", "General Doric"), "dorico"],
   ["Dórico noroccidental", "doricoNO", tr("Dórico noroccidental", "Northwest Doric"), "dorico"],
   ["Doris severior", "severior", "Doris severior", "dorico"],
   ["Tesalio", "tesalio", tr("Tesalio", "Thessalian"), "eolicos"],

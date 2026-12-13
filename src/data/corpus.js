@@ -44,7 +44,10 @@ import { EN } from "../i18n/index.js";
 // Fila 228, 9/12/2026: 1635B, ática, pasa a dudosa (hιεράν no excluye el tesalio): jónico-ático 73/64/2, ático 9/8; global 1.468 (1.113/327/28).
 // Fila 233, 10/12/2026: 998B, 1366B, 1591A, 2639B, 2802B, 3222B, 3261B, 3330A, 3336A, 3677A y 4092A (solo la familia de πάομαι) y 1060A (tesalia) pasan a dudosas: dórico general 118/72/3, tesalio 47/30/3; global 1.468 (1.101/339/28).
 // Fila 237, 11/12/2026: 4214A (ἐμὰν, con ᾱ) pasa a NO JON-ÁT, dudosa: no jónico-áticas 845 (763/80/2); global 1.469 (1.101/340/28).
-export const TOTAL_CORPUS = 1469;
+// Fila 238, 13/12/2026 (revisión de los caps. 5 y 6): 157B (solo nombre), 1460B, 2087A y 3975A (dudosas) pasan de sin clasificar al dórico general; 1108A, de NO JON-ÁT
+// al dórico general (dudosa); 2196A, de sin clasificar a NO JON-ÁT (dudosa); 160A, 558B, 1616B y 2229A, a seguras; 2423B, 2962B, 3648A y 3693B (mezcla), a dudosas;
+// 150A y 934A (tesalias), de solo alfabeto a dudosas; 1088A, a solo nombre: dórico general 198 (121/72/5), NO JON-ÁT 845 (762/81/2), mezcla 95 (40/44/11), tesalio 80 (47/32/1); global 1.474 (1.099/347/28).
+export const TOTAL_CORPUS = 1474;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -60,7 +63,8 @@ export const TOTAL_SEV = 18; // fila 226, 8/12/2026: entra 2552A (dudosa); fila 
 // Fila 218, 30/11/2026: vuelven 848 y 3174A: Doris mitior 188 + Dórico Magna Grecia 2 = 190.
 // Fila 222, 3/12/2026: entra 941B: Doris mitior 189 + Dórico Magna Grecia 2 = 191.
 // Fila 226, 8/12/2026: entran 2012A y 3030A: Doris mitior 191 + Dórico Magna Grecia 2 = 193; noroccidental, 69.
-export const TOTAL_DOR = 193;
+// Fila 238, 13/12/2026: entran 157B, 1108A, 1460B, 2087A y 3975A: Doris mitior 196 + Dórico Magna Grecia 2 = 198.
+export const TOTAL_DOR = 198;
 export const TOTAL_DOR_NO = 69;
 
 // Macrogrupos dialectales del corpus (suman TOTAL_CORPUS), de mayor a menor; DIALECTO_MACRO del Excel (30/11/2026, fila 217).
