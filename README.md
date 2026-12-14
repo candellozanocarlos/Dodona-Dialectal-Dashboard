@@ -12,7 +12,7 @@ The atlas is bilingual: the Spanish version, in the language of the thesis, is a
 
 ## How to cite
 
-> Candel Lozano, C. (2026). *Atlas dialectal de las laminillas oraculares de Dodona* (v2.2.0) [Interactive atlas and source code]. Zenodo. https://doi.org/10.5281/zenodo.24130445
+> Candel Lozano, C. (2026). *Atlas dialectal de las laminillas oraculares de Dodona* (v2.2.1) [Interactive atlas and source code]. Zenodo. https://doi.org/10.5281/zenodo.24130445
 
 In BibTeX format:
 
@@ -22,7 +22,7 @@ In BibTeX format:
   title     = {{Atlas dialectal de las laminillas oraculares de Dodona}},
   year      = 2026,
   publisher = {Zenodo},
-  version   = {v2.2.0},
+  version   = {v2.2.1},
   doi       = {10.5281/zenodo.24130445},
   url       = {https://doi.org/10.5281/zenodo.24130445}
 }
