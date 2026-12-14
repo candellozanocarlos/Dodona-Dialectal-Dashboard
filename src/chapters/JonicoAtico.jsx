@@ -137,7 +137,7 @@ const CONTEXTO = {
     nav: tr("El grupo jónico-ático", "The Attic-Ionic group"), navSub: tr("cap. 7.3.1 · la unidad del grupo y unos consultantes lejanos", "ch. 7.3.1 · the unity of the group and inquirers from afar"), color: COLOR,
     titulo: tr("El jónico, el ático y la koiné", "Ionic, Attic and the Koine"), sub: tr("Un grupo dialectal unitario de fronteras difusas", "A unitary dialectal group with blurred boundaries"),
     intro: <>
-      {tr(<>El jónico y el ático forman un grupo dialectal unitario, que Buck (1955: 8) incluye, junto al eolio y al arcadochipriota, en la
+      {tr(<>El jónico y el ático forman un grupo dialectal unitario, que Buck (1955: 8) incluye, junto al eólico y al arcadochipriota, en la
       división oriental del griego y que comparte un conjunto de innovaciones prehistóricas, entre ellas la anteriorización de la ᾱ
       heredada, que se fecha hacia el 1000 a.C., en vísperas de la colonización ática de Jonia. La frontera entre ambos se difuminó con
       el tiempo: tras las guerras médicas el ático desplazó al jónico como dialecto de mayor prestigio y, del contacto entre atenienses y
@@ -220,7 +220,7 @@ const CONTEXTO = {
         {tr(<>El εἰρωτᾶι de <Ref src="DVC" id="1881A" /> (principios del s. IV a.C.) y de <Ref src="Lhôte" id="100A" /> (primer cuarto del
         s. IV a.C.) remite al jónico minorasiático. Esquilino pregunta en esta última si le conviene navegar hacia el Adriático, en los
         años en que Dionisio el Viejo refundaba el emporio de Adria, y unos navegantes dudan entre quedarse en Ambracia o partir hacia
-        Μεσσήνην en <Ref src="Lhôte" id="106A" /> (s. IV a.C.); ocho de las quince consultas jonias se refieren al trabajo o al comercio.</>, <>The εἰρωτᾶι of <Ref src="DVC" id="1881A" /> (early 4th c. BC) and of <Ref src="Lhôte" id="100A" /> (first quarter of the
+        Μεσσήνην en <Ref src="Lhôte" id="106A" /> (s. IV a.C.); ocho de las quince consultas jónicas se refieren al trabajo o al comercio.</>, <>The εἰρωτᾶι of <Ref src="DVC" id="1881A" /> (early 4th c. BC) and of <Ref src="Lhôte" id="100A" /> (first quarter of the
         4th c. BC) points to the Ionic of Asia Minor. In the latter, Aeschylinus asks whether it is advisable for him to sail to the
         Adriatic, in the years when Dionysius the Elder was refounding the emporion of Adria, and some seafarers hesitate between staying
         in Ambracia and setting out for Μεσσήνην in <Ref src="Lhôte" id="106A" /> (4th c. BC); eight of the fifteen Ionic inquiries concern

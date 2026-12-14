@@ -83,7 +83,7 @@ LUGARES = [
      [("Lhôte 103A", "εἰς Συρακόσας", T, True)],
      "Aristón pregunta si le conviene y le es posible navegar a Siracusa para dirigirse después a la colonia; según Lhôte (2006: 219-220), es un ateniense que piensa trasladarse a ella."),
     ("alicia", "Alicia", "Ἀλυζία", 20.990, 38.640, (0.22, -0.12), "Acarnania",
-     [("Lhôte 63", "ἐς Ἀλυζέαν", T, True)], "En Acarnania; el topónimo conserva la ᾱ de su forma local en una consulta jonia (πρήξει)."),
+     [("Lhôte 63", "ἐς Ἀλυζέαν", T, True)], "En Acarnania; el topónimo conserva la ᾱ de su forma local en una consulta jónica (πρήξει)."),
     ("adriatico", "Adriático", "Ἀδρίας", 17.300, 42.050, (0.0, -0.29), "Mar Adriático",
      [("Lhôte 100A", "ἐς Ἀδρίαν", T, True)],
      "El jonio Esquilino pregunta si le conviene navegar hacia el Adriático, en los años en que Dionisio el Viejo refundaba el emporio de Adria."),

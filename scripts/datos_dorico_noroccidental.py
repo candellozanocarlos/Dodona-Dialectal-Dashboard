@@ -127,7 +127,7 @@ LUGARES = [  # id, nombre, griego, lon, lat, rótulo (dx, dy en grados), ámbito
      "entre las mezclas dialectales."),
     ("atamanes", "Atamanes", "Ἀθαμᾶνες", 21.40, 39.48, (0.09, 0.0), "Epiro · Atamania",
      [("DVC 4016A", 1, "Ἀθ̣[α]μᾶ̣ν̣[ες]", E)],
-     "Consulta pública de la primera mitad del s. IV a.C.; carece de rasgos que excluyan el eolio y figura entre las no jónico-áticas."),
+     "Consulta pública de la primera mitad del s. IV a.C.; carece de rasgos que excluyan el eólico y figura entre las no jónico-áticas."),
     ("dexaireatas", "Dexaireatas", "Δεξαιρεᾶται", 20.40, 40.12, (0.09, 0.0), "Caonia (ubicación aproximada)",
      [("DVC 1070A", 1, "Δεξαιρ̣εᾶται", E)],
      "En CIOD, Lhôte identifica a los dexaireatas con los Δέξαροι caones de Esteban de Bizancio y los entiende como el objeto de "

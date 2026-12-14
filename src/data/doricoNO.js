@@ -2017,7 +2017,7 @@ export const TOPONYMS_NO = [
    0.0
   ],
   "ambito": "Epiro · Atamania",
-  "note": "Consulta pública de la primera mitad del s. IV a.C.; carece de rasgos que excluyan el eolio y figura entre las no jónico-áticas.",
+  "note": "Consulta pública de la primera mitad del s. IV a.C.; carece de rasgos que excluyan el eólico y figura entre las no jónico-áticas.",
   "mentions": [
    {
     "ref": "4016A",

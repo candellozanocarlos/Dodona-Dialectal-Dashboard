@@ -24,7 +24,7 @@ INSC = Path(os.environ.get("INSC_DOR", DATOS / "inscriptions.json"))
 ex = Excel()
 EX, LH2DVC, col = ex.filas, ex.lh2dvc, ex.col
 CAP = {k: r for k, r in EX.items() if col(r, "DIALECTO_SUB") in ("Doris mitior", "Dórico Magna Grecia")}
-assert len(CAP) == 198, len(CAP)   # 198 desde el 13/12/2026 (fila 238: entran 157B, 1108A, 1460B, 2087A y 3975A); 193 desde el 8/12/2026 (fila 226: entran 2012A y 3030A); 191 desde el 3/12/2026 (fila 222: entra 941B); 190 desde el 30/11/2026 (fila 218: vuelven 848 y 3174A); 188 desde el 30/11/2026 (filas 216-217: entran 558B, 1616B y 2229A); 185 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 186 desde el 20/11/2026 (fila 205: entran diez con παμπασία legible); 176 desde el 3/11/2026 (fila 186: entran 257A y 574A); 176 hasta el 27/10/2026 (fila 173: 1673B, 3612B y 3871 pasan a no jónico-áticas); 174 desde el 2/11/2026 (fila 182: entra 1993A)
+assert len(CAP) == 199, len(CAP)   # 199 desde el 14/12/2026 (fila 240: entra 1574B); 198 desde el 13/12/2026 (fila 238: entran 157B, 1108A, 1460B, 2087A y 3975A); 193 desde el 8/12/2026 (fila 226: entran 2012A y 3030A); 191 desde el 3/12/2026 (fila 222: entra 941B); 190 desde el 30/11/2026 (fila 218: vuelven 848 y 3174A); 188 desde el 30/11/2026 (filas 216-217: entran 558B, 1616B y 2229A); 185 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 186 desde el 20/11/2026 (fila 205: entran diez con παμπασία legible); 176 desde el 3/11/2026 (fila 186: entran 257A y 574A); 176 hasta el 27/10/2026 (fila 173: 1673B, 3612B y 3871 pasan a no jónico-áticas); 174 desde el 2/11/2026 (fila 182: entra 1993A)
 
 
 def etiqueta(r):
@@ -90,7 +90,7 @@ for nom, ps in [("s. VI", ["VI"]), ("Transición VI–V", ["VI-V"]), ("s. V", ["
     ARCA.append(fila)
 corintias = alf["Corintio"]
 GRUPOS_COR = [
-    ("excluye", "Un rasgo que excluye por sí solo el eolio", ["DVC 1393", "Lhôte 41"],
+    ("excluye", "Un rasgo que excluye por sí solo el eólico", ["DVC 1393", "Lhôte 41"],
      "ὀπτίλλος en I.Dodone DVC 1393 y el participio ἐάσσαι en I.Dodone Lhôte 41."),
     ("paomai", "La familia de πάομαι", ["DVC 6A", "DVC 146A", "DVC 941B", "DVC 1381B"], "πέπατα<ι>, πεπαμένος y παμπασία (en 941B, dudosa, πα(μπ)αθίαν, con μπ suplido por los editores)."),
     ("nombre", "Solo un antropónimo", ["DVC 157B", "DVC 2448A"], "Κλεπώ en 2448A (Katsadima 2017: 132 nn. 14-15, 139) y Ξενοφίλα en 157B, cuya ᾱ solo excluye el jónico-ático."),
@@ -103,7 +103,7 @@ usadas = {k for g in GRUPOS_COR for k in g[2]}
 assert usadas <= set(corintias), usadas - set(corintias)
 GRUPOS_COR.insert(3, ("seguras", "Rasgo común y alfabeto corintio: dórica segura", sorted(set(corintias) - usadas,
                       key=lambda k: (k.startswith("Lhôte"), int(re.search(r"\d+", k).group()))),
-                      "Rasgos comunes al dórico y a otros dialectos (κα, ᾱ, digamma o ζώω), que el alfabeto corintio, ajeno al eolio, "
+                      "Rasgos comunes al dórico y a otros dialectos (κα, ᾱ, digamma o ζώω), que el alfabeto corintio, ajeno al eólico, "
                       "basta para atribuir al dórico. En 3641A, la alfa de κα es insegura, pero la posición de la partícula, entre πότερα y el optativo, la asegura."))
 assert len(GRUPOS_COR[3][2]) == 33, len(GRUPOS_COR[3][2])   # 33 desde el 25/11/2026 (fila 212: 135A pasa a la mezcla); 34 desde el 4/11/2026 (fila 188: 413B no es corintia); 35 desde el 27/10/2026 (fila 171: 3641A segura)
 DIAG_COLS = list(F.COLS)
