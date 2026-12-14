@@ -151,8 +151,8 @@ const ORACULO = tr([
   ["Public and private inquiries", "In literature, the inquiries are almost always public and deal with politics or war. On lead, only 32 of the 4,216 texts of the 2013 edition are regarded as public (Parker 2016: 75; Frank 2026: 55), and none of them concerns war. The rest ask about everyday life, such as marriage, children, business, travel or health."],
 ]);
 
-// ── Figuras 1 y 2 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en barras al 100 % como int_5_naios e int_7_naios_cruce ──
-// Azul, con iota; arena, sin ella (los colores de las figuras). En la figura 2, la línea discontinua marca el 50 %.
+// ── Figuras 4 y 5 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en barras al 100 % como int_5_naios e int_7_naios_cruce ──
+// Azul, con iota; arena, sin ella (los colores de las figuras). En la figura 4, la línea discontinua marca el 50 %.
 const LEYENDA_NAIOS = [[COLOR, tr("Con <i>iota</i> (Νάϊος)", "With <i>iota</i> (Νάϊος)")], [SIN, tr("Sin <i>iota</i> (Νᾶος)", "Without <i>iota</i> (Νᾶος)")]];
 const pctNaios = (x, n) => tr(`${pct(x, n)} %`, `${pct(x, n)}%`);
 const Barra100 = ({ con, sin, alto = 24, minRotulo = 9, mitad = true }) => {
@@ -180,7 +180,7 @@ const LeyendaNaios = () => (
   </div>
 );
 const ROTULO_NAIOS = { fontFamily: "var(--fb)", fontSize: 12.5, color: C.text, textAlign: "right", paddingRight: 10 };
-// Figura 2: en total y por periodos, con el número de formas de cada barra.
+// Figura 4: en total y por periodos, con el número de formas de cada barra.
 const NaiosPeriodos = () => (
   <div style={{ display: "grid", gridTemplateColumns: "minmax(120px, 210px) 1fr auto", gap: "9px 0", alignItems: "center" }}>
     {NAIOS_INT.map((d, i) => (
@@ -193,7 +193,7 @@ const NaiosPeriodos = () => (
     ))}
   </div>
 );
-// Figura 3: por grupo dialectal y periodo; cada barra suma el 100 % de su casilla.
+// Figura 5: por grupo dialectal y periodo; cada barra suma el 100 % de su casilla.
 const NaiosCruce = () => (
   <div style={{ overflowX: "auto" }}>
     <div style={{ display: "grid", gridTemplateColumns: `minmax(120px, 170px) repeat(${NAIOS_CRUCE_INT.periodos.length}, minmax(96px, 1fr))`, gap: "8px 10px", alignItems: "center", minWidth: 560 }}>
@@ -561,18 +561,18 @@ export default function Introduccion({ switcher }) {
           <Fichas items={ORACULO} min={320} />
         </Sec>
         <Sec title={tr("Νάϊος y Νᾶος en las consultas de Dodona", "Νάϊος and Νᾶος in the Dodona inquiries")}
-          sub={tr("Figuras 1 y 2 de la tesis (cap. 2.2) · Formas del epíteto de Zeus legibles, según la datación de la edición",
-            "Figures 1 and 2 of the thesis (ch. 2.2) · Legible forms of the epithet of Zeus, according to the dating of the edition")}
-          note={tr("El epíteto se escribe con <i>iota</i> en 94 formas y sin ella en 75, desde el s. V a.C. y sin diferencias entre los grupos dialectales. La alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100 % de su periodo o de su casilla, y en la figura 2 la línea discontinua marca el 50 %. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
-            "The epithet is written with <i>iota</i> in 94 forms and without it in 75, from the 5th c. BC onwards and with no differences between the dialectal groups. The alternation is explained by the loss of the <i>iota</i> of diphthongs before a vowel, common to many dialects. The forms in which the epithet can be read are counted, even if the ending is restored. Each bar adds up to 100% of its period or cell, and in figure 2 the dashed line marks 50%. Hovering over a bar shows its figures and percentages.")}>
+          sub={tr("Figuras 4 y 5 de la tesis (cap. 2.2) · Formas del epíteto de Zeus legibles, según la datación de la edición",
+            "Figures 4 and 5 of the thesis (ch. 2.2) · Legible forms of the epithet of Zeus, according to the dating of the edition")}
+          note={tr("El epíteto se escribe con <i>iota</i> en 94 formas y sin ella en 75, desde el s. V a.C. y sin diferencias entre los grupos dialectales. La alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100 % de su periodo o de su casilla, y en la figura 4 la línea discontinua marca el 50 %. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
+            "The epithet is written with <i>iota</i> in 94 forms and without it in 75, from the 5th c. BC onwards and with no differences between the dialectal groups. The alternation is explained by the loss of the <i>iota</i> of diphthongs before a vowel, common to many dialects. The forms in which the epithet can be read are counted, even if the ending is restored. Each bar adds up to 100% of its period or cell, and in figure 4 the dashed line marks 50%. Hovering over a bar shows its figures and percentages.")}>
           <LeyendaNaios />
           <Card accent={COLOR}>
-            <div style={{ ...TITULO, marginBottom: 12 }}>{tr("En total y por periodos (fig. 2)", "In total and by period (fig. 2)")}</div>
+            <div style={{ ...TITULO, marginBottom: 12 }}>{tr("En total y por periodos (fig. 4)", "In total and by period (fig. 4)")}</div>
             <NaiosPeriodos />
           </Card>
           <div style={{ marginTop: 12 }}>
             <Card accent={COLOR}>
-              <div style={{ ...TITULO, marginBottom: 12 }}>{tr("Por grupo dialectal y periodo (fig. 3)", "By dialectal group and period (fig. 3)")}</div>
+              <div style={{ ...TITULO, marginBottom: 12 }}>{tr("Por grupo dialectal y periodo (fig. 5)", "By dialectal group and period (fig. 5)")}</div>
               <NaiosCruce />
             </Card>
           </div>

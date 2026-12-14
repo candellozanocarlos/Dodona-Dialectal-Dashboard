@@ -96,7 +96,7 @@ import graficos_no_jonico_aticas as NJA  # noqa: E402
 COMPAT = dict(zip(["DBHTLA", "DBH", "DHT", "DB", "DBHTL", "DBHTA", "DBHT", "DH"], (n for _, _, n in NJA.COMPATIBLES)))
 assert [d.split("\n")[0] for d, _, _ in NJA.COMPATIBLES[:4]] == ["Cualquiera salvo", "Dórico, beocio o", "Dórico o tesalio", "Dórico o beocio"]
 
-# Figuras 1 y 2 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en total y por periodos, y por grupo dialectal y periodo, con las
+# Figuras 4 y 5 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en total y por periodos, y por grupo dialectal y periodo, con las
 # cifras de grafico_naios.py (FILAS y CRUCE; recuento del 6 dic. 2026 sobre el Excel).
 import grafico_naios as NA  # noqa: E402
 NAIOS = [{"name": n.replace("\n", " "), "con": a, "sin": b} for n, a, b in NA.FILAS]
@@ -134,7 +134,7 @@ partes = [
     "// No jónico-áticas de cada conjunto de dialectos compatibles (cap. 7.6, §4): D, griego occidental; B, beocio; H, tesalio de",
     "// Histiótide; T, resto del tesalio; L, lesbio; A, arcadio-chipriota.",
     f"export const COMPAT_INT = {J(COMPAT)};",
-    "// Figuras 1 y 2 de la tesis (cap. 2.2; grafico_naios.py): formas del epíteto con iota (Νάϊος) y sin ella (Νᾶος), en total",
+    "// Figuras 4 y 5 de la tesis (cap. 2.2; grafico_naios.py): formas del epíteto con iota (Νάϊος) y sin ella (Νᾶος), en total",
     "// y por periodos (int_5_naios), y por grupo dialectal y periodo (int_7_naios_cruce), según la datación de la edición.",
     f"export const NAIOS_INT = {J(NAIOS)};",
     f"export const NAIOS_CRUCE_INT = {J(NAIOS_CRUCE)};",
