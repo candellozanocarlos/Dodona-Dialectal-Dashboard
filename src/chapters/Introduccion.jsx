@@ -302,26 +302,26 @@ const Debates = () => (
 // ── Cap. 4 ──
 const EDICIONES = tr([
   { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, con la ayuda de Foucart",
-    desc: "Dio a conocer un procedimiento oracular sin paralelos. Sus facsímiles siguen siendo indispensables, porque buena parte de la colección se ha perdido desde entonces (Lhôte 2006: 2-3, 6)." },
+    desc: "Dio a conocer un procedimiento oracular sin paralelos. Sus facsímiles siguen siendo indispensables, porque buena parte de la colección se ha perdido desde entonces (Lhôte 2006: 2-3)." },
   { event: <>De Pomtow a la <i>Sammlung</i></>, date: "1883-1899", agent: "Pomtow; O. Hoffmann",
     desc: "Pomtow reeditó las consultas por temas y Hoffmann, por dialectos (<i>SGDI</i> 1557-1598). La edición de Hoffmann fue durante más de un siglo el mejor corpus de las laminillas (Lhôte 2006: 4)." },
   { event: "Publicaciones selectivas", date: "s. XX", agent: "Evangelidis, Dakaris, Vokotopoulou, Christidis",
     desc: "Los hallazgos aumentaron mucho más deprisa que las publicaciones, y las laminillas inéditas se acumularon en el museo de Ioánina. Méndez Dosuna (1985: 19) reclamó con urgencia un corpus con textos seguros." },
   { event: <i>I.Dodone Lhôte</i>, date: "2006", agent: "É. Lhôte",
-    desc: "La primera edición de conjunto desde la de Hoffmann, con 167 números, más tres <i>bis</i>, y unos doscientos textos. Revisa las lecturas, cuando fue posible sobre los originales, y reproduce los facsímiles (Lhôte 2006: 6-7, 22-23)." },
+    desc: "La primera edición de conjunto desde la de Hoffmann, con 167 números, más tres <i>bis</i>, y unos doscientos textos. Revisa las lecturas, cuando fue posible sobre los originales, y reproduce los facsímiles (Lhôte 2006: 6-7)." },
   { event: <i>I.Dodone DVC</i>, date: "2013", agent: "S. Dakaris, I. Vokotopoulou y A.-Ph. Christidis; la completó S. Tselikas",
     desc: "Los tres editores murieron antes de verla impresa. Recoge unas 1.250 laminillas, casi todas de las campañas de 1929-1932 y 1935, con 4.216 textos. Sus facsímiles se han elogiado, pero faltan la introducción de los editores y las fotografías (Tselikas 2017: 36; 2018: 249 n. 2), y las fechas no se justifican y tienden a ser demasiado altas (Lhôte 2017b: 41; Méndez Dosuna 2016: 119)." },
   { event: "Dodona Online", date: "en curso", agent: "P. Bonnechere y un equipo internacional",
     desc: "El proyecto de una reedición colectiva de todas las laminillas está suspendido, pero continúa en dos trabajos que pueden consultarse en línea, <i>CIOD</i>, una selección comentada de Lhôte y J.-M. Carbon, e I.Dodone Online, la reedición de trescientas inscripciones que dirige Elena Martín González en la Universidad de Valladolid (Martín González 2024: 76-77)." },
 ], [
   { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, with the help of Foucart",
-    desc: "It made known an oracular procedure without parallel. Its facsimiles remain indispensable, because much of the collection has been lost since then (Lhôte 2006: 2-3, 6)." },
+    desc: "It made known an oracular procedure without parallel. Its facsimiles remain indispensable, because much of the collection has been lost since then (Lhôte 2006: 2-3)." },
   { event: <>From Pomtow to the <i>Sammlung</i></>, date: "1883-1899", agent: "Pomtow; O. Hoffmann",
     desc: "Pomtow re-edited the inquiries by subject and Hoffmann by dialect (<i>SGDI</i> 1557-1598). For more than a century Hoffmann's edition was the best corpus of the lamellae (Lhôte 2006: 4)." },
   { event: "Selective publications", date: "20th c.", agent: "Evangelidis, Dakaris, Vokotopoulou, Christidis",
     desc: "The finds grew much faster than the publications, and the unpublished lamellae accumulated in the Ioannina museum. Méndez Dosuna (1985: 19) urgently called for a corpus with reliable texts." },
   { event: <i>I.Dodone Lhôte</i>, date: "2006", agent: "É. Lhôte",
-    desc: "The first comprehensive edition since Hoffmann's, with 167 numbers, plus three <i>bis</i>, and some two hundred texts. It revises the readings, where possible on the originals, and reproduces the facsimiles (Lhôte 2006: 6-7, 22-23)." },
+    desc: "The first comprehensive edition since Hoffmann's, with 167 numbers, plus three <i>bis</i>, and some two hundred texts. It revises the readings, where possible on the originals, and reproduces the facsimiles (Lhôte 2006: 6-7)." },
   { event: <i>I.Dodone DVC</i>, date: "2013", agent: "S. Dakaris, I. Vokotopoulou and A.-Ph. Christidis; completed by S. Tselikas",
     desc: "The three editors died before seeing it in print. It contains some 1,250 lamellae, almost all from the campaigns of 1929-1932 and 1935, with 4,216 texts. Its facsimiles have been praised, but the editors' introduction and photographs are missing (Tselikas 2017: 36; 2018: 249 n. 2), and the dates are not justified and tend to be too high (Lhôte 2017b: 41; Méndez Dosuna 2016: 119)." },
   { event: "Dodona Online", date: "in progress", agent: "P. Bonnechere and an international team",
@@ -342,25 +342,25 @@ const PARADOJA = tr("El dialecto que con más probabilidad está representado en
   "The dialect most likely to be represented in the corpus is the hardest to recognize in it.");
 const MARCO = tr([
   ["Los dialectos griegos y su estudio", "La investigación los reúne en cuatro grandes grupos, el jónico-ático, el arcadio-chipriota, el eólico y el griego occidental. El lugar del noroccidental es lo más discutido, porque para Méndez Dosuna (1985: 508-510) es un área de convergencia y para García Ramón (2018: 73-74), un subgrupo con estatuto propio. La tesis adopta esa clasificación como marco, sin perder de vista sus límites."],
-  ["El dialecto del Epiro", "Debía de ser el de la mayoría de los consultantes y el del propio santuario, pero es uno de los peor conocidos. Fuera de Dodona y de las colonias, la epigrafía anterior al s. IV a.C. es una rareza en la región, y en su variedad dórica, del grupo noroccidental, no ha podido aislarse ningún rasgo exclusivo de los epirotas (Filos 2018a: 222-224, 233-234)."],
+  ["El dialecto del Epiro", "Debía de ser el de la mayoría de los consultantes y el del propio santuario, pero es uno de los peor conocidos. Fuera de Dodona y de las colonias, la epigrafía anterior al s. IV a.C. es una rareza en la región (Filos 2018a: 223), y en su variedad dórica, del grupo noroccidental, no ha podido aislarse ningún rasgo exclusivo de los epirotas (2018a: 234)."],
 ], [
   ["The Greek dialects and their study", "Scholarship groups them into four large sets, Attic-Ionic, Arcado-Cypriot, Aeolic and West Greek. The place of Northwest Greek is the most debated issue, since for Méndez Dosuna (1985: 508-510) it is an area of convergence and for García Ramón (2018: 73-74) a subgroup in its own right. The thesis adopts that classification as a framework, without losing sight of its limits."],
-  ["The dialect of Epirus", "It must have been that of most inquirers and of the sanctuary itself, but it is one of the least known. Outside Dodona and the colonies, epigraphy earlier than the 4th c. BC is a rarity in the region, and within its Doric variety, of the Northwest group, no feature exclusive to the Epirotes has been isolated (Filos 2018a: 222-224, 233-234)."],
+  ["The dialect of Epirus", "It must have been that of most inquirers and of the sanctuary itself, but it is one of the least known. Outside Dodona and the colonies, epigraphy earlier than the 4th c. BC is a rarity in the region (Filos 2018a: 223), and within its Doric variety, of the Northwest group, no feature exclusive to the Epirotes has been isolated (2018a: 234)."],
 ]);
 const APORTAN = tr([
   ["Las variedades peor documentadas", "Entre ellas se cuentan el griego del Epiro, el tesalio de Histiótide y el dórico de la Magna Grecia y de Sicilia."],
   ["El alfabeto y el dialecto", "Una parte de las consultas está escrita en el alfabeto de una región, que no siempre se corresponde con el dialecto del texto."],
   ["La difusión de la koiné", "Puede seguirse en textos privados, y no solo en los documentos oficiales (Giannakis 2024a: 52-53)."],
-  ["El contacto entre dialectos", "Las mezclas se han interpretado como reflejo de la convergencia lingüística en un santuario panhelénico (Poccetti 2017: 85, 93; Giannakis 2024a: 52-53). La tesis propone otra explicación para la mayoría de ellas (cap. 7.5, §5)."],
+  ["El contacto entre dialectos", "Las mezclas se han interpretado como reflejo de la convergencia lingüística en un santuario panhelénico (Poccetti 2017: 93; Giannakis 2024a: 52-53). La tesis propone otra explicación para la mayoría de ellas (cap. 7.5, §5)."],
 ], [
   ["The least documented varieties", "Among them are the Greek of Epirus, the Thessalian of Histiaeotis and the Doric of Magna Graecia and Sicily."],
   ["Alphabet and dialect", "Some of the inquiries are written in the alphabet of a particular region, which does not always match the dialect of the text."],
   ["The spread of the Koine", "It can be followed in private texts, and not only in official documents (Giannakis 2024a: 52-53)."],
-  ["Dialect contact", "The mixtures have been interpreted as a reflection of linguistic convergence in a Panhellenic sanctuary (Poccetti 2017: 85, 93; Giannakis 2024a: 52-53). The thesis proposes another explanation for most of them (ch. 7.5, §5)."],
+  ["Dialect contact", "The mixtures have been interpreted as a reflection of linguistic convergence in a Panhellenic sanctuary (Poccetti 2017: 93; Giannakis 2024a: 52-53). The thesis proposes another explanation for most of them (ch. 7.5, §5)."],
 ]);
 const ESTUDIOS = tr([
   ["1878-1883", "Carapanos y Pomtow", "Las primeras ediciones se centran en la lectura de los textos. Su variedad dialectal fue, desde el principio, una dificultad y un atractivo (Lhôte 2006: 2).", "ed"],
-  ["1899", "Hoffmann", "El primer estudio de la lengua. Ordena las consultas por dialectos y atribuye al Epiro la mayoría de las dóricas de procedencia indeterminada, un supuesto que la investigación posterior ha corregido (Lhôte 2006: 22, 363).", "dial"],
+  ["1899", "Hoffmann", "El primer estudio de la lengua. Ordena las consultas por dialectos y atribuye al Epiro la mayoría de las dóricas de procedencia indeterminada, un supuesto que la investigación posterior ha corregido (Lhôte 2006: 363).", "dial"],
   ["1985", "Méndez Dosuna", "El noroccidental es una variedad dórica conservadora, en la que no puede aislarse un dialecto epirota. La lengua de las laminillas necesita, advierte, un estudio por sí misma.", "dial"],
   ["2006", "Lhôte", "El primer estudio de conjunto desde el de Hoffmann. El jónico-ático, el tesalio y el beocio se reconocen con facilidad, pero ningún rasgo opone el dórico de los epirotas al de las colonias corintias.", "dial"],
   ["2013", "I.Dodone DVC", "La edición de 4.216 textos transforma la investigación.", "ed"],
@@ -371,7 +371,7 @@ const ESTUDIOS = tr([
   ["Esta tesis", "La primera clasificación dialectal completa", "Todas las inscripciones, con unos mismos criterios explícitos y un grado de certeza para cada adscripción.", "tesis"],
 ], [
   ["1878-1883", "Carapanos and Pomtow", "The first editions concentrate on reading the texts. Their dialectal variety was, from the start, both a difficulty and an attraction (Lhôte 2006: 2).", "ed"],
-  ["1899", "Hoffmann", "The first study of the language. It arranges the inquiries by dialect and ascribes to Epirus most of the Doric ones of undetermined provenance, an assumption that later research has corrected (Lhôte 2006: 22, 363).", "dial"],
+  ["1899", "Hoffmann", "The first study of the language. It arranges the inquiries by dialect and ascribes to Epirus most of the Doric ones of undetermined provenance, an assumption that later research has corrected (Lhôte 2006: 363).", "dial"],
   ["1985", "Méndez Dosuna", "Northwest Greek is a conservative Doric variety, within which no Epirote dialect can be isolated. The language of the lamellae, Méndez Dosuna warns, needs to be studied in its own right.", "dial"],
   ["2006", "Lhôte", "The first comprehensive study since Hoffmann's. Attic-Ionic, Thessalian and Boeotian are easy to recognize, but no feature sets the Doric of the Epirotes against that of the Corinthian colonies.", "dial"],
   ["2013", "I.Dodone DVC", "The edition of 4,216 texts transforms research.", "ed"],

@@ -189,10 +189,10 @@ export const SaltoDeEscala = () => {
         </svg>
         <div style={{ flex: "1 1 280px", display: "grid", gap: 12 }}>
           {tr([
-            [C.terra, "El estudio de Lhôte (2006)", "Hasta ahora, el análisis dialectal más amplio de las laminillas era el que Lhôte hizo de las 167 de su corpus, y a él remiten todavía las monografías más recientes (Chapinal-Heras 2021: 183-184; Frank 2026: 9 n. 21, 16)."],
+            [C.terra, "El estudio de Lhôte (2006)", "Hasta ahora, el análisis dialectal más amplio de las laminillas era el que Lhôte hizo de las 167 de su corpus, y a él remiten todavía las monografías más recientes (Chapinal-Heras 2021: 183-184; Frank 2026: 9 n. 21)."],
             [AZUL, "Esta tesis", `Examina con unos mismos criterios las ${miles(TOTAL_INSCRIPCIONES)} inscripciones de las dos ediciones de referencia, adscribe las ${miles(CON)} que conservan algún rasgo dialectal visible y mide la certeza de cada adscripción.`],
           ], [
-            [C.terra, "Lhôte's study (2006)", "Until now, the broadest dialectal analysis of the lamellae was the one Lhôte made of the 167 in that corpus, and the most recent monographs still refer to it (Chapinal-Heras 2021: 183-184; Frank 2026: 9 n. 21, 16)."],
+            [C.terra, "Lhôte's study (2006)", "Until now, the broadest dialectal analysis of the lamellae was the one Lhôte made of the 167 in that corpus, and the most recent monographs still refer to it (Chapinal-Heras 2021: 183-184; Frank 2026: 9 n. 21)."],
             [AZUL, "This thesis", `It examines the ${miles(TOTAL_INSCRIPCIONES)} inscriptions of the two reference editions with the same criteria, ascribes the ${miles(CON)} that preserve some visible dialectal feature and measures the certainty of each ascription.`],
           ]).map(([col, t, txt]) => (
             <div key={t} style={{ borderLeft: `3px solid ${col}`, paddingLeft: 12 }}>
