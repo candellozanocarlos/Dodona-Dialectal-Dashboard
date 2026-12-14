@@ -392,7 +392,7 @@ export function DialectosAbiertos() {
   );
 }
 
-// ── Grados de certeza (cap. 6.8) ──
+// ── Grados de certeza (cap. 6.4) ──
 export const Certeza = ({ seguras, dudosas, nombre }) => {
   const total = seguras + dudosas + nombre;
   const filas = tr([

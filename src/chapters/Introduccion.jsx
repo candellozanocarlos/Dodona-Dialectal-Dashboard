@@ -642,7 +642,7 @@ export default function Introduccion({ switcher }) {
           sub={tr("En la epigrafía de una ciudad suele conocerse de antemano; en Dodona hay que decidirlo inscripción por inscripción (cap. 6.1)", "In the epigraphy of a city it is usually known beforehand; at Dodona it has to be decided inscription by inscription (ch. 6.1)")}>
           <TresPasos />
         </Sec>
-        <Sec title={tr("Del plomo al dialecto", "From lead to dialect")} sub={tr("Seis consultas, de la lectura a la adscripción (caps. 6.3-6.8)", "Six inquiries, from the reading to the ascription (chs. 6.3-6.8)")}>
+        <Sec title={tr("Del plomo al dialecto", "From lead to dialect")} sub={tr("Seis consultas, de la lectura a la adscripción (caps. 6.3-6.6)", "Six inquiries, from the reading to the ascription (chs. 6.3-6.6)")}>
           <PasoAPaso />
         </Sec>
         <Sec title={tr("Qué se acepta como prueba", "What is accepted as evidence")} sub={tr("caps. 6.3 y 6.4", "chs. 6.3 and 6.4")}>
@@ -661,10 +661,10 @@ export default function Introduccion({ switcher }) {
           <Fichas items={INDICIOS} />
         </Sec>
         <Sec title={tr("Tres grados de certeza", "Three degrees of certainty")}
-          sub={tr("En las no jónico-áticas, una adscripción segura significa que el jónico-ático queda excluido, no que se conozca el dialecto (cap. 6.8)", "In the non-Attic-Ionic inscriptions, a secure ascription means that Attic-Ionic is ruled out, not that the dialect is known (ch. 6.8)")}>
+          sub={tr("En las no jónico-áticas, una adscripción segura significa que el jónico-ático queda excluido, no que se conozca el dialecto (caps. 6.4 y 6.5.6)", "In the non-Attic-Ionic inscriptions, a secure ascription means that Attic-Ionic is ruled out, not that the dialect is known (chs. 6.4 and 6.5.6)")}>
           <Certeza {...CERTEZA_INT} />
         </Sec>
-        <Sec title={tr("Un trabajo abierto a la revisión", "A work open to revision")} sub={tr("caps. 6.9 y 6.10", "chs. 6.9 and 6.10")}>
+        <Sec title={tr("Un trabajo abierto a la revisión", "A work open to revision")} sub={tr("caps. 6.1, 6.4 y 6.8", "chs. 6.1, 6.4 and 6.8")}>
           <Fichas items={REVISION} min={280} />
         </Sec>
       </>}
