@@ -12,7 +12,7 @@ El atlas es bilingüe: la versión española, en la lengua de la tesis, está en
 
 ## Cómo citar
 
-> Candel Lozano, C. (2026). *Atlas dialectal de las laminillas oraculares de Dodona* (v2.1.1) [Atlas interactivo y código fuente]. Zenodo. https://doi.org/10.5281/zenodo.24130445
+> Candel Lozano, C. (2026). *Atlas dialectal de las laminillas oraculares de Dodona* (v2.2.0) [Atlas interactivo y código fuente]. Zenodo. https://doi.org/10.5281/zenodo.24130445
 
 En formato BibTeX:
 
@@ -22,7 +22,7 @@ En formato BibTeX:
   title     = {{Atlas dialectal de las laminillas oraculares de Dodona}},
   year      = 2026,
   publisher = {Zenodo},
-  version   = {v2.1.1},
+  version   = {v2.2.0},
   doi       = {10.5281/zenodo.24130445},
   url       = {https://doi.org/10.5281/zenodo.24130445}
 }
@@ -67,7 +67,7 @@ El atlas se deriva de la tesis, no se ha redactado aparte. Lo alimentan tres fue
 
 Los generadores de Python de `scripts/` (`datos_*.py`) leen la versión vigente de cada capítulo y la base de datos, comprueban que las cifras del texto coinciden con los recuentos de la base de datos y escriben los archivos de `src/data/`. Unos pocos archivos de datos (`corpus.js`, `tesalio.js`, `beocio.js`, `dorico.js`, `lecturas.js`) se prepararon a mano a partir de las mismas fuentes. La interfaz (React, Vite y Nivo) solo muestra esos datos: no calcula adscripciones.
 
-Antes de cada publicación, `npm run check` comprueba que los totales de cada parte suman el corpus, que los recuentos de cronología y temática cuadran con cada grupo, que todas las inscripciones citadas existen en el índice de textos y que no quedan notas de trabajo en el texto visible. La compilación pública comprueba después que nada de las autopsias ha entrado en `dist/`.
+Antes de cada publicación, `npm run check` comprueba que los totales de cada parte suman el corpus, que los recuentos de cronología y temática cuadran con cada grupo, que todas las inscripciones citadas existen en el índice de textos y que no quedan notas de trabajo en el texto visible. La compilación pública comprueba después que ni las fotografías ni las notas de las autopsias han entrado en `dist/`.
 
 La versión inglesa usa los mismos datos. `scripts/traduccion.mjs` reúne los textos de `src/data` y guarda la traducción inglesa de cada uno en una memoria de traducción (`scripts/traduccion/memoria/`), a partir de la cual escribe `src/i18n/en.json`; los rótulos escritos en las vistas llevan las dos versiones. Cuando cambia un texto español, la página inglesa lo muestra en español hasta que se vuelve a traducir, y `npm run check` avisa de cuántos textos siguen sin traducción (la lista está en `scripts/traduccion/pendientes/`).
 
@@ -87,7 +87,7 @@ El siguiente material conserva sus propias condiciones y no está cubierto por e
 - Las tipografías: la griega, derivada de Cardo (`src/assets/fonts/OFL.txt`), DM Sans y Playfair Display, bajo la SIL Open Font License 1.1.
 - Las dependencias de `package.json`, cada una con su licencia.
 
-Las autopsias realizadas en la Eforía de Antigüedades de Ioánina (notas, fotografías y facsímiles) se conservan fuera del repositorio (`.gitignore`) y no se publican; solo las muestra la versión local del atlas.
+Las notas, las fotografías y los facsímiles de las autopsias realizadas en el Museo Arqueológico de Ioánina (Eforía de Antigüedades) se conservan fuera del repositorio (`.gitignore`) y no se publican. Los textos del atlas, como los de la tesis, mencionan su resultado cuando afecta a la lectura o a la adscripción de una inscripción.
 
 El texto completo de ambas licencias está en [`LICENSE`](./LICENSE).
 

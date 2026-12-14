@@ -12,7 +12,7 @@ The atlas is bilingual: the Spanish version, in the language of the thesis, is a
 
 ## How to cite
 
-> Candel Lozano, C. (2026). *Atlas dialectal de las laminillas oraculares de Dodona* (v2.1.1) [Interactive atlas and source code]. Zenodo. https://doi.org/10.5281/zenodo.24130445
+> Candel Lozano, C. (2026). *Atlas dialectal de las laminillas oraculares de Dodona* (v2.2.0) [Interactive atlas and source code]. Zenodo. https://doi.org/10.5281/zenodo.24130445
 
 In BibTeX format:
 
@@ -22,7 +22,7 @@ In BibTeX format:
   title     = {{Atlas dialectal de las laminillas oraculares de Dodona}},
   year      = 2026,
   publisher = {Zenodo},
-  version   = {v2.1.1},
+  version   = {v2.2.0},
   doi       = {10.5281/zenodo.24130445},
   url       = {https://doi.org/10.5281/zenodo.24130445}
 }
@@ -67,7 +67,7 @@ The atlas is derived from the thesis, not written separately from it. Three sour
 
 The Python generators in `scripts/` (`datos_*.py`) read the current version of each chapter and the database, check that the figures of the text match the counts of the database, and write the files in `src/data/`. A few data files (`corpus.js`, `tesalio.js`, `beocio.js`, `dorico.js`, `lecturas.js`) were prepared by hand from the same sources. The interface (React, Vite and Nivo) only displays those data: it does not compute attributions.
 
-Before each publication, `npm run check` verifies that the totals of every part add up to the corpus, that the chronology and subject counts match each group, that every cited inscription exists in the index of texts, and that no working notes remain in the visible text. The public build then verifies that no autopsy material has entered `dist/`.
+Before each publication, `npm run check` verifies that the totals of every part add up to the corpus, that the chronology and subject counts match each group, that every cited inscription exists in the index of texts, and that no working notes remain in the visible text. The public build then verifies that no autopsy photographs or notes have entered `dist/`.
 
 The English version uses the same data. `scripts/traduccion.mjs` collects the texts of `src/data` and keeps the English translation of each one in a translation memory (`scripts/traduccion/memoria/`), from which it writes `src/i18n/en.json`; the labels written in the views carry both versions. When a Spanish text changes, the English page shows it in Spanish until it is translated again, and `npm run check` reports how many texts are still untranslated (listed in `scripts/traduccion/pendientes/`).
 
@@ -87,7 +87,7 @@ The following material keeps its own terms and is not covered by these licences:
 - Typefaces: the Greek font, derived from Cardo (`src/assets/fonts/OFL.txt`), DM Sans and Playfair Display, under the SIL Open Font License 1.1.
 - The dependencies listed in `package.json`, each under its own licence.
 
-The autopsies carried out at the Ephorate of Antiquities of Ioannina (notes, photographs and facsimiles) are kept outside the repository (`.gitignore`) and are not published; only the local version of the atlas shows them.
+The notes, photographs and facsimiles of the autopsies carried out at the Archaeological Museum of Ioannina (Ephorate of Antiquities) are kept outside the repository (`.gitignore`) and are not published. The texts of the atlas, like those of the thesis, mention their results where they affect the reading or the ascription of an inscription.
 
 The full text of both licences is in [`LICENSE`](./LICENSE).
 

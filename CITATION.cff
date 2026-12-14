@@ -12,8 +12,8 @@ repository-code: "https://github.com/candellozanocarlos/Dodona-Dialectal-Dashboa
 license:
   - CC-BY-NC-ND-4.0
   - MIT
-version: 2.1.1
-date-released: 2026-11-19
+version: 2.2.0
+date-released: 2026-12-14
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24130445"
