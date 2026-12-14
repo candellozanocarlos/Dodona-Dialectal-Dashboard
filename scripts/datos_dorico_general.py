@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from comun import CATS, DATOS, GRAF, Excel, clave_js, citas as _citas, etiqueta as _etiqueta, fecha, indices, parrafos as leer, parte2, rasgos_de, secciones as cortar
+from comun import CATS, DATOS, GRAF, Excel, clave_js, citas as _citas, etiqueta as _etiqueta, fecha, fin_capitulo, indices, parrafos as leer, parte2, rasgos_de, secciones as cortar
 
 DOCX = parte2()
 SALIDA = Path(os.environ.get("SALIDA_DOR", DATOS / "doricoGeneral.js"))
@@ -34,7 +34,7 @@ def etiqueta(r):
 # ── Texto del capítulo (§4-§7) ─────────────────────────────────────────────────
 pars = leer(DOCX)
 i0 = indices(pars, "4. CARACTER", 0)
-i1 = next(i for i, (s, t) in enumerate(pars) if i > i0 and s.startswith("Ttulo") and t.startswith("8. ANEXOS"))
+i1 = fin_capitulo(pars, i0)
 secciones = cortar(pars, i0, i1)
 RASGOS, CITADAS = rasgos_de(secciones, ex)
 INTRO = {num: " ".join(texto) for num, tit, texto in secciones if num in ("4", "5")}

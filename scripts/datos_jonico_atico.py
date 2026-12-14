@@ -32,7 +32,7 @@ os.environ.setdefault("EXCEL_DVC", str(EXCEL))
 sys.path.insert(0, str(GRAF))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datos_adscripcion import actualizar_indice, capitulos, clave_excel, claves_indice, crono, fecha, filas_js, temas  # noqa: E402
-from comun import Excel, apartados, clave_js, es_titulo, indices, parrafos, rasgos_de, secciones, ultima  # noqa: E402
+from comun import Excel, apartados, clave_js, fin_capitulo, indices, parrafos, rasgos_de, secciones, ultima  # noqa: E402
 
 df = pd.read_excel(EXCEL, sheet_name="Datos")
 jak = df[df["DIALECTO_MACRO"] == "Jónico-Ático-Koiné"]
@@ -122,16 +122,12 @@ pars = parrafos(DOCX)
 ex = Excel()
 
 
-def hasta(i0, inicio):
-    return next(i for i, (st, t) in enumerate(pars) if i > i0 and es_titulo(st) and t.startswith(inicio))
-
-
 i9 = indices(pars, "4. CARACTER")
-RASGOS_CAP9, CITADAS_CAP9 = rasgos_de(secciones(pars, i9, hasta(i9, "8. ANEXOS")), ex)
+RASGOS_CAP9, CITADAS_CAP9 = rasgos_de(secciones(pars, i9, fin_capitulo(pars, i9)), ex)
 SECS = {}
 for n, k in enumerate(("JON", "ATI", "KOI")):
     i0 = indices(pars, "4. LAS INSCRIPCIONES", n)
-    SECS[k] = apartados(secciones(pars, i0, hasta(i0, "5. ANEXOS")))
+    SECS[k] = apartados(secciones(pars, i0, fin_capitulo(pars, i0)))
 TEXTOS_CAP9 = {clave_js(k): ex.col(ex.filas[k], "Text") for k in sorted(CITADAS_CAP9) if ex.col(ex.filas[k], "Text")}
 
 partes = [

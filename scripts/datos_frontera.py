@@ -7,8 +7,9 @@ Fuentes:
     DIALECTO_CERTEZA, Date, TEMA_MACRO, ALFABETO_GRUPO_v2, Text y la columna Carlos; Resúmenes, fila 186, 3 nov. 2026).
   · PYTHON/SEABORN-ALTAIR/graficos_mezcla.py (COMBINACION, TIPOS, tabla «mez»), graficos_minoritarios.py (DIALECTO,
     tabla «min») y graficos_no_jonico_aticas.py (RASGOS, COMPATIBLES, tabla «nja»): las mismas cifras que las figuras.
-  · MEZCLA_1_Redaccion, OTROS_DIALECTOS_1_Redaccion y NO_JON_AT_1_Redaccion (la versión más alta): tablas de los anexos y
-    texto de los apartados que la vista muestra desplegables.
+  · MEZCLA_1_Redaccion, OTROS_DIALECTOS_1_Redaccion y NO_JON_AT_1_Redaccion (la versión más alta): texto de los
+    apartados que la vista muestra desplegables.
+  · ANEXO B. INSCRIPCIONES CITADAS (la versión más alta): clasificación de las mezclas y rasgos de las no jónico-áticas.
 
 Uso:  py scripts/datos_frontera.py
 """
@@ -40,11 +41,6 @@ def ultima(carpeta, patron):
     return max((CAPS / carpeta).glob(patron), key=lambda p: int(re.search(r"_v(\d+)\.docx$", p.name).group(1)))
 
 
-def tabla(doc, i):
-    """Filas (sin la cabecera) de la tabla i de un capítulo, con el texto de cada celda."""
-    return [[unicodedata.normalize("NFC", TRABAJO.sub("", c.text).strip().translate(PUA)) for c in r.cells] for r in docx.Document(doc).tables[i].rows[1:]]
-
-
 def clave_cap(t):
     """«I.Dodone DVC 24A (= I.Dodone Lhôte 114)» → "24A"; «I.Dodone Lhôte 92A» → "LOD 92A"."""
     m = re.match(r"I\.Dodone (DVC|Lhôte) (\S+)", t)
@@ -60,7 +56,7 @@ import graficos_mezcla as MEZ  # noqa: E402  (añade «mez» a A.CAPITULOS)
 import graficos_minoritarios as MIN  # noqa: E402  (añade «min»)
 import graficos_no_jonico_aticas as NJA  # noqa: E402  (añade «nja»)
 import datos_adscripcion as DA  # noqa: E402
-from comun import PUA, TRABAJO, apartados, es_titulo, indices, parrafos, secciones  # noqa: E402
+from comun import PUA, TRABAJO, anexo_b, apartados, es_titulo, fin_capitulo, indices, parrafos, secciones  # noqa: E402
 
 DA.capitulos = lambda: A.CAPITULOS   # filas_js() lee las tablas de los tres capítulos, que no están en el AST
 # graficos_minoritarios parte la tabla 26 en tres imágenes (min_20, min_20b y min_20c, 30 nov. 2026); aquí se muestra entera
@@ -106,41 +102,30 @@ alf_mez = G["mez"]["ALFABETO_GRUPO_v2"].fillna("").astype(str).str.strip()
 otros = G["mez"][alf_mez != ""]
 assert otros["No DVC"].astype(str).str.split(" ").str[0].tolist() == ["135A"], otros["No DVC"].tolist()   # fila 212: 135A (corintio) entra como solo nombre; fila 195: 1012A pasa al jónico
 DOC_MEZ = ultima(PARTE5 + "MEZCLA DIALECTAL", "MEZCLA_1_Redaccion_v*.docx")
-# Anexos §7.1 y §7.2: la clasificación de cada inscripción con la terminología del capítulo (la certeza, del Excel). Desde la
-# v107 cada anexo tiene dos grupos con una fila de banda («Mezclas también para Crespo y Giannakis…: 61»).
-# Las tablas del texto (§4-§5) son imágenes: las del anexo son las únicas de Word, con cabecera «id. | Texto».
-A_MEZ = next(i for i, t in enumerate(docx.Document(DOC_MEZ).tables) if [c.text.strip() for c in t.rows[0].cells][:2] == ["id.", "Texto"])
-
-
-def con_bandas(filas):
-    """[(grupo, fila)] de una tabla del anexo: las filas de banda (una sola celda) dan el nombre del grupo, sin el recuento."""
-    out, grupo = [], None
-    for f in filas:
-        if len(set(f)) == 1:
-            grupo = re.sub(r":\s*\d+$", "", f[0])
-        else:
-            out.append((grupo, f))
-    return out
-
-
-T71, T72 = con_bandas(tabla(DOC_MEZ, A_MEZ)), con_bandas(tabla(DOC_MEZ, A_MEZ + 1))
-CLAS_TESIS = {clave_cap(f[0]): f[3] for _, f in T71 + T72}   # con la certeza: «Dórico y jónico-ático (dudosa)»
-CLAS_MEZ = {clave_cap(f[0]): re.sub(r"\s*\((dudosa|solo por un nombre)\)$", "", f[3]) for _, f in T71}
-GRUPO_CYG_MEZ = {clave_cap(f[0]): g for g, f in T71}
-ORDEN_CYG_MEZ = list(dict.fromkeys(g for g, _ in T71))
+# La clasificación de cada inscripción, con la terminología de la tesis, los rasgos de las no jónico-áticas y los lugares en que se
+# cita, en el anexo B (hasta el 14 dic. 2026, en los anexos de cada capítulo). El asterisco señala las mezclas de Crespo y Giannakis.
+ANX = anexo_b()
+CLAS_TESIS = {k: re.sub(r"^Mezcla dialectal: (.)", lambda m: m.group(1).upper(), f["clas"]) for k, f in ANX.items()}   # con la certeza: «Dórico y jónico-ático (dudosa)»
+sin_certeza = lambda t: re.sub(r"\s*\([^()]*\)$", "", t)
+CLAS_MEZ = {k: sin_certeza(CLAS_TESIS[k]) for k, f in ANX.items() if f["clas"].startswith("Mezcla dialectal")}
+ORDEN_CYG_MEZ = ["Mezclas también para Crespo y Giannakis (2019) y Giannakis (2024a)", "Mezclas que no figuran en las listas de Crespo y Giannakis (2019) y Giannakis (2024a)"]
+GRUPO_CYG_MEZ = {k: ORDEN_CYG_MEZ[not ANX[k]["cyg"]] for k in sorted(CLAS_MEZ, key=lambda k: not ANX[k]["cyg"])}
 ANEXO_MEZ = []
 for _, r in G["mez"].iterrows():
     k = clave(r)
     ANEXO_MEZ.append([k, DA.fecha(r["Date"]), r["Text"] if pd.notna(r["Text"]) else "", CERT[r["DIALECTO_CERTEZA"]], CLAS_MEZ[k]])
 assert len(CLAS_MEZ) == len(ANEXO_MEZ) == MEZ.N["total"] and len(ORDEN_CYG_MEZ) == 2
-# §7.2: las demás inscripciones citadas, con el texto y la fecha del anexo; [clave, datación, texto, certeza, etiqueta]
+# Las demás inscripciones citadas en el capítulo y las que son mezclas para esos autores, con el texto y la fecha del anexo; [clave, datación, texto, certeza, etiqueta]
 # (certeza «x» en las que han quedado sin clasificar).
+GRUPOS_OTRAS = ("Mezclas de Crespo y Giannakis (2019) y Giannakis (2024a) que esta tesis clasifica de otro modo (§4)", "Otras inscripciones citadas en el capítulo")
 OTRAS_MEZ, GRUPO_OTRAS_MEZ = [], {}
-for g, (ref, texto, fecha_, clas) in T72:
-    cert = "d" if clas.endswith("(dudosa)") else "n" if clas.endswith("(solo por un nombre)") else "x" if clas == "Sin clasificar" else "s"
-    k = clave_cap(ref)
-    OTRAS_MEZ.append([k, fecha_, texto, cert, "" if cert == "x" else re.sub(r"\s*\((dudosa|solo por un nombre)\)$", "", clas)])
-    GRUPO_OTRAS_MEZ[k] = g
+for k, f in sorted(ANX.items(), key=lambda x: not x[1]["cyg"]):
+    if k in CLAS_MEZ or not (f["cyg"] or "7.5" in f["lugares"]):
+        continue
+    clas = f["clas"]
+    cert = "d" if "(dudosa" in clas else "n" if "(solo por" in clas else "x" if clas == "Sin clasificar" else "s"
+    OTRAS_MEZ.append([k, f["fecha"], f["texto"], cert, "" if cert == "x" else sin_certeza(clas)])
+    GRUPO_OTRAS_MEZ[k] = GRUPOS_OTRAS[not f["cyg"]]
 ORDEN_OTRAS_MEZ = list(dict.fromkeys(GRUPO_OTRAS_MEZ.values()))
 # Las listas de Crespo y Giannakis (2019) y Giannakis (2024a), que hasta la v106 eran el anexo §7.3 (tablas 13 y 14) y desde
 # la v107 solo se publican en el atlas: scripts/mezcla_crespo_giannakis.json. La clasificación de la tesis, de los anexos vigentes.
@@ -288,7 +273,7 @@ for f in ADS_MEZ:
 
 # Anexo (§6 del cap. 15): las 844, con la base de la adscripción de las dudosas y la de solo nombre.
 DOC_NJA = ultima(PARTE5 + "NO JON-ÁT", "NO_JON_AT_1_Redaccion_v*.docx")
-RASGOS_ANEXO = {clave_cap(a): c for a, _, c, _ in tabla(DOC_NJA, 0)}
+RASGOS_ANEXO = {k: f["rasgos"] for k, f in ANX.items() if f["clas"].startswith("No jónico-ática")}
 motivo = {k.replace("-", "+"): f["base"] for f in ADS_NJA if f["tipo"] in ("dud", "nom") for k in f.get("dvcs", [])}   # 2177A-B de la tabla = 2177A+B del Excel
 anexo = []
 for _, r in G["nja"].iterrows():
@@ -367,10 +352,10 @@ PALABRAS = [{"name": f"{NJA.NOMBRES_PAL.get(r.g, r.g)} ({r.n:,})".replace(",", "
 assert sum(p["n"] for p in PALABRAS) == len(df) and next(p for p in PALABRAS if p["clave"] == "noJonAt")["n"] == len(G["nja"])
 
 # ── Texto de los capítulos: apartados que la vista muestra desplegables ──
-def tramo(docx, inicio, fin):
+def tramo(docx, inicio, fin=None):
     pars = parrafos(docx, tablas=False)
     i0 = indices(pars, inicio)
-    i1 = next(i for i, (st, t) in enumerate(pars) if i > i0 and es_titulo(st) and t.startswith(fin))
+    i1 = next(i for i, (st, t) in enumerate(pars) if i > i0 and es_titulo(st) and t.startswith(fin)) if fin else fin_capitulo(pars, i0)
     return apartados(secciones(pars, i0, i1))
 
 
@@ -379,7 +364,7 @@ TIPOLOGIA_MEZ = tramo(DOC_MEZ, "5. TIPOLOG", "6. RECAPITULACI") + tramo(DOC_MEZ,
 for x in TIPOLOGIA_MEZ:   # sin los rótulos de las tablas-imagen («Tabla 6»)
     x["paras"] = [p for p in x["paras"] if not re.fullmatch(r"Tabla \d+", p)]
 # Desde la v36 la explicación de cada tipo cierra su apartado del §5; desde la v105 el §6 es solo la recapitulación (la escritura y la fecha pasaron a las conclusiones).
-EXPLICACIONES_MEZ = tramo(DOC_MEZ, "6. RECAPITULACI", "7. ANEXOS")
+EXPLICACIONES_MEZ = tramo(DOC_MEZ, "6. RECAPITULACI")
 # §1-§2 (introducción y concepto de mezcla) y §3 (la mezcla en números). Desde el 28 nov. 2026 (Carlos: “más escueta y
 # sintetizada, sin dar todos los datos de una redacción como una tesis”) la vista no reproduce el texto del capítulo, sino un
 # resumen propio en Frontera.jsx; los apartados solo se leen para enlazar en inscriptions.json las inscripciones que citan.
@@ -388,9 +373,9 @@ NUMEROS_MEZ = tramo(DOC_MEZ, "3. LA MEZCLA", "4. INSCRIPCIONES QUE NO MUESTRAN")
 for x in CONCEPTO_MEZ + NUMEROS_MEZ:
     x["paras"] = [p for p in x["paras"] if not re.fullmatch(r"Tabla \d+", p)]
 assert [x["sec"] for x in CONCEPTO_MEZ] == ["§1", "§2.1", "§2.2", "§2.3"] and len(NUMEROS_MEZ) == 1, [x["sec"] for x in CONCEPTO_MEZ]
-APARTADOS_MIN = tramo(DOC_MIN, "3. EL MACEDONIO", "6. ANEXOS")   # desde la v57 el antiguo §6 está en las conclusiones (cap. 9.1)
+APARTADOS_MIN = tramo(DOC_MIN, "3. EL MACEDONIO")   # desde la v57 el antiguo §6 está en las conclusiones (cap. 9.1)
 RASGOS_TXT_NJA = tramo(DOC_NJA, "3. LOS RASGOS", "4. LOS DIALECTOS")
-COMPATIBLES_TXT_NJA = tramo(DOC_NJA, "4. LOS DIALECTOS", "5. ANEXO")
+COMPATIBLES_TXT_NJA = tramo(DOC_NJA, "4. LOS DIALECTOS")
 POR_QUE_NJA = tramo(DOC_NJA, "1. INTRODUCCI", "2. LAS INSCRIPCIONES")   # desde la v38 el antiguo §2 está en el §1
 for x in POR_QUE_NJA:   # la tabla del §3 del capítulo, que aquí es la de la subpestaña de los rasgos
     x["paras"] = [p.replace("la tabla de rasgos", "la tabla del §3") for p in x["paras"]]

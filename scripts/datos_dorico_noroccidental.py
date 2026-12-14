@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from comun import CATS, DATOS, GRAF, Excel, clave_js, citas as _citas, etiqueta as _etiqueta, fecha, indices, parrafos as leer, parte2, rasgos_de, secciones as cortar
+from comun import CATS, DATOS, GRAF, Excel, clave_js, citas as _citas, etiqueta as _etiqueta, fecha, fin_capitulo, indices, parrafos as leer, parte2, rasgos_de, secciones as cortar
 
 DOCX = parte2()
 SALIDA = Path(os.environ.get("SALIDA_NO", DATOS / "doricoNO.js"))
@@ -34,7 +34,7 @@ def etiqueta(r):
 # ── Texto del capítulo (§4-§7): el noroccidental es el segundo capítulo de la Parte II ──
 pars = leer(DOCX)
 i0 = indices(pars, "4. CARACTER", 1)
-i1 = next(i for i, (s, t) in enumerate(pars) if i > i0 and s.startswith("Ttulo") and t.startswith("8. ANEXOS"))
+i1 = fin_capitulo(pars, i0)
 CONCLUSION = next(t for s, t in pars[i0:i1] if t.startswith("En definitiva, el dórico noroccidental"))
 secciones = cortar([(s, t) for s, t in pars if t != CONCLUSION], i0, i1 - 1)
 RASGOS, CITADAS = rasgos_de(secciones, ex)

@@ -159,6 +159,24 @@ def indices(pars, inicio, n=0):
     return [i for i, (s, t) in enumerate(pars) if es_titulo(s) and t.startswith(inicio)][n]
 
 
+def fin_capitulo(pars, i0):
+    """Final del capítulo que contiene la posición i0: el capítulo siguiente, las notas de trabajo o el final del documento."""
+    return next((i for i, (_, t) in enumerate(pars) if i > i0 and re.match(r"CAPÍTULO \d|NOTAS DE TRABAJO", t)), len(pars))
+
+
+def anexo_b():
+    """Filas del anexo B, que desde el 14 dic. 2026 reúne los anexos de los capítulos, por la clave del dashboard ("123A" o "LOD 94"):
+    asterisco (mezcla para Crespo y Giannakis), fecha, texto, clasificación, rasgos y lugares en que se cita."""
+    doc = etree.fromstring(zipfile.ZipFile(ultima("", "ANEXO B. INSCRIPCIONES CITADAS_v*.docx")).read("word/document.xml"))
+    out = {}
+    for pref, t in zip(("", "LOD "), doc.iter(W + "tbl")):
+        for f in list(t.iter(W + "tr"))[1:]:
+            num, texto, fecha_, clas, citada = [[ptext(p).replace("\xa0", " ") for p in c.iter(W + "p")] for c in f.iter(W + "tc")]
+            out[pref + num[0].rstrip("*")] = {"cyg": num[0].endswith("*"), "fecha": fecha_[0], "texto": "\n".join(texto), "clas": clas[0],
+                                              "rasgos": " ".join(clas[1:]), "lugares": re.findall(r"[\d.]+(?=, §|;|$)", citada[0])}
+    return out
+
+
 def secciones(pars, i0, i1):
     """[número, título, [párrafos]] de los apartados entre dos encabezados."""
     out = []
