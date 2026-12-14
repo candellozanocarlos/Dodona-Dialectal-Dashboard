@@ -289,13 +289,13 @@ for f in ADS_MEZ:
 # Anexo (§6 del cap. 15): las 844, con la base de la adscripción de las dudosas y la de solo nombre.
 DOC_NJA = ultima(PARTE5 + "NO JON-ÁT", "NO_JON_AT_1_Redaccion_v*.docx")
 RASGOS_ANEXO = {clave_cap(a): c for a, _, c, _ in tabla(DOC_NJA, 0)}
-motivo = {k: f["base"] for f in ADS_NJA if f["tipo"] in ("dud", "nom") for k in f.get("dvcs", [])}
+motivo = {k.replace("-", "+"): f["base"] for f in ADS_NJA if f["tipo"] in ("dud", "nom") for k in f.get("dvcs", [])}   # 2177A-B de la tabla = 2177A+B del Excel
 anexo = []
 for _, r in G["nja"].iterrows():
     k = clave(r)
     # La tabla de la tesis cita alguna cara de Lhôte sin la letra (Lhôte 141 = 141Bb en el Excel).
     m = motivo.get(k) or motivo.get(k.rstrip("ABab") if k.startswith("LOD ") else k, "")
-    ras = RASGOS_ANEXO.get(k) or RASGOS_ANEXO.get(k.rstrip("ABab") if k.startswith("LOD ") else k, "")
+    ras = RASGOS_ANEXO.get(k) or RASGOS_ANEXO.get(k.replace("+", "-")) or RASGOS_ANEXO.get(k.rstrip("ABab") if k.startswith("LOD ") else k, "")
     anexo.append([k, DA.fecha(r["Date"]), r["Text"] if pd.notna(r["Text"]) else "", CERT[r["DIALECTO_CERTEZA"]], m, ras])
 dud = [a for a in anexo if a[3] != "s"]
 assert len(dud) == NJA.N["Dudoso"] + NJA.N["Solo nombre/alfabeto"] and all(a[4] for a in dud), [a[0] for a in dud if not a[4]]
@@ -349,8 +349,10 @@ def fila_compat(ras):
     return FILA.index("".join(x for x in "DBTHLA" if x in amb))
 
 
+NOMBRE = next(i for i, c in enumerate(NJA.COMPATIBLES) if c[0] == "Solo un antropónimo")   # 14 dic. 2026 (fila 241): fila propia
 for a in anexo:
-    a.append(fila_compat(a[5]))
+    f = fila_compat(a[5])
+    a.append(NOMBRE if a[3] == CERT["Solo nombre/alfabeto"] else NOMBRE + 1 if f == 10 else f)
 assert [sum(a[6] == i for a in anexo) for i in range(len(COMPAT))] == [c["n"] for c in COMPAT], \
     [sum(a[6] == i for a in anexo) for i in range(len(COMPAT))]
 ANEXO.write_text(json.dumps(anexo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

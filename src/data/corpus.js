@@ -49,7 +49,9 @@ import { EN } from "../i18n/index.js";
 // 150A y 934A (tesalias), de solo alfabeto a dudosas; 1088A, a solo nombre: dórico general 198 (121/72/5), NO JON-ÁT 845 (762/81/2), mezcla 95 (40/44/11), tesalio 80 (47/32/1); global 1.474 (1.099/347/28).
 // Fila 240, 14/12/2026: 1574B pasa de NO JON-ÁT al dórico general (segura, por el signo Ͱ); 2815A (dórico general) y 2863B (mezcla), de seguras a dudosas:
 // dórico general 199 (121/73/5), NO JON-ÁT 844 (761/81/2), mezcla 95 (39/45/11); global 1.474 (1.097/349/28).
-export const TOTAL_CORPUS = 1474;
+// Fila 241, 14/12/2026 (nombres propios como único indicio): 375B y 2156A pasan al dórico general (solo nombre); 27 al grupo no jónico-ático (solo nombre); 2764B, a la mezcla (dudosa):
+// dórico general 201 (121/73/7), NO JON-ÁT 871 (761/81/29), mezcla 96 (39/46/11); global 1.504 (1.097/350/57).
+export const TOTAL_CORPUS = 1504;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -67,7 +69,8 @@ export const TOTAL_SEV = 18; // fila 226, 8/12/2026: entra 2552A (dudosa); fila 
 // Fila 226, 8/12/2026: entran 2012A y 3030A: Doris mitior 191 + Dórico Magna Grecia 2 = 193; noroccidental, 69.
 // Fila 238, 13/12/2026: entran 157B, 1108A, 1460B, 2087A y 3975A: Doris mitior 196 + Dórico Magna Grecia 2 = 198.
 // Fila 240, 14/12/2026: entra 1574B: Doris mitior 197 + Dórico Magna Grecia 2 = 199.
-export const TOTAL_DOR = 199;
+// Fila 241, 14/12/2026: entran 375B y 2156A: Doris mitior 199 + Dórico Magna Grecia 2 = 201.
+export const TOTAL_DOR = 201;
 export const TOTAL_DOR_NO = 69;
 
 // Macrogrupos dialectales del corpus (suman TOTAL_CORPUS), de mayor a menor; DIALECTO_MACRO del Excel (30/11/2026, fila 217).
@@ -75,11 +78,11 @@ export const TOTAL_DOR_NO = 69;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 844, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 871, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },
-  { name: "Mezcla dialectal", value: 95, color: DIALECT_COLORS.mezcla },
+  { name: "Mezcla dialectal", value: 96, color: DIALECT_COLORS.mezcla },
   { name: "Tesalio", value: TOTAL_TES, color: DIALECT_COLORS.tesalio },
   { name: "Beocio", value: TOTAL_BEOC, color: DIALECT_COLORS.beocio },
   { name: "Doris severior", value: TOTAL_SEV, color: DIALECT_COLORS.severior },

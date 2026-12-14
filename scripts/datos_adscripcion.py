@@ -51,7 +51,7 @@ def _claves(insc):
                 return None, None
             for item in re.split(r",\s*(?![^()]*\))", resto):
                 item = item.strip()
-                n = re.match(r"(\w+)\s*(?:\((.*)\))?$", item)
+                n = re.match(r"(\w[\w+-]*)\s*(?:\((.*)\))?$", item)   # también 2177A+B o 1524A-B (dos caras)
                 if not n:
                     return None, None
                 claves.append(n.group(1) if src == "DVC" else f"LOD {n.group(1)}")

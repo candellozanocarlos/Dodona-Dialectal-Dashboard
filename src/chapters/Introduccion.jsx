@@ -705,22 +705,22 @@ export default function Introduccion({ switcher }) {
               <Stat label={tr("Dudosas", "Uncertain")} value={String(CERTEZA_INT.dudosas)} sub={porc(CERTEZA_INT.dudosas, CLAS)} accent={ORO} />
               <Stat label={tr("De solo nombre o alfabeto", "Name or alphabet only")} value={String(CERTEZA_INT.nombre)} sub={porc(CERTEZA_INT.nombre, CLAS)} accent={C.muted} />
               <Stat label={tr("Dórico demostrado", "Proven Doric")} value={String(DEMOSTRADO)}
-                sub={tr(`el ${pct(DEMOSTRADO, CLAS)} %; probable, 353-517`, `${pct(DEMOSTRADO, CLAS)}%; probable, 353-517`)} accent={C.terra} />
+                sub={tr(`el ${pct(DEMOSTRADO, CLAS)} %; probable, 355-519`, `${pct(DEMOSTRADO, CLAS)}%; probable, 355-519`)} accent={C.terra} />
             </Stats>
             <Card>
               {EN ? <p style={TEXTO}>
                 The non-Attic-Ionic inscriptions account for almost six in ten of the classified inscriptions: they are not a dialect, but a
                 reflection of the conditions of the corpus. Proven Doric, with features that rule out the Aeolic dialects or with a
                 non-Attic-Ionic feature supported by the alphabet, amounts to {DEMOSTRADO} inscriptions, and probable Doric, which adds part of
-                the non-Attic-Ionic inscriptions, lies between 353 and 517. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
+                the non-Attic-Ionic inscriptions, lies between 355 and 519. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
                 represented dialect, far above Boeotian ({nDialecto(["Beocio"])}), even though the literary tradition links Boeotia with the
                 sanctuary more strongly. The most precise ascriptions are also those that most often remain uncertain, because they require
                 more specific evidence.
               </p> : <p style={TEXTO}>
                 Las no jónico-áticas reúnen casi seis de cada diez inscripciones clasificadas: no son un dialecto, sino el reflejo de las
                 condiciones del corpus. El dórico demostrado, con rasgos que excluyen los dialectos eólicos o con un rasgo no jónico-ático apoyado
-                por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 353 y
-                517. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
+                por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 355 y
+                519. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
                 ({nDialecto(["Beocio"])}), pese a que la tradición literaria vincula a Beocia con el santuario con más fuerza. Las
                 adscripciones más precisas son también las que con más frecuencia quedan en duda, porque exigen una prueba más específica.
               </p>}

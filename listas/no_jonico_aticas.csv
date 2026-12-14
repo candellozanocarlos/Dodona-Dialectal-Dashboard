@@ -10,7 +10,7 @@ I.Dodone DVC 7B,mediados del s. V a.C.,"ἐ͂ Ϝοίκοι κα λό̅ϊον
 I.Dodone DVC 9A,ss. V-IV a.C.,"περὶ το τιμιονίο
 ἐ͂ ἀποδικέοντες 
 ἄμεινον 
-Ἐθνιάδας",solo nombre o alfabeto,"Solo un antropónimo (Ἐθνιάδας, Τ̣ιμολαΐδας)",antropónimo Ἐθνιάδας (solo nombre)
+Ἐθνιάδας",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἐθνιάδας (solo nombre)
 I.Dodone DVC 13B,s. V a.C.,πὲρ το [- - -],segura,,πέρ
 I.Dodone DVC 32B,primera mitad del s. IV a.C.,"Πὲρ τᾶς γυν-
 αικὸς καὶ
@@ -159,7 +159,7 @@ I.Dodone DVC 254B,s. IV a.C.,"ἐϜ̣ο̣̂σαν [- - -]
 ἐ͂ τ(υ)χάνο̅ [.][- - -]",segura,,digamma (Ϝοι)
 I.Dodone DVC 256A,principios del s. IV a.C.,"Εὐρώπαι περὶ 
 τέλεος Τ̣ιμολαΐ-
-δας",solo nombre o alfabeto,"Solo un antropónimo (Ἐθνιάδας, Τ̣ιμολαΐδας)",antropónimo Τ̣ιμολαΐδας (solo nombre)
+δας",solo nombre o alfabeto,Solo un antropónimo,antropónimo Τ̣ιμολαΐδας (solo nombre)
 I.Dodone DVC 259A,segundo cuarto del s. IV a.C.,ἐ͂ τὰν ἄλα(ν);,segura,,"ᾱ (τὰν, ἄλαν)"
 I.Dodone DVC 262B,mediados del s. IV a.C.,"ἦ τύχοι κα ἀναι-
 ρῶν;",segura,,κα
@@ -182,7 +182,13 @@ I.Dodone DVC 323A,primera mitad del s. IV a.C.,"θεὸς τύχ̣[α]
 ἀγαθά• Ῥ[- - - ἐπερωτῆι ἦ] 
 ναυτι[λλόμενος - - -]",segura,,ᾱ (ἀγαθά)
 I.Dodone DVC 327,primera mitad del s. IV a.C.,[- - - κατὰ] γᾶν̣ [ἐργαζόμενος - - -],segura,,ᾱ (γᾶν)
+I.Dodone DVC 335B,principios del s. IV a.C.,Ὑβρίστας,solo nombre o alfabeto,Solo un antropónimo,antropónimo Ὑβρίστας (solo nombre)
 I.Dodone DVC 339A,primera mitad del s. IV a.C.,[ἐπερωτῆι Δία] τὸ̣ν Νάϊον καὶ τὰν Διώναν ΚΑ̣[.][- - -],segura,,"ᾱ (τὰν, Διώναν)"
+I.Dodone DVC 343A,mediados del s. V a.C.,"θίγο̅ 
+Ἀγε̅σαρέτα",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀγε̄σαρέτα (solo nombre)
+I.Dodone DVC 347A,finales del s. V a.C.,"[θεὸς τύχα]• Μύρτας παῖδες γενέσθα[ι - - -] 
+[- - -] κ̣αὶ ὁμόνοοι ἐπὶ τὠγαθὸ[ν - - -] 
+[- - -]ΕΟΤΑ γενέσθαι τελεία ΤΟΤ̣[- - -]",solo nombre o alfabeto,Solo un antropónimo,"ὁμόνοοι, sin contraer; antropónimo Μύρτας (solo nombre)"
 I.Dodone DVC 348B,finales del s. V a.C.,"[θεὸς] τύχαν̣ [ἀγαθάν]• 
 [ὁ δεῖνα] ἐ̣π̣ε̣[ρωτῆι - - -]",segura,,ᾱ (τύχαν)
 I.Dodone DVC 352A,principios del s. IV a.C.,"[τίνι κα θε]ῶ̣ν θύ̣ων̣ [καὶ εὐχόμενος] 
@@ -217,7 +223,10 @@ I.Dodone DVC 401B,s. IV a.C.,"παῖδα ἄλλον ἦ τύ-
 [χ]οιμί κα ποι[έ]ο̅ν;",segura,,κα
 I.Dodone DVC 406A,mediados del s. IV a.C.,"ΗΝΑΠ[- - -] 
 μοί κ̣α̣ [- - -]",dudosa,Letra diagnóstica insegura,κα (letra insegura)
+I.Dodone DVC 417A,primera mitad del s. V a.C.,"Φιλὸ̅ (κ)αὶ Ἀθάναιος ποέο̅μ[ες - - - λώϊο]-
+ν̣ καὶ ἄρειο̣ν;",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀθάναιος (solo nombre)
 I.Dodone DVC 420A,s. V a.C.,πὲρ τ[- - -],segura,,πέρ
+I.Dodone DVC 425B,primera mitad del s. V a.C.,Δε̣ινο̣δίκας,solo nombre o alfabeto,Solo un antropónimo,antropónimo Δε̣ινο̣δίκας (solo nombre)
 I.Dodone DVC 426A,finales del s. V a.C.,"θεὸς τύχα• [ἦ ἐργάζη]-
 ται τέχναν̣ [- - -]
 [.]ΡΑ [- - -] 
@@ -304,6 +313,7 @@ I.Dodone DVC 636A,s. V a.C.,[- - - τίνα] κ̣α̣ θ̣ερα̣[πεύων]
 I.Dodone DVC 639B,s. IV a.C.,"[- - - ἴ]αμά κα [- - -]
 [- - -] θ̣ύο̅ δὲ καμὸ̅[ν - - -]
 [- - - - - - - - -]",segura,,κα
+I.Dodone DVC 641B,s. IV a.C.,ΕὐϜίδη̣ς,solo nombre o alfabeto,Solo un antropónimo,antropónimo Εὐϝίδη̣ς (solo nombre)
 I.Dodone DVC 644A,ss. V-IV a.C.,"[ὁ δεῖνα ἐπερωτ]ῆ τὸν Δία [καὶ τὰν Διώναν - - -]
 [- - - γυν]αῖκα [- - -]
 [- - -][.]ΟΙΣΕ[- - -]",segura,,α + ε > η (ἐπερωτῆ)
@@ -675,6 +685,9 @@ I.Dodone DVC 1507A,s. IV a.C.,"[- - -]Ν τὰν
 I.Dodone DVC 1510A,finales del s. V a.C.,"[- - -] τύχα 
 [- - - Τ]ρ̣άχο̅ν",segura,,ᾱ (τύχα)
 I.Dodone DVC 1512A,finales del s. V a.C.,ἦ Ϝο(ι)κίσας̣ ἀλλοῖ;,segura,,digamma (Ϝοικίσας)
+I.Dodone DVC 1518B,s. IV a.C.,Ὀρέστας̣,solo nombre o alfabeto,Solo un antropónimo,antropónimo Ὀρέστας̣ (solo nombre)
+I.Dodone DVC 1519A,mediados del s. V a.C.,"Δαμον̣-
+είδας",solo nombre o alfabeto,Solo un antropónimo,antropónimo Δαμον̣είδας (solo nombre)
 I.Dodone DVC 1529A-B,principios del s. IV a.C.,"θεὸς τύχαν• ΠΑ[- - -] 
 [.]ιτον τὸν Δε̣[- - -]",segura,,ᾱ (τύχαν)
 I.Dodone DVC 1531A,finales del s. V a.C.,"[- - -] π̣ότερα Μενεττίας 
@@ -699,6 +712,9 @@ I.Dodone DVC 1552A,s. IV a.C.,"ἀγαθὰ τύχα• το͂ Χαμοναί�
 Διὶ [- - -]",segura,,"ᾱ (ἀγαθὰ, τύχα)"
 I.Dodone DVC 1553A,s. IV a.C.,"θε[ὸ]ς τ[ύ]χα ἀγαθά· 
 [- - -]",segura,,"ᾱ (τύχα, ἀγαθά)"
+I.Dodone DVC 1556A,finales del s. V a.C.,"[- - - - - - - -]
+π[ράσσ]οντα ΦΕ[- - -] 
+Ἀν[δ]ρονίκαν [- - -]",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀν[δ]ρονίκαν (solo nombre)
 I.Dodone DVC 1558B,finales del s. V a.C.,"[- - - Δι]ὸς τοῦ Ναΐου καὶ τᾶς Δ-
 [ιώνας - - -] τ̣ὰν γυναῖκα ἄ̣μει̣ν-
 [ον - - -] γενεᾶς Α- 
@@ -710,6 +726,7 @@ I.Dodone DVC 1562A,segunda mitad del s. V a.C.,"ἄλλαν [ἀγομέ]-
 I.Dodone DVC 1568B,finales del s. V a.C.,θεὸς τύχα ἀγαθ[ά· ὁ δεῖνα ἐπερωτῆι - - -],segura,,ᾱ (τύχα)
 I.Dodone DVC 1572A,finales del s. V a.C.,"Κρατίπ(π)ο̅ι περὶ ὑγι(εί)ας καὶ Ϝοι-
 κέτας : ἱαρ̣ατείας",segura,,digamma (Ϝοικέτας); ἱαρός (ἱαρατείας)
+I.Dodone DVC 1573A,s. IV a.C.,Εὐνίχα,solo nombre o alfabeto,Solo un antropónimo,antropónimo Εὐνίχα (solo nombre)
 I.Dodone DVC 1575B,principios del s. IV a.C.,[- - -] λό̅ϊον βοικίαν [- - -],segura,,β por ϝ (βοικίαν)
 I.Dodone DVC 1580,principios del s. IV a.C.,"[- - -]Ε Χοιρί[λο]ς̣ 
 [- - -]ΑΤΕΜΑ 
@@ -833,6 +850,7 @@ I.Dodone DVC 1927A,s. IV a.C.,"[- - - πε]ρὶ τᾶς ο̣[ἰκίας/κή
 [- - - ἄμεινόν] κα πρά[σσοι - - -]",segura,,ᾱ (τᾶς); κα
 I.Dodone DVC 1939A,ss. V-IV a.C.,[θεὸς] τύχα [ἀγαθά· - - -],segura,,ᾱ (τύχα)
 I.Dodone DVC 1952B,finales del s. V a.C.,ἦ γαϜ[οργέω];,segura,,ᾱ (γαϜοργέω); digamma (γαϜοργέω)
+I.Dodone DVC 1953A,primera mitad del s. V a.C.,Λαφίλα,solo nombre o alfabeto,Solo un antropónimo,antropónimo Λαφίλα (solo nombre)
 I.Dodone DVC 1954A,finales del s. V a.C.,[- - -][. .] ἐκ τᾶς [ὀ]λεθ̣ρ̣[ίας - - -],segura,,ᾱ (τᾶς)
 I.Dodone DVC 1956A,finales del s. V a.C.,"[θεὸς τ]ύχα ἀγ[αθά· - - -] 
 [- - -]ΜΑΚΙ[- - -] 
@@ -854,6 +872,7 @@ I.Dodone DVC 2005A,primera mitad del s. IV a.C.,"[ἦ] σύνοιδε Μίρ<ι>
 καὶ Μέλισ(σ)α τᾶν ὑῶν τ̣ᾶνν Χ[. . .]νος [- - -]
 ἀνέ̣κλεψε;",segura,,ᾱ (τᾶν)
 I.Dodone DVC 2007B,sin datación,[ἦ τ]ὰ̣ν γᾶν̣ [ἐργάζωμαι];,segura,,ᾱ (γᾶν)
+I.Dodone DVC 2010A,mediados del s. IV a.C.,Ματροφάνης,solo nombre o alfabeto,Solo un antropónimo,antropónimo Ματροφάνης (solo nombre)
 I.Dodone DVC 2036B,primera mitad del s. IV a.C.,"[Λᾶγος ἐπικοινῆται τῶι Διὶ τῶι] Νάωι καὶ τᾶι Διώναι 
 [τίνι κα θεῶν ἢ ἡρώων εὐχ]όμενος νικῶι καὶ
 [- - -]",segura,,"ᾱ (τᾶι, Διώναι)"
@@ -862,6 +881,8 @@ I.Dodone DVC 2040A,principios del s. IV a.C.,"αἰ σᾶμα Ν[.]Θ[- - -]-
 ΑΣ πότερα τὸν [.][- - -]",segura,,ᾱ (σᾶμα); αἰ
 I.Dodone DVC 2041A,segunda mitad del s. IV a.C.,αἰ ἄλλ̣α[ν ἄγωμαι],segura,,ᾱ (ἄλλαν); αἰ
 I.Dodone DVC 2044B,principios del s. IV a.C.,πότερόν κα [- - -];,segura,,κα
+I.Dodone DVC 2047A,mediados del s. IV a.C.,"Ἀριστόδαμος : ἱστορεῖ τὸν Δί[α ἦ αἴτιος] 
+Λύσανδρος τοῦ̣ θανάτου̣ [τοῦ δεῖνος]",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀριστόδαμος (solo nombre)
 I.Dodone DVC 2050A,finales del s. IV a.C.,"ἐρωτῆι Θεύπομπος τὸ[ν Δία καὶ τὰν Διώναν τίνι] 
 κα θεῶν ἢ ἡρό̅ων εὐχόμεν̣[ος γενεά οἱ γένοιτο] 
 ἐκ τᾶς γυναικὸς ἃν ἔχε̣[ι]",segura,,"ᾱ (τᾶς, ἃν); κα; α + ε > η (ἐρωτῆι)"
@@ -931,6 +952,8 @@ I.Dodone DVC 2176,finales del s. V a.C.,"[θεὸ]μ πὲρ τᾶ̣[ς - - -]
 [- - -]ΠΑΡΕ[- - -] 
 [- - -]ΟΝΤΟ[- - -] 
 [- - -]Σ[- - -]",segura,,"ᾱ (τᾶς), letra insegura; κα; πέρ"
+I.Dodone DVC 2177A+B,finales del s. V a.C.,"Face A: Νικοδάμο̅ ΦΥ[- - -] 
+Face B: [- - -]Ε̣ΝΕ",solo nombre o alfabeto,Solo un antropónimo,antropónimo Νικοδάμο̄ (solo nombre)
 I.Dodone DVC 2178,finales del s. V a.C.,"θεὸς τύχα ἀγα[θά· - - -] 
  Πολυκλ[- - -]",segura,,ᾱ (τύχα)
 I.Dodone DVC 2184,finales del s. V a.C.,"ἐμπο-
@@ -939,6 +962,7 @@ I.Dodone DVC 2184,finales del s. V a.C.,"ἐμπο-
 μᾶλλόν 
 κα τυν-
 χάνοιμι;",segura,,ᾱ (γᾶν); κα
+I.Dodone DVC 2185A,finales del s. V a.C.,Μεθύστας,solo nombre o alfabeto,Solo un antropónimo,antropónimo Μεθύστας (solo nombre)
 I.Dodone DVC 2189B,s. IV a.C.,[ἦ] σαμε̣[ῖον - - -];,segura,,ᾱ (σαμεῖον)
 I.Dodone DVC 2196A,principios del s. IV a.C.,"[αἰ] μένουσα [- - -] 
 ἐν[τ]ὸς δαμοσ[ίου τόπου - - -]",dudosa,Palabra del rasgo con letras restituidas,ᾱ (δαμοσ[ίου])
@@ -950,6 +974,8 @@ I.Dodone DVC 2209B,s. IV a.C.,"[θεὸς τύχ]α̣ν ἀγαθά[ν· ὁ �
 [ρωτῆι τί]ν̣ι κα θεῶν ἢ [ἡρώων εὐχόμενος] 
 [- - -]Ν̣Α[.]ΟΑ[.]ΟΤ[- - -]",segura,,ᾱ (ἀγαθάν); κα
 I.Dodone DVC 2219B,sin datación,τίνι κα [θεῶν θύων - - -];,segura,,κα
+I.Dodone DVC 2221,segunda mitad del s. V a.C.,"Ἀρχε-
+μόναι",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀρχεμόναι (solo nombre)
 I.Dodone DVC 2222A,ss. V-IV a.C.,"αἰ δὲ μηδεὶς τούτων κέκλο-
 βε τουτονί",segura,,αἰ
 I.Dodone DVC 2223A,finales del s. V a.C.,"θεὸς̣ τ̣ύχα· 
@@ -1093,6 +1119,7 @@ I.Dodone DVC 2474,finales del s. IV a.C.,"Λυσανία αὕτα μοι
 συμφ(έρ)ει καὶ ἔστι αἰ-
 τέοντι;",segura,,ᾱ (αὕτα)
 I.Dodone DVC 2475,primera mitad del s. IV a.C.,[- - -] αἰ δὲ μὴ οὗτος,segura,,αἰ
+I.Dodone DVC 2479A,segunda mitad del s. IV a.C.,Ἀριστομέδα [- - -],solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀριστομέδα (solo nombre)
 I.Dodone DVC 2481A,segunda mitad del s. IV a.C.,"θεὸς τύχα· παρηγγύασε Ἀνδρόνι[κ]ος Ἀ-
 λκιδά̣μονι Δεινοδίκαι τοῦ χώρου τ̣ὸ ἐκ-
 φόριον ἀποδιδόμεν ἐπ' Ἀριστέαν̣ ἀρυτ-
@@ -1141,6 +1168,8 @@ I.Dodone DVC 2590A,finales del s. V a.C.,"θεὸς τύχα ἀγαθά·
 ἐρωτῆι Ἀρ̣ε̣τόλαος κα̣ὶ Μεγαλλὶς -
 πότ̣[ερον γεν]εὰ̣ [. . .]Ο[. . .]Α[. . . .] 
 ΑΚΑ[. . . .]ΟΣΥΝΕ[. .]ΚΤΙΝΑΙ",segura,,"ᾱ (τύχα, ἀγαθά); α + ε > η (ἐρωτῆι)"
+I.Dodone DVC 2591B,finales del s. V a.C.,"Εὔδαμος 
+Μαχάτας",solo nombre o alfabeto,Solo un antropónimo,antropónimo Εὔδαμος (solo nombre)
 I.Dodone DVC 2594A,primera mitad del s. IV a.C.,"πὲρ Τιμο[- - -] 
 ἢ ποτ' ἄλλ̣[αν - - -]
 Ποθ̣ε̅τὸν Η[- - -]",segura,,πέρ; apócope o ποτί (ποτ)
@@ -1207,6 +1236,7 @@ I.Dodone DVC 2693B,segunda mitad del s. IV a.C.,"[- - -] καὶ τὰν [. .][-
 [- - - κα]τ̣ὰ γνώ̣μαν [- - -]",segura,,"ᾱ (τὰν, γνώμαν)"
 I.Dodone DVC 2695A,mediados del s. V a.C.,"[- - - ἀπο]δόμενος 
 [- - -] οἰκίαν τὰν ἔχ[ο̅]",segura,,ᾱ (τὰν)
+I.Dodone DVC 2697B,segunda mitad del s. V a.C.,ΕὐϜάνο̅ρ,solo nombre o alfabeto,Solo un antropónimo,antropónimo Εὐϝάνο̄ρ (solo nombre)
 I.Dodone DVC 2700A,s. IV a.C.,"[θεός·] ἐπ[ερωτῆι ὁ δεῖνα τὸν Δία] 
 [τὸ]ν Νάϊο̣[ν καὶ τὰν Διώναν θεῶν] 
 [τίν]ι̣ κα θύω[ν λώϊον πράσσοι]",segura,,κα
@@ -1260,6 +1290,7 @@ I.Dodone DVC 2796A,finales del s. V a.C.,[περὶ] Ϝοικία[ς],segura,,d
 I.Dodone DVC 2797A,s. V a.C.,[- - -] τᾶς ἐμ̣ᾶς̣ [- - -],segura,,ᾱ (τᾶς)
 I.Dodone DVC 2800A,mediados del s. V a.C.,"Νεβρὶς [κ]αὶ Αἰν̣[- - -] 
 τᾶ Ἐννοδία[ι - - -]",segura,,ᾱ (τᾶ)
+I.Dodone DVC 2803B,primera mitad del s. IV a.C.,Ἀρχ[ι]ππίδας,solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀρχ[ι]ππίδας (solo nombre)
 I.Dodone DVC 2805,primera mitad del s. V a.C.,ἐ͂ κα Τιμ̣[- - -];,segura,,κα
 I.Dodone DVC 2809B,ss. V-IV a.C.,"αἰ ἀλλοῖ ἐρ[γαζο̅μ]-
 αι",segura,,αἰ
@@ -1277,6 +1308,9 @@ I.Dodone DVC 2859B,mediados del s. IV a.C.,"[θεὸς τύχα ἀγαθ]ά·
 I.Dodone DVC 2867A,finales del s. V a.C.,ἐν ἱαρο̣͂[ι - - -],segura,,ἱαρός (ἱαρο͂ι)
 I.Dodone DVC 2871A,segunda mitad del s. V a.C.,ἐ͂ πὰρ ξ[.][- - -];,segura,,apócope o ποτί (πὰρ)
 I.Dodone DVC 2877B,segunda mitad del s. IV a.C.,ἐρωτεῖ Ἀλεύα[ς - - -],segura,,α + ε > η (ἐρωτεῖ)
+I.Dodone DVC 2879A,primera mitad del s. IV a.C.,"Ϝισοκρ[άτης]
+περὶ ὑγ̣[ιείας] 
+τῶν ὀπ̣[τίλλων]",solo nombre o alfabeto,Solo un antropónimo,antropónimo Ϝισοκρ[άτης] (solo nombre)
 I.Dodone DVC 2886A,segunda mitad del s. V a.C.,"πὲρ κα-
 λλ(ι)καρπ[ίας]",segura,,πέρ
 I.Dodone DVC 2888B,segunda mitad del s. V a.C.,ἐ͂ κα [- - -];,segura,,κα
@@ -1553,6 +1587,9 @@ I.Dodone DVC 3441B,principios del s. IV a.C.,ἦ ἐϜῶν Ε̣ΘΡΑ[- - -];,s
 I.Dodone DVC 3443A,principios del s. IV a.C.,ἦ ἄλλαν [ἄγωμαι];,dudosa,Forma inequívoca sin contexto legible,ᾱ (ἄλλαν)
 I.Dodone DVC 3445A,principios del s. IV a.C.,"[περὶ εὐτ]υ̣χίας αὐτο͂, γενε-
 [ᾶς] τί κα ποι(οῖ);",segura,,κα
+I.Dodone DVC 3446B,segunda mitad del s. IV a.C.,"Εὐδαμίδαι 
+περὶ εὐπραξί
+ας",solo nombre o alfabeto,Solo un antropónimo,antropónimo Εὐδαμίδαι (solo nombre)
 I.Dodone DVC 3447B,primera mitad del s. IV a.C.,"περ' ἱαρ[ατείας] 
 Ξενοκρ[άτεος]",segura,,ἱαρός (ἱαρατείας); περ’ elidido (περ’)
 I.Dodone DVC 3449A,primera mitad del s. IV a.C.,"[ἐπικοινῆται - - -]θ̣αρχος τ̣ῶ[ι Διὶ τῶι Ναΐωι καὶ] 
@@ -1646,6 +1683,7 @@ I.Dodone DVC 3697A,primera mitad del s. IV a.C.,"Κόνων πὲρ̣ [.][- - -
 ἐστὶ καὶ [β]έντα[τα - - -]",segura,,"ᾱ (τὰν, τέχναν)"
 I.Dodone DVC 3699B,primera mitad del s. IV a.C.,αἰ ἄ̣λ(λ)α̣ν [ἄγωμαι],segura,,"ᾱ (ἄλλαν), letra insegura; αἰ"
 I.Dodone DVC 3703,ss. V-IV a.C.,ἐ͂ κα βέ[λτιον - - -];,segura,,κα
+I.Dodone DVC 3710A,segunda mitad del s. V a.C.,Ὀρέστας Κ̣[- - -],solo nombre o alfabeto,Solo un antropónimo,antropónimo Ὀρέστας (solo nombre)
 I.Dodone DVC 3715A,ss. IV-III a.C.,"[θεὸς τύχα ἀγαθά· ἐπερ]ω̣τῆ Σίμ[α]κος Δία Νᾶον Διώ̣[ναν - - -] 
 [- - -]ΟΝΕ σύν(ν)οον βέλτιον καὶ λώ̣[ϊον - - -]
 [- - -]Ω",segura,,α + ε > η (ἐπερωτῆ)
@@ -1706,6 +1744,7 @@ I.Dodone DVC 3834A,s. IV a.C.,"[- - -][.]τί κα [ποιέων - - -]
 I.Dodone DVC 3838A,s. IV a.C.,"θεὸς τύχα ἀγαθά· Ζεῦ Νά[ϊε - - -] 
 τὰ ἐν τῶι ἡρώωι δένδρα [.][- - -]
 πράσσοι καινόν",segura,,"ᾱ (τύχα, ἀγαθά)"
+I.Dodone DVC 3844B,s. IV a.C.,Ἀρισ̣τονίκ̣κα ἐ̣π[ερωτῆι - - -],solo nombre o alfabeto,Solo un antropónimo,antropónimo Ἀρισ̣τονίκ̣κα (solo nombre)
 I.Dodone DVC 3846A,principios del s. IV a.C.,"ἐπερω[τῆι ὁ δεῖνα - - -]
 τί κα πο[ιῶν - - -]
 καὶ αὐτ̣[ὸς - - -]",segura,,κα
@@ -1811,6 +1850,8 @@ I.Dodone DVC 4146A,segunda mitad del s. V a.C.,"[- - -]σ̣α μάτε̅ρ [- -
 [- - -] τὸ (ἀ)ταλὸν [.][- - -];",dudosa,Forma inequívoca sin contexto legible,ᾱ (μάτε̄ρ)
 I.Dodone DVC 4153A,ss. V-IV a.C.,"Κρα[ν]αγόρα(ς) πό[τ]ερ̣ον ΤΑ[- - -] 
 μεταλ(λ)ᾶι κὰτ τἀρχαῖα ΠΟ[- - -];",segura,,ᾱ (μεταλλᾶι); apócope o ποτί (κὰτ)
+I.Dodone DVC 4156A,ss. V-IV a.C.,"Πυθονίκας πότε[ρα] ξένον
+[- - - - - - - -];",solo nombre o alfabeto,Solo un antropónimo,antropónimo Πυθονίκας (solo nombre)
 I.Dodone DVC 4158A,s. IV a.C.,ἐκ τᾶς οἰκ[ίας - - -],segura,,ᾱ (τᾶς)
 I.Dodone DVC 4188A,primera mitad del s. IV a.C.,αἰ φωρὰν ἐτά[σω],segura,,αἰ
 I.Dodone DVC 4191B,principios del s. IV a.C.,πὲρ Νομ̣ε̅νίο̣̅,segura,,πέρ
@@ -1911,6 +1952,8 @@ I.Dodone Lhôte 33a,ss. V-IV a.C.,Ἦ ἄλλαν ;,dudosa,Forma inequívoca sin
 I.Dodone Lhôte 33b,ss. V-IV a.C.,Τύχα ;,segura,,ᾱ (Τύχα)
 I.Dodone Lhôte 35B,tercer cuarto del s. V a.C.,"ἁ γυνά
 Μένε.",segura,,"ᾱ (ἁ, γυνά)"
+I.Dodone Lhôte 38A,último cuarto del s. V a.C.,"Θο̅ρακίδα̅ θυατέρ|α 
+Θεαρίδαι;",solo nombre o alfabeto,Solo un antropónimo,antropónimos Θο̄ρακίδα̅ y Θεαρίδαι (solo nombre)
 I.Dodone Lhôte 39,s. III a.C.,"Ἐρωτῇ Κλεμήδης τὸν Δία καὶ τὰν Διώναν ἦ 'πιτύχοι κα [δοὺς] 
 θυγατέρα Ὀλυνπιάδα[ι] τῷ Νικάρχου ἧ δέδασται τούτ[ῳ].",segura,,"ᾱ (τὰν, Διώναν); κα; α + ε > η (Ἐρωτῆι)"
 I.Dodone Lhôte 42aA,primer cuarto del s. IV a.C.,πὲρ ἀργ[υρίου],segura,,πέρ
@@ -1929,6 +1972,10 @@ I.Dodone Lhôte 49A,ss. III-II a.C.,"Ἐρωτῇ Λυσα-
 I.Dodone Lhôte 50Aa,segunda mitad del s. IV a.C.,"Ἐπ<ι>στορεῖται Δεινοκλῆς Ἀπολλωνιάτας τὸν Δία καὶ 
 τὰν Διώναν περὶ γενεᾶς τ[ί]ν[ι] κα θεῶν θύων καὶ εὐχόμενος 
 φυ{Η}τέβοι καὶ γένοιτό κ' ἄρα γ[ενεά].",segura,,"ᾱ (τὰν, Διώναν); κα (κα, κ’)"
+I.Dodone Lhôte 53Aa,segunda mitad del s. IV a.C.,"Εὐκράτης αἰτεῖ Δία Ναῖον 
+καὶ [Διώναν · ἁ γυνὰ] Θευξένα 
+[Θευξένου ------------]
+[-----------------]",solo nombre o alfabeto,Solo un antropónimo,antropónimo Θευξένα (solo nombre)
 I.Dodone Lhôte 58A,ss. V-IV a.C.,"[Θέος. Τύχαν ἀγ]αθάν. Πότερα τυνχ[άνοιμι ----]
 [---------]Π̣ΕΤΑΝ ἒ̅ ἄλλαν οἴκε̅σ[ιν ἔχο̅ν];",segura,,"ᾱ (ἀγαθάν, ἄλλαν)"
 I.Dodone Lhôte 59A,ss. IV-III a.C.,"Θεός. Τύχα [ἀγαθά. Ἐρωτῆι ὁ δεῖνα Δία Ναῖον]
