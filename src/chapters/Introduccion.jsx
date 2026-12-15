@@ -1,7 +1,7 @@
 // Introducción de la tesis, Parte I (caps. 1-4) y caps. 5 y 6: un resumen de cada capítulo, sin su texto íntegro, y los gráficos e
 // infografías que lo explican (IntroduccionGraficos.jsx). Resumen de INTRODUCCIÓN Y PARTE I_v51 y CAPS. 5 Y 6_v4; las cifras, en
 // src/data/introduccion.js, cuyo generador comprueba que coinciden con las de esos capítulos.
-// La autoría de las consultas y la discusión de las fechas pertenecen a los caps. 9.3 y 9.4, y no se tratan aquí.
+// La autoría de las consultas y la discusión de las fechas pertenecen a los caps. 9.1 y 9.2, y no se tratan aquí.
 import { useState } from "react";
 import { ALFABETO_COLORS, C, DIALECT_COLORS, DIALECT_INK, ORO, PROSE, SIGLO_COLORS, fade } from "../theme.js";
 import { MACROGRUPOS, miles, pct } from "../data/corpus.js";
@@ -241,14 +241,14 @@ const LAMINILLA = tr([
   ["Varios textos en cada pieza", "La reutilización es la norma, y una misma cara puede conservar varias inscripciones superpuestas, de manos distintas (Méndez Dosuna 2024, §2). Además de la pregunta, la cara exterior puede llevar el nombre del consultante, un título, como Πὲρ προβατείας en I.Dodone Lhôte 80 (primera mitad del s. IV a.C.), o una letra aislada (Lhôte 2006: 350-358)."],
   ["Tres maneras de preguntar", "Con ἦ, πότερον o αἰ/εἰ, si conviene una acción; con τίνι, a qué dios hay que dirigirse (Frank 2026: 10; Méndez Dosuna 2008: 70); y con περί y genitivo, como περὶ γενεᾶς, solo el asunto, sin una pregunta (Piccinini 2013a: 72; ya Lhôte 2006: 343). Este último esquema puede ser tanto una consulta como el título de otra (Parker 2016: 73)."],
   ["Muy pocas respuestas", "Muchos textos que se habían tomado por respuestas pueden ser preguntas o títulos (Martín González 2021: 208-223). Entre las pocas que no plantean objeciones concluyentes está la de I.Dodone DVC 108B (segundo cuarto del s. IV a.C.), Ἐπὶ γῆι σχέθε̣ : τελέο̅ς, que Martín González considera el paradigma de la respuesta oracular de Dodona."],
-  ["Un contexto perdido", "Salvo el de la laminilla de Ζορκίς, hallada en 2015 (Skalisti 2021: 65), se desconoce el contexto preciso de los hallazgos. La cronología depende, por ello, casi por entero de la forma de las letras (cap. 9.4). Stavroula Konstantopoulou estudia en su tesis doctoral en curso los cuadernos de excavación de Evangelidis, todavía inéditos."],
+  ["Un contexto perdido", "Salvo el de la laminilla de Ζορκίς, hallada en 2015 (Skalisti 2021: 65), se desconoce el contexto preciso de los hallazgos. La cronología depende, por ello, casi por entero de la forma de las letras (cap. 9.2). Stavroula Konstantopoulou estudia en su tesis doctoral en curso los cuadernos de excavación de Evangelidis, todavía inéditos."],
   ["Lo que se ha perdido", "De la colección de Carapanos, un lote acabó en Berlín y el resto, en Atenas. Cuando Lhôte (2006: 8-10) la examinó en 1998, la corrosión había destruido, según sus cálculos, dos tercios de lo que reproducen los facsímiles de 1878."],
 ], [
   ["The lead", "Thin, more or less rectangular sheets, which usually measure between about 2 and 16.5 cm in length and between 1 and 7 cm in width (Papadopoulou and Vasileiou 2021: 227). Lead was cheap, easy to incise and reusable, and could be folded to conceal the text (Parke 1967: 101; Bowden 2026: 60-63). It had to be imported, probably from the mines of Laurion (Frank 2026: 51)."],
   ["Several texts on each piece", "Reuse is the rule, and a single side may preserve several superimposed inscriptions, by different hands (Méndez Dosuna 2024, §2). Besides the question, the outer side may bear the name of the inquirer, a title, such as Πὲρ προβατείας in I.Dodone Lhôte 80 (first half of the 4th c. BC), or an isolated letter (Lhôte 2006: 350-358)."],
   ["Three ways of asking", "With ἦ, πότερον or αἰ/εἰ, whether a course of action is advisable; with τίνι, which god should be addressed (Frank 2026: 10; Méndez Dosuna 2008: 70); and with περί and the genitive, as in περὶ γενεᾶς, the matter alone, without a question (Piccinini 2013a: 72; already Lhôte 2006: 343). This last scheme may be either an inquiry or the title of another (Parker 2016: 73)."],
   ["Very few answers", "Many texts that had been taken for answers may be questions or titles (Martín González 2021: 208-223). Among the few that raise no conclusive objections is that of I.Dodone DVC 108B (second quarter of the 4th c. BC), Ἐπὶ γῆι σχέθε̣ : τελέο̅ς, which Martín González considers the paradigm of the oracular answer at Dodona."],
-  ["A lost context", "Except for that of the lamella of Ζορκίς, found in 2015 (Skalisti 2021: 65), the precise context of the finds is unknown. The chronology therefore depends almost entirely on letter forms (ch. 9.4). Stavroula Konstantopoulou is studying, in a PhD thesis in progress, Evangelidis' excavation notebooks, which remain unpublished."],
+  ["A lost context", "Except for that of the lamella of Ζορκίς, found in 2015 (Skalisti 2021: 65), the precise context of the finds is unknown. The chronology therefore depends almost entirely on letter forms (ch. 9.2). Stavroula Konstantopoulou is studying, in a PhD thesis in progress, Evangelidis' excavation notebooks, which remain unpublished."],
   ["What has been lost", "Of Carapanos' collection, one lot ended up in Berlin and the rest in Athens. When Lhôte (2006: 8-10) examined it in 1998, corrosion had destroyed, by Lhôte's estimate, two thirds of what the 1878 facsimiles reproduce."],
 ]);
 // Cap. 3.5: dos preguntas abiertas, con las propuestas, sus autores y la principal reserva.
@@ -751,7 +751,7 @@ export default function Introduccion({ switcher }) {
             <Bars data={CHRONO_INT.map((d) => ({ ...d, color: SIGLO_COLORS[d.siglo] || SIGLO_COLORS["Sin datar"] }))} indexBy="period" keys={["n"]}
               height={300} rotate={-30} format={miles} />
           </Sec>
-          <Sec title={tr("El arco del corpus", "The time span of the corpus")} sub={tr("cap. 1.4; la fiabilidad de las fechas se discute en el cap. 9.4", "ch. 1.4; the reliability of the dates is discussed in ch. 9.4")}>
+          <Sec title={tr("El arco del corpus", "The time span of the corpus")} sub={tr("cap. 1.4; la fiabilidad de las fechas se discute en el cap. 9.2", "ch. 1.4; the reliability of the dates is discussed in ch. 9.2")}>
             <Card><p style={TEXTO}>{ARCO}</p></Card>
           </Sec>
         </>}

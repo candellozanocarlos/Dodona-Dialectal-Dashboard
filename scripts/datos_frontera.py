@@ -221,7 +221,7 @@ BIBLIO_MEZ = COINCIDEN_MEZ + [{k_: d[k_] for k_ in ("ref", "date", "autores", "p
 assert len(BIBLIO_MEZ) == 113 and not any(d["tesis"].startswith("Mezcla de") for d in DIVERGENCIAS_MEZ)
 assert {clave_cap(d["ref"]) for d in DIVERGENCIAS_MEZ} <= {a["dvcs"][0] for a in APARENTES_MEZ}
 
-# Tabla 43 de las conclusiones (cap. 10.3; hasta la mezcla v125, tabla 33 del §4.6), imágenes mez_14b: las 25 mezclas
+# Tabla 45 de las conclusiones (cap. 10.1; hasta la mezcla v125, tabla 33 del §4.6), imágenes mez_14b: las 25 mezclas
 # examinadas en autopsia, por su resultado principal.
 AUTOPSIAS_MEZ = [{"grupo": r, "items": [{"id": "LOD " + s_.split()[1] if s_.startswith("Lhôte") else s_,
                                         "obs": unicodedata.normalize("NFC", o), "anio": a} for s_, o, a in filas]} for r, filas in MEZ.T_AUT]
@@ -373,7 +373,7 @@ NUMEROS_MEZ = tramo(DOC_MEZ, "3. LA MEZCLA", "4. INSCRIPCIONES QUE NO MUESTRAN")
 for x in CONCEPTO_MEZ + NUMEROS_MEZ:
     x["paras"] = [p for p in x["paras"] if not re.fullmatch(r"Tabla \d+", p)]
 assert [x["sec"] for x in CONCEPTO_MEZ] == ["§1", "§2.1", "§2.2", "§2.3"] and len(NUMEROS_MEZ) == 1, [x["sec"] for x in CONCEPTO_MEZ]
-APARTADOS_MIN = tramo(DOC_MIN, "3. EL MACEDONIO")   # desde la v57 el antiguo §6 está en las conclusiones (cap. 9.1)
+APARTADOS_MIN = tramo(DOC_MIN, "3. EL MACEDONIO")   # desde la v57 el antiguo §6 está en las conclusiones (cap. 9.5)
 RASGOS_TXT_NJA = tramo(DOC_NJA, "3. LOS RASGOS", "4. LOS DIALECTOS")
 COMPATIBLES_TXT_NJA = tramo(DOC_NJA, "4. LOS DIALECTOS")
 POR_QUE_NJA = tramo(DOC_NJA, "1. INTRODUCCI", "2. LAS INSCRIPCIONES")   # desde la v38 el antiguo §2 está en el §1

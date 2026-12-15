@@ -352,9 +352,9 @@ export default function Inicio({ chapters, onEnter }) {
           <Mapa />
           <p className="ini-nota">
             {tr(`Los arcos unen Dodona con cada lugar nombrado; no indican de dónde procedían los consultantes, cuestión que la tesis examina
-            en el cap. 9.1. Costas: Natural Earth (dominio público).`,
+            en el cap. 9.5. Costas: Natural Earth (dominio público).`,
             `The arcs link Dodona with each place named; they do not show where the inquirers came from, a question that the thesis
-            examines in ch. 9.1. Coastlines: Natural Earth (public domain).`)}
+            examines in ch. 9.5. Coastlines: Natural Earth (public domain).`)}
           </p>
         </section>
 
