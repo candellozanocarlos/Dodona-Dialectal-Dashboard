@@ -759,7 +759,7 @@ export default function Introduccion({ switcher }) {
           <Sec title={tr("Alfabetos epicóricos identificados en el corpus", "Epichoric alphabets identified in the corpus")}
             note={tr("El alfabeto apoya, ante todo, un rasgo visible. Por sí solos, únicamente el aqueo, el tesalio y el beocio han permitido una adscripción, en siete inscripciones. El resto del corpus emplea el alfabeto jónico reformado o uno que no se ha identificado.",
               "The alphabet supports, above all, a visible feature. On their own, only the Achaean, the Thessalian and the Boeotian have allowed an ascription, in seven inscriptions. The rest of the corpus uses the reformed Ionic alphabet or one that has not been identified.")}>
-            <Bars horizontal data={ALFABETOS_INT.map((a) => ({ ...a, color: ALFABETO_COLORS[a.clave] }))} height={380} left={180} />
+            <Bars horizontal data={ALFABETOS_INT.map((a) => ({ ...a, color: ALFABETO_COLORS[a.clave] }))} height={380} left={200} />
           </Sec>
         )}
       </>}

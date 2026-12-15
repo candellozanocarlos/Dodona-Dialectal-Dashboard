@@ -52,7 +52,7 @@ for k in ("jon", "ati", "koi"):
 
 alf = jak["ALFABETO_GRUPO_v2"].fillna("").astype(str).str.strip()
 otros = jak[alf != ""]
-assert sorted(str(x).split()[0] for x in otros["No DVC"]) == ["1012A", "3708A"], otros["No DVC"].tolist()   # 1012A, jónico desde la fila 195
+assert sorted(str(x).split()[0] for x in otros["No DVC"]) == ["1012A", "2810A", "3708A"], otros["No DVC"].tolist()   # 1012A, jónico desde la fila 195; 2810A, eubeo, desde la fila 244
 SIGLO_IV = sum(d["n"] for d in crono(jak) if "IV" in d["period"] and "V–IV" not in d["period"] and "IV–III" not in d["period"])
 
 
@@ -147,10 +147,11 @@ partes = [
     "// Cronología (columna Date, misma agrupación que los gráficos de la tesis).",
     f"export const CHRONO_DETAIL_JAK = {J(crono(jak))};",
     f"export const THEMES_JAK = {J(temas(jak))};",
-    "// Alfabeto (ALFABETO_GRUPO_v2): todas reformadas o sin alfabeto identificable salvo 3708A (colonia elea, según los editores).",
+    "// Alfabeto (ALFABETO_GRUPO_v2): todas reformadas o sin alfabeto identificable salvo 3708A (colonia elea, según los editores) y 2810A (eubeo).",
     "export const ALF_JAK_PIE = [",
-    f'  {{ id: "milesio", label: "Reformado o no identificado", value: {TOTAL - 1}, color: C.milesio }},',
+    f'  {{ id: "milesio", label: "Reformado o no identificado", value: {TOTAL - 2}, color: C.milesio }},',
     '  { id: "elide", label: "Colonia elea del Epiro (3708A)", value: 1, color: ALFABETO_COLORS.elide },',
+    '  { id: "eubea", label: "Eubeo (2810A)", value: 1, color: ALFABETO_COLORS.eubea },',
     "];",
     f"export const ADSCRIPCION_JAK = {J(filas_js('jak'))};",
     f"export const ADSCRIPCION_JON = {J(filas_js('jon'))};",

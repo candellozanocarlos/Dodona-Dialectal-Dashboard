@@ -241,8 +241,8 @@ INSC_MIN.sort(key=lambda d: (MIN.ORDEN.index(d["dialecto"]), "ds".index(d["certe
 # ── Cap. 15: las inscripciones no jónico-áticas ───────────────────
 ALF_NJA = {   # ALFABETO_GRUPO_v2 → (id, rótulo, clave de ALFABETO_COLORS)
     "Élide": "Élide (según los editores)", "Magna Grecia / Sicilia": "Magna Grecia o Sicilia",
-    "Dodona": "Local de Dodona (Lhôte)", "Epirota": "Epirota", "Occidental / Calcídica": "Occidental o calcídico",
-    "Mégara / Sición": "Mégara o Sición", "Eubea": "Euboico", "Otros": "Sin identificar",
+    "Dodona": "Local de Dodona (I.Dodone Lhôte)", "Epirota": "Epirota", "Occidental / Calcídica": "Occidental o calcídico",
+    "Mégara / Sición": "Mégara o Sición", "Eubea": "Eubeo", "Otros": "Sin identificar",
 }
 COLOR_ALF = {"Élide": "elide", "Magna Grecia / Sicilia": "magnaGrecia", "Dodona": "dodona", "Epirota": "epirota",
              "Occidental / Calcídica": "occidental", "Mégara / Sición": "otros", "Eubea": "eubea", "Otros": "otros"}

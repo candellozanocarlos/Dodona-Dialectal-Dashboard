@@ -1878,7 +1878,7 @@ export const ESCRITURA_NO = [
   "alf": "Dodona",
   "cert": "Seguro",
   "rasgo": "ἰς δία̣ιταν (ἰς por εἰς)",
-  "note": "Una de las dos del capítulo en el alfabeto local de Dodona (Lhôte), con 1368A."
+  "note": "Una de las dos del capítulo en el alfabeto local de Dodona (I.Dodone Lhôte), con 1368A."
  },
  {
   "ref": "1368A",

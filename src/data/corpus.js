@@ -51,7 +51,8 @@ import { EN } from "../i18n/index.js";
 // dórico general 199 (121/73/5), NO JON-ÁT 844 (761/81/2), mezcla 95 (39/45/11); global 1.474 (1.097/349/28).
 // Fila 241, 14/12/2026 (nombres propios como único indicio): 375B y 2156A pasan al dórico general (solo nombre); 27 al grupo no jónico-ático (solo nombre); 2764B, a la mezcla (dudosa):
 // dórico general 201 (121/73/7), NO JON-ÁT 871 (761/81/29), mezcla 96 (39/46/11); global 1.504 (1.097/350/57).
-export const TOTAL_CORPUS = 1504;
+// Fila 244, 15/12/2026: 2810A pasa de sin clasificar al jónico-ático (dudosa): jónico-ático-koiné 140 (73/65/2); global 1.505 (1.097/351/57).
+export const TOTAL_CORPUS = 1505;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -81,7 +82,7 @@ export const MACROGRUPOS = [
   { name: "No jónico-ático (sin precisar)", value: 871, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
-  { name: "Jónico-ático-koiné", value: 139, color: DIALECT_COLORS.jonicoAtico },
+  { name: "Jónico-ático-koiné", value: 140, color: DIALECT_COLORS.jonicoAtico },
   { name: "Mezcla dialectal", value: 96, color: DIALECT_COLORS.mezcla },
   { name: "Tesalio", value: TOTAL_TES, color: DIALECT_COLORS.tesalio },
   { name: "Beocio", value: TOTAL_BEOC, color: DIALECT_COLORS.beocio },

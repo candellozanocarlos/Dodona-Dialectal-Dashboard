@@ -207,14 +207,17 @@ const CONTEXTO = {
         ρρ, ξένος y la monoptongación de ηι en ει (Buck 1955: §39.a, §186). El antropónimo Ὀνήριμος de <Ref src="DVC" id="2217A" />{" "}
         (segunda mitad del s. IV a.C.), con el rotacismo de Eretria, apunta a la isla (Méndez Dosuna 2016: 131), y no cabe descartar un
         autor eretrio en <Ref src="DVC" id="214A" /> ni en <Ref src="DVC" id="424B" />, cuyo verbo puede ser también el βόλομαι de Eretria.
-        Los editores atribuyen al alfabeto eubeo once inscripciones, ninguna con rasgos jónicos, y la autopsia ha mostrado que al menos dos,{" "}
-        <Ref src="DVC" id="2103A" /> y <Ref src="DVC" id="307A" />, están escritas en alfabeto tesalio.</>, <>It is much fainter than those traditions would lead one to expect, because Euboean is hard to distinguish from Attic,
+        Los editores mencionan el alfabeto eubeo, como única posibilidad o junto a otras, en dieciséis inscripciones, y la autopsia ha
+        mostrado que al menos dos, <Ref src="DVC" id="2103A" /> y <Ref src="DVC" id="307A" />, están escritas en alfabeto tesalio. Solo en{" "}
+        <Ref src="DVC" id="2810A" /> (primera mitad del s. V a.C.) concuerda la lengua con ese alfabeto, porque [ναυ]κλε̅ρέ[ο̅ν] presenta
+        la η procedente de ᾱ, ajena al dórico y al eólico, y la consulta se cuenta, por ello, como jónico-ática dudosa.</>, <>It is much fainter than those traditions would lead one to expect, because Euboean is hard to distinguish from Attic,
         with which it shares ττ, ρρ, ξένος and the monophthongization of ηι to ει (Buck 1955: §39.a, §186). The personal name Ὀνήριμος in{" "}
         <Ref src="DVC" id="2217A" /> (second half of the 4th c. BC), with the rhotacism of Eretria, points to the island (Méndez Dosuna
         2016: 131), and an Eretrian author cannot be ruled out in <Ref src="DVC" id="214A" /> or in <Ref src="DVC" id="424B" />, whose
-        verb may also be the Eretrian βόλομαι. The editors ascribe eleven inscriptions to the Euboean alphabet, none with Ionic features, and
-        the autopsy has shown that at least two, <Ref src="DVC" id="2103A" /> and <Ref src="DVC" id="307A" />, are written in the
-        Thessalian alphabet.</>)}
+        verb may also be the Eretrian βόλομαι. The editors mention the Euboean alphabet, as the only possibility or alongside others, in
+        sixteen inscriptions, and the autopsy has shown that at least two, <Ref src="DVC" id="2103A" /> and <Ref src="DVC" id="307A" />,
+        are written in the Thessalian alphabet. Only in <Ref src="DVC" id="2810A" /> (first half of the 5th c. BC) does the language
+        agree with that alphabet, since [ναυ]κλε̅ρέ[ο̅ν] shows the η from ᾱ, which is foreign to Doric and Aeolic, and the inquiry is therefore counted as uncertain Attic-Ionic.</>)}
       </>],
       [tr("Comerciantes y navegantes jonios", "Ionian merchants and seafarers"), <>
         {tr(<>El εἰρωτᾶι de <Ref src="DVC" id="1881A" /> (principios del s. IV a.C.) y de <Ref src="Lhôte" id="100A" /> (primer cuarto del
@@ -546,7 +549,7 @@ export default function JonicoAtico({ switcher }) {
           </Sec>
 
           <Sec title={tr("Alfabeto", "Alphabet")}
-            note={tr("Todas las inscripciones del grupo emplean el alfabeto jónico reformado o uno que no puede identificarse, salvo I.Dodone DVC 3708A, que los editores atribuyen a una colonia elea del Epiro pese a su γεο̅εργέο̅ y su ἔσσται, y 1012A, con los valores de Ω y Ο invertidos, como en Paros y Tasos. Varias conservan la notación ática anterior al 403/2 a.C., con Ε y Ο para las vocales largas.", "All the inscriptions of the group use the reformed Ionic alphabet or one that cannot be identified, except I.Dodone DVC 3708A, which the editors ascribe to an Elean colony in Epirus despite its γεο̅εργέο̅ and its ἔσσται, and 1012A, with the values of Ω and Ο inverted, as in Paros and Thasos. Several preserve the Attic notation before 403/2 BC, with Ε and Ο for the long vowels.")}>
+            note={tr("Todas las inscripciones del grupo emplean el alfabeto jónico reformado o uno que no puede identificarse, salvo I.Dodone DVC 3708A, que los editores atribuyen a una colonia elea del Epiro pese a su γεο̅εργέο̅ y su ἔσσται, 2810A, en la que ven el alfabeto eubeo, y 1012A, con los valores de Ω y Ο invertidos, como en Paros y Tasos. Varias conservan la notación ática anterior al 403/2 a.C., con Ε y Ο para las vocales largas.", "All the inscriptions of the group use the reformed Ionic alphabet or one that cannot be identified, except I.Dodone DVC 3708A, which the editors ascribe to an Elean colony in Epirus despite its γεο̅εργέο̅ and its ἔσσται, 2810A, in which they see the Euboean alphabet, and 1012A, with the values of Ω and Ο inverted, as in Paros and Thasos. Several preserve the Attic notation before 403/2 BC, with Ε and Ο for the long vowels.")}>
             <DonutLegend data={ALF_JAK_PIE} height={220} valueColor={COLOR} />
           </Sec>
         </>}

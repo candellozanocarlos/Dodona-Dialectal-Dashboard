@@ -77,7 +77,7 @@ const ALF_PIE = [
   { id: "mg", label: `${tr("Magna Grecia / Sicilia", "Magna Graecia / Sicily")} (${ALF_DOR["Magna Grecia / Sicilia"].map(fmtDvc).join(", ").replace(/, I\.Dodone DVC /g, ", ")})`,
     value: ALF_DOR["Magna Grecia / Sicilia"].length, color: ALFABETO_COLORS.magnaGrecia },
   { id: "epirota", label: `${tr("Epirota", "Epirote")} (${ALF_DOR.Epirota.map(fmtDvc).join(", ")})`, value: ALF_DOR.Epirota.length, color: ALFABETO_COLORS.epirota },
-  { id: "dodona", label: `${tr("Local de Dodona (Lhôte)", "Local alphabet of Dodona (Lhôte)")}, ${ALF_DOR.Dodona.map(fmtDvc).join(", ")}`, value: ALF_DOR.Dodona.length, color: ALFABETO_COLORS.dodona },
+  { id: "dodona", label: `${tr("Local de Dodona (I.Dodone Lhôte)", "Local alphabet of Dodona (I.Dodone Lhôte)")}, ${ALF_DOR.Dodona.map(fmtDvc).join(", ")}`, value: ALF_DOR.Dodona.length, color: ALFABETO_COLORS.dodona },
   // 1993A, con -μες, pasa del eleo al dórico general (Resúmenes, fila 182, 2 nov. 2026).
   ...(ALF_DOR["Élide"] ? [{ id: "elide", label: `${tr("Élide", "Elis")} (${ALF_DOR["Élide"].map(fmtDvc).join(", ")})`, value: ALF_DOR["Élide"].length, color: ALFABETO_COLORS.elide }] : []),
 ];
@@ -296,7 +296,7 @@ export default function DoricoGeneral({ switcher, subnav }) {
         </Sec>
 
         <Sec title={tr("Alfabeto", "Alphabet")}
-          note={tr("Recuento según la autopsia y la revisión de los alfabetos. El alfabeto corintio basta para atribuir al dórico una consulta con un rasgo no jónico-ático visible, pero no por sí solo: de las 90 inscripciones del corpus en ese alfabeto, 44 se cuentan en este capítulo, nueve en el noroccidental, una, I.Dodone DVC 135A, entre las mezclas, y las 36 restantes quedan sin clasificar.", "Count based on the autopsy and the revision of the alphabets. The Corinthian alphabet is enough to ascribe to Doric an inquiry with a visible non-Attic-Ionic feature, but not on its own: of the 90 inscriptions in the corpus in this alphabet, 44 are counted in this chapter, nine in the Northwest Doric chapter, one, I.Dodone DVC 135A, among the mixtures, and the remaining 36 are left unclassified.")}>
+          note={tr("Recuento según la autopsia y la revisión de los alfabetos. El alfabeto corintio basta para atribuir al dórico una consulta con un rasgo no jónico-ático visible, pero no por sí solo: de las 92 inscripciones del corpus en ese alfabeto, 46 se cuentan en este capítulo, nueve en el noroccidental, una, I.Dodone DVC 135A, entre las mezclas, y las 36 restantes quedan sin clasificar.", "Count based on the autopsy and the revision of the alphabets. The Corinthian alphabet is enough to ascribe to Doric an inquiry with a visible non-Attic-Ionic feature, but not on its own: of the 92 inscriptions in the corpus in this alphabet, 46 are counted in this chapter, nine in the Northwest Doric chapter, one, I.Dodone DVC 135A, among the mixtures, and the remaining 36 are left unclassified.")}>
           <DonutLegend data={ALF_PIE} height={230} valueColor={DOR} />
         </Sec>
 

@@ -5,20 +5,19 @@ import { ALFABETO_COLORS, C, NOTACION_COLORS } from "../theme.js";
 // ── Alfabeto (§2; columna ALFABETO_GRUPO_v2 del Excel): milesio o sin alfabeto
 // epicórico reconocible + alfabeto tesalio (150A, 307A, 934A, 1143A, 2000B, 2103A;
 // 307A y 2103A, reasignados por autopsia frente a los editores: Candel Lozano, en
-// prensa), de Dodona (17B, 93B, 145A), eubeo (948A) y occidental (1351A). Suma: TOTAL_TES.
+// prensa), de Dodona (17B, 93B, 145A, 948A; 948A, eubeo según los editores, pasa a Dodona
+// con Lhôte 2006, n.º 26: Resúmenes, fila 243) y occidental (1351A). Suma: TOTAL_TES.
 export const ALF_TES = {
   milesio: 69,
   tesalio: 6,
-  dodona: 3,
-  eubea: 1,
+  dodona: 4,
   otros: 1,
 };
 
 export const ALF_TES_PIE = [
   { id: "milesio", label: "Reformado o no identificado", value: ALF_TES.milesio, color: C.milesio },
   { id: "tesalio", label: "Tesalio", value: ALF_TES.tesalio, color: ALFABETO_COLORS.tesalio },
-  { id: "dodona", label: "Local de Dodona (Lhôte)", value: ALF_TES.dodona, color: ALFABETO_COLORS.dodona },
-  { id: "eubea", label: "Eubea", value: ALF_TES.eubea, color: ALFABETO_COLORS.eubea },
+  { id: "dodona", label: "Local de Dodona (I.Dodone Lhôte)", value: ALF_TES.dodona, color: ALFABETO_COLORS.dodona },
   { id: "occidental", label: "Occidental", value: ALF_TES.otros, color: ALFABETO_COLORS.occidental },
 ];
 
