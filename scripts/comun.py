@@ -97,6 +97,9 @@ def fecha(d):
     m2 = re.fullmatch(r"(\d)-(\d)", s)
     if m2:
         return f"ss. {ROM[m2.group(1)]}-{ROM[m2.group(2)]} a.C."
+    m3 = re.fullmatch(r"(\d), ή (\d)", s)
+    if m3:
+        return f"s. {ROM[m3.group(1)]} o {ROM[m3.group(2)]} a.C."
     m = re.fullmatch(r"(\d)(?:, (.*))?", s)
     if not m:
         return s
