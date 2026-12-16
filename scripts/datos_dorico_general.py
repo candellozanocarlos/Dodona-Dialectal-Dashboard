@@ -93,7 +93,7 @@ GRUPOS_COR = [
     ("excluye", "Un rasgo que excluye por sí solo el eólico", ["DVC 1393", "Lhôte 41"],
      "ὀπτίλλος en I.Dodone DVC 1393 y el participio ἐάσσαι en I.Dodone Lhôte 41."),
     ("paomai", "La familia de πάομαι", ["DVC 6A", "DVC 146A", "DVC 941B", "DVC 1381B"], "πέπατα<ι>, πεπαμένος y παμπασία (en 941B, dudosa, πα(μπ)αθίαν, con μπ suplido por los editores)."),
-    ("nombre", "Solo un antropónimo", ["DVC 157B", "DVC 375B", "DVC 2156A", "DVC 2448A"], "Κλεπώ en 2448A (Katsadima 2017: 132 nn. 14-15, 139), y Ξενοφίλα en 157B, Χαρε̅τίδδ̣ας en 375B y Εὐνοστίδας en 2156A, nombres cuya ᾱ solo excluye el jónico-ático."),
+    ("nombre", "Solo un antropónimo", ["DVC 157B", "DVC 375B", "DVC 2156A", "DVC 2448A"], "Κλεπώ en 2448A (Katsadima 2017: 139), y Ξενοφίλα en 157B, Χαρε̅τίδδ̣ας en 375B y Εὐνοστίδας en 2156A, nombres cuya ᾱ solo excluye el jónico-ático."),
     ("reservas", "Con reservas por el alfabeto o la lectura",
      ["DVC 2133B", "DVC 2368A", "DVC 825A"],
      "Fragmento de una sola palabra (2133B), alfabeto más bien local "
@@ -122,7 +122,7 @@ LUGARES = [  # id, nombre, griego, lon, lat, desplazamiento del rótulo, ámbito
      [("Lhôte 1", 1), ("Lhôte 2", 1), ("Lhôte 3", 1), ("Lhôte 4", 0), ("DVC 1088A", 1), ("DVC 1229B", 1), ("DVC 1768A", 1)],
      "Los corcirenses consultan en solitario en I.Dodone Lhôte 1 y 3, quizá en 4 (restituida), y junto con los oricios en "
      "I.Dodone Lhôte 2; consulta además Φείδης ὁ Κορκυραῖος (I.Dodone DVC 1088A), y la isla figura como destino en 1229B y 1768A. "
-     "Lhôte (2006: 22, 363) llegó a considerar Dodona una suerte de santuario oficial de la isla."),
+     "Lhôte (2006: 363) llegó a considerar Dodona una suerte de santuario oficial de la isla."),
     ("faros", "Faros", "Φάρος", 16.600, 43.180, (0.22, 0.0), "Colonia paria del Adriático", r"[ΦΠ]άρ|Φαρ",
      [("DVC 228B", 1), ("DVC 463A", 1), ("DVC 3030A", 1), ("DVC 3517A", 1), ("DVC 2762A", 1), ("Lhôte 130A", 1), ("Lhôte 6B", 1),
       ("DVC 3280A", 1), ("DVC 3146A", 0)],
