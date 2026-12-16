@@ -267,6 +267,10 @@
   "es": "dórico general (seguras; dudosas 848, 1108A y 3174A)",
   "en": "General Doric (secure; uncertain 848, 1108A and 3174A)"
  },
+ "ojbbt4flog": {
+  "es": "Dórico general (solo nombre o alfabeto)",
+  "en": "General Doric (name or alphabet only)"
+ },
  "mnv269r9jk": {
   "es": "Dórico general (solo por un nombre)",
   "en": "General Doric (by a name only)"
@@ -955,9 +959,9 @@
   "es": "Mezcla de dórico y ático o koiné (dudosa)",
   "en": "Mixture of Doric and Attic or Koine (uncertain)"
  },
- "1n1cobv5m1h": {
-  "es": "Mezcla de dórico y ático o koiné (solo por un nombre)",
-  "en": "Mixture of Doric and Attic or Koine (by a name only)"
+ "kfjckyprv": {
+  "es": "Mezcla de dórico y ático o koiné (solo nombre o alfabeto)",
+  "en": "Mixture of Doric and Attic or Koine (name or alphabet only)"
  },
  "2ej2mm4jmnd": {
   "es": "Mezcla de dórico y jónico",
@@ -967,9 +971,9 @@
   "es": "Mezcla de dórico y jónico (dudosa)",
   "en": "Mixture of Doric and Ionic (uncertain)"
  },
- "jh74ueabkc": {
-  "es": "Mezcla de dórico y jónico (solo por un nombre)",
-  "en": "Mixture of Doric and Ionic (by a name only)"
+ "5ov8cqdaf4": {
+  "es": "Mezcla de dórico y jónico (solo nombre o alfabeto)",
+  "en": "Mixture of Doric and Ionic (name or alphabet only)"
  },
  "7omb0dmqi9": {
   "es": "Mezcla de dórico y jónico-ático",
@@ -979,9 +983,9 @@
   "es": "Mezcla de dórico y jónico-ático (dudosa)",
   "en": "Mixture of Doric and Attic-Ionic (uncertain)"
  },
- "1jzc0l5h79s": {
-  "es": "Mezcla de dórico y jónico-ático (solo por un nombre)",
-  "en": "Mixture of Doric and Attic-Ionic (by a name only)"
+ "228w6optjve": {
+  "es": "Mezcla de dórico y jónico-ático (solo nombre o alfabeto)",
+  "en": "Mixture of Doric and Attic-Ionic (name or alphabet only)"
  },
  "egc2cqkk8j": {
   "es": "Mezcla de dórico y koiné",
@@ -991,9 +995,9 @@
   "es": "Mezcla de dórico y koiné (dudosa)",
   "en": "Mixture of Doric and Koine (uncertain)"
  },
- "16lgwnkoiab": {
-  "es": "Mezcla de dórico y koiné (solo por un nombre)",
-  "en": "Mixture of Doric and Koine (by a name only)"
+ "24iy2xlox8f": {
+  "es": "Mezcla de dórico y koiné (solo nombre o alfabeto)",
+  "en": "Mixture of Doric and Koine (name or alphabet only)"
  },
  "1ticpblosj4": {
   "es": "Mezcla de Doris severior o noroccidental y jónico-ático (dudosa)",
@@ -1003,9 +1007,9 @@
   "es": "Mezcla de Doris severior y Doris mitior (dudosa)",
   "en": "Mixture of Doris severior and Doris mitior (uncertain)"
  },
- "zqhrmh5fe2": {
-  "es": "Mezcla de Doris severior y jónico-ático (solo por un nombre)",
-  "en": "Mixture of Doris severior and Attic-Ionic (by a name only)"
+ "131sd43cshr": {
+  "es": "Mezcla de Doris severior y jónico-ático (solo nombre o alfabeto)",
+  "en": "Mixture of Doris severior and Attic-Ionic (name or alphabet only)"
  },
  "12ymacnupey": {
   "es": "Mezcla de eleo y jónico-ático (dudosa)",
@@ -1078,14 +1082,6 @@
  "72fhcdrq5o": {
   "es": "No jónico-ática (dudosa)",
   "en": "Non-Attic-Ionic (uncertain)"
- },
- "1lr8fw0t0pv": {
-  "es": "No jónico-ática (solo excluye el ático)",
-  "en": "Non-Attic-Ionic (excludes only Attic)"
- },
- "1eetdu5kbtu": {
-  "es": "No jónico-ática (solo excluye el ático) (dudosa)",
-  "en": "Non-Attic-Ionic (excludes only Attic) (uncertain)"
  },
  "yjywq643iv": {
   "es": "no jónico-ática; dórico general (Lhôte 118B)",

@@ -273,7 +273,10 @@ for f in ADS_MEZ:
 
 # Anexo (§6 del cap. 15): las 844, con la base de la adscripción de las dudosas y la de solo nombre.
 DOC_NJA = ultima(PARTE5 + "NO JON-ÁT", "NO_JON_AT_1_Redaccion_v*.docx")
-RASGOS_ANEXO = {k: f["rasgos"] for k, f in ANX.items() if f["clas"].startswith("No jónico-ática")}
+# Desde la v9 (16 dic. 2026) el anexo B solo da la adscripción: los rasgos se conservan en anexoNoJonAt.json, y una
+# no jónico-ática nueva necesita los suyos a mano allí (lo exige el assert de abajo).
+RASGOS_PREVIOS = {f[0]: f[5] for f in json.loads(ANEXO.read_text(encoding="utf-8"))}
+RASGOS_ANEXO = {k: f["rasgos"] or RASGOS_PREVIOS.get(k, "") for k, f in ANX.items() if f["clas"].startswith("No jónico-ática")}
 motivo = {k.replace("-", "+"): f["base"] for f in ADS_NJA if f["tipo"] in ("dud", "nom") for k in f.get("dvcs", [])}   # 2177A-B de la tabla = 2177A+B del Excel
 anexo = []
 for _, r in G["nja"].iterrows():

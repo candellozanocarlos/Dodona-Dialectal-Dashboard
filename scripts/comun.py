@@ -172,7 +172,8 @@ def anexo_b():
     for pref, t in zip(("", "LOD "), doc.iter(W + "tbl")):
         for f in list(t.iter(W + "tr"))[1:]:
             num, texto, fecha_, clas, citada = [[ptext(p).replace("\xa0", " ") for p in c.iter(W + "p")] for c in f.iter(W + "tc")]
-            out[pref + num[0].rstrip("*")] = {"cyg": num[0].endswith("*"), "fecha": fecha_[0], "texto": "\n".join(texto), "clas": clas[0],
+            n = num[0].split(" (=")[0].strip()   # desde la v9, “95A* (= Lhôte 76)” en un solo párrafo
+            out[pref + n.rstrip("*")] = {"cyg": n.endswith("*"), "fecha": fecha_[0], "texto": "\n".join(texto), "clas": clas[0],
                                               "rasgos": " ".join(clas[1:]), "lugares": re.findall(r"[\d.]+(?=, §|;|$)", citada[0])}
     return out
 
