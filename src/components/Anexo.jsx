@@ -34,11 +34,11 @@ const POR_GRUPO = 12;
 const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Agrupación por cronología, para los capítulos sin subdivisiones: el siglo de la datación de la edición (“primera mitad
-// del s. IV a.C.” → “s. IV a.C.”; “ss. V-IV a.C.” queda como transición).
+// del s. IV a.C.” → “s. IV a.C.”; “ss. V-IV a.C.” y “s. V o IV a.C.” quedan como transición).
 const SIGLOS_ANEXO = ["s. VI a.C.", "ss. VI-V a.C.", "s. V a.C.", "ss. V-IV a.C.", "s. IV a.C.", "ss. IV-III a.C.", "s. III a.C.",
   "ss. III-II a.C.", "s. II a.C.", "Sin datación"];
 const porSiglo = (r) => {
-  const d = String(r[1]).replace("–", "-");
+  const d = String(r[1]).replace("–", "-").replace(/s\. (VI|IV|V|III) o (IV|V|III|II)\b/, "ss. $1-$2");
   const par = d.match(/ss\. (VI|IV|V|III|II)-(VI|IV|V|III|II)/);
   if (par) return `ss. ${par[1]}-${par[2]} a.C.`;
   const uno = d.match(/s\. (VI|IV|V|III|II)\b/);
