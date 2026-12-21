@@ -58,7 +58,7 @@ export default function Beocio({ switcher, subnav }) {
       subtitle={tr("Análisis lingüístico del corpus oracular · Fonología, morfología, sintaxis y léxico", "Linguistic analysis of the oracular corpus · Phonology, morphology, syntax and vocabulary")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_BEOC)} sub={tr("ss. V–II a.C.", "5th–2nd c. BC")} accent={C.beocio} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_BEOC)} %`, `${pct(TOTAL_BEOC)}%`)} sub={tr(`${TOTAL_BEOC} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_BEOC} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_BEOC)}%`, `${pct(TOTAL_BEOC)}%`)} sub={tr(`${TOTAL_BEOC} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_BEOC} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
         <Stat label={tr("Rasgos", "Features")} value={String(RASGOS_BEOC.length)} sub={tr("identificados", "identified")} accent={C.blue} />
         <Stat label={tr("Topónimo beocio seguro", "Secure Boeotian toponym")} value="1" sub={tr("Orcómeno (186A)", "Orchomenus (186A)")} accent={C.beocioDeep} />
       </>}
@@ -173,7 +173,7 @@ export default function Beocio({ switcher, subnav }) {
         {sub === "cifras" && <>
         <Sec title={tr("El beocio en el corpus de Dodona", "Boeotian in the Dodona corpus")}>
           <Stats>
-            <Stat label={tr("Inscripciones beocias", "Boeotian inscriptions")} value={String(TOTAL_BEOC)} accent={C.beocio} sub={tr(`el ${pct(TOTAL_BEOC)} % del corpus dialectal`, `${pct(TOTAL_BEOC)}% of the dialect corpus`)} />
+            <Stat label={tr("Inscripciones beocias", "Boeotian inscriptions")} value={String(TOTAL_BEOC)} accent={C.beocio} sub={tr(`el ${pct(TOTAL_BEOC)}% del corpus dialectal`, `${pct(TOTAL_BEOC)}% of the dialect corpus`)} />
             <Stat label={tr("Tesalias por cada beocia", "Thessalian per Boeotian")} value={`${decimal((TOTAL_TES / TOTAL_BEOC).toFixed(1))} : 1`} sub={tr(`${TOTAL_TES} frente a ${TOTAL_BEOC}`, `${TOTAL_TES} as against ${TOTAL_BEOC}`)} accent={C.muted} />
             <Stat label={tr("Con rasgos sobresalientes", "With salient features")} value="5" sub="313A, 4157A, Lhôte 27, 186A, 187A" accent={C.amber} />
           </Stats>
@@ -211,8 +211,8 @@ export default function Beocio({ switcher, subnav }) {
         <Sec title={tr("Temática de las consultas", "Subject matter of the inquiries")} sub={tr("Temas de consulta de las inscripciones beocias", "Subjects of the Boeotian inquiries")}>
           <Temas data={THEMES_BEOC} color={C.beocio} height={330} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8 }}>
-            {tr(<>No existe una categoría dominante: 3 de las 16 inscripciones (el 19 %) no han podido clasificarse, proporción comparable
-            a la del corpus tesalio (21 %), y ninguna temática supera los tres testimonios. La ausencia de un tema predominante refleja,
+            {tr(<>No existe una categoría dominante: 3 de las 16 inscripciones (el 19%) no han podido clasificarse, proporción comparable
+            a la del corpus tesalio (21%), y ninguna temática supera los tres testimonios. La ausencia de un tema predominante refleja,
             más que una característica del grupo dialectal, las limitaciones de un corpus reducido.</>, <>There is no dominant category: 3 of the 16 inscriptions (19%) could not be classified, a proportion comparable to that of
             the Thessalian corpus (21%), and no subject has more than three testimonies. The absence of a predominant subject reflects
             the limitations of a small corpus rather than a characteristic of the dialectal group.</>)}
@@ -220,7 +220,7 @@ export default function Beocio({ switcher, subnav }) {
         </Sec>
 
         <Sec title={tr("Alfabeto", "Alphabet")}
-          note={tr(`El ${pct(ALF_BEOC.milesio, TOTAL_BEOC)} % de las inscripciones beocias (${ALF_BEOC.milesio} de ${TOTAL_BEOC}) están escritas en el alfabeto milesio o no presentan ningún alfabeto epicórico reconocible. Las tres excepciones son I.Dodone DVC 186A, 187A y 190B, con características del alfabeto beocio, que se encuentran en la misma laminilla: la autopsia realizada en 2025 en el Museo Arqueológico de Ioánina (Eforía de Antigüedades) permitió comprobar que presentan trazos idénticos y que forman parte de una misma consulta o, al menos, fueron escritas por la misma mano.`, `${pct(ALF_BEOC.milesio, TOTAL_BEOC)}% of the Boeotian inscriptions (${ALF_BEOC.milesio} of ${TOTAL_BEOC}) are written in the Milesian alphabet or show no recognizable epichoric alphabet. The three exceptions are I.Dodone DVC 186A, 187A and 190B, with features of the Boeotian alphabet, which are on the same lamella: the autopsy carried out in 2025 at the Archaeological Museum of Ioannina (Ephorate of Antiquities) showed that they have identical letter forms and that they belong to the same inquiry or were, at least, written by the same hand.`)}>
+          note={tr(`El ${pct(ALF_BEOC.milesio, TOTAL_BEOC)}% de las inscripciones beocias (${ALF_BEOC.milesio} de ${TOTAL_BEOC}) están escritas en el alfabeto milesio o no presentan ningún alfabeto epicórico reconocible. Las tres excepciones son I.Dodone DVC 186A, 187A y 190B, con características del alfabeto beocio, que se encuentran en la misma laminilla: la autopsia realizada en 2025 en el Museo Arqueológico de Ioánina (Eforía de Antigüedades) permitió comprobar que presentan trazos idénticos y que forman parte de una misma consulta o, al menos, fueron escritas por la misma mano.`, `${pct(ALF_BEOC.milesio, TOTAL_BEOC)}% of the Boeotian inscriptions (${ALF_BEOC.milesio} of ${TOTAL_BEOC}) are written in the Milesian alphabet or show no recognizable epichoric alphabet. The three exceptions are I.Dodone DVC 186A, 187A and 190B, with features of the Boeotian alphabet, which are on the same lamella: the autopsy carried out in 2025 at the Archaeological Museum of Ioannina (Ephorate of Antiquities) showed that they have identical letter forms and that they belong to the same inquiry or were, at least, written by the same hand.`)}>
           <DonutLegend data={ALF_BEOC_PIE} height={220} valueColor={C.beocio} />
         </Sec>
 

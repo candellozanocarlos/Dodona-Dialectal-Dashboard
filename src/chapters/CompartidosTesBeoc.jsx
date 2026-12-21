@@ -16,7 +16,7 @@ const AMBIGUAS = [
   { dvc: "1649A", macro: "Beocio" }, { dvc: "1676A", macro: "Beocio" }, { dvc: "3673B", macro: "Beocio" },
   { dvc: "3114B", macro: "Tesalio" },
 ];
-const pctES = (v) => tr(`${String(v).replace(".", ",")} %`, `${v}%`);
+const pctES = (v) => tr(`${String(v).replace(".", ",")}%`, `${v}%`);
 const NOMBRE = { tesalio: tr("tesalio", "Thessalian"), beocio: tr("beocio", "Boeotian") };
 
 export default function CompartidosTesBeoc({ desde = "beocio" }) {

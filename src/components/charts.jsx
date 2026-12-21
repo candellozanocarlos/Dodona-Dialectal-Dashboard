@@ -290,7 +290,7 @@ export const Donut = ({ data, height = 260, unit = INSCRIPCIONES }) => {
         theme={THEME}
         tooltip={({ datum }) => (
           <ChartTip label={datum.data.label || datum.id} value={datum.value} color={datum.data.color}
-            unit={`${unit} · ${Math.round(datum.value / total * 100)} %`} extra={datum.data.desc || ""} />
+            unit={`${unit} · ${Math.round(datum.value / total * 100)}%`} extra={datum.data.desc || ""} />
         )}
         motionConfig="gentle"
         role="img"

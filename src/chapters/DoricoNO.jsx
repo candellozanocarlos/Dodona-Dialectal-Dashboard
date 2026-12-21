@@ -108,9 +108,9 @@ export default function DoricoNO({ switcher, subnav }) {
       subtitle={tr("Epiro, Acarnania y la Grecia central · El dialecto del santuario, conservador y difícil de aislar", "Epirus, Acarnania and central Greece · The dialect of the sanctuary, conservative and hard to isolate")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_DOR_NO)} sub={tr(`${nSeguras} seguras · ${nDudosas} dudosas · ${nNombre} solo por el nombre`, `${nSeguras} secure · ${nDudosas} uncertain · ${nNombre} on the name alone`)} accent={INK} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_DOR_NO)} %`, `${pct(TOTAL_DOR_NO)}%`)} sub={tr(`${TOTAL_DOR_NO} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_DOR_NO} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_DOR_NO)}%`, `${pct(TOTAL_DOR_NO)}%`)} sub={tr(`${TOTAL_DOR_NO} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_DOR_NO} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
         <Stat label={tr("Rasgos propios", "Distinctive features")} value={String(TABLA_RASGOS_NO.length)} sub={tr("frente al resto del dórico", "as against the rest of Doric")} accent={C.green} />
-        <Stat label={tr("Cronología", "Chronology")} value={tr("ss. VI–II a.C.", "6th–2nd c. BC")} sub={tr(`el ${pct(nSigloIV, TOTAL_DOR_NO)} % del s. IV a.C.`, `${pct(nSigloIV, TOTAL_DOR_NO)}% from the 4th c. BC`)} accent={C.blue} />
+        <Stat label={tr("Cronología", "Chronology")} value={tr("ss. VI–II a.C.", "6th–2nd c. BC")} sub={tr(`el ${pct(nSigloIV, TOTAL_DOR_NO)}% del s. IV a.C.`, `${pct(nSigloIV, TOTAL_DOR_NO)}% from the 4th c. BC`)} accent={C.blue} />
       </>}
       tabs={TABS} tab={tab} onTab={setTab}>
 
@@ -253,12 +253,12 @@ export default function DoricoNO({ switcher, subnav }) {
           ["rasgos", "Dialectal features", `${RASGOS_NO.length} sections of the chapter and their diagnostic value`],
         ])} />
         {sub === "cifras" && <>
-        <Sec title={tr("Las inscripciones del capítulo", "The inscriptions of the chapter")} sub={tr(`${TOTAL_DOR_NO} inscripciones, el ${pct(TOTAL_DOR_NO)} % del corpus dialectal`, `${TOTAL_DOR_NO} inscriptions, ${pct(TOTAL_DOR_NO)}% of the dialect corpus`)}>
+        <Sec title={tr("Las inscripciones del capítulo", "The inscriptions of the chapter")} sub={tr(`${TOTAL_DOR_NO} inscripciones, el ${pct(TOTAL_DOR_NO)}% del corpus dialectal`, `${TOTAL_DOR_NO} inscriptions, ${pct(TOTAL_DOR_NO)}% of the dialect corpus`)}>
           <Stats>
             <Stat label={tr("Seguras", "Secure")} value={String(nSeguras)} sub={tr(`de ${TOTAL_DOR_NO}`, `of ${TOTAL_DOR_NO}`)} accent={NO} />
             <Stat label={tr("Dudosas", "Uncertain")} value={String(nDudosas)} sub={nNombre ? tr(`y ${nNombre} solo por el nombre`, `and ${nNombre} on the name alone`) : ""} accent={ORO} />
-            <Stat label={tr("Del s. IV a.C.", "From the 4th c. BC")} value={String(nSigloIV)} sub={tr(`${pct(nSigloIV, TOTAL_DOR_NO)} %`, `${pct(nSigloIV, TOTAL_DOR_NO)}%`)} accent={C.amber} />
-            <Stat label={tr("Del s. V a.C.", "From the 5th c. BC")} value={String(nSigloV)} sub={tr(`${pct(nSigloV, TOTAL_DOR_NO)} %`, `${pct(nSigloV, TOTAL_DOR_NO)}%`)} accent={C.blue} />
+            <Stat label={tr("Del s. IV a.C.", "From the 4th c. BC")} value={String(nSigloIV)} sub={tr(`${pct(nSigloIV, TOTAL_DOR_NO)}%`, `${pct(nSigloIV, TOTAL_DOR_NO)}%`)} accent={C.amber} />
+            <Stat label={tr("Del s. V a.C.", "From the 5th c. BC")} value={String(nSigloV)} sub={tr(`${pct(nSigloV, TOTAL_DOR_NO)}%`, `${pct(nSigloV, TOTAL_DOR_NO)}%`)} accent={C.blue} />
           </Stats>
           <Card>
             <P en={`The contraction of εο into ου, in twenty inscriptions, and the spelling ἰς for εἰς, in sixteen, support most of the ascriptions; the other features appear in only a few inquiries. Several ascriptions rest on weak evidence and are counted as uncertain: a minor feature, such as παρά with the accusative of position, an uncertain or restored reading, or a clue that is not exclusive to Northwest Doric. Onomastics is the weakest of them: names in Θευ- and Κλευ- are not limited to Northwest Doric texts (Filos 2025: 266-270), and only I.Dodone DVC 1678B rests on a name.`}>La contracción de εο en ου, en veinte inscripciones, y la grafía ἰς por εἰς, en dieciséis, sostienen la mayor parte de las adscripciones; los demás rasgos solo aparecen en unas pocas consultas. Varias adscripciones descansan en indicios débiles y se cuentan como dudosas: un rasgo menor, como παρά con acusativo de situación, una lectura insegura o restituida, o un indicio que no es exclusivo del noroccidental. La onomástica es el más débil: los nombres en Θευ- y Κλευ- no se limitan a los textos noroccidentales (Filos 2025: 266-270), y solo I.Dodone DVC 1678B se apoya en un nombre.</P>

@@ -35,8 +35,8 @@ const TABS = tr([
   { id: "cifras", l: "The corpus in figures", i: "Σ" },
 ]);
 
-// “el 35,3 %” / “35.3%”.
-const porc = (n, total) => tr(`el ${pct(n, total)} %`, `${pct(n, total)}%`);
+// “el 35,3%” / “35.3%”.
+const porc = (n, total) => tr(`el ${pct(n, total)}%`, `${pct(n, total)}%`);
 const Rejilla = ({ min = 300, children }) => (
   <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))`, gap: 12 }}>{children}</div>
 );
@@ -151,10 +151,10 @@ const ORACULO = tr([
   ["Public and private inquiries", "In literature, the inquiries are almost always public and deal with politics or war. On lead, only 32 of the 4,216 texts of the 2013 edition are regarded as public (Parker 2016: 75; Frank 2026: 55), and none of them concerns war. The rest ask about everyday life, such as marriage, children, business, travel or health."],
 ]);
 
-// ── Figuras 4 y 5 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en barras al 100 % como int_5_naios e int_7_naios_cruce ──
-// Azul, con iota; arena, sin ella (los colores de las figuras). En la figura 4, la línea discontinua marca el 50 %.
+// ── Figuras 4 y 5 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en barras al 100% como int_5_naios e int_7_naios_cruce ──
+// Azul, con iota; arena, sin ella (los colores de las figuras). En la figura 4, la línea discontinua marca el 50%.
 const LEYENDA_NAIOS = [[COLOR, tr("Con <i>iota</i> (Νάϊος)", "With <i>iota</i> (Νάϊος)")], [SIN, tr("Sin <i>iota</i> (Νᾶος)", "Without <i>iota</i> (Νᾶος)")]];
-const pctNaios = (x, n) => tr(`${pct(x, n)} %`, `${pct(x, n)}%`);
+const pctNaios = (x, n) => tr(`${pct(x, n)}%`, `${pct(x, n)}%`);
 const Barra100 = ({ con, sin, alto = 24, minRotulo = 9, mitad = true }) => {
   const n = con + sin;
   if (!n) return <div style={{ height: alto, display: "flex", alignItems: "center", justifyContent: "center", color: C.muted, fontSize: 12, background: C.card, borderRadius: 3 }}>—</div>;
@@ -193,7 +193,7 @@ const NaiosPeriodos = () => (
     ))}
   </div>
 );
-// Figura 5: por grupo dialectal y periodo; cada barra suma el 100 % de su casilla.
+// Figura 5: por grupo dialectal y periodo; cada barra suma el 100% de su casilla.
 const NaiosCruce = () => (
   <div style={{ overflowX: "auto" }}>
     <div style={{ display: "grid", gridTemplateColumns: `minmax(120px, 170px) repeat(${NAIOS_CRUCE_INT.periodos.length}, minmax(96px, 1fr))`, gap: "8px 10px", alignItems: "center", minWidth: 560 }}>
@@ -526,11 +526,11 @@ export default function Introduccion({ switcher }) {
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={miles(TOTAL_INSCRIPCIONES)} sub={tr("I.Dodone DVC e I.Dodone Lhôte", "I.Dodone DVC and I.Dodone Lhôte")} accent={COLOR} />
         <Stat label={tr("Con rasgos dialectales", "With dialectal features")} value={miles(CLAS)}
-          sub={tr(`el ${pct(CLAS, TOTAL_INSCRIPCIONES)} % del corpus`, `${pct(CLAS, TOTAL_INSCRIPCIONES)}% of the corpus`)} accent={C.terra} />
-        <Stat label={tr("Adscripción segura", "Secure ascription")} value={tr(`${pct(CERTEZA_INT.seguras, CLAS)} %`, `${pct(CERTEZA_INT.seguras, CLAS)}%`)}
+          sub={tr(`el ${pct(CLAS, TOTAL_INSCRIPCIONES)}% del corpus`, `${pct(CLAS, TOTAL_INSCRIPCIONES)}% of the corpus`)} accent={C.terra} />
+        <Stat label={tr("Adscripción segura", "Secure ascription")} value={tr(`${pct(CERTEZA_INT.seguras, CLAS)}%`, `${pct(CERTEZA_INT.seguras, CLAS)}%`)}
           sub={tr(`${miles(CERTEZA_INT.seguras)} de ${miles(CLAS)}`, `${miles(CERTEZA_INT.seguras)} of ${miles(CLAS)}`)} accent={C.green} />
         <Stat label={tr("Cronología", "Chronology")} value={tr("ss. VI–II a.C.", "6th–2nd c. BC")}
-          sub={tr(`el ${pct(s4, TOTAL_INSCRIPCIONES)} % del s. IV a.C.`, `${pct(s4, TOTAL_INSCRIPCIONES)}% from the 4th c. BC`)} accent={C.gold} />
+          sub={tr(`el ${pct(s4, TOTAL_INSCRIPCIONES)}% del s. IV a.C.`, `${pct(s4, TOTAL_INSCRIPCIONES)}% from the 4th c. BC`)} accent={C.gold} />
       </>}
       tabs={TABS} tab={tab} onTab={setTab}>
 
@@ -563,7 +563,7 @@ export default function Introduccion({ switcher }) {
         <Sec title={tr("Νάϊος y Νᾶος en las consultas de Dodona", "Νάϊος and Νᾶος in the Dodona inquiries")}
           sub={tr("Figuras 4 y 5 de la tesis (cap. 2.2) · Formas del epíteto de Zeus legibles, según la datación de la edición",
             "Figures 4 and 5 of the thesis (ch. 2.2) · Legible forms of the epithet of Zeus, according to the dating of the edition")}
-          note={tr("El epíteto se escribe con <i>iota</i> en 94 formas y sin ella en 75, desde el s. V a.C. y sin diferencias entre los grupos dialectales. La alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100 % de su periodo o de su casilla, y en la figura 4 la línea discontinua marca el 50 %. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
+          note={tr("El epíteto se escribe con <i>iota</i> en 94 formas y sin ella en 75, desde el s. V a.C. y sin diferencias entre los grupos dialectales. La alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100% de su periodo o de su casilla, y en la figura 4 la línea discontinua marca el 50%. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
             "The epithet is written with <i>iota</i> in 94 forms and without it in 75, from the 5th c. BC onwards and with no differences between the dialectal groups. The alternation is explained by the loss of the <i>iota</i> of diphthongs before a vowel, common to many dialects. The forms in which the epithet can be read are counted, even if the ending is restored. Each bar adds up to 100% of its period or cell, and in figure 4 the dashed line marks 50%. Hovering over a bar shows its figures and percentages.")}>
           <LeyendaNaios />
           <Card accent={COLOR}>
@@ -588,7 +588,7 @@ export default function Introduccion({ switcher }) {
               sub={tr("en unas 1.250 laminillas (Tselikas 2017: 35; 2018: 249-250)", "on some 1,250 lamellae (Tselikas 2017: 35; 2018: 249-250)")} accent={C.terra} />
             <Stat label={tr("Inscripciones por laminilla", "Inscriptions per lamella")} value={tr("3,3", "3.3")}
               sub={tr("de media; lo más frecuente son dos y una llega a trece (Bowden 2026: 63-64)", "on average; two is the most frequent number, and one has thirteen (Bowden 2026: 63-64)")} accent={C.gold} />
-            <Stat label={tr("Laminillas completas", "Complete lamellae")} value={tr("10 %", "10%")}
+            <Stat label={tr("Laminillas completas", "Complete lamellae")} value={tr("10%", "10%")}
               sub={tr("en torno a esa proporción (Tselikas 2017: 36)", "roughly that proportion (Tselikas 2017: 36)")} accent={C.green} />
           </Stats>
           <Fichas items={LAMINILLA} />
@@ -693,8 +693,8 @@ export default function Introduccion({ switcher }) {
                 preserved complete (Tselikas 2017: 36; Giannakis 2024a: 37).
               </p> : <p style={TEXTO}>
                 La proporción es mucho más alta entre las inscripciones que solo recoge <i>I.Dodone Lhôte</i> (el{" "}
-                {pct(CORPUS_INT[2].con, CORPUS_INT[2].con + CORPUS_INT[2].sin)} %) que entre las de <i>I.Dodone DVC</i> (el{" "}
-                {pct(CORPUS_INT[1].con, CORPUS_INT[1].con + CORPUS_INT[1].sin)} %). Solo alrededor del 10 % de las laminillas de la edición de
+                {pct(CORPUS_INT[2].con, CORPUS_INT[2].con + CORPUS_INT[2].sin)}%) que entre las de <i>I.Dodone DVC</i> (el{" "}
+                {pct(CORPUS_INT[1].con, CORPUS_INT[1].con + CORPUS_INT[1].sin)}%). Solo alrededor del 10% de las laminillas de la edición de
                 2013 se conserva completo (Tselikas 2017: 36; Giannakis 2024a: 37).
               </p>}
             </Card>
@@ -705,7 +705,7 @@ export default function Introduccion({ switcher }) {
               <Stat label={tr("Dudosas", "Uncertain")} value={String(CERTEZA_INT.dudosas)} sub={porc(CERTEZA_INT.dudosas, CLAS)} accent={ORO} />
               <Stat label={tr("De solo nombre o alfabeto", "Name or alphabet only")} value={String(CERTEZA_INT.nombre)} sub={porc(CERTEZA_INT.nombre, CLAS)} accent={C.muted} />
               <Stat label={tr("Dórico demostrado", "Proven Doric")} value={String(DEMOSTRADO)}
-                sub={tr(`el ${pct(DEMOSTRADO, CLAS)} %; probable, 355-519`, `${pct(DEMOSTRADO, CLAS)}%; probable, 355-519`)} accent={C.terra} />
+                sub={tr(`el ${pct(DEMOSTRADO, CLAS)}%; probable, 355-519`, `${pct(DEMOSTRADO, CLAS)}%; probable, 355-519`)} accent={C.terra} />
             </Stats>
             <Card>
               {EN ? <p style={TEXTO}>

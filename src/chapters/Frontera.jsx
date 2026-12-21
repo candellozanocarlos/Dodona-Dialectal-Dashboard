@@ -49,10 +49,10 @@ const PorCerteza = ({ data, color, left = 220, height }) => (
 
 const Cifras = ({ total, cert, color, nombre = "solo nombre" }) => (
   <Stats>
-    <Stat label={tr("Inscripciones", "Inscriptions")} value={String(total)} accent={color} sub={tr(`el ${pct(total)} % del corpus dialectal`, `${pct(total)}% of the dialect corpus`)} />
-    <Stat label={tr("Seguras", "Secure")} value={String(cert.seguras)} sub={tr(`el ${pct(cert.seguras, total)} %`, `${pct(cert.seguras, total)}%`)} accent={C.blue} />
-    <Stat label={tr("Dudosas", "Uncertain")} value={String(cert.dudosas)} sub={tr(`el ${pct(cert.dudosas, total)} %`, `${pct(cert.dudosas, total)}%`)} accent={ORO} />
-    <Stat label={tr(`De ${nombre}`, nombre === "solo nombre" ? "Name only" : "Name or alphabet only")} value={String(cert.nombre)} sub={tr(`el ${pct(cert.nombre, total)} %`, `${pct(cert.nombre, total)}%`)} accent={C.muted} />
+    <Stat label={tr("Inscripciones", "Inscriptions")} value={String(total)} accent={color} sub={tr(`el ${pct(total)}% del corpus dialectal`, `${pct(total)}% of the dialect corpus`)} />
+    <Stat label={tr("Seguras", "Secure")} value={String(cert.seguras)} sub={tr(`el ${pct(cert.seguras, total)}%`, `${pct(cert.seguras, total)}%`)} accent={C.blue} />
+    <Stat label={tr("Dudosas", "Uncertain")} value={String(cert.dudosas)} sub={tr(`el ${pct(cert.dudosas, total)}%`, `${pct(cert.dudosas, total)}%`)} accent={ORO} />
+    <Stat label={tr(`De ${nombre}`, nombre === "solo nombre" ? "Name only" : "Name or alphabet only")} value={String(cert.nombre)} sub={tr(`el ${pct(cert.nombre, total)}%`, `${pct(cert.nombre, total)}%`)} accent={C.muted} />
   </Stats>
 );
 
@@ -259,7 +259,7 @@ function ConceptoMez() {
     <Sec title={tr("La mezcla dialectal en Dodona", "Dialectal mixture at Dodona")} sub={tr("§1 del capítulo", "§1 of the chapter")}>
       <Card style={{ padding: "18px 22px" }}>
         <p style={BIG}>
-          {tr(<>El corpus reúne {TOTAL_MEZ} inscripciones con rasgos de dos dialectos, el {pct(TOTAL_MEZ)} % de las que tienen alguna
+          {tr(<>El corpus reúne {TOTAL_MEZ} inscripciones con rasgos de dos dialectos, el {pct(TOTAL_MEZ)}% de las que tienen alguna
           característica dialectal, una proporción sin paralelo en ningún otro corpus epigráfico griego. Los editores y Lhôte (2006) ya las
           señalaron, y Crespo y Giannakis (2019) y Giannakis (2024a) reunieron la primera relación completa. La tesis las cuenta con
           un criterio más estricto: de las {BIBLIO_MEZ.length} inscripciones de esas listas, {coincidenBiblio().length} son también
@@ -360,8 +360,8 @@ export function Mezcla({ switcher, subnav = null }) {
       subtitle={tr("Rasgos de dos dialectos que no pueden convivir en uno solo · Tipología, explicaciones e inscripciones sin mezcla", "Features of two dialects that cannot coexist in a single one · Typology, explanations and inscriptions without mixture")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_MEZ)} sub={tr("ss. V–II a.C.", "5th–2nd c. BC")} accent={MEZ_INK} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_MEZ)} %`, `${pct(TOTAL_MEZ)}%`)} sub={tr(`${TOTAL_MEZ} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_MEZ} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
-        <Stat label={tr("Dudosas o de solo nombre", "Uncertain or name only")} value={tr(`${pct(dudosas(CERTEZA_MEZ), TOTAL_MEZ)} %`, `${pct(dudosas(CERTEZA_MEZ), TOTAL_MEZ)}%`)} sub={tr(`${dudosas(CERTEZA_MEZ)} de ${TOTAL_MEZ}`, `${dudosas(CERTEZA_MEZ)} of ${TOTAL_MEZ}`)} accent={ORO} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_MEZ)}%`, `${pct(TOTAL_MEZ)}%`)} sub={tr(`${TOTAL_MEZ} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_MEZ} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Dudosas o de solo nombre", "Uncertain or name only")} value={tr(`${pct(dudosas(CERTEZA_MEZ), TOTAL_MEZ)}%`, `${pct(dudosas(CERTEZA_MEZ), TOTAL_MEZ)}%`)} sub={tr(`${dudosas(CERTEZA_MEZ)} de ${TOTAL_MEZ}`, `${dudosas(CERTEZA_MEZ)} of ${TOTAL_MEZ}`)} accent={ORO} />
         <Stat label={tr("Con el jónico-ático", "With Attic-Ionic")} value={String(TOTAL_MEZ - 1)} sub={tr("todas salvo una", "all but one")} accent={C.blue} />
       </>}
       tabs={tr([
@@ -583,8 +583,8 @@ function Minoritarios({ switcher, subnav }) {
       subtitle={tr("Macedonio, eleo, aqueo, rodio y secuencias no griegas · El alcance del oráculo más allá del Epiro", "Macedonian, Elean, Achaean, Rhodian and non-Greek sequences · The reach of the oracle beyond Epirus")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_MIN)} sub={tr("ss. VI–IV a.C.", "6th–4th c. BC")} accent={MIN_INK} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_MIN)} %`, `${pct(TOTAL_MIN)}%`)} sub={tr(`${TOTAL_MIN} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_MIN} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
-        <Stat label={tr("Dudosas o de solo nombre", "Uncertain or name only")} value={tr(`${pct(dudosas(CERTEZA_MIN), TOTAL_MIN)} %`, `${pct(dudosas(CERTEZA_MIN), TOTAL_MIN)}%`)} sub={tr("la proporción más alta de la tesis", "the highest proportion in the thesis")} accent={ORO} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_MIN)}%`, `${pct(TOTAL_MIN)}%`)} sub={tr(`${TOTAL_MIN} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_MIN} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Dudosas o de solo nombre", "Uncertain or name only")} value={tr(`${pct(dudosas(CERTEZA_MIN), TOTAL_MIN)}%`, `${pct(dudosas(CERTEZA_MIN), TOTAL_MIN)}%`)} sub={tr("la proporción más alta de la tesis", "the highest proportion in the thesis")} accent={ORO} />
         <Stat label={tr("Anteriores al 400 a.C.", "Earlier than 400 BC")} value={String(ant)} sub={tr(`de ${TOTAL_MIN}`, `of ${TOTAL_MIN}`)} accent={C.blue} />
       </>}
       tabs={tr([
@@ -720,8 +720,8 @@ function NoJonAt({ switcher, subnav }) {
       subtitle={tr("Un rasgo ajeno al jónico-ático y a la koiné, pero ninguno que permita atribuirlas a un dialecto concreto", "A feature alien to Attic-Ionic and the Koine, but none that allows them to be ascribed to a particular dialect")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_NJA)} sub={tr("ss. VI–II a.C.", "6th–2nd c. BC")} accent={NJA_INK} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_NJA)} %`, `${pct(TOTAL_NJA)}%`)} sub={tr(`${TOTAL_NJA} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_NJA} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
-        <Stat label={tr("Seguras", "Secure")} value={tr(`${pct(CERTEZA_NJA.seguras, TOTAL_NJA)} %`, `${pct(CERTEZA_NJA.seguras, TOTAL_NJA)}%`)} sub={tr("excluyen el jónico-ático", "exclude Attic-Ionic")} accent={C.blue} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_NJA)}%`, `${pct(TOTAL_NJA)}%`)} sub={tr(`${TOTAL_NJA} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_NJA} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Seguras", "Secure")} value={tr(`${pct(CERTEZA_NJA.seguras, TOTAL_NJA)}%`, `${pct(CERTEZA_NJA.seguras, TOTAL_NJA)}%`)} sub={tr("excluyen el jónico-ático", "exclude Attic-Ionic")} accent={C.blue} />
         <Stat label={tr("Dórico probable", "Probable Doric")} value="355-519" sub={tr("con el dórico demostrado (288)", "including the demonstrated Doric (288)")} accent={DIALECT_COLORS.dorico} />
       </>}
       tabs={tr([
@@ -756,7 +756,7 @@ function NoJonAt({ switcher, subnav }) {
           {[
             [tr("El criterio de adscripción", "The criterion of ascription"), <>{tr(<>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que la bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>, <>This thesis ascribes to Doric only the inquiries with a feature that excludes all other dialects, and requires, moreover, that it be visible and securely read. That is why many of those that the bibliography regards as Doric are counted here among the non-Attic-Ionic ones, and the inquiries whose only feature depends on restored letters, such as πέρ before a lacuna that may conceal περί, remain unclassified.</>)}</>],
             [tr("El estado de los textos", "The state of the texts"), <>{tr(<>Con una media de 3,5 palabras legibles por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,8) y quedan por debajo de todos los grupos dialectales, desde el beocio (4,4) y el dórico general (5,1) hasta la mezcla (7,6), el dórico noroccidental (8,1) y la <i>Doris severior</i> (11,7). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>, <>With an average of 3.5 legible words per inscription and a median of two, they surpass only the unclassified inscriptions (0.8) and fall below all the dialectal groups, from Boeotian (4.4) and General Doric (5.1) to the mixture (7.6), Northwest Doric (8.1) and <i>Doris severior</i> (11.7). An invocation such as Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mid-4th c. BC) or a question reduced to κα [- - -] (<Ref src="DVC" id="2888B" />, second half of the 5th c. BC) excludes Attic-Ionic but offers no other information.</>)}</>],
-            [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 688 inscripciones (el 79,0 %) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 638 (el 73,2 %) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 122 (el 14,0 %) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that the bibliography takes as indications of Doric: 688 inscriptions (79.0%) show at least one of the features listed by Méndez Dosuna (2018b: 36-37). In 638 (73.2%) there is a single type of feature, and the formulae provide a good part of them, since in 122 (14.0%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
+            [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 688 inscripciones (el 79,0%) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 638 (el 73,2%) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 122 (el 14,0%) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that the bibliography takes as indications of Doric: 688 inscriptions (79.0%) show at least one of the features listed by Méndez Dosuna (2018b: 36-37). In 638 (73.2%) there is a single type of feature, and the formulae provide a good part of them, since in 122 (14.0%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
           ].map(([t, d], i) => (
             <Card key={t} accent={NJA} style={{ marginBottom: 16, padding: "18px 22px" }}>
               <Titulo n={i + 1}>{t}</Titulo>
@@ -819,7 +819,7 @@ function NoJonAt({ switcher, subnav }) {
               rows={RASGOS_NJA.map((r) => [
                 <span style={{ fontFamily: "var(--fh)" }}>{renderGreekText(r.rasgo)}</span>,
                 <span style={{ color: C.muted }}>{T(r.ambito)}</span>, g(r.ejemplos),
-                <span><b style={{ color: NJA_INK }}>{r.n}</b> <span style={{ color: C.dim, fontSize: 11 }}>({pct(r.n, TOTAL_NJA)}{tr(" %", "%")})</span></span>,
+                <span><b style={{ color: NJA_INK }}>{r.n}</b> <span style={{ color: C.dim, fontSize: 11 }}>({pct(r.n, TOTAL_NJA)}{tr("%", "%")})</span></span>,
               ])} />
             <div style={{ marginTop: 14 }}><Secciones items={RASGOS_TXT_NJA} color={NJA_INK} /></div>
           </Sec>
@@ -832,7 +832,7 @@ function NoJonAt({ switcher, subnav }) {
           <Sec title={tr("Rasgos que determinan cada grupo", "Features that determine each group")}>
             <Table color={NJA_INK} rowHeader={0} head={tr(["Dialectos compatibles", "Rasgos que lo determinan", "Inscripciones"], ["Compatible dialects", "Features that determine it", "Inscriptions"])}
               rows={COMPATIBLES_NJA.map((d) => [T(d.dialectos), g(d.rasgos),
-                <span><b style={{ color: NJA_INK }}>{d.n}</b> <span style={{ color: C.dim, fontSize: 11 }}>({pct(d.n, TOTAL_NJA)}{tr(" %", "%")})</span></span>])} />
+                <span><b style={{ color: NJA_INK }}>{d.n}</b> <span style={{ color: C.dim, fontSize: 11 }}>({pct(d.n, TOTAL_NJA)}{tr("%", "%")})</span></span>])} />
             <Card style={{ marginTop: 14 }}>
               <p style={PROSE}>
                 {tr(<>La mayor parte del grupo procede con toda verosimilitud de consultantes dorios, pero solo una parte puede delimitarse con

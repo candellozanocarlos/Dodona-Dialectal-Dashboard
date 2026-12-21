@@ -410,7 +410,7 @@ export default function JonicoAtico({ switcher }) {
       subtitle={tr("El grupo en su conjunto y el jónico, el ático y la koiné", "The group as a whole, and Ionic, Attic and the Koine")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_JAK)} sub={tr("ss. V–II a.C.", "5th–2nd c. BC")} accent={COLOR} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_JAK)} %`, `${pct(TOTAL_JAK)}%`)} sub={tr(`${TOTAL_JAK} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_JAK} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_JAK)}%`, `${pct(TOTAL_JAK)}%`)} sub={tr(`${TOTAL_JAK} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_JAK} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
         <Stat label={tr("Seguras", "Secure")} value={String(CERTEZA_JAK.seguras)} sub={tr(`${CERTEZA_JAK.dudosas} dudosas o de solo nombre`, `${CERTEZA_JAK.dudosas} uncertain or name only`)} accent={C.blue} />
         <Stat label={tr("Koiné", "Koine")} value={String(n("Koiné"))} sub={tr("con prueba positiva", "with positive evidence")} accent="#8a3a6a" />
       </>}
@@ -507,8 +507,8 @@ export default function JonicoAtico({ switcher }) {
         {sub === "cifras" && <>
           <Sec title={tr("El jónico-ático y la koiné en el corpus de Dodona", "Attic-Ionic and the Koine in the Dodona corpus")}>
             <Stats>
-              <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_JAK)} accent={COLOR} sub={tr(`el ${pct(TOTAL_JAK)} % del corpus dialectal`, `${pct(TOTAL_JAK)}% of the dialect corpus`)} />
-              <Stat label={tr("Dudosas o de solo nombre", "Uncertain or name only")} value={tr(`${pct(CERTEZA_JAK.dudosas, TOTAL_JAK)} %`, `${pct(CERTEZA_JAK.dudosas, TOTAL_JAK)}%`)} sub={tr(`${CERTEZA_JAK.dudosas} de ${TOTAL_JAK}`, `${CERTEZA_JAK.dudosas} of ${TOTAL_JAK}`)} accent={C.amber} />
+              <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_JAK)} accent={COLOR} sub={tr(`el ${pct(TOTAL_JAK)}% del corpus dialectal`, `${pct(TOTAL_JAK)}% of the dialect corpus`)} />
+              <Stat label={tr("Dudosas o de solo nombre", "Uncertain or name only")} value={tr(`${pct(CERTEZA_JAK.dudosas, TOTAL_JAK)}%`, `${pct(CERTEZA_JAK.dudosas, TOTAL_JAK)}%`)} sub={tr(`${CERTEZA_JAK.dudosas} de ${TOTAL_JAK}`, `${CERTEZA_JAK.dudosas} of ${TOTAL_JAK}`)} accent={C.amber} />
               <Stat label={tr("Sin precisar", "Unspecified")} value={String(n("Sin precisar"))} sub={tr("jónico, ático o koiné", "Ionic, Attic or Koine")} accent={C.muted} />
             </Stats>
             <Card>
@@ -577,8 +577,8 @@ export default function JonicoAtico({ switcher }) {
         ])} />
         <Sec title={g.titulo}>
           <Stats>
-            <Stat label={tr("Inscripciones", "Inscriptions")} value={String(g.total)} sub={tr(`el ${pct(g.total, TOTAL_JAK)} % del grupo`, `${pct(g.total, TOTAL_JAK)}% of the group`)} accent={g.color} />
-            <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(g.total)} %`, `${pct(g.total)}%`)} sub={tr(`${g.total} de ${miles(TOTAL_CORPUS)}`, `${g.total} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+            <Stat label={tr("Inscripciones", "Inscriptions")} value={String(g.total)} sub={tr(`el ${pct(g.total, TOTAL_JAK)}% del grupo`, `${pct(g.total, TOTAL_JAK)}% of the group`)} accent={g.color} />
+            <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(g.total)}%`, `${pct(g.total)}%`)} sub={tr(`${g.total} de ${miles(TOTAL_CORPUS)}`, `${g.total} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
           </Stats>
           <Card><p style={PROSE}>{g.texto}</p></Card>
         </Sec>

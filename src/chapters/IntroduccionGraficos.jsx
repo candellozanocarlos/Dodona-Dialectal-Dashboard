@@ -12,7 +12,7 @@ import { Card } from "../components/ui.jsx";
 const AZUL = C.blue;
 const TEXTO = { ...PROSE, fontSize: 13, color: C.text, lineHeight: 1.65, textAlign: "left" };
 const ROTULO = { fontSize: 10.5, letterSpacing: 1.6, textTransform: "uppercase", fontWeight: 700 };
-const porc = (n, total) => tr(`${pct(n, total)} %`, `${pct(n, total)}%`);
+const porc = (n, total) => tr(`${pct(n, total)}%`, `${pct(n, total)}%`);
 const tinta = (k) => DIALECT_INK[k] || DIALECT_COLORS[k] || C.muted;
 const rejilla = (min, gap = 10) => ({ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(${typeof min === "number" ? `${min}px` : min}, 100%), 1fr))`, gap });
 
@@ -140,7 +140,7 @@ export const Cronograma = () => (
       <div style={{ position: "absolute", left: `${x(-550)}%`, width: `${x(-167) - x(-550)}%`, top: 48, height: 26, borderRadius: 4, background: fade(AZUL, 0.5) }} />
       <div style={{ position: "absolute", left: `${x(-500)}%`, width: `${x(-300) - x(-500)}%`, top: 48, height: 26, background: AZUL, color: "#fff",
         display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden" }}>
-        {tr("> 90 %", "> 90%")}
+        {tr("> 90%", "> 90%")}
       </div>
       {HITOS.map(([a], i) => (
         <div key={a} style={{ position: "absolute", left: `${x(a)}%`, top: i % 2 ? 74 : 12, transform: "translateX(-50%)", display: "flex", flexDirection: i % 2 ? "column-reverse" : "column", alignItems: "center" }}>

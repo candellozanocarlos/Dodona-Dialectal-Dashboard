@@ -117,7 +117,7 @@ export default function Dorico({ switcher }) {
       subtitle={tr("Dórico de la Magna Grecia · Un único rasgo diagnóstico: ⟨Η⟩ y ⟨Ω⟩ en las vocales medias largas secundarias", "Doric of Magna Graecia · A single diagnostic feature: ⟨Η⟩ and ⟨Ω⟩ for the secondary long mid vowels")}
       stats={<>
         <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_SEV)} sub={tr("ss. V–III a.C.", "5th–3rd c. BC")} accent={C.severior} />
-        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_SEV)} %`, `${pct(TOTAL_SEV)}%`)} sub={tr(`${TOTAL_SEV} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_SEV} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
+        <Stat label={tr("Corpus dialectal", "Dialect corpus")} value={tr(`${pct(TOTAL_SEV)}%`, `${pct(TOTAL_SEV)}%`)} sub={tr(`${TOTAL_SEV} de ${miles(TOTAL_CORPUS)}`, `${TOTAL_SEV} of ${miles(TOTAL_CORPUS)}`)} accent={C.terra} />
         <Stat label={tr("Rasgo diagnóstico", "Diagnostic feature")} value="1" sub={tr("vocalismo severior", "severior vocalism")} accent={C.blue} />
         <Stat label={tr("Menciones occidentales", "Western mentions")} value={String(totalMenciones)} sub={tr(`${TOPONYMS_SEV.length} nombres, ${segMenciones} seguras`, `${TOPONYMS_SEV.length} names, ${segMenciones} secure`)} accent={C.severiorDeep} />
       </>}
@@ -359,7 +359,7 @@ export default function Dorico({ switcher }) {
           ["rasgos", "Dialectal features", "the severior vocalism and the inscription × criterion matrix"],
         ])} />
         {perfil === "cifras" && <>
-        <Sec title={tr("Las inscripciones del capítulo", "The inscriptions of the chapter")} sub={tr(`${TOTAL_SEV} inscripciones, el ${pct(TOTAL_SEV)} % del corpus dialectal, junto al beocio`, `${TOTAL_SEV} inscriptions, ${pct(TOTAL_SEV)}% of the dialect corpus, level with Boeotian`)}>
+        <Sec title={tr("Las inscripciones del capítulo", "The inscriptions of the chapter")} sub={tr(`${TOTAL_SEV} inscripciones, el ${pct(TOTAL_SEV)}% del corpus dialectal, junto al beocio`, `${TOTAL_SEV} inscriptions, ${pct(TOTAL_SEV)}% of the dialect corpus, level with Boeotian`)}>
           <Stats>
             <Stat label={tr("Inscripciones", "Inscriptions")} value={String(TOTAL_SEV)} sub={tr("con vocalismo severior", "with severior vocalism")} accent={C.severior} />
             <Stat label={tr("Del s. IV a.C.", "From the 4th c. BC")} value={String(nSigloIV)} sub={tr(`de ${TOTAL_SEV}`, `of ${TOTAL_SEV}`)} accent={C.amber} />
@@ -416,7 +416,7 @@ export default function Dorico({ switcher }) {
         <Sec title={tr("Temática de las consultas", "Subject matter of the inquiries")} sub={tr(`Temas de consulta (n = ${TOTAL_SEV})`, `Subjects of inquiry (n = ${TOTAL_SEV})`)}>
           <Temas data={THEMES_SEV} color={C.severior} height={310} />
           <p style={{ ...PROSE, fontSize: 11.5, marginTop: 8 }}>
-            {tr(<>Solo una de las dieciocho inscripciones (el 5,6 %), <Ref src="DVC" id="212B" />, no ha podido clasificarse. Destacan las consultas
+            {tr(<>Solo una de las dieciocho inscripciones (el 5,6%), <Ref src="DVC" id="212B" />, no ha podido clasificarse. Destacan las consultas
             relativas a la vida familiar o matrimonial, con cuatro testimonios, y las religiosas, con tres; la consulta pública de los tarentinos
             (<Ref src="Lhôte" id="5" />) es la única de tema político.</>, <>Only one of the eighteen inscriptions (5.6%), <Ref src="DVC" id="212B" />, could not be classified. Inquiries
             about family or married life, with four testimonies, and religious ones, with three, stand out; the public inquiry of the Tarentines
@@ -425,7 +425,7 @@ export default function Dorico({ switcher }) {
         </Sec>
 
         <Sec title={tr("Alfabeto", "Alphabet")}
-          note={tr("El 77,8 % de las inscripciones (14 de 18) emplean el alfabeto jónico reformado o un alfabeto que no puede identificarse. Las cuatro excepciones están escritas en alfabetos de la Magna Grecia y Sicilia: I.Dodone DVC 1432 e I.Dodone Lhôte 5, las dos únicas en las que el vocalismo severior se combina con un dato onomástico o toponímico inequívoco, e I.Dodone DVC 2367 y 2409A, con el signo de aspiración Ͱ propio de esa zona.", "In 77.8% of the inscriptions (14 of 18) the reformed Ionic alphabet or an alphabet that cannot be identified is used. The four exceptions are written in alphabets of Magna Graecia and Sicily: I.Dodone DVC 1432 and I.Dodone Lhôte 5, the only two in which the severior vocalism is combined with an unambiguous onomastic or toponymic datum, and I.Dodone DVC 2367 and 2409A, with the aspiration sign Ͱ characteristic of that area.")}>
+          note={tr("El 77,8% de las inscripciones (14 de 18) emplean el alfabeto jónico reformado o un alfabeto que no puede identificarse. Las cuatro excepciones están escritas en alfabetos de la Magna Grecia y Sicilia: I.Dodone DVC 1432 e I.Dodone Lhôte 5, las dos únicas en las que el vocalismo severior se combina con un dato onomástico o toponímico inequívoco, e I.Dodone DVC 2367 y 2409A, con el signo de aspiración Ͱ propio de esa zona.", "In 77.8% of the inscriptions (14 of 18) the reformed Ionic alphabet or an alphabet that cannot be identified is used. The four exceptions are written in alphabets of Magna Graecia and Sicily: I.Dodone DVC 1432 and I.Dodone Lhôte 5, the only two in which the severior vocalism is combined with an unambiguous onomastic or toponymic datum, and I.Dodone DVC 2367 and 2409A, with the aspiration sign Ͱ characteristic of that area.")}>
           <DonutLegend data={ALF_SEV_PIE} height={220} valueColor={C.severior} />
         </Sec>
 
