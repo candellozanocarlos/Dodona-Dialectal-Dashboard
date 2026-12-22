@@ -46,8 +46,20 @@ def sin_pivots(path):
     return buf
 
 
+# Inscripciones publicadas fuera de las dos ediciones (22/12/2026, fila 247): número de inventario → cita, que es también su clave.
+APARTE = {"AMI 16428": "Skalisti 2021 (AMI 16428)", "AMI 8994": "Alonso Déniz y Méndez Dosuna 2021 (AMI 8994)",
+          "Misc. 10755,32": "Moustakis y Funke 2020 (Misc. 10755,32)", "AMI 8937": "Eidinow 2007: 118 (AMI 8937)",
+          "AMI 8998": "Skalisti 2023 (AMI 8998)", "AMI 8991": "Skalisti 2023 (AMI 8991)"}
+
+
+def clave_aparte(ediciones):
+    """Clave de una fila sin número de DVC ni de Lhôte, por el inventario que da la columna Editions; None si no es de las seis."""
+    m = re.search(r"\((AMI \d+)|(Misc\. \d+,\d+)", str(ediciones or ""))
+    return APARTE.get(m.group(1) or m.group(2)) if m else None
+
+
 class Excel:
-    """Hoja Datos, por clave “DVC 123A” / “Lhôte 94”, con la equivalencia Lhôte → DVC de las que figuran en las dos ediciones."""
+    """Hoja Datos, por clave “DVC 123A” / “Lhôte 94” (o la cita, en las publicadas aparte), con la equivalencia Lhôte → DVC de las que figuran en las dos ediciones."""
 
     def __init__(self):
         wb = openpyxl.load_workbook(sin_pivots(EXCEL), data_only=True, read_only=True)
@@ -61,6 +73,8 @@ class Excel:
                 m = re.search(r"Lhôte, no (\d+)\s*(?:\(Face ([A-Za-z]+)\))?", str(r[2] or ""))
                 if m:
                     self.filas.setdefault("Lhôte " + m.group(1) + (m.group(2) or ""), r)
+                elif clave_aparte(r[2]):
+                    self.filas[clave_aparte(r[2])] = r
         for k, r in self.filas.items():
             if k.startswith("DVC "):
                 for m in re.finditer(r"Lhôte, no (\d+)\s*(?:\(Face ([A-Za-z]+)\))?", str(r[2] or "")):
@@ -71,7 +85,9 @@ class Excel:
 
 
 def clave_js(k):
-    """“DVC 123A” → “123A”; “Lhôte 94” → “LOD 94” (claves de RASGO_TEXTS y de Ref)."""
+    """“DVC 123A” → “123A”; “Lhôte 94” → “LOD 94” (claves de RASGO_TEXTS y de Ref); las publicadas aparte, sin cambio."""
+    if k in APARTE.values():
+        return k
     src, i = k.split(" ", 1)
     return i if src == "DVC" else f"LOD {i}"
 
@@ -168,11 +184,12 @@ def fin_capitulo(pars, i0):
 
 
 def anexo_b():
-    """Filas del anexo B, que desde el 14 dic. 2026 reúne los anexos de los capítulos, por la clave del dashboard ("123A" o "LOD 94"):
+    """Filas del anexo B, que desde el 14 dic. 2026 reúne los anexos de los capítulos, por la clave del dashboard ("123A", "LOD 94" o la cita,
+    en las publicadas aparte, que ocupan la tercera tabla desde la v12):
     asterisco (mezcla para Crespo y Giannakis), fecha, texto, clasificación, rasgos y lugares en que se cita."""
     doc = etree.fromstring(zipfile.ZipFile(ultima("", "ANEXO B. INSCRIPCIONES CITADAS_v*.docx")).read("word/document.xml"))
     out = {}
-    for pref, t in zip(("", "LOD "), doc.iter(W + "tbl")):
+    for pref, t in zip(("", "LOD ", ""), doc.iter(W + "tbl")):
         for f in list(t.iter(W + "tr"))[1:]:
             num, texto, fecha_, clas, citada = [[ptext(p).replace("\xa0", " ") for p in c.iter(W + "p")] for c in f.iter(W + "tc")]
             n = num[0].split(" (=")[0].strip()   # desde la v9, “95A* (= Lhôte 76)” en un solo párrafo

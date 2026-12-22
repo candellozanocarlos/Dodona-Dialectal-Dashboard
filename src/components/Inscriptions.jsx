@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C } from "../theme.js";
-import { asRef, conCursivas, getInscription, hasInscription, renderGreekText } from "../lib/text.jsx";
+import { asRef, conCursivas, fmtDvc, getInscription, hasInscription, renderGreekText } from "../lib/text.jsx";
 import { tr } from "../i18n/index.js";
 
-// Etiqueta “I.Dodone DVC 123A” sin enlace, para botones que ya muestran el texto debajo.
+// Etiqueta “I.Dodone DVC 123A” sin enlace, para botones que ya muestran el texto debajo; las publicadas aparte llevan ya su cita.
 export const DvcLabel = ({ dvc }) => {
+  if (!/^(\d|LOD )/.test(dvc)) return <span>{fmtDvc(dvc)}</span>;
   const { src, id } = asRef(dvc);
   return <span><em>I.Dodone {src}</em> {id}</span>;
 };
@@ -44,7 +45,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
   const width = Math.min(460, vw - 16);
   const x = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + vw - width - 8));
   return (
-    <div className="insc-pop" role="dialog" aria-label={`${tr("Texto de", "Text of")} I.Dodone ${ikey}`}
+    <div className="insc-pop" role="dialog" aria-label={`${tr("Texto de", "Text of")} ${ins.src ? `I.Dodone ${ikey}` : ins.id}`}
       style={{ position: "absolute", top, left: x, width, zIndex: 1000,
         background: "rgba(255,252,245,0.98)", border: `1px solid ${C.border}`,
         borderLeft: `3px solid ${pinned ? C.terra : C.gold}`, borderRadius: 10,
@@ -52,7 +53,7 @@ const InscriptionCard = ({ ikey, top, left, pinned, onClose }) => {
         fontFamily: "var(--fb)", color: C.text, animation: "inscFade 0.15s ease" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
         <div style={{ fontFamily: "var(--fh)", fontSize: 15, fontWeight: 700, color: C.heading }}>
-          <i>I.Dodone {ins.src}</i> {ins.id}
+          {ins.src && <i>I.Dodone {ins.src} </i>}{ins.id}
           {ins.eq && <span style={{ fontFamily: "var(--fb)", fontWeight: 400, fontSize: 11.5, color: C.muted }}>
             {" "}(= <i>I.Dodone DVC</i> {ins.eq.slice(4)})</span>}
         </div>

@@ -312,18 +312,22 @@ export const Pie = ({ color = C.gold }) => {
       {EN
         ? <p style={txt}>
             © 2026 {AUTOR}. Texts, tables, charts and facsimiles: <a href={LICENCIA.url} rel="license noreferrer" target="_blank" style={{ color }}>{LICENCIA.nombre}</a>.
-            Code: MIT. The texts of the inscriptions, taken from <i>I.Dodone DVC</i> and <i>I.Dodone Lhôte</i>, the cartographic data and the
+            Code: MIT. The texts of the inscriptions, taken from <i>I.Dodone DVC</i>, <i>I.Dodone Lhôte</i> and the publications listed below, the cartographic data and the
             typefaces are not covered by this licence and keep their own terms.
           </p>
         : <p style={txt}>
             © 2026 {AUTOR}. Textos, tablas, gráficos y facsímiles: <a href={LICENCIA.url} rel="license noreferrer" target="_blank" style={{ color }}>{LICENCIA.nombre}</a>.
-            Código: MIT. Quedan fuera de esta licencia los textos de las inscripciones, procedentes de <i>I.Dodone DVC</i> e <i>I.Dodone Lhôte</i>,
+            Código: MIT. Quedan fuera de esta licencia los textos de las inscripciones, procedentes de <i>I.Dodone DVC</i>, <i>I.Dodone Lhôte</i> y las publicaciones que se indican abajo,
             así como los datos cartográficos y las tipografías, con sus propias condiciones.
           </p>}
       <div style={rot}>{tr("Fuentes del corpus", "Sources of the corpus")}</div>
       <p style={txt}>
         Dakaris, S., Vokotopoulou, I. {tr("y", "and")} Christidis, A.-Ph. (2013). <i>Τα χρηστήρια ελάσματα της Δωδώνης των ανασκαφών Δ. Ευαγγελίδη</i> (<i>I.Dodone DVC</i>).<br />
-        Lhôte, É. (2006). <i>Les lamelles oraculaires de Dodone</i> (<i>I.Dodone Lhôte</i>).
+        Lhôte, É. (2006). <i>Les lamelles oraculaires de Dodone</i> (<i>I.Dodone Lhôte</i>).<br />
+        {tr("Seis inscripciones publicadas aparte, en", "Six inscriptions published separately, in")} Eidinow, E. (2007). <i>Oracles, Curses, and Risk among the Ancient Greeks</i>, 118;
+        Moustakis, N. {tr("y", "and")} Funke, P. (2020). “Mit den Göttern kommunizieren: griechische Orakeltäfelchen”, 50-51;
+        Alonso Déniz, A. {tr("y", "and")} Méndez Dosuna, J. (2021). “The Mystery of the Stolen Wool: A Neglected Oracular Enquiry from Dodona”, <i>Journal of Epigraphic Studies</i> 4, 27-38;
+        Skalisti, E. K. (2021). “‘Η αγωνία της Ζορκίδος’: ένα νέο χρηστήριο έλασμα από τη Δωδώνη”, 65-73, {tr("y", "and")} (2023). “Hopes and Fears: The Subject Matter of the Oracular Tablets from Dodona”, 42-49.
       </p>
       <div style={rot}>{tr("Créditos", "Credits")}</div>
       <p style={txt}>

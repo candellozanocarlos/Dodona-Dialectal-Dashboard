@@ -32,7 +32,7 @@ Each release is archived in Zenodo with its own DOI. Cite the version you consul
 
 ## What the atlas contains
 
-The corpus comprises 4,418 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopoulou and Christidis 2013) and the 202 of *I.Dodone Lhôte* (Lhôte 2006) that are not in it. Of these, 1,505 carry at least one dialectal feature and receive a dialectal ascription; the rest are too short, too fragmentary or written in a form common to all dialects.
+The corpus comprises 4,424 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopoulou and Christidis 2013), the 202 of *I.Dodone Lhôte* (Lhôte 2006) that are not in it, and six published separately, in neither edition. Of these, 1,510 carry at least one dialectal feature and receive a dialectal ascription; the rest are too short, too fragmentary or written in a form common to all dialects.
 
 | Part | Content |
 |---|---|
@@ -49,7 +49,7 @@ The complete lists of the inscriptions of each group are also available as CSV f
 
 ## How to read it
 
-- **Inscription references.** *I.Dodone DVC* 123A is text 123 of the DVC edition, side A of the lamella; *I.Dodone Lhôte* 8B is number 8 of Lhôte's edition, side B. A lamella can carry several texts, so the counts refer to inscriptions, not to lamellae. Hovering over a reference shows the text, its date and its attribution; clicking it keeps the card open.
+- **Inscription references.** *I.Dodone DVC* 123A is text 123 of the DVC edition, side A of the lamella; *I.Dodone Lhôte* 8B is number 8 of Lhôte's edition, side B. The six in neither edition are cited by publication and inventory number (Skalisti 2021, AMI 16428). A lamella can carry several texts, so the counts refer to inscriptions, not to lamellae. Hovering over a reference shows the text, its date and its attribution; clicking it keeps the card open.
 - **Dialectal groups.** Every attribution rests on features visible on the lamella, not on restorations. *No jónico-ático (sin precisar)* is the largest group: it gathers the texts with a feature that excludes Ionic-Attic (for instance long *a* where Ionic-Attic has *ē*) but does not identify a single dialect. *Mezcla dialectal* is a descriptive label for texts with features of two dialects that cannot coexist in one variety; it does not presuppose an explanation.
 - **Degree of certainty.** *Segura* (secure): the feature is visible, admits no other reasonable interpretation and does not depend on a disputed reading. *Dudosa* (doubtful): it rests on an uncertain letter, an alternative reading or a form without context. *Solo nombre o alfabeto*: the only evidence is a personal name, an ethnic or the script. Charts show the three degrees with different shades (full colour, gold and grey).
 - **Alphabets.** The local alphabet points to the writing tradition of whoever engraved the lamella. On its own it does not determine the dialect, but it can support a visible feature.
@@ -82,7 +82,7 @@ The repository therefore contains the derived data and the code, but not the the
 
 The following material keeps its own terms and is not covered by these licences:
 
-- The texts of the inscriptions, from *I.Dodone DVC* and *I.Dodone Lhôte*.
+- The texts of the inscriptions, from *I.Dodone DVC*, *I.Dodone Lhôte* and the publications of the six that are in neither.
 - Coastlines: Natural Earth (public domain); Boeotia, © OpenStreetMap contributors (ODbL).
 - Typefaces: the Greek font, derived from Cardo (`src/assets/fonts/OFL.txt`), DM Sans and Playfair Display, under the SIL Open Font License 1.1.
 - The dependencies listed in `package.json`, each under its own licence.

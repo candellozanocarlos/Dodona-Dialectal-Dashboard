@@ -23,7 +23,9 @@ def constante(archivo, nombre):
 
 
 def ref(clave):
-    """'123A' → 'I.Dodone DVC 123A'; 'LOD 89Aa' → 'I.Dodone Lhôte 89Aa'."""
+    """'123A' → 'I.Dodone DVC 123A'; 'LOD 89Aa' → 'I.Dodone Lhôte 89Aa'; las publicadas aparte llevan ya su cita."""
+    if not (clave[0].isdigit() or clave.startswith("LOD ")):
+        return clave
     return "I.Dodone Lhôte " + clave[4:] if clave.startswith("LOD ") else "I.Dodone DVC " + clave
 
 

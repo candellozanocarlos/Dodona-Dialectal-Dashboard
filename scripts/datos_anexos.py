@@ -41,7 +41,7 @@ def clave(r):
     """Clave del dashboard: "123A" (DVC) o "LOD 89Aa" (Lhôte), como en datos_frontera.py."""
     if pd.isna(r["No DVC"]):
         m = re.search(r"Lhôte, no (\d+[a-z]?)\s*(?:\((?:Face|[Ii]nscription) ([A-Za-z]+)\))?", str(r["Editions"]))
-        return "LOD " + m.group(1) + (m.group(2) or "")
+        return "LOD " + m.group(1) + (m.group(2) or "") if m else DA.clave_aparte(r["Editions"])   # las publicadas aparte (22/12/2026)
     return DA.clave_excel(r).split(" (")[0][4:]
 
 

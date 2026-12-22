@@ -92,7 +92,7 @@ def clave(r):
     """Clave del dashboard: "123A" (DVC) o "LOD 89Aa" (Lhôte)."""
     if pd.isna(r["No DVC"]):   # también «no 137 (Inscription a)» y «no 42a (Face A)», como en los anexos de la tesis
         m = re.search(r"Lhôte, no (\d+[a-z]?)\s*(?:\((?:Face|[Ii]nscription) ([A-Za-z]+)\))?", str(r["Editions"]))
-        return "LOD " + m.group(1) + (m.group(2) or "")
+        return "LOD " + m.group(1) + (m.group(2) or "") if m else DA.clave_aparte(r["Editions"])   # las publicadas aparte (22/12/2026)
     k = DA.clave_excel(r).split(" (")[0]   # «2018A (M722)»: sin el número de inventario
     return k[4:]
 

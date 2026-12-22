@@ -1,4 +1,8 @@
 {
+ "18mjzs3hxt3": {
+  "es": "Alonso Déniz y Méndez Dosuna 2021 (AMI 8994)",
+  "en": "Alonso Déniz and Méndez Dosuna 2021 (AMI 8994)"
+ },
  "qowvi9dw37": {
   "es": "antropónimo Ἀγε̄σαρέτα (solo nombre)",
   "en": "personal name Ἀγε̄σαρέτα (name only)"
@@ -266,6 +270,10 @@
   "es": "genitivo en -ᾱ (Κταίβα)",
   "en": "genitive in -ᾱ (Κταίβα)"
  },
+ "295dlpi3ccx": {
+  "es": "genitivo en -ᾱ (Φαύα)",
+  "en": "genitive in -ᾱ (Φαύα)"
+ },
  "1i1llsm71bq": {
   "es": "infinitivo en -εν (ἀπάγε̄ν)",
   "en": "infinitive in -εν (ἀπάγε̄ν)"
@@ -292,6 +300,10 @@
   "es": "mediados del s. V a.C.",
   "en": "mid-5th c. BC",
   "auto": true
+ },
+ "14m8u4eqep2": {
+  "es": "Moustakis y Funke 2020 (Misc. 10755,32)",
+  "en": "Moustakis and Funke 2020 (Misc. 10755,32)"
  },
  "mqy7t0i68p": {
   "es": "Palabra del rasgo con letras restituidas",
@@ -383,6 +395,14 @@
   "es": "sin datación",
   "en": "undated",
   "auto": true
+ },
+ "so8oxfdkaq": {
+  "es": "Skalisti 2023 (AMI 8991)",
+  "en": "Skalisti 2023 (AMI 8991)"
+ },
+ "fq2l5x8b6e": {
+  "es": "Skalisti 2023 (AMI 8998)",
+  "en": "Skalisti 2023 (AMI 8998)"
  },
  "18qr0je74qq": {
   "es": "ss. III-II a.C.",

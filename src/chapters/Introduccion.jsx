@@ -536,8 +536,8 @@ export default function Introduccion({ switcher }) {
 
       {tab === "introduccion" && <>
         <Sec title={tr("El corpus, inscripción a inscripción", "The corpus, inscription by inscription")}
-          sub={tr(`Las ${miles(TOTAL_INSCRIPCIONES)} inscripciones de las dos ediciones de referencia, y lo que este estudio permite decir de su dialecto`,
-            `The ${miles(TOTAL_INSCRIPCIONES)} inscriptions of the two reference editions, and what this study allows us to say about their dialect`)}>
+          sub={tr(`Las ${miles(TOTAL_INSCRIPCIONES)} inscripciones publicadas, las de las dos ediciones de referencia y seis editadas aparte, y lo que este estudio permite decir de su dialecto`,
+            `The ${miles(TOTAL_INSCRIPCIONES)} published inscriptions, those of the two reference editions and six edited separately, and what this study allows us to say about their dialect`)}>
           <CorpusEnPuntos />
         </Sec>
         <Sec title={tr("Qué estudia esta tesis", "What this thesis studies")} sub={tr("La Introducción, en cuatro ideas", "The Introduction, in four ideas")}>
@@ -602,8 +602,8 @@ export default function Introduccion({ switcher }) {
           <Debates />
         </Sec>
         <Sec title={tr("Ediciones y córpora", "Editions and corpora")} sub={tr("De los facsímiles de 1878 a la reedición en curso (cap. 4)", "From the facsimiles of 1878 to the re-edition in progress (ch. 4)")}
-          note={tr("No se sabe cuántas laminillas quedan inéditas. Si la edición de 2013 recoge cerca de la mitad de las que calculaba Vokotopoulou, serían más de un millar, pero Bonnechere (2026: 124) habla de unas 4.000 y Frank (2026: 6 n. 11), de unas decenas.",
-            "It is not known how many lamellae remain unpublished. If the 2013 edition contains nearly half of those estimated by Vokotopoulou, there would be more than a thousand, but Bonnechere (2026: 124) speaks of some 4,000 and Frank (2026: 6 n. 11) of a few dozen.")}>
+          note={tr("El corpus de este estudio suma a las dos ediciones de conjunto seis inscripciones publicadas aparte, que ninguna de las dos recoge (cap. 4.5). No se sabe cuántas laminillas quedan inéditas. Si la edición de 2013 recoge cerca de la mitad de las que calculaba Vokotopoulou, serían más de un millar, pero Bonnechere (2026: 124) habla de unas 4.000 y Frank (2026: 6 n. 11), de unas decenas.",
+            "The corpus of this study adds to the two collective editions six inscriptions published separately, which neither of them includes (ch. 4.5). It is not known how many lamellae remain unpublished. If the 2013 edition contains nearly half of those estimated by Vokotopoulou, there would be more than a thousand, but Bonnechere (2026: 124) speaks of some 4,000 and Frank (2026: 6 n. 11) of a few dozen.")}>
           <EventTable rows={EDICIONES} color={COLOR} />
         </Sec>
         <Sec title={tr("Las laminillas en la investigación histórica", "The lamellae in historical research")} sub={tr("cap. 4.6", "ch. 4.6")}>
@@ -705,22 +705,22 @@ export default function Introduccion({ switcher }) {
               <Stat label={tr("Dudosas", "Uncertain")} value={String(CERTEZA_INT.dudosas)} sub={porc(CERTEZA_INT.dudosas, CLAS)} accent={ORO} />
               <Stat label={tr("De solo nombre o alfabeto", "Name or alphabet only")} value={String(CERTEZA_INT.nombre)} sub={porc(CERTEZA_INT.nombre, CLAS)} accent={C.muted} />
               <Stat label={tr("Dórico demostrado", "Proven Doric")} value={String(DEMOSTRADO)}
-                sub={tr(`el ${pct(DEMOSTRADO, CLAS)}%; probable, 355-519`, `${pct(DEMOSTRADO, CLAS)}%; probable, 355-519`)} accent={C.terra} />
+                sub={tr(`el ${pct(DEMOSTRADO, CLAS)}%; probable, 356-521`, `${pct(DEMOSTRADO, CLAS)}%; probable, 356-521`)} accent={C.terra} />
             </Stats>
             <Card>
               {EN ? <p style={TEXTO}>
                 The non-Attic-Ionic inscriptions account for almost six in ten of the classified inscriptions: they are not a dialect, but a
                 reflection of the conditions of the corpus. Proven Doric, with features that rule out the Aeolic dialects or with a
                 non-Attic-Ionic feature supported by the alphabet, amounts to {DEMOSTRADO} inscriptions, and probable Doric, which adds part of
-                the non-Attic-Ionic inscriptions, lies between 355 and 519. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
+                the non-Attic-Ionic inscriptions, lies between 356 and 521. Thessalian, with {nDialecto(["Tesalio"])}, is the third best
                 represented dialect, far above Boeotian ({nDialecto(["Beocio"])}), even though the literary tradition links Boeotia with the
                 sanctuary more strongly. The most precise ascriptions are also those that most often remain uncertain, because they require
                 more specific evidence.
               </p> : <p style={TEXTO}>
                 Las no jónico-áticas reúnen casi seis de cada diez inscripciones clasificadas: no son un dialecto, sino el reflejo de las
                 condiciones del corpus. El dórico demostrado, con rasgos que excluyen los dialectos eólicos o con un rasgo no jónico-ático apoyado
-                por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 355 y
-                519. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
+                por el alfabeto, suma {DEMOSTRADO} inscripciones, y el probable, que añade una parte de las no jónico-áticas, se sitúa entre 356 y
+                521. El tesalio, con {nDialecto(["Tesalio"])}, es el tercer dialecto mejor representado, muy por encima del beocio
                 ({nDialecto(["Beocio"])}), pese a que la tradición literaria vincula a Beocia con el santuario con más fuerza. Las
                 adscripciones más precisas son también las que con más frecuencia quedan en duda, porque exigen una prueba más específica.
               </p>}

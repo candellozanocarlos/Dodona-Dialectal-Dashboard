@@ -32,7 +32,7 @@ Cada versión se archiva en Zenodo con su propio DOI. Conviene citar la versión
 
 ## Qué contiene
 
-El corpus reúne 4.418 textos: los 4.216 de *I.Dodone DVC* (Dakaris, Vokotopoulou y Christidis 2013) y los 202 de *I.Dodone Lhôte* (Lhôte 2006) que no están en ella. De ellos, 1.505 tienen al menos un rasgo dialectal y reciben una adscripción; el resto son demasiado breves o fragmentarios, o están escritos en formas comunes a todos los dialectos.
+El corpus reúne 4.424 textos: los 4.216 de *I.Dodone DVC* (Dakaris, Vokotopoulou y Christidis 2013), los 202 de *I.Dodone Lhôte* (Lhôte 2006) que no están en ella y seis publicados aparte, que no recoge ninguna de las dos. De ellos, 1.510 tienen al menos un rasgo dialectal y reciben una adscripción; el resto son demasiado breves o fragmentarios, o están escritos en formas comunes a todos los dialectos.
 
 | Parte | Contenido |
 |---|---|
@@ -49,7 +49,7 @@ Las listas completas de las inscripciones de cada grupo están también, en CSV,
 
 ## Cómo leerlo
 
-- **Referencias de las inscripciones.** *I.Dodone DVC* 123A es el texto 123 de la edición DVC, cara A de la laminilla; *I.Dodone Lhôte* 8B, el número 8 de la edición de Lhôte, cara B. Una laminilla puede llevar varios textos, así que las cifras se refieren a inscripciones, no a laminillas. Al pasar el cursor por una referencia se ven el texto, su datación y su adscripción; al pulsarla, la tarjeta queda fija.
+- **Referencias de las inscripciones.** *I.Dodone DVC* 123A es el texto 123 de la edición DVC, cara A de la laminilla; *I.Dodone Lhôte* 8B, el número 8 de la edición de Lhôte, cara B. Las seis que no figuran en ninguna de las dos se citan por su publicación y su número de inventario (Skalisti 2021, AMI 16428). Una laminilla puede llevar varios textos, así que las cifras se refieren a inscripciones, no a laminillas. Al pasar el cursor por una referencia se ven el texto, su datación y su adscripción; al pulsarla, la tarjeta queda fija.
 - **Grupos dialectales.** Toda adscripción se basa en rasgos visibles en la laminilla, no en restituciones. El grupo mayor, *No jónico-ático (sin precisar)*, reúne los textos con un rasgo que excluye el jónico-ático (por ejemplo, *a* larga donde el jónico-ático tiene *ē*) sin identificar un dialecto concreto. *Mezcla dialectal* es una etiqueta descriptiva para los textos con rasgos de dos dialectos que no pueden convivir en una misma variedad; no presupone ninguna explicación.
 - **Grado de certeza.** Segura, cuando el rasgo es visible, no admite otra interpretación razonable y no depende de una lectura discutida; dudosa, cuando descansa en una letra insegura, una lectura alternativa o una forma sin contexto; y de solo nombre o alfabeto, cuando su única base es un antropónimo, un étnico o la escritura. Los gráficos distinguen los tres grados con color pleno, oro y gris.
 - **Alfabetos.** El alfabeto epicórico indica la tradición de escritura de quien grabó la laminilla. Por sí solo no determina el dialecto, pero puede apoyar un rasgo visible.
@@ -82,7 +82,7 @@ Por tanto, el repositorio contiene los datos derivados y el código, pero no las
 
 El siguiente material conserva sus propias condiciones y no está cubierto por estas licencias:
 
-- Los textos de las inscripciones, procedentes de *I.Dodone DVC* e *I.Dodone Lhôte*.
+- Los textos de las inscripciones, procedentes de *I.Dodone DVC*, *I.Dodone Lhôte* y las publicaciones de las seis que no figuran en ninguna de las dos.
 - Las costas: Natural Earth (dominio público); Beocia, © OpenStreetMap contributors (ODbL).
 - Las tipografías: la griega, derivada de Cardo (`src/assets/fonts/OFL.txt`), DM Sans y Playfair Display, bajo la SIL Open Font License 1.1.
 - Las dependencias de `package.json`, cada una con su licencia.

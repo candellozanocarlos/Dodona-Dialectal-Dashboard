@@ -94,8 +94,8 @@ const renderGreekRuns = (text) => {
   return parts;
 };
 
-// "123A" → "I.Dodone DVC 123A"; "LOD 8B" → "I.Dodone Lhôte 8B".
-export const fmtDvc = (dvc) => dvc.startsWith("LOD") ? `I.Dodone Lhôte ${dvc.replace("LOD ", "")}` : `I.Dodone DVC ${dvc}`;
+// "123A" → "I.Dodone DVC 123A"; "LOD 8B" → "I.Dodone Lhôte 8B"; las publicadas aparte ("Skalisti 2021 (AMI 16428)") llevan ya su cita.
+export const fmtDvc = (dvc) => dvc.startsWith("LOD") ? `I.Dodone Lhôte ${dvc.replace("LOD ", "")}` : /^\d/.test(dvc) ? `I.Dodone DVC ${dvc}` : T(dvc);
 // "LOD 8B" → { src: "Lhôte", id: "8B" }; "123A" → { src: "DVC", id: "123A" }.
 export const asRef = (dvc) => dvc.startsWith("LOD") ? { src: "Lhôte", id: dvc.replace("LOD ", "") } : { src: "DVC", id: dvc };
 
@@ -108,8 +108,8 @@ export const hasInscription = (key) => Boolean(INSCRIPTION_CORPUS[key]);
 export const getInscription = (key) => {
   const rec = INSCRIPTION_CORPUS[key];
   if (!rec) return null;
-  const i = key.indexOf(" ");
-  const src = key.slice(0, i), id = key.slice(i + 1);
+  // Las publicadas aparte no tienen corpus: su clave es la cita completa.
+  const [, src, id] = key.match(/^(DVC|Lhôte) (.+)$/) ?? [key, "", T(key)];
   const legacy = src === "Lhôte" ? `LOD ${id}` : id;
   const override = RASGO_TEXTS_TES[legacy] || RASGO_TEXTS_BEOC[legacy];
   return { src, id, date: T(rec[0]), text: override || rec[1], dialect: T(rec[2]?.replace("NO JON-ÁT", "No jónico-ático")), eq: rec[3] && rec[3] !== key ? rec[3] : null };
@@ -120,9 +120,14 @@ const INSC_REF_RE = new RegExp(`I\\.Dodone (DVC|Lhôte) (${INSC_ID})(?![A-Za-z0-
 const inscSpan = (key, inner) =>
   `<span class="insc-ref" data-insc="${key}" tabindex="0" role="button" aria-label="${tr("Ver el texto de la inscripción", "Show the text of inscription")} ${key}">${inner}</span>`;
 
+// Inscripciones publicadas aparte: “Skalisti 2021 (AMI 16428)” se enlaza por el número de inventario.
+const APARTE = Object.keys(INSCRIPTION_CORPUS).filter((k) => !/^(DVC|Lhôte) /.test(k));
+const INVENTARIO_RE = /\((AMI \d+|Misc\. \d+,\d+)/g;
+
 // Convierte cada cita “I.Dodone DVC 123A” (y las listas “123A, 124B y 125”) en un
 // enlace que muestra el texto al pasar el cursor y lo fija al pulsar.
 export const linkInscriptionRefs = (html) => html
+  .replace(INVENTARIO_RE, (m, n) => { const key = APARTE.find((k) => k.endsWith(`(${n})`)); return key ? `(${inscSpan(key, n)}` : m; })
   .replace(INSC_REF_RE, (m, src, first, rest) => {
     const key = `${src} ${first}`;
     const head = `<em>I.Dodone ${src}</em> ${first}`;

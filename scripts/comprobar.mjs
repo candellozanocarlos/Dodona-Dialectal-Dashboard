@@ -41,7 +41,7 @@ igual("anexo de las no jónico-áticas", NJA.length, F.TOTAL_NJA);
 igual("subgrupos del jónico-ático", suma(J.SUBGRUPOS_JAK, "value"), J.TOTAL_JAK);
 
 // ── Citas: toda inscripción citada ha de estar en el índice ──
-const clave = (d) => (d.startsWith("LOD ") ? `Lhôte ${d.slice(4)}` : `DVC ${d}`);
+const clave = (d) => (d.startsWith("LOD ") ? `Lhôte ${d.slice(4)}` : /^\d/.test(d) ? `DVC ${d}` : d);   // las publicadas aparte, por su cita
 const cita = (d, donde) => { if (!INS[clave(d)]) errores.push(`cita sin texto en inscriptions.json: ${clave(d)} (${donde})`); };
 for (const [etq, rasgos] of [["tesalio", T.RASGOS_TES], ["beocio", B.RASGOS_BEOC], ["dórico", G.RASGOS_DOR], ["noroccidental", N.RASGOS_NO], ["jónico-ático", J.RASGOS_JAK]]) {
   for (const r of rasgos) for (const d of r.dvcs) cita(d, etq);

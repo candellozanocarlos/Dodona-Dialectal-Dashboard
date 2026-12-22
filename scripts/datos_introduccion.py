@@ -40,9 +40,9 @@ df = pd.read_excel(EXCEL, sheet_name="Datos")
 assert len(df) == I.N["total"], len(df)
 
 # int_1: inscripciones con y sin características dialectales, por edición
-solo_lhote = df["No DVC"].isna()
+solo_lhote = df["No DVC"].isna() & df["Editions"].astype(str).str.startswith("Lhôte")   # las seis publicadas aparte solo cuentan en el total
 CORPUS = []
-for etq, x in (("Corpus completo", df), ("I.Dodone DVC", df[~solo_lhote]), ("Solo en I.Dodone Lhôte", df[solo_lhote])):
+for etq, x in (("Corpus completo", df), ("I.Dodone DVC", df[df["No DVC"].notna()]), ("Solo en I.Dodone Lhôte", df[solo_lhote])):
     con = int(x["DIALECTO_MACRO"].notna().sum())
     CORPUS.append({"name": etq, "con": con, "sin": len(x) - con})
 assert CORPUS[0]["con"] == I.N["clasificadas"]

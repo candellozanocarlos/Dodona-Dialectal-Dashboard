@@ -23,9 +23,9 @@ const Pildora = ({ activa, color = AZUL, onClick, children, style = {} }) => (
 );
 
 // ── El corpus, inscripción a inscripción ──
-// 94 × 47 = 4.418: cada cuadrado es una inscripción. Se llena por columnas, primero los grupos dialectales y al final las que
+// Columnas de 47 (la última, incompleta): cada cuadrado es una inscripción. Se llena por columnas, primero los grupos dialectales y al final las que
 // no conservan ningún rasgo; dentro de cada grupo, las seguras a todo color y las demás más claras.
-const FILAS = 47, COLS = TOTAL_INSCRIPCIONES / FILAS;
+const FILAS = 47, COLS = Math.ceil(TOTAL_INSCRIPCIONES / FILAS);
 const cuadros = (desde, n) => {
   let d = "";
   for (let i = desde; i < desde + n; i++) d += `M${Math.floor(i / FILAS) * 10} ${(i % FILAS) * 10}h8v8h-8z`;
@@ -169,7 +169,7 @@ export const Cronograma = () => (
   </Card>
 );
 
-// ── De unos doscientos textos a 4.418 (caps. 4.3 y 5.6): superficies proporcionales ──
+// ── De unos doscientos textos a 4.424 (caps. 4.3 y 5.6): superficies proporcionales ──
 export const SaltoDeEscala = () => {
   const lado = 230, menor = lado * Math.sqrt(200 / TOTAL_INSCRIPCIONES);
   return (
@@ -190,10 +190,10 @@ export const SaltoDeEscala = () => {
         <div style={{ flex: "1 1 280px", display: "grid", gap: 12 }}>
           {tr([
             [C.terra, "El estudio de Lhôte (2006)", "Hasta ahora, el análisis dialectal más amplio de las laminillas era el que Lhôte hizo de las 167 de su corpus, y a él remiten todavía las monografías más recientes (Chapinal-Heras 2021: 183-184; Frank 2026: 9 n. 21)."],
-            [AZUL, "Esta tesis", `Examina con unos mismos criterios las ${miles(TOTAL_INSCRIPCIONES)} inscripciones de las dos ediciones de referencia, adscribe las ${miles(CON)} que conservan algún rasgo dialectal visible y mide la certeza de cada adscripción.`],
+            [AZUL, "Esta tesis", `Examina con unos mismos criterios las ${miles(TOTAL_INSCRIPCIONES)} inscripciones publicadas, adscribe las ${miles(CON)} que conservan algún rasgo dialectal visible y mide la certeza de cada adscripción.`],
           ], [
             [C.terra, "Lhôte's study (2006)", "Until now, the broadest dialectal analysis of the lamellae was the one Lhôte made of the 167 in that corpus, and the most recent monographs still refer to it (Chapinal-Heras 2021: 183-184; Frank 2026: 9 n. 21)."],
-            [AZUL, "This thesis", `It examines the ${miles(TOTAL_INSCRIPCIONES)} inscriptions of the two reference editions with the same criteria, ascribes the ${miles(CON)} that preserve some visible dialectal feature and measures the certainty of each ascription.`],
+            [AZUL, "This thesis", `It examines the ${miles(TOTAL_INSCRIPCIONES)} published inscriptions with the same criteria, ascribes the ${miles(CON)} that preserve some visible dialectal feature and measures the certainty of each ascription.`],
           ]).map(([col, t, txt]) => (
             <div key={t} style={{ borderLeft: `3px solid ${col}`, paddingLeft: 12 }}>
               <div style={{ fontFamily: "var(--fh)", fontSize: 15, fontWeight: 700, color: col }}>{t}</div>

@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from comun import clave_aparte
+
 sys.stdout.reconfigure(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parents[1]
 UVA = RAIZ.parent
@@ -132,7 +134,7 @@ def clave_excel(r):
         return "DVC " + str(r["No DVC"]).split("\n")[0].strip()
     # también «no 166 (inscription c)» y «no 42a (Face A)», como en los anexos (datos_anexos.py, datos_frontera.py)
     m = re.search(r"Lhôte, no (\d+[a-z]?)\s*(?:\((?:Face|[Ii]nscription) ([A-Za-z]+)\))?", str(r["Editions"] or ""))
-    return "Lhôte " + m.group(1) + (m.group(2) or "") if m else None
+    return "Lhôte " + m.group(1) + (m.group(2) or "") if m else clave_aparte(r["Editions"])   # las publicadas aparte (22/12/2026)
 
 
 def etiqueta(r):
