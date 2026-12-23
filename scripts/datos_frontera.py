@@ -345,12 +345,12 @@ assert [sum(a[6] == i for a in anexo) for i in range(len(COMPAT))] == [c["n"] fo
     [sum(a[6] == i for a in anexo) for i in range(len(COMPAT))]
 ANEXO.write_text(json.dumps(anexo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-# Palabras legibles por inscripción en cada grupo (cap. 7.6, §2, figura nja_1_palabras): las mismas cifras que la figura.
+# Palabras conservadas por inscripción en cada grupo (cap. 7.6, §2, figura nja_1_palabras): las mismas cifras que la figura.
 CLAVE_PAL = {"NO JON-ÁT": "noJonAt", "Dórico general": "dorico", "Dórico noroccidental": "doricoNO",
              "Doris severior": "severior", "Tesalio": "tesalio", "Beocio": "beocio", "Jónico-Ático-Koiné": "jonicoAtico",
              "Mezcla dialectal": "mezcla", "Otros": "otros", "Sin clasificar": "sin"}
 PALABRAS = [{"name": f"{NJA.NOMBRES_PAL.get(r.g, r.g)} ({r.n:,})".replace(",", "."), "clave": CLAVE_PAL[r.g], "n": int(r.n),
-             "value": float(Decimal(str(r.media)).quantize(Decimal("0.1"), ROUND_HALF_UP)), "mediana": int(r.mediana)}
+             "value": float(Decimal(str(r.media)).quantize(Decimal("0.1"), ROUND_HALF_UP)), "mediana": int(r.mediana) if float(r.mediana).is_integer() else float(r.mediana)}
             for r in NJA.tabla_palabras(df).itertuples()]
 assert sum(p["n"] for p in PALABRAS) == len(df) and next(p for p in PALABRAS if p["clave"] == "noJonAt")["n"] == len(G["nja"])
 
@@ -452,7 +452,7 @@ partes = [
     f"export const COMPATIBLES_NJA = {J(COMPAT)};",
     "// Las inscripciones con ᾱ según su fila en la tabla de dialectos compatibles (columna de rasgos del anexo).",
     f"export const ALFA_COMPAT_NJA = {J(ALFA_COMPAT)};",
-    "// Palabras legibles por inscripción en cada grupo (figura nja_1_palabras; criterio de palabras_legibles.py, sobre",
+    "// Palabras conservadas por inscripción en cada grupo (figura nja_1_palabras; criterio de palabras_conservadas.py, sobre",
     "// la columna Text de todo el Excel): media redondeada a un decimal, mediana y número de inscripciones.",
     f"export const PALABRAS_NJA = {J(PALABRAS)};",
     f"export const ADSCRIPCION_NJA = {J(ADS_NJA)};",

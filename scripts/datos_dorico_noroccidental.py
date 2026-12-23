@@ -156,7 +156,7 @@ LUGARES = [  # id, nombre, griego, lon, lat, rótulo (dx, dy en grados), ámbito
     ("arctanes", "Arctanes", "Ἀρκτᾶνες", None, None, (0, 0), "Epiro (sin localizar)",
      [("Lhôte 167", 1, "Ἀρκ̣τὰν", E)], "Étnico que lleva un consultante en I.Dodone Lhôte 167B (ss. IV-III a.C.)."),
     ("tirreo", "Tirreo", "Θύρρειον", 21.05, 38.83, (0.09, 0.02), "Acarnania",
-     [("DVC 39A", 1, "πὸτ τὸ Θ̣ύρ(ρ)ε[ιον]", T), ("DVC 1729A", 1, "Θύρ(ρ)ειον", T), ("DVC 1523B", 0, "[- - -]Θύρ(ρ)ε[ιον]", T)],
+     [("DVC 39A", 1, "πὸτ τὸ Θ̣ύρ(ρ)ε[ιον]", T), ("DVC 1729A", 1, "Θύρ(ρ)ειον", T), ("DVC 1523B", 0, "[- - -]ΘΥΡΕ", T)],
      "Ciudad acarnania citada en I.Dodone DVC 39A y 1729A y, quizá, en 1523B."),
     ("alicia", "Alicia", "Ἀλυζία", 20.98, 38.68, (0.09, -0.02), "Acarnania",
      [("DVC 1861A", 1, "[ἐν] Ἀλυζείαι", T)],
