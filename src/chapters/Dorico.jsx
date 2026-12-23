@@ -315,7 +315,7 @@ export default function Dorico({ switcher }) {
         </Sec>
 
         <Sec title={tr("Las menciones, una a una", "The mentions one by one")}
-          sub={tr(`${totalMenciones - nEtnonimos} topónimos y ${nEtnonimos} etnónimos; los etnónimos se concentran en las consultas públicas y los topónimos en las privadas de navegación y traslado`, `${totalMenciones - nEtnonimos} toponyms and ${nEtnonimos} ethnics; the ethnics are concentrated in the public inquiries and the toponyms in the private ones about seafaring and moving`)}>
+          sub={tr(`${totalMenciones - nEtnonimos} topónimos y ${nEtnonimos} etnónimos; los topónimos aparecen en consultas privadas, casi siempre como destino de un viaje o de un traslado, y los etnónimos identifican a una comunidad o a una persona`, `${totalMenciones - nEtnonimos} toponyms and ${nEtnonimos} ethnics; the toponyms appear in private inquiries, almost always as the destination of a journey or a move, and the ethnics identify a community or a person`)}>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
             {tr([["todas", "Todas"], ["topónimo", "Topónimos"], ["etnónimo", "Etnónimos"], ["dudosas", "Dudosas"]], [["todas", "All"], ["topónimo", "Toponyms"], ["etnónimo", "Ethnics"], ["dudosas", "Uncertain"]]).map(([k, l]) => (
               <Btn key={k} active={mentionFilter === k} onClick={() => setMentionFilter(k)}>{l}</Btn>

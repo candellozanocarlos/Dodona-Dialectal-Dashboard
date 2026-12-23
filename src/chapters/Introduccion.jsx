@@ -151,9 +151,9 @@ const ORACULO = tr([
   ["Public and private inquiries", "In literature, the inquiries are almost always public and deal with politics or war. On lead, only 32 of the 4,216 texts of the 2013 edition are regarded as public (Parker 2016: 75; Frank 2026: 55), and none of them concerns war. The rest ask about everyday life, such as marriage, children, business, travel or health."],
 ]);
 
-// ── Figuras 4 y 5 de la tesis (cap. 2.2): Νάϊος y Νᾶος, en barras al 100% como int_5_naios e int_7_naios_cruce ──
+// ── Figuras 4 y 5 de la tesis (cap. 2.2): Νάϊος y Νάος, en barras al 100% como int_5_naios e int_7_naios_cruce ──
 // Azul, con iota; arena, sin ella (los colores de las figuras). En la figura 4, la línea discontinua marca el 50%.
-const LEYENDA_NAIOS = [[COLOR, tr("Con <i>iota</i> (Νάϊος)", "With <i>iota</i> (Νάϊος)")], [SIN, tr("Sin <i>iota</i> (Νᾶος)", "Without <i>iota</i> (Νᾶος)")]];
+const LEYENDA_NAIOS = [[COLOR, tr("Con <i>iota</i> (Νάϊος)", "With <i>iota</i> (Νάϊος)")], [SIN, tr("Sin <i>iota</i> (Νάος)", "Without <i>iota</i> (Νάος)")]];
 const pctNaios = (x, n) => tr(`${pct(x, n)}%`, `${pct(x, n)}%`);
 const Barra100 = ({ con, sin, alto = 24, minRotulo = 9, mitad = true }) => {
   const n = con + sin;
@@ -560,7 +560,7 @@ export default function Introduccion({ switcher }) {
         <Sec title={tr("El oráculo de Dodona", "The oracle of Dodona")} sub={tr("cap. 2", "ch. 2")}>
           <Fichas items={ORACULO} min={320} />
         </Sec>
-        <Sec title={tr("Νάϊος y Νᾶος en las consultas de Dodona", "Νάϊος and Νᾶος in the Dodona inquiries")}
+        <Sec title={tr("Νάϊος y Νάος en las consultas de Dodona", "Νάϊος and Νάος in the Dodona inquiries")}
           sub={tr("Figuras 4 y 5 de la tesis (cap. 2.2) · Formas del epíteto de Zeus legibles, según la datación de la edición",
             "Figures 4 and 5 of the thesis (ch. 2.2) · Legible forms of the epithet of Zeus, according to the dating of the edition")}
           note={tr("El epíteto se escribe con <i>iota</i> en 94 formas y sin ella en 75, desde el s. V a.C. y sin diferencias entre los grupos dialectales. La alternancia se explica por la pérdida de la <i>iota</i> de los diptongos ante vocal, común a muchos dialectos. Se cuentan las formas en que el epíteto se lee, aunque tengan restituida la desinencia. Cada barra suma el 100% de su periodo o de su casilla, y en la figura 4 la línea discontinua marca el 50%. Al pasar el cursor por una barra se ven sus cifras y porcentajes.",
