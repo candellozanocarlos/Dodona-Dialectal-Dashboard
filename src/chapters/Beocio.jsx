@@ -123,9 +123,11 @@ export default function Beocio({ switcher, subnav }) {
           <Card style={{ marginTop: 14 }}>
             <p style={PROSE}>
               {tr(<>A diferencia del tesalio, las laminillas beocias no permiten distinguir variedades regionales: solo{" "}
-              <Ref src="DVC" id="313A" /> apunta, por su grafía, a una zona concreta (Tespias). Por eso el mapa no distingue áreas
+              <Ref src="DVC" id="313A" /> ofrece indicios de una zona concreta, y son contradictorios, porque la grafía ⟨Ο⟩ por ⟨Υ⟩
+              apunta a Tespias y la ⟨Ι⟩ ante vocal se opone a ese origen. Por eso el mapa no distingue áreas
               dialectales, sino las ciudades que el corpus menciona o a las que apunta, junto a las principales póleis de referencia.</>, <>Unlike the Thessalian lamellae, the Boeotian ones do not allow regional varieties to be distinguished: only{" "}
-              <Ref src="DVC" id="313A" /> points, by its spelling, to a particular area (Thespiae). The map therefore does not
+              <Ref src="DVC" id="313A" /> offers indications of a particular area, and they conflict, because the spelling ⟨Ο⟩ for ⟨Υ⟩
+              points to Thespiae and prevocalic ⟨Ι⟩ is at odds with that origin. The map therefore does not
               distinguish dialect areas, but the cities that the corpus mentions or points to, together with the main <i>poleis</i>
               of reference.</>)}
             </p>

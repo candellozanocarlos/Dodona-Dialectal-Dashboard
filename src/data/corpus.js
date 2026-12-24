@@ -54,6 +54,7 @@ import { EN } from "../i18n/index.js";
 // Fila 244, 15/12/2026: 2810A pasa de sin clasificar al jónico-ático (dudosa): jónico-ático-koiné 140 (73/65/2); global 1.505 (1.097/351/57).
 // Filas 246-247, 21-22/12/2026 (inscripciones publicadas fuera de las dos ediciones): Skalisti 2021 (AMI 16428) al dórico general (segura) y Alonso Déniz y Méndez Dosuna 2021
 // (AMI 8994), Moustakis y Funke 2020 (Misc. 10755,32) y Skalisti 2023 (AMI 8998 y 8991) a NO JON-ÁT (seguras): dórico general 202 (122/73/7), NO JON-ÁT 875 (765/81/29); global 1.510 (1.102/351/57).
+// Fila 250, 24/12/2026: 296A (beocio), de segura a dudosa: beocio 16 (8/6/2); global 1.510 (1.101/352/57).
 export const TOTAL_CORPUS = 1510;
 
 // Inscripciones de cada capítulo.

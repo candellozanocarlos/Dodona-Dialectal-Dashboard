@@ -137,7 +137,7 @@ const CONTEXTO = {
     nav: tr("El grupo jónico-ático", "The Attic-Ionic group"), navSub: tr("cap. 7.3.1 · la unidad del grupo y unos consultantes lejanos", "ch. 7.3.1 · the unity of the group and inquirers from afar"), color: COLOR,
     titulo: tr("El jónico, el ático y la koiné", "Ionic, Attic and the Koine"), sub: tr("Un grupo dialectal unitario de fronteras difusas", "A unitary dialectal group with blurred boundaries"),
     intro: <>
-      {tr(<>El jónico y el ático forman un grupo dialectal unitario, que Buck (1955: 8) incluye, junto al eólico y al arcadochipriota, en la
+      {tr(<>El jónico y el ático forman un grupo dialectal unitario, que Buck (1955: 8) incluye, junto al eólico y al arcadio-chipriota, en la
       división oriental del griego y que comparte un conjunto de innovaciones prehistóricas, entre ellas la anteriorización de la ᾱ
       heredada, que se fecha hacia el 1000 a.C., en vísperas de la colonización ática de Jonia. La frontera entre ambos se difuminó con
       el tiempo: tras las guerras médicas el ático desplazó al jónico como dialecto de mayor prestigio y, del contacto entre atenienses y
