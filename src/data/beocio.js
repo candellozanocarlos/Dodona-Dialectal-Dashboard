@@ -162,7 +162,7 @@ export const RASGOS_BEOC = [
   // ═══ VOCABULARIO (17–18) ═══
   // §6  Verbo λῶ (= ático θέλω)
   { id: 17, cat: "Vocabulario", name: "Verbo λῶ (= ático θέλω)", short: "λῶ (= ático θέλω)", 
-    desc: "El verbo λῶ (= ático θέλω), que aparece en textos epigráficos y literarios de origen dórico, no está atestiguado en otros dialectos ni en ninguna otra inscripción del corpus. Por tanto, si I.Dodone DVC 296A (450-425 a.C.) fuera una consulta beocia, λῶντες constituiría el primer testimonio de que λῶ no es exclusivo del dórico y pudo utilizarse en otros dialectos, al menos en el registro informal.",
+    desc: "El verbo λῶ (= ático θέλω), que aparece en textos epigráficos y literarios de origen dórico, no está atestiguado en otros dialectos ni en ninguna otra inscripción del corpus. Por tanto, si I.Dodone DVC 296A (450-425 a.C.) fuera una consulta beocia y no una dórica con un nombre beocio, λῶντες constituiría el primer testimonio de que λῶ no es exclusivo del dórico y pudo utilizarse en otros dialectos, al menos en el registro informal.",
     dvcs: ["296A"] },
   // §6  Onomástica: Πε̣ρίκκη
   { id: 18, cat: "Vocabulario", name: "Onomástica: Πε̣ρίκκη", short: "Περίκκη (215A)",

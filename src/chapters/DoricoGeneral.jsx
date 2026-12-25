@@ -373,15 +373,15 @@ export default function DoricoGeneral({ switcher, subnav }) {
           </Card>
         </Sec>
 
-        <Sec title={tr("Sigma simple y geminada", "Single and geminate sigma")} sub={tr("La sigma simple según la vocal precedente, en el capítulo y en el corpus (§4.2.4)", "Single sigma according to the preceding vowel, in the chapter and in the corpus (§4.2.4)")}>
+        <Sec title={tr("Sigma simple y geminada", "Single and geminate sigma")} sub={tr("La sigma simple según la vocal precedente, en el capítulo y en el resto del corpus (§4.2.4)", "Single sigma according to the preceding vowel, in the chapter and in the rest of the corpus (§4.2.4)")}>
           <Stats>
             <Stat label={`πρᾱσσω (${tr("vocal larga", "long vowel")})`} value={`${SIGMA_DOR.capitulo.prasso[0]} ${tr("de", "of")} ${SIGMA_DOR.capitulo.prasso[0] + SIGMA_DOR.capitulo.prasso[1]}`}
-              sub={`corpus: ${SIGMA_DOR.corpus.prasso[0]} ${tr("de", "of")} ${SIGMA_DOR.corpus.prasso[0] + SIGMA_DOR.corpus.prasso[1]}`} accent={DOR} />
+              sub={`${tr("resto del corpus", "rest of the corpus")}: ${SIGMA_DOR.resto.prasso[0]} ${tr("de", "of")} ${SIGMA_DOR.resto.prasso[0] + SIGMA_DOR.resto.prasso[1]}`} accent={DOR} />
             <Stat label={`ἐσσεῖται (${tr("vocal breve", "short vowel")})`} value={`${SIGMA_DOR.capitulo.essetai[0]} ${tr("de", "of")} ${SIGMA_DOR.capitulo.essetai[0] + SIGMA_DOR.capitulo.essetai[1]}`}
-              sub={`corpus: ${SIGMA_DOR.corpus.essetai[0]} ${tr("de", "of")} ${SIGMA_DOR.corpus.essetai[0] + SIGMA_DOR.corpus.essetai[1]}`} accent={C.blue} />
+              sub={`${tr("resto del corpus", "rest of the corpus")}: ${SIGMA_DOR.resto.essetai[0]} ${tr("de", "of")} ${SIGMA_DOR.resto.essetai[0] + SIGMA_DOR.resto.essetai[1]}`} accent={C.blue} />
           </Stats>
           <Card>
-            <P en={`For Méndez Dosuna (2018b: 42), most of these spellings are graphic simplifications, although he does not rule out a real degemination after a long vowel, such as the one García Ramón (2007b: 98) proposes for Thessalian. The figures of the chapter, although scarce, point in that direction: single sigma affects six of the nine forms of πρᾱσσω and only nine of the twenty-nine futures of εἰμί.`}>Para Méndez Dosuna (2018b: 42), la mayoría de estas grafías son simplificaciones gráficas, aunque no descarta una degeminación real tras vocal larga, como la que García Ramón (2007b: 98) propone para el tesalio. Las cifras del capítulo, aunque escasas, apuntan en esa dirección: la sigma simple afecta a seis de las nueve formas de πρᾱσσω y solo a nueve de los veintinueve futuros de εἰμί.</P>
+            <P en={`For Méndez Dosuna (2018b: 42), most of these spellings are graphic simplifications, although he does not rule out a real degemination after a long vowel, such as the one García Ramón (2007b: 98) proposes for Thessalian. The figures of the chapter, although scarce, point in that direction: single sigma appears in ten of the thirteen inquiries with πρᾱσσω and in only nine of the thirty with a future of εἰμί, a contrast that is not repeated in the rest of the corpus.`}>Para Méndez Dosuna (2018b: 42), la mayoría de estas grafías son simplificaciones gráficas, aunque no descarta una degeminación real tras vocal larga, como la que García Ramón (2007b: 98) propone para el tesalio. Las cifras del capítulo, aunque escasas, apuntan en esa dirección: la sigma simple aparece en diez de las trece consultas con πρᾱσσω y solo en nueve de las treinta con un futuro de εἰμί, un contraste que no se repite en el resto del corpus.</P>
           </Card>
         </Sec>
       </>}
