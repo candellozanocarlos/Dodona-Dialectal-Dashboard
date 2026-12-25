@@ -32,7 +32,7 @@ Each release is archived in Zenodo with its own DOI. Cite the version you consul
 
 ## What the atlas contains
 
-The corpus comprises 4,424 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopoulou and Christidis 2013), the 202 of *I.Dodone Lhôte* (Lhôte 2006) that are not in it, and six published separately, in neither edition. Of these, 1,510 carry at least one dialectal feature and receive a dialectal ascription; the rest are too short, too fragmentary or written in a form common to all dialects.
+The corpus comprises 4,424 texts: the 4,216 of *I.Dodone DVC* (Dakaris, Vokotopoulou and Christidis 2013), the 202 of *I.Dodone Lhôte* (Lhôte 2006) that are not in it, and six published separately, in neither edition. Of these, 1,509 carry at least one dialectal feature and receive a dialectal ascription; the rest are too short, too fragmentary or written in a form common to all dialects.
 
 | Part | Content |
 |---|---|

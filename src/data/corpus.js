@@ -55,7 +55,8 @@ import { EN } from "../i18n/index.js";
 // Filas 246-247, 21-22/12/2026 (inscripciones publicadas fuera de las dos ediciones): Skalisti 2021 (AMI 16428) al dórico general (segura) y Alonso Déniz y Méndez Dosuna 2021
 // (AMI 8994), Moustakis y Funke 2020 (Misc. 10755,32) y Skalisti 2023 (AMI 8998 y 8991) a NO JON-ÁT (seguras): dórico general 202 (122/73/7), NO JON-ÁT 875 (765/81/29); global 1.510 (1.102/351/57).
 // Fila 250, 24/12/2026: 296A (beocio), de segura a dudosa: beocio 16 (8/6/2); global 1.510 (1.101/352/57).
-export const TOTAL_CORPUS = 1510;
+// Fila 251, 25/12/2026: Lhôte 80B, título de la consulta tesalia 80A, deja de contarse aparte: NO JON-ÁT 874 (764/81/29); global 1.509 (1.100/352/57).
+export const TOTAL_CORPUS = 1509;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -83,7 +84,7 @@ export const TOTAL_DOR_NO = 69;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 875, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 874, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 140, color: DIALECT_COLORS.jonicoAtico },

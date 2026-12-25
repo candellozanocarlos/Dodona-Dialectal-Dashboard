@@ -707,7 +707,7 @@ const PalabrasNJA = () => (
 );
 
 // ══ Cap. 15: las inscripciones no jónico-áticas ════════════════════
-// El anexo (875 textos, unos 150 kB) solo se carga al abrir la pestaña.
+// El anexo (874 textos, unos 150 kB) solo se carga al abrir la pestaña.
 const cargarAnexoNJA = () => import("../data/anexoNoJonAt.json");
 
 function NoJonAt({ switcher, subnav }) {
@@ -756,7 +756,7 @@ function NoJonAt({ switcher, subnav }) {
           {[
             [tr("El criterio de adscripción", "The criterion of ascription"), <>{tr(<>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que la bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>, <>This thesis ascribes to Doric only the inquiries with a feature that excludes all other dialects, and requires, moreover, that it be visible and securely read. That is why many of those that the bibliography regards as Doric are counted here among the non-Attic-Ionic ones, and the inquiries whose only feature depends on restored letters, such as πέρ before a lacuna that may conceal περί, remain unclassified.</>)}</>],
             [tr("El estado de los textos", "The state of the texts"), <>{tr(<>Con una media de 3,0 palabras conservadas por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,6) y quedan por debajo de todos los grupos dialectales, desde el jónico-ático y la koiné (4,0) y el dórico general (4,8) hasta la mezcla (7,0), el dórico noroccidental (7,6) y la <i>Doris severior</i> (11,0). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>, <>With an average of 3.0 preserved words per inscription and a median of two, they surpass only the unclassified inscriptions (0.6) and fall below all the dialectal groups, from Attic-Ionic and the Koine (4.0) and General Doric (4.8) to the mixture (7.0), Northwest Doric (7.6) and <i>Doris severior</i> (11.0). An invocation such as Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mid-4th c. BC) or a question reduced to κα [- - -] (<Ref src="DVC" id="2888B" />, second half of the 5th c. BC) excludes Attic-Ionic but offers no other information.</>)}</>],
-            [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 691 inscripciones (el 79,0%) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 640 (el 73,1%) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 123 (el 14,1%) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that the bibliography takes as indications of Doric: 691 inscriptions (79.0%) show at least one of the features listed by Méndez Dosuna (2018b: 36-37). In 640 (73.1%) there is a single type of feature, and the formulae provide a good part of them, since in 123 (14.1%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
+            [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 691 inscripciones (el 79,1%) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 639 (el 73,1%) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 123 (el 14,1%) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that the bibliography takes as indications of Doric: 691 inscriptions (79.1%) show at least one of the features listed by Méndez Dosuna (2018b: 36-37). In 639 (73.1%) there is a single type of feature, and the formulae provide a good part of them, since in 123 (14.1%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
           ].map(([t, d], i) => (
             <Card key={t} accent={NJA} style={{ marginBottom: 16, padding: "18px 22px" }}>
               <Titulo n={i + 1}>{t}</Titulo>
@@ -840,7 +840,7 @@ function NoJonAt({ switcher, subnav }) {
                 κα, solo dejan abierta además la Histiótide. Por eso el dórico probable no admite una cifra única: a las 289 del dórico demostrado
                 pueden sumarse esas 67 y, con más reservas, las 165, de modo que se sitúa entre 356 y 521 inscripciones. Las cuatro en que πέρ
                 aparece junto a κα, como <Ref src="DVC" id="315A" /> (s. V a.C.) o <Ref src="DVC" id="2667A" /> (mediados del s. V a.C.), son
-                compatibles con el dórico, pero también con el tesalio de Histiótide. Las 95 que solo presentan πέρ pueden ser, en buena
+                compatibles con el dórico, pero también con el tesalio de Histiótide. Las 94 que solo presentan πέρ pueden ser, en buena
                 parte, tesalias: en el corpus clasificado, πέρ aparece en quince de las veinte consultas tesalias que conservan la preposición
                 y solo en seis de las treinta y seis dóricas.</>, <>Most of the group in all likelihood comes from Dorian inquirers, but only part of it can be delimited with linguistic
                 arguments: 67 inscriptions exclude all Thessalian and Lesbian and point to Doric or Boeotian, and another 165, with κα,
@@ -848,7 +848,7 @@ function NoJonAt({ switcher, subnav }) {
                 demonstrated Doric can be added those 67 and, with more reservations, the 165, so that it lies between 356 and 521
                 inscriptions. The four in which πέρ appears alongside κα, such as <Ref src="DVC" id="315A" /> (5th c. BC) or{" "}
                 <Ref src="DVC" id="2667A" /> (mid-5th c. BC), are compatible with Doric, but also with the Thessalian of Histiaeotis.
-                The 95 that show only πέρ may be, in large part, Thessalian: in the classified corpus, πέρ appears in fifteen of the
+                The 94 that show only πέρ may be, in large part, Thessalian: in the classified corpus, πέρ appears in fifteen of the
                 twenty Thessalian inquiries that preserve the preposition and in only six of the thirty-six Doric ones.</>)}
               </p>
             </Card>
