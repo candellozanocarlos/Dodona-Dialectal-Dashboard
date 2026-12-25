@@ -117,14 +117,14 @@ const SUBGRUPOS = {
       mediados del s. IV a.C., su fijación se sitúa en torno al congreso de Corinto del 338/7 a.C. y su difusión llega con las conquistas
       de Alejandro. Cinco consultas lo son por la fecha, como la de Isodemo (<Ref src="Lhôte" id="52" />) o la de
       Θεόφαντος (<Ref src="DVC" id="2510" />), y otras dos son dudosas: <Ref src="Lhôte" id="65B" />, que solo conserva εἴ ἐστι, y{" "}
-      <Ref src="DVC" id="2899A" />, cuyo único rasgo jónico-ático, ἐπερωτᾶι, es común con el tesalio. La única con un rasgo propio, el
-      híbrido πράσσοι de <Ref src="DVC" id="3033A" />, se cuenta como mezcla porque su consultante lleva un nombre dórico.</>, <>An inquiry is counted as Koine only if it has a feature of its own or is dated from the late 4th c. BC onwards without
+      <Ref src="DVC" id="2899A" />, cuyo único rasgo jónico-ático, ἐπερωτᾶι, es común con el tesalio. La única en que el
+      híbrido πράσσοι no puede deberse sin más al dórico, <Ref src="DVC" id="3033A" />, se cuenta como mezcla porque su consultante lleva un nombre dórico.</>, <>An inquiry is counted as Koine only if it has a feature of its own or is dated from the late 4th c. BC onwards without
       features exclusive to Attic or Ionic. That limit rests on the chronology of the Koine itself: its features appear in Macedonian
       documents from the middle of the 4th c. BC, its fixing is placed around the Congress of Corinth of 338/7 BC, and its diffusion
       comes with the conquests of Alexander. Five inquiries are Koine because of their date, such as that of Isodemus
       (<Ref src="Lhôte" id="52" />) or that of Θεόφαντος (<Ref src="DVC" id="2510" />), and two more are uncertain:{" "}
       <Ref src="Lhôte" id="65B" />, which preserves only εἴ ἐστι, and <Ref src="DVC" id="2899A" />, whose only Attic-Ionic feature,
-      ἐπερωτᾶι, is shared with Thessalian. The only one with a feature of its own, the hybrid πράσσοι of <Ref src="DVC" id="3033A" />, is
+      ἐπερωτᾶι, is shared with Thessalian. The only one in which the hybrid πράσσοι cannot simply be due to Doric, <Ref src="DVC" id="3033A" />, is
       counted as a mixture because its inquirer bears a Doric name.</>)}
     </>,
   },
