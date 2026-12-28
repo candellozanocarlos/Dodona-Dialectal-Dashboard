@@ -169,7 +169,7 @@ export const Cronograma = () => (
   </Card>
 );
 
-// ── De unos doscientos textos a 4.424 (caps. 4.3 y 5.6): superficies proporcionales ──
+// ── De unos doscientos textos a 4.419 (caps. 4.3 y 5.6): superficies proporcionales ──
 export const SaltoDeEscala = () => {
   const lado = 230, menor = lado * Math.sqrt(200 / TOTAL_INSCRIPCIONES);
   return (
