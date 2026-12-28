@@ -226,12 +226,12 @@ export default function Dorico({ switcher }) {
           <Card>
             <p style={PROSE}>
               {tr(<>Un topónimo puede figurar en la pregunta de un consultante ajeno a la ciudad mencionada, y el alfabeto epicórico, aunque
-              remite de forma inequívoca a un área (signo Ͱ para la aspiración y gamma en forma de C; LSAG²: 183), informa sobre la
+              remite de forma inequívoca a un área (signo Ͱ para la aspiración y gamma en forma de C; <i>LSAG</i>²: 183), informa sobre la
               tradición gráfica del texto y no sobre la variedad del consultante. A esas dieciocho laminillas se suma{" "}
               <Ref src="DVC" id="312B" />, atribuida a Sicilia por el término {renderGreekText(sevForm("γάναν"))} (át. γυνή). El criterio
               que organiza la tesis es el dialectal y, en este caso, se reduce a un rasgo único: la Magna Grecia es el marco del capítulo
               porque ninguna otra región de habla severior reúne en Dodona tradición literaria, nómina toponímica y repertorio alfabético propio.</>, <>A toponym may appear in the question of an inquirer unconnected with the city mentioned, and the epichoric alphabet,
-              although it points unambiguously to an area (the sign Ͱ for aspiration and <i>gamma</i> in the shape of C; LSAG²: 183),
+              although it points unambiguously to an area (the sign Ͱ for aspiration and <i>gamma</i> in the shape of C; <i>LSAG</i>²: 183),
               tells us about the graphic tradition of the text and not about the variety of the inquirer. To these eighteen lamellae
               must be added{" "}<Ref src="DVC" id="312B" />, ascribed to Sicily on the strength of the term {renderGreekText(sevForm("γάναν"))}
               (Att. γυνή). The criterion that structures the thesis is the dialectal one and, in this case, it comes down to a single
@@ -589,14 +589,14 @@ export default function Dorico({ switcher }) {
           <Card style={{ marginTop: 12 }}>
             <p style={PROSE}>
               {tr(<>La terminología procede de Ahrens, que la tomó de los <i>scholia vetera</i> a Teócrito, donde se distingue entre un dórico
-              antiguo, áspero (τραχεῖα), y uno nuevo, más suave (μαλθακωτέρα). Bartoněk (1966: 62) introdujo después el concepto de{" "}
+              antiguo, áspero (τραχεῖα), y uno nuevo, más suave (μαλθακωτέρα). Bartoněk (1972: 117-118) introdujo después el concepto de{" "}
               <i>Doris media</i>: conserva el grado de apertura heredado en las vocales del primer alargamiento compensatorio y presenta
               vocales cerradas en las contracciones isovocálicas y, cuando se producen, en el segundo y el tercer alargamientos. Se supuso
               en un principio que también el segundo alargamiento daba vocales abiertas en los dialectos “medios”, pero Del Barrio Vega
               (1998: 258 n. 3), como antes Ruijgh (1984: 66 n. 20), demostró que su resultado es siempre cerrado, algo que el propio
               Bartoněk (2015: 146) confirmó. La teoría tradicional entiende el severior como el estado heredado y el mitior como
               innovación; Sheets (1979) y Ruijgh (1984) sostienen lo contrario: el severior sería la innovación.</>, <>The terminology goes back to Ahrens, who took it from the <i>scholia vetera</i> to Theocritus, where an old, harsh Doric
-              (τραχεῖα) is distinguished from a new, softer one (μαλθακωτέρα). Bartoněk (1966: 62) later introduced the concept of{" "}
+              (τραχεῖα) is distinguished from a new, softer one (μαλθακωτέρα). Bartoněk (1972: 117-118) later introduced the concept of{" "}
               <i>Doris media</i>: it keeps the inherited degree of aperture in the vowels of the first compensatory lengthening and has
               close vowels in isovocalic contractions and, where they occur, in the second and third lengthenings. It was at first
               assumed that the second lengthening also produced open vowels in the “middle” dialects, but Del Barrio Vega (1998: 258

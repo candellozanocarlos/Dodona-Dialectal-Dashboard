@@ -50,15 +50,15 @@ const NOTATION_ROWS = [
 const THEORIES = tr([
   { author: "Buck (1955); Bechtel (1921)", title: "Explicación clásica: vocales cerradas",
     desc: "⟨ΕΙ⟩ y ⟨ΟΥ⟩ tendrían el mismo valor que en ático, vocales largas cerradas /eː/ y /oː/: la adopción del alfabeto jónico implicaría la de sus valores fonéticos. Bechtel (1921: 136) propuso una elevación paralela de las medias largas heredadas, que daría un sistema de tipo severior con cinco vocales largas, pero cerradas. El sistema resultante sería radicalmente asimétrico respecto de las breves y acumularía vocales en la zona alta y anterior del espacio vocálico." },
-  { author: "Bartoněk (1962; 1966)", title: "Cadena de desplazamientos",
-    desc: "Descartada la explicación del cierre beocio (la monoptongación de /ai̯/) como modelo aplicable al tesalio, Bartoněk propuso que una elevación de /aː/ empujó las demás vocales largas hacia posiciones más altas, de modo que las medias largas heredadas acabaron siendo cerradas /eː/ y /oː/." },
+  { author: "Bartoněk (1962; 1966)", title: "Elevación de /aː/ o influencia externa",
+    desc: "Descartada la explicación del cierre beocio (la monoptongación de /ai̯/) como modelo aplicable al tesalio, Bartoněk planteó, como posible causa, una elevación de /aː/ que habría empujado las demás vocales largas hacia posiciones más altas, de modo que las medias largas heredadas acabarían siendo cerradas /eː/ y /oː/. Él mismo la consideró, sin embargo, una mera especulación (1962: 177) y más tarde se limitó a admitir un cierre espontáneo, debido quizá a una influencia externa (1966: 125)." },
   { author: "Scarborough (2014; 2023)", title: "Vocales medias",
     desc: "⟨ΕΙ⟩ y ⟨ΟΥ⟩ representarían vocales medias /e̞ː/ y /o̞ː/, no cerradas: un sistema de cinco vocales largas en el que las medias conservan su naturaleza central. La elección de los dígrafos fue sistémica, no fonética: (1) transparencia morfofonológica (⟨Ε⟩ : ⟨ΕΙ⟩, ⟨Ο⟩ : ⟨ΟΥ⟩); (2) marcación explícita de la cantidad; (3) compatibilidad fonética si, como propone Allen (1959), el sistema breve tesalio era “top-skewed”. Vacilaciones como las de IG IX2 426 (Φρασιμήδας junto a θείκα) indican que ninguna de las dos grafías equivalía exactamente al fonema tesalio." },
 ], [
   { author: "Buck (1955); Bechtel (1921)", title: "Classic explanation: close vowels",
     desc: "⟨ΕΙ⟩ and ⟨ΟΥ⟩ would have the same value as in Attic, close long vowels /eː/ and /oː/: the adoption of the Ionic alphabet would imply the adoption of its phonetic values. Bechtel (1921: 136) proposed a parallel raising of the inherited long mid vowels, which would yield a severior-type system with five long vowels, but close ones. The resulting system would be radically asymmetrical with respect to the short vowels and would crowd vowels into the high front area of the vowel space." },
-  { author: "Bartoněk (1962; 1966)", title: "Chain shift",
-    desc: "Having rejected the explanation of the Boeotian raising (the monophthongization of /ai̯/) as a model applicable to Thessalian, Bartoněk proposed that a raising of /aː/ pushed the other long vowels into higher positions, so that the inherited long mid vowels ended up as close /eː/ and /oː/." },
+  { author: "Bartoněk (1962; 1966)", title: "Raising of /aː/ or external influence",
+    desc: "Having rejected the explanation of the Boeotian raising (the monophthongization of /ai̯/) as a model applicable to Thessalian, Bartoněk put forward, as a possible cause, a raising of /aː/ that would have pushed the other long vowels into higher positions, so that the inherited long mid vowels would have ended up as close /eː/ and /oː/. He himself regarded it, however, as mere speculation (1962: 177), and later confined himself to admitting a spontaneous raising, perhaps due to external influence (1966: 125)." },
   { author: "Scarborough (2014; 2023)", title: "Mid vowels",
     desc: "⟨ΕΙ⟩ and ⟨ΟΥ⟩ would represent mid vowels /e̞ː/ and /o̞ː/, not close ones: a system of five long vowels in which the mid vowels retain their central nature. The choice of the digraphs was systemic, not phonetic: (1) morphophonological transparency (⟨Ε⟩ : ⟨ΕΙ⟩, ⟨Ο⟩ : ⟨ΟΥ⟩); (2) explicit marking of length; (3) phonetic compatibility if, as Allen (1959) proposes, the Thessalian short-vowel system was “top-skewed”. Fluctuations such as those in IG IX2 426 (Φρασιμήδας alongside θείκα) indicate that neither spelling corresponded exactly to the Thessalian phoneme." },
 ]);
@@ -167,12 +167,12 @@ export default function Tesalio({ switcher, subnav }) {
                 <p style={PROSE}>
                   {tr(<>Las ciudades más mencionadas son las de Histiótide, la región colindante con el Epiro: Farcadón (cuatro
                   veces) y Trica (tres), a las que se suma Eginio (<Ref src="DVC" id="303B" />). En <Ref src="DVC" id="3738A" /> se reconstruye
-                  además el nombre de Tesalia, y en <Ref src="DVC" id="552A" /> se lee Θεσσαλίαν, aunque en CIOD se toma por antropónimo; de la
+                  además el nombre de Tesalia, y en <Ref src="DVC" id="552A" /> se lee Θεσσαλίαν, aunque en <i>CIOD</i> se toma por antropónimo; de la
                   Acaya Ftiótide proceden las menciones de Melitea (<Ref src="DVC" id="2024A" />) y, con dudas, de Equino
                   (<Ref src="DVC" id="345B" />), que parte de la bibliografía identifica con la ciudad acarnania. Si bien
                   los topónimos no denotan el origen de los consultantes, sí son una prueba indudable del radio de acción del oráculo.</>, <>The most frequently mentioned cities are those of Histiaeotis, the region bordering on Epirus: Pharcadon (four
                   times) and Tricca (three), to which Aeginium is added (<Ref src="DVC" id="303B" />). In <Ref src="DVC" id="3738A" /> the
-                  name of Thessaly is also restored, and in <Ref src="DVC" id="552A" /> Θεσσαλίαν is read, although CIOD takes it as a personal
+                  name of Thessaly is also restored, and in <Ref src="DVC" id="552A" /> Θεσσαλίαν is read, although <i>CIOD</i> takes it as a personal
                   name; from Achaea Phthiotis come the mentions of Melitaea (<Ref src="DVC" id="2024A" />) and, with doubts, of Echinus
                   (<Ref src="DVC" id="345B" />), which part of the scholarship identifies with the Acarnanian city. Although the
                   toponyms do not denote the origin of the inquirers, they are undoubted proof of the range of the oracle.</>)}

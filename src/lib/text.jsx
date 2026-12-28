@@ -10,7 +10,9 @@ const LETRAS = EN
   ? "alpha|beta|gamma|delta|epsilon|digamma|zeta|eta|heta|theta|iota|kappa|lambda|mu|nu|omicron|pi|san|qoppa|rho|sigma|tau|upsilon|phi|chi|psi|omega|sampi"
   : "alfa|beta|gamma|delta|épsilon|digamma|zeta|eta|heta|theta|iota|kappa|lambda|my|ny|ómicron|pi|san|koppa|rho|sigma|tau|ípsilon|phi|chi|psi|omega|sampi";
 const MAYUS = LETRAS.split("|").filter((w) => w.length > 3).map((w) => w[0].toUpperCase() + w.slice(1)).join("|");
-const TERMINO_RE = new RegExp(`(?<![\\p{L}\\p{M}])(Doris (?:severior|mitior)|severior|mitior|${LETRAS}|${MAYUS})(?![\\p{L}\\p{M}])`, "gu");
+// Siglas de los corpus, repertorios y diccionarios, todas en cursiva, como en la tesis.
+const SIGLAS = "CEG|CIOD|DGE|DOL|FGrHist|FHG|I\\.Thespies|IG|IThesp|LSAG|LSJ|PMG|SEG|SGDI";
+const TERMINO_RE = new RegExp(`(?<![\\p{L}\\p{M}])(${SIGLAS}|Doris (?:severior|mitior)|severior|mitior|${LETRAS}|${MAYUS})(?![\\p{L}\\p{M}])`, "gu");
 const ETIQUETA_RE = /(<\/?[A-Za-z][^>]*>)/;
 
 // En HTML: fuera de las etiquetas y de lo que ya va en cursiva.
@@ -57,7 +59,7 @@ const EDITION_LABEL_RE = /^\[([A-Za-zÀ-ÿ][^\]Ͱ-Ͽἀ-῿]*)\]$/;
 
 const renderEditionLabel = (label, key) => (
   <span className="ed-label" key={key}>
-    {T(label).split(/(I\.Dodone (?:DVC|Lhôte)|CIOD)/).map((s, i) => (i % 2 ? <i key={i}>{s}</i> : s))}
+    {T(label).split(new RegExp(`(I\\.Dodone (?:DVC|Lhôte)|${SIGLAS})`)).map((s, i) => (i % 2 ? <i key={i}>{s}</i> : s))}
   </span>
 );
 
@@ -135,9 +137,7 @@ export const linkInscriptionRefs = (html) => html
       (x) => (INSCRIPTION_CORPUS[`${src} ${x}`] ? inscSpan(`${src} ${x}`, x) : x));
     return (INSCRIPTION_CORPUS[key] ? inscSpan(key, head) : head) + tail;
   })
-  .replace(/I\.Dodone (DVC|Lhôte)(?!<\/em>)/g, "<em>I.Dodone $1</em>")
-  // Los demás corpus, también en cursiva (CIOD, IG, SEG), salvo que el texto ya los marque.
-  .replace(/(?<![\w>])(CIOD|IG|SEG)(?![\w<])/g, "<em>$1</em>");
+  .replace(/I\.Dodone (DVC|Lhôte)(?!<\/em>)/g, "<em>I.Dodone $1</em>");
 
 // Texto con citas enlazadas y griego en Cardo. Admite HTML sencillo (<i>, <b>).
 export const renderDesc = (text) => {
