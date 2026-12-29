@@ -27,7 +27,7 @@ para la terminología, Filos (2018a; 2025), Méndez Dosuna (2007a; 2014; 2016; 2
 | otros dialectos | other dialects |
 | mezcla dialectal | dialectal mixture; mixed-dialect inscription(s) |
 | eleo, aqueo, laconio, rodio, macedonio | Elean, Achaean, Laconian, Rhodian, Macedonian |
-| koiná (*koinaí*) noroccidental | Northwest Doric *koina* (*koinai*) |
+| koiná (*koinai*) noroccidental | Northwest Doric *koina* (*koinai*) |
 | alfabeto epicórico / milesio / corintio | epichoric alphabet / Milesian alphabet / Corinthian alphabet |
 | autopsia | autopsy |
 | nombres de las letras | en cursiva y en su forma inglesa: *nu*, *mu*, *chi*, *qoppa* (no *ny*, *my*, *koppa*) |

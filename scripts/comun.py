@@ -187,7 +187,7 @@ def anexo_b():
     """Filas del anexo B, que desde el 14 dic. 2026 reúne los anexos de los capítulos, por la clave del dashboard ("123A", "LOD 94" o la cita,
     en las publicadas aparte, que ocupan la tercera tabla desde la v12):
     asterisco (mezcla para Crespo y Giannakis), fecha, texto, clasificación, rasgos y lugares en que se cita."""
-    doc = etree.fromstring(zipfile.ZipFile(ultima("", "ANEXO B. INSCRIPCIONES CITADAS_v*.docx")).read("word/document.xml"))
+    doc = etree.fromstring(zipfile.ZipFile(ultima("ANEXOS", "ANEXO B. INSCRIPCIONES CITADAS_v*.docx")).read("word/document.xml"))
     out = {}
     for pref, t in zip(("", "LOD ", ""), doc.iter(W + "tbl")):
         for f in list(t.iter(W + "tr"))[1:]:
