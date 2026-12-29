@@ -364,17 +364,9 @@
   "en": "early 5th c. BC",
   "auto": true
  },
- "12rmlfvza0m": {
-  "es": "rasgo que solo excluye el ático",
-  "en": "feature that excludes only Attic"
- },
  "pbi0wz378t": {
   "es": "Rasgo que solo excluye el ático (λέλοχε, οἰκέ̅σιος, ττοῦτα)",
   "en": "Feature that excludes only Attic (λέλοχε, οἰκέ̅σιος, ττοῦτα)"
- },
- "fbk6reww8r": {
-  "es": "rasgo que solo excluye el ático (τουτ- en ττοῦτα)",
-  "en": "feature that excludes only Attic (τουτ- in ττοῦτα)"
  },
  "2ajqwkqzr3l": {
   "es": "s. III a.C.",
@@ -448,6 +440,10 @@
   "es": "último cuarto del s. V a.C.",
   "en": "last quarter of the 5th c. BC",
   "auto": true
+ },
+ "183tqrw9b4k": {
+  "es": "ᾱ (letra insegura)",
+  "en": "ᾱ (uncertain letter)"
  },
  "24hl8whomac": {
   "es": "ᾱ (relativo ἇν = át. ὧν)",

@@ -341,9 +341,10 @@ const veredicto = (abiertos) => {
   if (solo("JI")) return ["jonicoAtico", abiertos.length === 1 ? tr("Jónico", "Ionic") : tr("Jónico-ático", "Attic-Ionic"),
     tr("Los dialectos que conservan la ᾱ quedan excluidos.", "The dialects that keep the ᾱ are ruled out.")];
   if (solo("HT")) return ["tesalio", tr("Tesalio", "Thessalian"), tr("Solo queda abierto el tesalio.", "Only Thessalian remains open.")];
-  return ["noJonAt", tr("No jónico-ática", "Non-Attic-Ionic"), abiertos.includes("J")
-    ? tr("El rasgo solo excluye el ático. Estas consultas forman un pequeño subgrupo aparte.", "The feature rules out only Attic. These inquiries form a small subgroup of their own.")
-    : tr("Se excluye el jónico-ático, pero el texto no permite decidir entre los dialectos que quedan.", "Attic-Ionic is ruled out, but the text does not allow a decision between the remaining dialects.")];
+  if (abiertos.includes("J")) return ["otros", tr("Sin clasificar", "Unclassified"),
+    tr("El rasgo solo excluye el ático y es compatible con el jónico, de modo que la inscripción queda sin clasificar.", "The feature rules out only Attic and is compatible with Ionic, so that the inscription remains unclassified.")];
+  return ["noJonAt", tr("No jónico-ática", "Non-Attic-Ionic"),
+    tr("Se excluye el jónico-ático, pero el texto no permite decidir entre los dialectos que quedan.", "Attic-Ionic is ruled out, but the text does not allow a decision between the remaining dialects.")];
 };
 
 export function DialectosAbiertos() {

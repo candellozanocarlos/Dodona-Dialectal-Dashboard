@@ -322,15 +322,15 @@ assert solo_alfa + alfa_per + solo_per == COMPAT[0]["n"] == por_fila[0] + solo_p
 
 # Fila de la tabla de dialectos compatibles (§4, tabla 42) de cada inscripción, como séptimo campo del anexo (índice de
 # COMPAT), para agruparlas en la pestaña «Las inscripciones». Mismo criterio que la tabla: sin rasgo seguro de la tabla de
-# rasgos, la fila de las que solo excluyen el ático o la de las que no tienen ninguno legible; con πεδά, «Otras combinaciones».
+# rasgos, la de las que no tienen ninguno legible (desde el 29/12/2026, fila 259, las que solo excluyen el ático quedan sin clasificar); con πεδά, «Otras combinaciones».
 def fila_compat(ras):
     trozos = [y for x in re.split(r";\s*", ras) for y in re.split(r"(?<=\)), (?!letra insegura|y )", x)]   # Lhôte 133A
     rs = {re.sub(r"\s*\(.*", "", x).strip().replace("’", "'") for x in trozos if "letra insegura" not in x}
     if "πεδά" in rs:
-        return 9
+        return 8
     rs &= set(AMBITO)
     if not rs:
-        return 8 if ras.startswith("rasgo que solo excluye el ático") else 10   # 2817B: “(τουτ- en ττοῦτα)”
+        return 10
     amb = set(TODOS)
     for x in rs:
         amb &= AMBITO[x]

@@ -58,6 +58,8 @@ import { EN } from "../i18n/index.js";
 // Fila 251, 25/12/2026: Lhôte 80B, título de la consulta tesalia 80A, deja de contarse aparte: NO JON-ÁT 874 (764/81/29); global 1.509 (1.100/352/57).
 // Filas 254-255, 28/12/2026: Lhôte 18 (= DVC 1222A) y 78B (= DVC 1026A) dejan de contarse aparte: NO JON-ÁT 872 (763/80/29); global 1.507 (1.099/351/57).
 // Fila 257, 29/12/2026: cada inscripción se cuenta por sus rasgos, con independencia de su relación con otras: Lhôte 80B (segura) y 379B, 1218B, 1361B, 2555B y 2880B (solo nombre) entran en NO JON-ÁT: 878 (764/80/34); global 1.513 (1.100/351/62).
+// Fila 258, 29/12/2026: 542A pasa del dórico general a NO JON-ÁT (segura) y 4037A, de NO JON-ÁT a sin clasificar: dórico general 201 (121/73/7), NO JON-ÁT 878 (764/80/34); global 1.512 (1.099/351/62).
+// Fila 259, 29/12/2026: 1375B, 2197B, 2203B y 2980, dórico general dudoso; Lhôte 11, mezcla segura; 156A, 163A y 2817B salen de NO JON-ÁT y entran 2749A (segura) y 1850A, 2031B y 2702B (dudosas): dórico general 201 (117/77/7), mezcla 96 (40/45/11), NO JON-ÁT 879 (765/80/34); global 1.513 (1.097/354/62).
 export const TOTAL_CORPUS = 1513;
 
 // Inscripciones de cada capítulo.
@@ -78,7 +80,8 @@ export const TOTAL_SEV = 18; // fila 226, 8/12/2026: entra 2552A (dudosa); fila 
 // Fila 240, 14/12/2026: entra 1574B: Doris mitior 197 + Dórico Magna Grecia 2 = 199.
 // Fila 241, 14/12/2026: entran 375B y 2156A: Doris mitior 199 + Dórico Magna Grecia 2 = 201.
 // Fila 246, 21/12/2026: entra Skalisti 2021 (AMI 16428): Doris mitior 200 + Dórico Magna Grecia 2 = 202.
-export const TOTAL_DOR = 202;
+// Fila 258, 29/12/2026: sale 542A: Doris mitior 199 + Dórico Magna Grecia 2 = 201.
+export const TOTAL_DOR = 201;
 export const TOTAL_DOR_NO = 69;
 
 // Macrogrupos dialectales del corpus (suman TOTAL_CORPUS), de mayor a menor; DIALECTO_MACRO del Excel (30/11/2026, fila 217).
@@ -86,7 +89,7 @@ export const TOTAL_DOR_NO = 69;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 878, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 879, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 140, color: DIALECT_COLORS.jonicoAtico },
