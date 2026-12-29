@@ -141,7 +141,7 @@ export const TH_PLACES = [
       { ref: "1339A", form: "ἐν Φαρκαδόνι", date: "s. IV a.C." },
       { ref: "92A", form: "ἰς Φαρκ[αδόνα]", date: "ss. IV-III a.C." },
     ],
-    note: "Es el topónimo tesalio más mencionado del corpus. Las ciudades más citadas son las de Histiótide, la región tesalia colindante con el Epiro, al oeste. Méndez Dosuna (2016: 128-129) considera, como los editores, que I.Dodone DVC 1339A y 1340A (εἶ γαοργέω … αἰ ἔστι μοι τυχαῖον) forman una sola consulta, pero la autopsia muestra que los trazos de 1340A, de menor tamaño y muy superficiales, difieren de los de 1339A: si son una misma consulta, no parece que las grabara la misma mano." },
+    note: "Es el topónimo tesalio más mencionado del corpus. Las ciudades más citadas son las de Histiótide, la región tesalia colindante con el Epiro, al oeste. Méndez Dosuna (2016: 128-129) considera que I.Dodone DVC 1339A y 1340A (εἶ γαοργέω … αἰ ἔστι μοι τυχαῖον) forman una sola consulta, posibilidad que los editores no excluyen, pero la autopsia muestra que los trazos de 1340A, de menor tamaño y muy superficiales, difieren de los de 1339A: si son una misma consulta, no parece que las grabara la misma mano." },
   { id: "trica", kind: "mencion", certain: true, name: "Trica", greek: "Τρίκκα", tetrada: "Histiótide",
     lon: 21.7679, lat: 39.5550, dx: -12, dy: 4, anchor: "end",
     mentions: [
