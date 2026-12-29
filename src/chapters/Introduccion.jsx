@@ -60,12 +60,12 @@ const Destacado = ({ children }) => (
 // ── Introducción ──
 const PROPOSITO = tr([
   ["Un corpus singular", "Dodona albergaba el oráculo más antiguo según los propios griegos. Ninguna fuente literaria dice que las preguntas se escribieran en plomo, y fueron las excavaciones del s. XIX las que sacaron a la luz esa práctica. Entre mediados del s. VI y el s. II a.C. se grabaron miles de consultas sobre las más variadas preocupaciones cotidianas, en dialectos muy diversos."],
-  ["Una tarea pendiente", "La edición de 2013 multiplicó por veinte los textos conocidos, pero nadie había emprendido hasta ahora el estudio dialectal del corpus completo. La mayoría de las consultas son breves, fragmentarias y formulares, y casi ninguna declara de dónde viene quien pregunta."],
+  ["Una tarea pendiente", "La edición de 2013 multiplicó por más de quince los textos conocidos, pero nadie había emprendido hasta ahora el estudio dialectal del corpus completo. La mayoría de las consultas son breves, fragmentarias y formulares, y casi ninguna declara de dónde viene quien pregunta."],
   ["El objetivo", "Ofrecer una visión de conjunto de las variedades dialectales de las laminillas y, a través de ellas, aportar datos al estudio de los dialectos griegos y a los debates abiertos sobre el oráculo, como la procedencia de los consultantes o su alcance en las distintas épocas."],
   ["El método", "El clásico de la dialectología griega, que describe los rasgos de las inscripciones y los contrasta con la epigrafía de cada región. A él se suma un tratamiento sistemático y cuantitativo, con todas las lecturas revisadas y un grado de certeza para cada adscripción."],
 ], [
   ["A unique corpus", "Dodona was home to what the Greeks themselves regarded as their oldest oracle. No literary source says that the questions were written on lead, and it was the excavations of the 19th c. that brought the practice to light. Between the mid-6th and the 2nd c. BC thousands of inquiries were incised on the most varied everyday concerns, in very diverse dialects."],
-  ["A gap to fill", "The 2013 edition multiplied the known texts twentyfold, but until now nobody had undertaken a dialect study of the complete corpus. Most inquiries are short, fragmentary and formulaic, and hardly any states where the inquirer comes from."],
+  ["A gap to fill", "The 2013 edition multiplied the known texts more than fifteenfold, but until now nobody had undertaken a dialect study of the complete corpus. Most inquiries are short, fragmentary and formulaic, and hardly any states where the inquirer comes from."],
   ["The aim", "To offer an overall view of the dialectal varieties of the lamellae and, through them, to contribute data to the study of the Greek dialects and to the open debates about the oracle, such as the provenance of the inquirers or its reach in different periods."],
   ["The method", "The classical method of Greek dialectology, which describes the features of the inscriptions and compares them with the epigraphy of each region. To this is added a systematic and quantitative treatment, with all the readings revised and a degree of certainty for each ascription."],
 ]);
@@ -73,7 +73,7 @@ const PROPOSITO = tr([
 // Las secciones del cap. 7 enlazan con la parte del atlas que las recoge. Capítulos numerados de forma continua (1-4, 5-7 y 8-10).
 const ESTRUCTURA = tr([
   { parte: "Parte I", t: "Las laminillas oraculares de Dodona", caps: [
-    ["1", "El santuario de Dodona"], ["2", "El oráculo de Dodona"], ["3", "Características de las laminillas"], ["4", "Ediciones y córpora"]] },
+    ["1", "El santuario de Dodona"], ["2", "El oráculo de Dodona"], ["3", "Características de las laminillas"], ["4", "Ediciones y corpus"]] },
   { parte: "Parte II", t: "Estudio dialectal", caps: [
     ["5", "Estado de la cuestión"], ["6", "Metodología y criterios de adscripción"], ["7", "Grupos dialectales"]],
     grupos: [
@@ -601,7 +601,7 @@ export default function Introduccion({ switcher }) {
           note={tr("Mientras no se conozca mejor el contexto de los hallazgos, ninguna de estas propuestas puede darse por demostrada.", "Until the context of the finds is better known, none of these proposals can be regarded as proven.")}>
           <Debates />
         </Sec>
-        <Sec title={tr("Ediciones y córpora", "Editions and corpora")} sub={tr("De los facsímiles de 1878 a la reedición en curso (cap. 4)", "From the facsimiles of 1878 to the re-edition in progress (ch. 4)")}
+        <Sec title={tr("Ediciones y corpus", "Editions and corpora")} sub={tr("De los facsímiles de 1878 a la reedición en curso (cap. 4)", "From the facsimiles of 1878 to the re-edition in progress (ch. 4)")}
           note={tr("El corpus de este estudio suma a las dos ediciones de conjunto seis inscripciones publicadas aparte, que ninguna de las dos recoge (cap. 4.5). No se sabe cuántas laminillas quedan inéditas. Si la edición de 2013 recoge cerca de la mitad de las que calculaba Vokotopoulou, serían más de un millar, pero Bonnechere (2026: 124) habla de unas 4.000 y Frank (2026: 6 n. 11), de unas decenas.",
             "The corpus of this study adds to the two collective editions six inscriptions published separately, which neither of them includes (ch. 4.5). It is not known how many lamellae remain unpublished. If the 2013 edition contains nearly half of those estimated by Vokotopoulou, there would be more than a thousand, but Bonnechere (2026: 124) speaks of some 4,000 and Frank (2026: 6 n. 11) of a few dozen.")}>
           <EventTable rows={EDICIONES} color={COLOR} />
