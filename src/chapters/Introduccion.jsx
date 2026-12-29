@@ -301,7 +301,7 @@ const Debates = () => (
 
 // ── Cap. 4 ──
 const EDICIONES = tr([
-  { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, con la ayuda de Foucart",
+  { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, con la ayuda de Paul Foucart",
     desc: "Dio a conocer un procedimiento oracular sin paralelos. Sus facsímiles siguen siendo indispensables, porque buena parte de la colección se ha perdido desde entonces (Lhôte 2006: 2-3)." },
   { event: <>De Pomtow a la <i>Sammlung</i></>, date: "1883-1899", agent: "Pomtow; O. Hoffmann",
     desc: "Pomtow separó las consultas públicas de las privadas y repartió estas por su antigüedad y su dialecto, y Hoffmann ordenó por dialectos todos los textos (<i>SGDI</i> 1557-1598). La edición de Hoffmann fue durante más de un siglo el mejor corpus de las laminillas (Lhôte 2006: 4)." },
@@ -314,7 +314,7 @@ const EDICIONES = tr([
   { event: "Dodona Online", date: "en curso", agent: "P. Bonnechere y un equipo internacional",
     desc: "El proyecto de una reedición colectiva de todas las laminillas está suspendido, pero continúa en dos trabajos que pueden consultarse en línea, <i>CIOD</i>, una selección comentada de Lhôte y J.-M. Carbon, e I.Dodone Online, la reedición de trescientas inscripciones que dirige Elena Martín González en la Universidad de Valladolid (Martín González 2024: 76-77)." },
 ], [
-  { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, with the help of Foucart",
+  { event: <i>Dodone et ses ruines</i>, date: "1878", agent: "C. Carapanos, with the help of Paul Foucart",
     desc: "It made known an oracular procedure without parallel. Its facsimiles remain indispensable, because much of the collection has been lost since then (Lhôte 2006: 2-3)." },
   { event: <>From Pomtow to the <i>Sammlung</i></>, date: "1883-1899", agent: "Pomtow; O. Hoffmann",
     desc: "Pomtow separated the public from the private inquiries and arranged the latter by age and dialect, and Hoffmann arranged all the texts by dialect (<i>SGDI</i> 1557-1598). For more than a century Hoffmann's edition was the best corpus of the lamellae (Lhôte 2006: 4)." },
@@ -606,7 +606,7 @@ export default function Introduccion({ switcher }) {
             "The corpus of this study adds to the two collective editions six inscriptions published separately, which neither of them includes (ch. 4.5). It is not known how many lamellae remain unpublished. If the 2013 edition contains nearly half of those estimated by Vokotopoulou, there would be more than a thousand, but Bonnechere (2026: 124) speaks of some 4,000 and Frank (2026: 6 n. 11) of a few dozen.")}>
           <EventTable rows={EDICIONES} color={COLOR} />
         </Sec>
-        <Sec title={tr("Las laminillas en la investigación histórica", "The lamellae in historical research")} sub={tr("cap. 4.6", "ch. 4.6")}>
+        <Sec title={tr("Los estudios sobre el santuario y las laminillas", "Studies of the sanctuary and the lamellae")} sub={tr("cap. 4.6", "ch. 4.6")}>
           <Fichas items={INVESTIGACION} min={260} />
         </Sec>
       </>}
