@@ -138,7 +138,7 @@ LUGARES = [  # id, nombre, griego, lon, lat, desplazamiento del rótulo, ámbito
     ("olimpia", "Olimpia", "Ὀλυμπία", 21.630, 37.638, (-0.22, -0.12), "Peloponeso", r"Ὀλ|ολυ|Ὀλυ|υ̣μ̣πία|νπία",
      [("DVC 1207B", 1), ("DVC 2986A", 1), ("DVC 3509A", 1), ("DVC 4079A", 1), ("DVC 4080B", 1), ("DVC 1878A", 0)],
      "El lugar peloponesio más citado; las dos caras de I.Dodone DVC 4079A y 4080B, con el adlativo Ὀλυπίανδε, se entienden como "
-     "pregunta y respuesta o como las dos alternativas de una misma consulta (Martín González 2021: 218). Quien pregunta por "
+     "pregunta y respuesta o como las dos alternativas de una misma consulta (Martín González 2021a: 218). Quien pregunta por "
      "Olimpia puede ser un epirota que acude a los juegos."),
     ("nemea", "Nemea", "Νεμέα", 22.710, 37.810, (-0.20, -0.14), "Peloponeso", r"Νεμε",
      [("DVC 1358B", 1), ("DVC 2646B", 1), ("DVC 3294A", 1)], "Sede de los juegos nemeos, citada en tres consultas."),

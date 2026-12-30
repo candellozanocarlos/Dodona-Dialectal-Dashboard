@@ -3999,7 +3999,7 @@ export const TOPONYMS_DOR = [
    -0.12
   ],
   "ambito": "Peloponeso",
-  "note": "El lugar peloponesio más citado; las dos caras de I.Dodone DVC 4079A y 4080B, con el adlativo Ὀλυπίανδε, se entienden como pregunta y respuesta o como las dos alternativas de una misma consulta (Martín González 2021: 218). Quien pregunta por Olimpia puede ser un epirota que acude a los juegos.",
+  "note": "El lugar peloponesio más citado; las dos caras de I.Dodone DVC 4079A y 4080B, con el adlativo Ὀλυπίανδε, se entienden como pregunta y respuesta o como las dos alternativas de una misma consulta (Martín González 2021a: 218). Quien pregunta por Olimpia puede ser un epirota que acude a los juegos.",
   "mentions": [
    {
     "ref": "1207B",
