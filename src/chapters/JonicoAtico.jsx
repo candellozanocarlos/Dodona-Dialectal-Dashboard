@@ -253,7 +253,7 @@ const CONTEXTO = {
       { event: tr("Ciudadanía ateniense de Táripas", "Athenian citizenship of Tharyps"), date: tr("ca. 428-424 a.C.", "ca. 428-424 BC"), agent: tr("Táripas, Alcetas, Aribas", "Tharyps, Alcetas, Arybbas"),
         desc: tr("El rey moloso, educado en Atenas, recibió la ciudadanía, que se concedió después a su hijo Alcetas y se recordó en el 343/2 a.C. a su nieto Aribas, refugiado en Atenas tras ser expulsado por Filipo II (Iust. XVII, 3, 9-13; Plu. Pyrrh. 1, 4; Cabanes 2020: 147).", "The Molossian king, educated in Athens, received citizenship, which was later granted to his son Alcetas and recalled in 343/2 BC for his grandson Arybbas, who had taken refuge in Athens after being expelled by Philip II (Just. 17.3.9-13; Plu. Pyrrh. 1.4; Cabanes 2020: 147).") },
       { event: tr("Dedicatoria de una victoria naval", "Dedication for a naval victory"), date: tr("s. V a.C.", "5th c. BC"), agent: tr("los atenienses", "the Athenians"),
-        desc: tr("Ἀθεναῖοι ἀπὸ Πελοπον[ν]εσίον ναυμαχίᾳ νικέσαντες ἀ[νέθεσαν], en alfabeto ático anterior a la reforma (Carapanos 1878: 47, n.º 20 = I.Molossie 8). La batalla no puede precisarse: se han propuesto Cecrifalia (459-458 a.C.), la de Formión en Patras (429 a.C.) y la intervención en Síbota (433 a.C.) (Cabanes 2020: 209; Piccinini 2017: 144-145).", "Ἀθεναῖοι ἀπὸ Πελοπον[ν]εσίον ναυμαχίᾳ νικέσαντες ἀ[νέθεσαν], in the Attic alphabet before the reform (Carapanos 1878: 47, no. 20 = I.Molossie 8). The battle cannot be identified with certainty: Cecryphaleia (459-458 BC), Phormio's battle off Patrae (429 BC) and the intervention at Sybota (433 BC) have been proposed (Cabanes 2020: 209; Piccinini 2017: 144-145).") },
+        desc: tr("Ἀθεναῖοι ἀπὸ Πελοπον[ν]εσίον ναυμαχίᾳ νικέσαντες ἀ[νέθεσαν], en alfabeto ático anterior a la reforma (Carapanos 1878: 47, n.º 20 = I.Molossie 8). La batalla no puede precisarse: Fraenkel pensó en Cecrifalia (459-458 a.C.); Dittenberger y Piccinini (2017: 144-145), en la victoria de Formión en Patras (429 a.C.), y Cabanes (2020: 209), en la intervención en Síbota (433 a.C.).", "Ἀθεναῖοι ἀπὸ Πελοπον[ν]εσίον ναυμαχίᾳ νικέσαντες ἀ[νέθεσαν], in the Attic alphabet before the reform (Carapanos 1878: 47, no. 20 = I.Molossie 8). The battle cannot be identified with certainty: Fraenkel thought of Cecryphaleia (459-458 BC), Dittenberger and Piccinini (2017: 144-145) of Phormio's victory off Patrae (429 BC), and Cabanes (2020: 209) of the intervention at Sybota (433 BC).") },
       { event: tr("Respuestas leídas por Demóstenes", "Responses read out by Demosthenes"), date: tr("348/7 a.C.", "348/7 BC"), agent: tr("el pueblo ateniense", "the Athenian people"),
         desc: tr("Dos respuestas del Zeus de Dodona ordenan enviar teoros, sacrificar tres bueyes a Zeus Naio y uno a Dione, dedicar una mesa de bronce junto a la ofrenda del pueblo ateniense y celebrar sacrificios públicos a Dioniso (D. XXI, 51-54).", "Two responses of Zeus of Dodona order the sending of <i>theoroi</i>, the sacrifice of three oxen to Zeus Naios and one to Dione, the dedication of a bronze table beside the offering of the Athenian people and the celebration of public sacrifices to Dionysus (D. 21.51-54).") },
       { event: tr("La estatua de Dione", "The statue of Dione"), date: tr("años de Olimpíade", "time of Olympias"), agent: tr("Atenas, Olimpíade", "Athens, Olympias"),
@@ -513,15 +513,15 @@ export default function JonicoAtico({ switcher }) {
             </Stats>
             <Card>
               <p style={PROSE}>
-                {tr(<>La bibliografía llama koiné a casi todas estas consultas, incluidas las del s. V a.C. Con el criterio de la tesis (una
+                {tr(<>Los editores, Crespo y Giannakis (2019: 50 n. 1) y Giannakis (2024a: 40-41) llaman koiné a casi todas estas consultas, incluidas las del s. V a.C. Con el criterio de la tesis (una
                 consulta solo es de koiné si tiene un rasgo propio o si su fecha, desde finales del s. IV a.C., no deja lugar al ático o al
-                jónico), la koiné del corpus se reduce a siete consultas, frente a las cien que Giannakis (2024a: 40-41) da como
+                jónico), la koiné del corpus se reduce a siete consultas, frente a las cien que Giannakis da como
                 escritas solo en koiné: las demás son jónico-áticas sin precisar, áticas o jonias, carecen de rasgo jónico-ático visible
                 o son mezclas. Lo que crece en el
-                s. IV a.C. es el número de consultas jónico-áticas, no el de textos en koiné.</>, <>The bibliography calls almost all these inquiries Koine, including those of the 5th c. BC. With the criterion of the
+                s. IV a.C. es el número de consultas jónico-áticas, no el de textos en koiné.</>, <>The editors, Crespo and Giannakis (2019: 50 n. 1) and Giannakis (2024a: 40-41) call almost all these inquiries Koine, including those of the 5th c. BC. With the criterion of the
                 thesis (an inquiry is Koine only if it has a feature of its own or if its date, from the late 4th c. BC onwards, leaves no
                 room for Attic or Ionic), the Koine of the corpus is reduced to seven inquiries, as against the hundred that Giannakis
-                (2024a: 40-41) gives as written solely in Koine: the rest are Attic-Ionic of unspecified variety, Attic or Ionic, lack a
+                gives as written solely in Koine: the rest are Attic-Ionic of unspecified variety, Attic or Ionic, lack a
                 visible Attic-Ionic feature or are mixtures. What grows in the 4th c. BC is the number of Attic-Ionic inquiries, not
                 that of texts in the Koine.</>)}
               </p>

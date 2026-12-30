@@ -163,7 +163,7 @@ function MezclasAparentes() {
   });
   const porClase = Object.entries(contar(clases, (x) => x)).sort((a, b) => b[1] - a[1]);
   return <>
-    <Sec title={tr("Mezclas que solo lo son en apariencia", "Mixtures in appearance only")} sub={tr(`${n} inscripciones que la bibliografía o los editores presentan como mezclas y que la tesis clasifica de otro modo (§4 del capítulo)`, `${n} inscriptions that the bibliography or the editors present as mixtures and that the thesis classifies differently (§4 of the chapter)`)}>
+    <Sec title={tr("Mezclas que solo lo son en apariencia", "Mixtures in appearance only")} sub={tr(`${n} inscripciones que Crespo y Giannakis (2019), Giannakis (2024a) o los editores presentan como mezclas y que la tesis clasifica de otro modo (§4 del capítulo)`, `${n} inscriptions that Crespo and Giannakis (2019), Giannakis (2024a) or the editors present as mixtures and that the thesis classifies differently (§4 of the chapter)`)}>
       <Card>
         <p style={PROSE}>
           {tr(<>Muchas proceden de inscripciones fragmentarias o de palimpsestos, y la mayoría se limita a un solo rasgo incompatible con el resto
@@ -273,7 +273,7 @@ function ConceptoMez() {
         </p>
       </Card>
     </Sec>
-    <Sec title={tr("Tres explicaciones en la bibliografía", "Three explanations in the bibliography")} sub={tr("§2.2: no se excluyen entre sí", "§2.2: they are not mutually exclusive")}>
+    <Sec title={tr("Tres explicaciones de la mezcla", "Three explanations of the mixture")} sub={tr("§2.2: no se excluyen entre sí", "§2.2: they are not mutually exclusive")}>
       <Tarjetas items={[
         [tr("La escritura de la consulta", "The writing of the inquiry"), <>{tr(<>El influjo de la teonimia local (Lhôte 2006: 377) y causas propias del procedimiento escrito: respuestas en otro dialecto, un dominio imperfecto del alfabeto milesio, la reutilización de la laminilla o la forma dialectal de los nombres propios (Crespo y Giannakis 2019).</>, <>The influence of local theonymy (Lhôte 2006: 377) and causes inherent in the written procedure: responses in another dialect, an imperfect command of the Milesian alphabet, the reuse of the lamella or the dialect form of proper names (Crespo and Giannakis 2019).</>)}</>],
         [tr("Quien redactaba el texto", "The writer of the text"), <>{tr(<>Un letrado del oráculo al que los consultantes iletrados dictaban la pregunta (Méndez Dosuna 2018a: 276) o un escriba que podía equivocarse o editar el texto (Giannakis 2024a: 56).</>, <>A literate member of the oracle's staff to whom illiterate inquirers dictated the question (Méndez Dosuna 2018a: 276) or a scribe who could make mistakes or edit the text (Giannakis 2024a: 56).</>)}</>],
@@ -305,11 +305,11 @@ function ConceptoMez() {
         ]} />
       </div>
       <p style={{ ...PROSE, fontSize: 12.5, marginTop: 12, color: C.muted }}>
-        {tr(<>El componente que la bibliografía llama koiné se denomina aquí jónico-ático, salvo que tenga un rasgo propio de la koiné o
-        se feche desde finales del s. IV a.C.; la diferencia es más de nombre que de fondo. La bibliografía cuenta, además, casos de
-        mezcla (102 y 103), y la tesis, inscripciones.</>, <>The component that the bibliography calls Koine is called Attic-Ionic here, unless it has a feature proper to the Koine or
-        is dated from the late 4th c. BC onwards; the difference is more one of name than of substance. The bibliography, moreover,
-        counts cases of mixture (102 and 103), and the thesis, inscriptions.</>)}
+        {tr(<>El componente que Crespo y Giannakis llaman koiné se denomina aquí jónico-ático, salvo que tenga un rasgo propio de la koiné o
+        se feche desde finales del s. IV a.C.; la diferencia es más de nombre que de fondo. Crespo y Giannakis (2019) y Giannakis
+        (2024a) cuentan, además, casos de mezcla (102 y 103), y la tesis, inscripciones.</>, <>The component that Crespo and Giannakis call Koine is called Attic-Ionic here, unless it has a feature proper to the Koine or
+        is dated from the late 4th c. BC onwards; the difference is more one of name than of substance. Crespo and Giannakis
+        (2019) and Giannakis (2024a), moreover, count cases of mixture (102 and 103), and the thesis, inscriptions.</>)}
       </p>
     </Sec>
   </>;
@@ -393,7 +393,7 @@ export function Mezcla({ switcher, subnav = null }) {
           </p>
         </Sec>
 
-          <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas que la bibliografía cuenta como mezclas", "Grounds for the ascription, degree of certainty and inquiries that the bibliography counts as mixtures")}>
+          <Sec title={tr("Adscripción de las consultas", "Ascription of the inquiries")} sub={tr("Bases de la adscripción, grado de certeza y consultas que Crespo y Giannakis (2019) y Giannakis (2024a) cuentan como mezclas", "Grounds for the ascription, degree of certainty and inquiries that Crespo and Giannakis (2019) and Giannakis (2024a) count as mixtures")}>
             <AdscripcionTable data={ADSCRIPCION_MEZ} color={MEZ_INK} />
           </Sec>
 
@@ -446,13 +446,13 @@ export function Mezcla({ switcher, subnav = null }) {
               palabras jónico-áticas del §5.3, las formas híbridas y tres del §5.6). La reproducción de los elementos más fijos de la
               consulta, la fórmula, el nombre de los dioses y algunas palabras del vocabulario del santuario, explica 26 (§5.1 y siete
               del §5.3), y los nombres propios, 13 (§5.5). Las dos restantes, <Ref src="DVC" id="1025A+B" /> y <Ref src="DVC" id="354" />,
-              no son seguras como mezclas. Las explicaciones de conjunto de la bibliografía ocupan un lugar menor: la acomodación al
+              no son seguras como mezclas. Las explicaciones de conjunto de los autores tratados en §2.2 ocupan un lugar menor: la acomodación al
               personal del santuario no explica que el elemento ajeno sea casi siempre el jónico-ático, y una segunda mano solo se
               sugiere en <Ref src="DVC" id="2169A" />.</>, <>The coexistence of Doric with a prestigious written norm, Attic-Ionic, explains 55 inquiries (§5.2, the two Attic-Ionic
               words of §5.3, the hybrid forms and three of §5.6). The reproduction of the most fixed elements of the inquiry, the formula,
               the name of the gods and some words of the vocabulary of the sanctuary, explains 26 (§5.1 and seven of §5.3), and proper
               names, 13 (§5.5). The remaining two, <Ref src="DVC" id="1025A+B" /> and <Ref src="DVC" id="354" />, are not secure as
-              mixtures. The comprehensive explanations of the bibliography play a lesser role: accommodation to the staff of the
+              mixtures. The comprehensive explanations of the authors discussed in §2.2 play a lesser role: accommodation to the staff of the
               sanctuary does not explain why the foreign element is almost always Attic-Ionic, and a second hand is suggested only in{" "}
               <Ref src="DVC" id="2169A" />.</>)}
             </p>
@@ -472,11 +472,11 @@ export function Mezcla({ switcher, subnav = null }) {
         <SubNav color={MEZ_INK} value={anexo} onChange={setAnexo} items={tr([
           ["mezclas", "Las inscripciones con mezcla dialectal", `§7.1: ${ANEXO_MEZ.length} inscripciones`],
           ["otras", "Otras inscripciones citadas", `§7.2: ${OTRAS_MEZ.length} inscripciones`],
-          ["biblio", "Las listas de Crespo y Giannakis", `${BIBLIO_MEZ.length} mezclas de la bibliografía frente a la clasificación de la tesis`],
+          ["biblio", "Las listas de Crespo y Giannakis", `${BIBLIO_MEZ.length} mezclas de esas listas frente a la clasificación de la tesis`],
         ], [
           ["mezclas", "The inscriptions with dialectal mixture", `§7.1: ${ANEXO_MEZ.length} inscriptions`],
           ["otras", "Other inscriptions cited", `§7.2: ${OTRAS_MEZ.length} inscriptions`],
-          ["biblio", "The lists of Crespo and Giannakis", `${BIBLIO_MEZ.length} mixtures of the bibliography compared with the classification of the thesis`],
+          ["biblio", "The lists of Crespo and Giannakis", `${BIBLIO_MEZ.length} mixtures in those lists compared with the classification of the thesis`],
         ])} />
         {anexo === "mezclas" && <>
           <Sec title={tr("Las inscripciones con mezcla dialectal", "The inscriptions with dialectal mixture")}
@@ -742,8 +742,8 @@ function NoJonAt({ switcher, subnav }) {
             <p style={BIG}>{renderDesc(POR_QUE_NJA[0].paras[0])}</p>
           </Card>
           <Card accent={DIALECT_COLORS.dorico} style={{ marginTop: 14 }}>
-            <Titulo>{tr("El dórico de la bibliografía", "The Doric of the bibliography")}</Titulo>
-            <p style={PROSE}>{tr(<>La bibliografía atribuye al dórico la mayor parte de las laminillas (Crespo y Giannakis 2019: 48; Giannakis 2024a: 43; Méndez Dosuna 2018b: 34; 2024, §4.1), pero se trata de un dórico en sentido amplio. Méndez Dosuna (2018b: 36-37) lo reconoce por catorce rasgos, como la ᾱ de τύχα, αἰ o κα, de los que, salvo el futuro dórico, ninguno es exclusivo del griego occidental, y Crespo y Giannakis (2019: 49) cuentan como dóricas también las consultas breves cuya variedad no puede determinarse.</>, <>The bibliography ascribes most of the lamellae to Doric (Crespo and Giannakis 2019: 48; Giannakis 2024a: 43; Méndez Dosuna 2018b: 34; 2024, §4.1), but this is Doric in a broad sense. Méndez Dosuna (2018b: 36-37) recognizes it by fourteen features, such as the ᾱ of τύχα, αἰ or κα, of which, apart from the Doric future, none is exclusive to West Greek, and Crespo and Giannakis (2019: 49) also count as Doric the short inquiries whose variety cannot be determined.</>)}</p>
+            <Titulo>{tr("El dórico en sentido amplio", "Doric in a broad sense")}</Titulo>
+            <p style={PROSE}>{tr(<>Crespo y Giannakis (2019: 48), Giannakis (2024a: 43) y Méndez Dosuna (2018b: 34; 2024: §4.1) atribuyen al dórico la mayor parte de las laminillas, pero se trata de un dórico en sentido amplio. Méndez Dosuna (2018b: 36-37) lo reconoce por catorce rasgos, como la ᾱ de τύχα, αἰ o κα, de los que, salvo el futuro dórico, ninguno es exclusivo del griego occidental, y Crespo y Giannakis (2019: 49) cuentan como dóricas también las consultas breves cuya variedad no puede determinarse.</>, <>Crespo and Giannakis (2019: 48), Giannakis (2024a: 43) and Méndez Dosuna (2018b: 34; 2024: §4.1) ascribe most of the lamellae to Doric, but this is Doric in a broad sense. Méndez Dosuna (2018b: 36-37) recognizes it by fourteen features, such as the ᾱ of τύχα, αἰ or κα, of which, apart from the Doric future, none is exclusive to West Greek, and Crespo and Giannakis (2019: 49) also count as Doric the short inquiries whose variety cannot be determined.</>)}</p>
           </Card>
         </Sec>
         <Sec title={tr("Las inscripciones no jónico-áticas en contexto", "The non-Attic-Ionic inscriptions in context")} sub={tr("Macrogrupos dialectales del corpus de Dodona", "Dialect macro-groups of the Dodona corpus")}>
@@ -754,9 +754,9 @@ function NoJonAt({ switcher, subnav }) {
       {tab === "context" && <>
         <Sec title={tr("Por qué hay tantas inscripciones no jónico-áticas", "Why there are so many non-Attic-Ionic inscriptions")}>
           {[
-            [tr("El criterio de adscripción", "The criterion of ascription"), <>{tr(<>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que la bibliografía tiene por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>, <>This thesis ascribes to Doric only the inquiries with a feature that excludes all other dialects, and requires, moreover, that it be visible and securely read. That is why many of those that the bibliography regards as Doric are counted here among the non-Attic-Ionic ones, and the inquiries whose only feature depends on restored letters, such as πέρ before a lacuna that may conceal περί, remain unclassified.</>)}</>],
+            [tr("El criterio de adscripción", "The criterion of ascription"), <>{tr(<>Esta tesis solo atribuye al dórico las consultas con un rasgo que excluya el resto de dialectos y exige, además, que sea visible y de lectura segura. Por eso muchas de las que Crespo, Giannakis y Méndez Dosuna tienen por dóricas se cuentan aquí entre las no jónico-áticas, y las consultas cuyo único rasgo depende de letras restituidas, como πέρ ante una laguna que puede ocultar περί, quedan sin clasificar.</>, <>This thesis ascribes to Doric only the inquiries with a feature that excludes all other dialects, and requires, moreover, that it be visible and securely read. That is why many of those that Crespo, Giannakis and Méndez Dosuna regard as Doric are counted here among the non-Attic-Ionic ones, and the inquiries whose only feature depends on restored letters, such as πέρ before a lacuna that may conceal περί, remain unclassified.</>)}</>],
             [tr("El estado de los textos", "The state of the texts"), <>{tr(<>Con una media de 3,0 palabras conservadas enteras por inscripción y una mediana de dos, solo superan a las inscripciones sin clasificar (0,6) y quedan por debajo de todos los grupos dialectales, desde el jónico-ático y la koiné (4,0) y el dórico general (4,8) hasta la mezcla (7,0), el dórico noroccidental (7,6) y la <i>Doris severior</i> (11,0). Una invocación como Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mediados del s. IV a.C.) o una pregunta reducida a κα [- - -] (<Ref src="DVC" id="2888B" />, segunda mitad del s. V a.C.) excluyen el jónico-ático, pero no ofrecen ningún otro dato.</>, <>With an average of 3.0 fully preserved words per inscription and a median of two, they surpass only the unclassified inscriptions (0.6) and fall below all the dialectal groups, from Attic-Ionic and the Koine (4.0) and General Doric (4.8) to the mixture (7.0), Northwest Doric (7.6) and <i>Doris severior</i> (11.0). An invocation such as Ζεῦ Νᾶε καὶ Διώνα (<Ref src="DVC" id="81B" />, mid-4th c. BC) or a question reduced to κα [- - -] (<Ref src="DVC" id="2888B" />, second half of the 5th c. BC) excludes Attic-Ionic but offers no other information.</>)}</>],
-            [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que la bibliografía toma como indicios del dórico: 692 inscripciones (el 78,7%) presentan al menos uno de los rasgos que enumera Méndez Dosuna (2018b: 36-37). En 640 (el 72,8%) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 123 (el 14,0%) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that the bibliography takes as indications of Doric: 692 inscriptions (78.7%) show at least one of the features listed by Méndez Dosuna (2018b: 36-37). In 640 (72.8%) there is a single type of feature, and the formulae provide a good part of them, since in 123 (14.0%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
+            [tr("La naturaleza de los rasgos", "The nature of the features"), <>{tr(<>Los más frecuentes son conservaciones que el jónico-ático perdió y que comparten los demás dialectos, las mismas que Méndez Dosuna (2018b: 36-37) toma como indicios del dórico: 692 inscripciones (el 78,7%) presentan al menos uno de los rasgos que enumera el autor. En 640 (el 72,8%) hay un único tipo de rasgo, y las fórmulas aportan buena parte de ellos, pues en 123 (el 14,0%) τύχα, ἀγαθά o Διώνα son los únicos rasgos visibles.</>, <>The most frequent are retentions that Attic-Ionic lost and that the other dialects share, the same ones that Méndez Dosuna (2018b: 36-37) takes as indications of Doric: 692 inscriptions (78.7%) show at least one of the features listed there. In 640 (72.8%) there is a single type of feature, and the formulae provide a good part of them, since in 123 (14.0%) τύχα, ἀγαθά or Διώνα are the only visible features.</>)}</>],
           ].map(([t, d], i) => (
             <Card key={t} accent={NJA} style={{ marginBottom: 16, padding: "18px 22px" }}>
               <Titulo n={i + 1}>{t}</Titulo>

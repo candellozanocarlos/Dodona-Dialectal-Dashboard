@@ -169,12 +169,12 @@ export default function Tesalio({ switcher, subnav }) {
                   veces) y Trica (tres), a las que se suma Eginio (<Ref src="DVC" id="303B" />). En <Ref src="DVC" id="3738A" /> se reconstruye
                   además el nombre de Tesalia, y en <Ref src="DVC" id="552A" /> se lee Θεσσαλίαν, aunque en <i>CIOD</i> se toma por antropónimo; de la
                   Acaya Ftiótide proceden las menciones de Melitea (<Ref src="DVC" id="2024A" />) y, con dudas, de Equino
-                  (<Ref src="DVC" id="345B" />), que parte de la bibliografía identifica con la ciudad acarnania. Si bien
+                  (<Ref src="DVC" id="345B" />), que Méndez Dosuna (2018b: 46 n. 147), Chapinal-Heras (2021: 181) y Frank (2026: 268 n. 272) identifican con la ciudad acarnania. Si bien
                   los topónimos no denotan el origen de los consultantes, sí son una prueba indudable del radio de acción del oráculo.</>, <>The most frequently mentioned cities are those of Histiaeotis, the region bordering on Epirus: Pharcadon (four
                   times) and Tricca (three), to which Aeginium is added (<Ref src="DVC" id="303B" />). In <Ref src="DVC" id="3738A" /> the
                   name of Thessaly is also restored, and in <Ref src="DVC" id="552A" /> Θεσσαλίαν is read, although <i>CIOD</i> takes it as a personal
                   name; from Achaea Phthiotis come the mentions of Melitaea (<Ref src="DVC" id="2024A" />) and, with doubts, of Echinus
-                  (<Ref src="DVC" id="345B" />), which part of the scholarship identifies with the Acarnanian city. Although the
+                  (<Ref src="DVC" id="345B" />), which Méndez Dosuna (2018b: 46 n. 147), Chapinal-Heras (2021: 181) and Frank (2026: 268 n. 272) identify with the Acarnanian city. Although the
                   toponyms do not denote the origin of the inquirers, they are undoubted proof of the range of the oracle.</>)}
                 </p>
               </Card>
