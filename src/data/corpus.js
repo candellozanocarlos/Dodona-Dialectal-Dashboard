@@ -62,7 +62,8 @@ import { EN } from "../i18n/index.js";
 // Fila 259, 29/12/2026: 1375B, 2197B, 2203B y 2980, dórico general dudoso; Lhôte 11, mezcla segura; 156A, 163A y 2817B salen de NO JON-ÁT y entran 2749A (segura) y 1850A, 2031B y 2702B (dudosas): dórico general 201 (117/77/7), mezcla 96 (40/45/11), NO JON-ÁT 879 (765/80/34); global 1.513 (1.097/354/62).
 // Fila 260, 30/12/2026: 186A, 187A y 190B (beocias) y 307A (tesalia), de seguras a dudosas, porque su alfabeto es objeto de desacuerdo: beocio 16 (5/9/2), tesalio 80 (46/33/1); global 1.513 (1.093/358/62).
 // Fila 261, 30/12/2026: 799B, no jónico-ática, de segura a dudosa (τύχας sin contexto): NO JON-ÁT 879 (764/81/34); global 1.513 (1.092/359/62).
-export const TOTAL_CORPUS = 1513;
+// Fila 262, 30/12/2026 (formas en -ας sin contexto): 1735B, 2146B, 2258A, 2357B y 2797A, de seguras a dudosas; 423B (segura) y 747B (dudosa) entran en NO JON-ÁT y 3604B queda sin clasificar: NO JON-ÁT 880 (759/87/34); global 1.514 (1.087/365/62).
+export const TOTAL_CORPUS = 1514;
 
 // Inscripciones de cada capítulo.
 export const TOTAL_TES = 80; // fila 225, 8/12/2026: sale 995A (a NO JON-ÁT); fila 216, 30/11/2026: 1060A (doble con el beocio) se cuenta con el tesalio; 75 hasta el 23/10; entran como dudosas 1158B (23/10) y 1352A, 3034B y 995A (24/10, fila 164); 4162B, doble con el jónico (28/10, fila 176)
@@ -91,7 +92,7 @@ export const TOTAL_DOR_NO = 69;
 // (Doris mitior 188 + Dórico Magna Grecia 2 = 190) y noroccidental (Dórico NO, 75).
 // Fuente única de los gráficos “… en contexto” de todos los capítulos; cada macrogrupo lleva su color de DIALECT_COLORS.
 export const MACROGRUPOS = [
-  { name: "No jónico-ático (sin precisar)", value: 879, color: DIALECT_COLORS.noJonAt },
+  { name: "No jónico-ático (sin precisar)", value: 880, color: DIALECT_COLORS.noJonAt },
   { name: "Dórico general", value: TOTAL_DOR, color: DIALECT_COLORS.dorico },
   { name: "Dórico noroccidental", value: TOTAL_DOR_NO, color: DIALECT_COLORS.doricoNO },
   { name: "Jónico-ático-koiné", value: 140, color: DIALECT_COLORS.jonicoAtico },
