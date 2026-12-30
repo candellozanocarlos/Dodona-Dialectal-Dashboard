@@ -351,12 +351,12 @@ const APORTAN = tr([
   ["Las variedades peor documentadas", "Entre ellas se cuentan el griego del Epiro, el tesalio de Histiótide y el dórico de la Magna Grecia y de Sicilia."],
   ["El alfabeto y el dialecto", "Una parte de las consultas está escrita en el alfabeto de una región, que no siempre se corresponde con el dialecto del texto."],
   ["La difusión de la koiné", "Puede seguirse en textos privados, y no solo en los documentos oficiales (Giannakis 2024a: 52-53)."],
-  ["El contacto entre dialectos", "Las mezclas se han interpretado como reflejo de la convergencia lingüística en un santuario panhelénico (Poccetti 2017: 93; Giannakis 2024a: 52-53). La tesis propone otra explicación para la mayoría de ellas (cap. 7.5, §5)."],
+  ["El contacto entre dialectos", "Las mezclas se han interpretado como reflejo de la convergencia lingüística en un santuario panhelénico (Giannakis 2024a: 52-54). La tesis propone otra explicación para la mayoría de ellas (cap. 7.5, §5)."],
 ], [
   ["The least documented varieties", "Among them are the Greek of Epirus, the Thessalian of Histiaeotis and the Doric of Magna Graecia and Sicily."],
   ["Alphabet and dialect", "Some of the inquiries are written in the alphabet of a particular region, which does not always match the dialect of the text."],
   ["The spread of the Koine", "It can be followed in private texts, and not only in official documents (Giannakis 2024a: 52-53)."],
-  ["Dialect contact", "The mixtures have been interpreted as a reflection of linguistic convergence in a Panhellenic sanctuary (Poccetti 2017: 93; Giannakis 2024a: 52-53). The thesis proposes another explanation for most of them (ch. 7.5, §5)."],
+  ["Dialect contact", "The mixtures have been interpreted as a reflection of linguistic convergence in a Panhellenic sanctuary (Giannakis 2024a: 52-54). The thesis proposes another explanation for most of them (ch. 7.5, §5)."],
 ]);
 const ESTUDIOS = tr([
   ["1878-1883", "Carapanos y Pomtow", "Las primeras ediciones se centran en la lectura de los textos. Su variedad dialectal fue, desde el principio, una dificultad y un atractivo (Lhôte 2006: 2).", "ed"],
