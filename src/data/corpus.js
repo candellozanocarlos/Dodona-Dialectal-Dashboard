@@ -60,6 +60,8 @@ import { EN } from "../i18n/index.js";
 // Fila 257, 29/12/2026: cada inscripción se cuenta por sus rasgos, con independencia de su relación con otras: Lhôte 80B (segura) y 379B, 1218B, 1361B, 2555B y 2880B (solo nombre) entran en NO JON-ÁT: 878 (764/80/34); global 1.513 (1.100/351/62).
 // Fila 258, 29/12/2026: 542A pasa del dórico general a NO JON-ÁT (segura) y 4037A, de NO JON-ÁT a sin clasificar: dórico general 201 (121/73/7), NO JON-ÁT 878 (764/80/34); global 1.512 (1.099/351/62).
 // Fila 259, 29/12/2026: 1375B, 2197B, 2203B y 2980, dórico general dudoso; Lhôte 11, mezcla segura; 156A, 163A y 2817B salen de NO JON-ÁT y entran 2749A (segura) y 1850A, 2031B y 2702B (dudosas): dórico general 201 (117/77/7), mezcla 96 (40/45/11), NO JON-ÁT 879 (765/80/34); global 1.513 (1.097/354/62).
+// Fila 260, 30/12/2026: 186A, 187A y 190B (beocias) y 307A (tesalia), de seguras a dudosas, porque su alfabeto es objeto de desacuerdo: beocio 16 (5/9/2), tesalio 80 (46/33/1); global 1.513 (1.093/358/62).
+// Fila 261, 30/12/2026: 799B, no jónico-ática, de segura a dudosa (τύχας sin contexto): NO JON-ÁT 879 (764/81/34); global 1.513 (1.092/359/62).
 export const TOTAL_CORPUS = 1513;
 
 // Inscripciones de cada capítulo.
