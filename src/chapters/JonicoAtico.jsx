@@ -271,7 +271,7 @@ const CONTEXTO = {
     ],
     bloques: [
       [tr("El culto de Dodona en Atenas", "The cult of Dodona in Athens"), <>
-        {tr(<>Las cuentas del Erecteo del 409/8 y del 408/7 a.C. mencionan un altar de Dione, un sitial del teatro de Dioniso está dedicado a la
+        {tr(<>Las cuentas del Erecteion del 409/8 y del 408/7 a.C. mencionan un altar de Dione, un sitial del teatro de Dioniso está dedicado a la
         diosa en el s. IV a.C. y en el s. I a.C. se dedicaba todavía en la Acrópolis un altar a Zeus Naio; un decreto del 263/2 a.C.
         recuerda que el santuario de Bendis en el Pireo se fundó de acuerdo con una respuesta de Dodona (Piccinini 2017: 137-140).</>, <>The accounts of the Erechtheum for 409/8 and 408/7 BC mention an altar of Dione, a seat in the theatre of Dionysus is
         dedicated to the goddess in the 4th c. BC, and in the 1st c. BC an altar to Zeus Naios was still being dedicated on the Acropolis;

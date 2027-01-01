@@ -140,14 +140,14 @@ const SANTUARIO = tr([
   ["The peoples of Epirus and the colonies", "The Thesprotians, Chaonians and Molossians, among others, did not live in <i>poleis</i>, but in <i>ethne</i>. From its earliest texts, Epirus writes in Greek, in a variety of Northwest Doric. On the coast, Corinth founded Corcyra and, with it or on its own, Apollonia, Epidamnus, Anactorium, Leucas and Ambracia."],
 ]);
 const ORACULO = tr([
-  ["Antigüedad y prestigio", "Homero menciona el oráculo en sus dos poemas (Il. 16.233-235; Od. 14.327-330), y Heródoto (2.52.2) dice que se lo tenía por el más antiguo de Grecia."],
+  ["Antigüedad y prestigio", "Homero menciona el oráculo en sus dos poemas (Il. 16.233-235; Od. 14.327-330), y Heródoto (2.52.2) dice que se lo tenía por el más antiguo de Grecia. El lugar estuvo habitado desde la Edad del Bronce, pero la actividad religiosa solo puede darse por segura desde el s. VIII a.C. Kleitsas (2021: 65) remonta el culto al s. XIII a.C. y considera posterior el oráculo."],
   ["Los dioses y el personal", "Se consultaba a Zeus Naio, junto a Dione y, en algunas laminillas, Temis. Los sacerdotes eran los <i>selloi</i>, y con ellos actuaban sacerdotisas, a las que Heródoto (2.55) llama προμάντιες y otras fuentes, πελειάδες, “palomas” (Paus. 10.12.10). I.Dodone DVC 984A (principios del s. IV a.C.) registra una ofrenda μάντει καὶ ἱερομνάμονι, a miembros concretos de ese personal (Gartziou-Tatti 2017: 147-149)."],
-  ["Los procedimientos", "Las fuentes literarias hablan del roble, las palomas, los calderos de bronce, la fuente, los sueños o la inspiración. Los textos de las laminillas no atestiguan con seguridad ninguno de esos métodos, y solo I.Dodone DVC 2519B (principios del s. III a.C.) pregunta si hay un signo en el roble. Del sorteo hay más indicios, como ἄνελ<ε> τὸν κλᾶρον en 2401 (principios del s. V a.C.), aunque no son concluyentes (Parker 2015: 111-112; Frank 2026: 304-305)."],
+  ["Los procedimientos", "Las fuentes literarias hablan del roble, las palomas, los calderos de bronce, la fuente, los sueños o la inspiración. Los textos de las laminillas no atestiguan con seguridad ninguno de esos métodos, y solo I.Dodone DVC 2519B (primera mitad del s. IV a.C.) pregunta si hay un signo en el roble. Del sorteo hay más indicios, como ἄνελ<ε> τὸν κλᾶρον en 2401 (principios del s. V a.C.), aunque no son concluyentes (Parker 2015: 111-112; Frank 2026: 304-305)."],
   ["Consultas públicas y privadas", "En la literatura, las consultas son casi siempre públicas y tratan de política o de guerra. En el plomo, solo 32 de los 4.216 textos de la edición de 2013 se consideran públicos (Parker 2016: 75; Frank 2026: 55), y ninguno se refiere a la guerra. Los demás preguntan por la vida cotidiana, como el matrimonio, los hijos, los negocios, los viajes o la salud."],
 ], [
-  ["Antiquity and prestige", "Homer mentions the oracle in both his poems (Il. 16.233-235; Od. 14.327-330), and Herodotus (2.52.2) says that it was held to be the oldest in Greece."],
+  ["Antiquity and prestige", "Homer mentions the oracle in both his poems (Il. 16.233-235; Od. 14.327-330), and Herodotus (2.52.2) says that it was held to be the oldest in Greece. The site was inhabited from the Bronze Age, but religious activity is certain only from the 8th c. BC. Kleitsas (2021: 65) dates the cult back to the 13th c. BC and considers the oracle to be later."],
   ["The gods and the personnel", "Zeus Naios was consulted, together with Dione and, in some lamellae, Themis. The priests were the <i>selloi</i>, and alongside them served priestesses, whom Herodotus (2.55) calls προμάντιες and other sources πελειάδες, ‘doves’ (Paus. 10.12.10). I.Dodone DVC 984A (early 4th c. BC) records an offering μάντει καὶ ἱερομνάμονι, to particular members of that personnel (Gartziou-Tatti 2017: 147-149)."],
-  ["The procedures", "The literary sources speak of the oak, the doves, the bronze cauldrons, the spring, dreams or inspiration. The texts of the lamellae do not securely attest any of these methods, and only I.Dodone DVC 2519B (early 3rd c. BC) asks whether there is a sign in the oak. There are more indications of the lot, such as ἄνελ<ε> τὸν κλᾶρον in 2401 (early 5th c. BC), although they are not conclusive (Parker 2015: 111-112; Frank 2026: 304-305)."],
+  ["The procedures", "The literary sources speak of the oak, the doves, the bronze cauldrons, the spring, dreams or inspiration. The texts of the lamellae do not securely attest any of these methods, and only I.Dodone DVC 2519B (first half of the 4th c. BC) asks whether there is a sign in the oak. There are more indications of the lot, such as ἄνελ<ε> τὸν κλᾶρον in 2401 (early 5th c. BC), although they are not conclusive (Parker 2015: 111-112; Frank 2026: 304-305)."],
   ["Public and private inquiries", "In literature, the inquiries are almost always public and deal with politics or war. On lead, only 32 of the 4,216 texts of the 2013 edition are regarded as public (Parker 2016: 75; Frank 2026: 55), and none of them concerns war. The rest ask about everyday life, such as marriage, children, business, travel or health."],
 ]);
 
@@ -217,7 +217,7 @@ const EXCAVACIONES = tr([
   { event: "Identificación del yacimiento", date: "s. XIX", agent: "T. L. Donaldson, C. Wordsworth",
     desc: "Donaldson reconoció las ruinas a partir de su gran teatro, y Wordsworth, que visitó el lugar en 1832, defendió poco después la misma propuesta (Chapinal-Heras 2021: 8)." },
   { event: "Primeras excavaciones", date: "1875-1876", agent: "Constantinos Carapanos",
-    desc: "Unos sondeos, excavaciones clandestinas y, en 1876, la excavación sistemática. Las laminillas aparecieron dispersas, a unos tres metros de profundidad, en la zona de la basílica paleocristiana, que Carapanos tomaba por el templo de Zeus (Chapinal-Heras 2021: 8; Martín González, en prensa)." },
+    desc: "Unos sondeos, excavaciones clandestinas y, en 1876, la excavación sistemática. Sobre el terreno trabajaron el ingeniero Zygmunt Mineyko y S. Lekatsas (Kleitsas 2021: 29). Las laminillas aparecieron dispersas, a unos tres metros de profundidad, en la zona de la basílica paleocristiana, que Carapanos tomaba por el templo de Zeus (Chapinal-Heras 2021: 8; Martín González, en prensa)." },
   { event: "Excavaciones de Evangelidis", date: "1929-1959", agent: "D. Evangelidis, con la Sociedad Arqueológica de Atenas",
     desc: "De sus campañas procede el grueso del material, con más de 1.600 laminillas entre 1929 y 1935 y otras 420 entre 1952 y 1959. Aparecieron sobre todo en el área de la Ἱερὰ οἰκία, en un depósito situado al oeste de ella y en la zona de la basílica (Tselikas 2017: 35-36; Papadopoulou y Vasileiou 2021: 234 n. 4)." },
   { event: "Excavaciones posteriores", date: "desde 1959", agent: "S. Dakaris; Ch. Tzouvara-Souli, A. Vlachopoulou y K. Gravani",
@@ -228,7 +228,7 @@ const EXCAVACIONES = tr([
   { event: "Identification of the site", date: "19th c.", agent: "T. L. Donaldson, C. Wordsworth",
     desc: "Donaldson recognized the ruins from its great theatre, and Wordsworth, who visited the site in 1832, argued for the same identification shortly afterwards (Chapinal-Heras 2021: 8)." },
   { event: "First excavations", date: "1875-1876", agent: "Constantinos Carapanos",
-    desc: "Some soundings, clandestine digging and, in 1876, the systematic excavation. The lamellae were found scattered, at a depth of about three metres, in the area of the Early Christian basilica, which Carapanos took for the temple of Zeus (Chapinal-Heras 2021: 8; Martín González, forthcoming)." },
+    desc: "Some soundings, clandestine digging and, in 1876, the systematic excavation. The fieldwork was carried out by the engineer Zygmunt Mineyko and S. Lekatsas (Kleitsas 2021: 29). The lamellae were found scattered, at a depth of about three metres, in the area of the Early Christian basilica, which Carapanos took for the temple of Zeus (Chapinal-Heras 2021: 8; Martín González, forthcoming)." },
   { event: "Evangelidis' excavations", date: "1929-1959", agent: "D. Evangelidis, with the Archaeological Society at Athens",
     desc: "These campaigns yielded the bulk of the material, with more than 1,600 lamellae between 1929 and 1935 and another 420 between 1952 and 1959. They were found mainly in the area of the Ἱερὰ οἰκία, in a deposit to the west of it and in the area of the basilica (Tselikas 2017: 35-36; Papadopoulou and Vasileiou 2021: 234 n. 4)." },
   { event: "Later excavations", date: "since 1959", agent: "S. Dakaris; Ch. Tzouvara-Souli, A. Vlachopoulou and K. Gravani",
@@ -406,22 +406,24 @@ const TresPasos = () => (
 const PRUEBAS = tr([
   ["Cuenta como prueba", "✓", C.green, [
     "Un rasgo visible en una palabra que puede identificarse.",
-    "Una restitución cuando es la única posible, como ἐσσεῖ[ en I.Dodone DVC 2484A (mediados del s. IV a.C.), del futuro dórico de εἰμί.",
+    "Una palabra incompleta, si las letras conservadas bastan para identificarla, como ἐσσεῖ[ en I.Dodone DVC 2484A (mediados del s. IV a.C.), del futuro dórico de εἰμί.",
     "El lugar de una palabra dentro de la fórmula. En I.Dodone DVC 3273A (mediados del s. III a.C.), -τῆ ante Δία Νᾶον solo puede ser el verbo de la pregunta.",
     "La combinación de varios rasgos, cuando solo deja abierto un dialecto."]],
   ["No cuenta", "×", C.terra, [
-    "Lo que restituye o corrige el editor, por verosímil que sea.",
+    "Lo que restituye el editor, por verosímil que sea, y las correcciones en las que la letra suplida es la que indica el dialecto.",
+    "Las lecturas de difícil interpretación, cuyas palabras no forman una expresión coherente, como αὐλη{υ}τοῦ χορὸν en I.Dodone DVC 3325A (finales del s. V a.C.).",
     "Una forma que también podría ser jónico-ática, como αὐτᾶς en I.Dodone DVC 2995B (s. IV a.C.), quizá un acusativo plural.",
     "La apócope πέρ ante una laguna, que puede ser el comienzo de περί.",
     "El dialecto de otro texto de la misma laminilla, aunque sea de la misma mano."]],
 ], [
   ["Counts as evidence", "✓", C.green, [
     "A visible feature in a word that can be identified.",
-    "A restoration when it is the only possible one, like ἐσσεῖ[ in I.Dodone DVC 2484A (mid-4th c. BC), from the Doric future of εἰμί.",
+    "An incomplete word, if the preserved letters are enough to identify it, like ἐσσεῖ[ in I.Dodone DVC 2484A (mid-4th c. BC), from the Doric future of εἰμί.",
     "The position of a word in the formula. In I.Dodone DVC 3273A (mid-3rd c. BC), -τῆ before Δία Νᾶον can only be the verb of asking.",
     "The combination of several features, when it leaves only one dialect open."]],
   ["Does not count", "×", C.terra, [
-    "What the editor restores or corrects, however plausible.",
+    "What the editor restores, however plausible, and the corrections in which the supplied letter is the one that indicates the dialect.",
+    "Readings that are hard to interpret, whose words do not form a coherent expression, like αὐλη{υ}τοῦ χορὸν in I.Dodone DVC 3325A (late 5th c. BC).",
     "A form that could also be Attic-Ionic, like αὐτᾶς in I.Dodone DVC 2995B (4th c. BC), perhaps an accusative plural.",
     "The apocope πέρ before a gap, which may be the beginning of περί.",
     "The dialect of another text on the same lamella, even if it is by the same hand."]],

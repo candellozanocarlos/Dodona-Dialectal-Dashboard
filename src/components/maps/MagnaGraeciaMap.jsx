@@ -38,7 +38,7 @@ export default function MagnaGraeciaMap({ selected = null, onSelect = () => {}, 
         <RegionLabels proj={P} items={REGIONES} />
         <text x={(kx + ox) / 2 - 4} y={Math.min(ky, oy) - 40} textAnchor="middle"
           style={{ fontSize: 9, fill: C.severiorDeep, opacity: 0.7, fontFamily: "var(--fh)", fontStyle: "italic" }}>{tr("Estrecho de Otranto", "Strait of Otranto")}</text>
-        <text x={kx + 2} y={ky + 18} textAnchor="middle" style={{ fontSize: 10, fill: C.dim, fontFamily: "var(--fb)", fontStyle: "italic" }}>{tr("Corfú", "Corfu")}</text>
+        <text x={kx + 2} y={ky + 18} textAnchor="middle" style={{ fontSize: 10, fill: C.dim, fontFamily: "var(--fb)", fontStyle: "italic" }}>{tr("Corcira", "Corcyra")}</text>
 
         {TOPONYMS_SEV.map((t) => {
           const [x, y] = P.p(t.lon, t.lat);

@@ -109,19 +109,19 @@ const SIGLOS = tr(
   [[-750, "s. VIII a.C."], [-550, "s. VI"], [-350, "s. IV"], [-150, "s. II a.C."], [50, "s. I d.C."], [250, "s. III d.C."]],
   [[-750, "8th c. BC"], [-550, "6th c."], [-350, "4th c."], [-150, "2nd c. BC"], [50, "1st c. AD"], [250, "3rd c. AD"]]);
 const HITOS = tr([
-  [-710, "finales del s. VIII a.C.", "Primeras ofrendas seguras, con calderos y trípodes de bronce. Dodona es un santuario al aire libre, en torno al roble."],
+  [-750, "s. VIII a.C.", "Primeras ofrendas seguras, con calderos y trípodes de bronce. Dodona es un santuario al aire libre, en torno al roble."],
   [-550, "mediados del s. VI a.C.", "Las laminillas oraculares más antiguas."],
   [-400, "hacia el 400 a.C.", "El santuario pasa de los tesprotos a los molosos y empieza su monumentalización."],
-  [-285, "297-272 a.C.", "Reinado de Pirro y apogeo del santuario, con el <i>bouleuterion</i>, el gran teatro y las Naia."],
+  [-285, "297-272 a.C.", "Reinado de Pirro y apogeo del santuario. Entonces y en los decenios siguientes se construyen el <i>bouleuterion</i> y el gran teatro, que acoge las Naia."],
   [-219, "219 a.C.", "Los etolios lo saquean (Plb. 4.67.3), pero se reconstruye con rapidez y las consultas en plomo continúan."],
   [-167, "167 a.C.", "Tras la conquista romana y la destrucción del Epiro, desaparecen las consultas en plomo."],
   [-20, "finales del s. I a.C.", "Para Estrabón (7.7.10), el oráculo se había extinguido en cierto modo."],
   [391, "391 d.C.", "La prohibición de Teodosio pone fin al culto."],
 ], [
-  [-710, "late 8th c. BC", "First certain offerings, with bronze cauldrons and tripods. Dodona is an open-air sanctuary around the oak."],
+  [-750, "8th c. BC", "First certain offerings, with bronze cauldrons and tripods. Dodona is an open-air sanctuary around the oak."],
   [-550, "mid-6th c. BC", "The earliest oracular lamellae."],
   [-400, "around 400 BC", "The sanctuary passes from the Thesprotians to the Molossians and its monumentalization begins."],
-  [-285, "297-272 BC", "Reign of Pyrrhus and heyday of the sanctuary, with the <i>bouleuterion</i>, the great theatre and the Naia."],
+  [-285, "297-272 BC", "Reign of Pyrrhus and heyday of the sanctuary. Then and in the following decades the <i>bouleuterion</i> and the great theatre, which hosts the Naia, are built."],
   [-219, "219 BC", "The Aetolians sack it (Plb. 4.67.3), but it is quickly rebuilt and the inquiries on lead continue."],
   [-167, "167 BC", "After the Roman conquest and the destruction of Epirus, the inquiries on lead disappear."],
   [-20, "late 1st c. BC", "For Strabo (7.7.10), the oracle had in a way become extinct."],
@@ -136,7 +136,7 @@ const deLaminillas = (a) => a >= -550 && a <= -167;
 export const Cronograma = () => (
   <Card style={{ padding: "18px 20px" }}>
     <div aria-hidden="true" style={{ position: "relative", height: 128, margin: "0 6px 8px" }}>
-      <div style={{ position: "absolute", left: `${x(-710)}%`, width: `${x(391) - x(-710)}%`, top: 48, height: 26, borderRadius: 4, background: fade(C.gold, 0.2) }} />
+      <div style={{ position: "absolute", left: `${x(-750)}%`, width: `${x(391) - x(-750)}%`, top: 48, height: 26, borderRadius: 4, background: fade(C.gold, 0.2) }} />
       <div style={{ position: "absolute", left: `${x(-550)}%`, width: `${x(-167) - x(-550)}%`, top: 48, height: 26, borderRadius: 4, background: fade(AZUL, 0.5) }} />
       <div style={{ position: "absolute", left: `${x(-500)}%`, width: `${x(-300) - x(-500)}%`, top: 48, height: 26, background: AZUL, color: "#fff",
         display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden" }}>

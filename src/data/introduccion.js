@@ -1,6 +1,6 @@
 // Generado por scripts/datos_introduccion.py: no editar a mano.
 // Introducción, Parte I y caps. 5 y 6 de la tesis: las cifras de las figuras int_1 a int_4 (graficos_introduccion.py), con
-// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con INTRODUCCIÓN Y PARTE I_v108.docx y CAPS. 5 Y 6. ESTADO DE LA CUESTIÓN Y METODOLOGÍA_v61.docx.
+// los datos de DVC_v5_FINAL.xlsx (hoja Datos), comprobadas con INTRODUCCIÓN Y PARTE I_v177.docx y CAPS. 5 Y 6. ESTADO DE LA CUESTIÓN Y METODOLOGÍA_v96.docx.
 
 export const TOTAL_INSCRIPCIONES = 4419;
 export const TOTAL_EPICORICAS = 190;

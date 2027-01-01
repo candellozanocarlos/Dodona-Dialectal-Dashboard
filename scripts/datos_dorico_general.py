@@ -243,7 +243,7 @@ partes = [
     "// §4.2.2-4.2.3: digamma y notación de la aspiración por período.",
     f"export const ARCAISMOS_DOR = {J(ARCA)};",
     "// §4.2.4: sigma simple frente a geminada (simples, geminadas), en el capítulo y en el corpus.",
-    "export const SIGMA_DOR = { capitulo: { prasso: [6, 3], essetai: [9, 20] }, corpus: { prasso: [34, 79], essetai: [12, 40] } };",
+    "export const SIGMA_DOR = { capitulo: { prasso: [10, 3], essetai: [9, 21] }, resto: { prasso: [30, 58], essetai: [6, 10] } };",
     "// §2: topónimos y etnónimos (53 menciones; las mismas cifras que TOPONIMOS[\"dor\"] de graficos_dialecto_pandas.py).",
     f"export const TOPONYMS_DOR = {J(TOPONYMS)}.map((t) => ({{ ...t, seg: t.mentions.filter((m) => m.certain).length,",
     "  dud: t.mentions.filter((m) => !m.certain).length, total: t.mentions.length }));",

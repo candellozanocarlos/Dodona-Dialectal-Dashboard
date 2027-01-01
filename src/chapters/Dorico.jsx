@@ -133,14 +133,14 @@ export default function Dorico({ switcher }) {
               mercancías entre la Grecia continental y las colonias de la Italia meridional y de Sicilia (Lombardo 2017: 113;
               Giannakis 2024b: 97-98). La imagen de un Epiro aislado y periférico ha sido revisada (Castiglioni 2016: 113-114;
               Chapinal-Heras 2021: 24-25): el territorio estuvo en contacto continuado primero con las <i>poleis</i> del noroeste, como
-              Acarnania, Ambracia o Corfú, y con las colonias del norte, como Apolonia y Epidamno, y después, a través de esas escalas,
+              Acarnania, Ambracia o Corcira, y con las colonias del norte, como Apolonia y Epidamno, y después, a través de esas escalas,
               con Occidente. Las tumbas de Liatovouni, con ajuares de procedencia macedonia e itálica, y la cerámica de estilos
               diversos de Mavromandilia, muy cerca del santuario, confirman ese cuadro para época arcaica.</>, <>Lying at the north-western edge of Hellas, opposite the Italian coast, Epirus looked naturally towards the Ionian Sea
               and the Adriatic, whose narrowest point, the Strait of Otranto, leaves barely seventy kilometres between the two shores.
               Far from being a barrier, this strip of sea served as a bridge for the movement of people and goods between mainland
               Greece and the colonies of southern Italy and Sicily (Lombardo 2017: 113; Giannakis 2024b: 97-98). The picture of an
               isolated and peripheral Epirus has been revised (Castiglioni 2016: 113-114; Chapinal-Heras 2021: 24-25): the region was in
-              continuous contact, first with the <i>poleis</i> of the north-west, such as Acarnania, Ambracia or Corfu, and with the
+              continuous contact, first with the <i>poleis</i> of the north-west, such as Acarnania, Ambracia or Corcyra, and with the
               northern colonies, such as Apollonia and Epidamnus, and then, through these stopovers, with the West. The tombs of
               Liatovouni, with grave goods of Macedonian and Italic origin, and the pottery of diverse styles from Mavromandilia, very
               close to the sanctuary, confirm this picture for the Archaic period.</>)}
@@ -152,11 +152,11 @@ export default function Dorico({ switcher }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12 }}>
             <Card accent={C.severior}>
               <p style={PROSE}>
-                {tr(<>Los dialectos dóricos del corpus se reparten entre el dórico <i>sensu lato</i>, mayoritario, y el noroccidental, propio del
+                {tr(<>Los dialectos dóricos del corpus se reparten entre el dórico general, mayoritario, y el noroccidental, propio del
                 Epiro y de las regiones colindantes, ambos de vocalismo <i>mitior</i> (Filos 2018a: 241-242). Frente a ese fondo, un grupo
                 reducido de inscripciones presenta el vocalismo de la <b style={{ color: C.severior }}><i>Doris severior</i></b>: las vocales medias
                 largas secundarias conservaron el grado de apertura de las heredadas y se notaron con ⟨Η⟩ y ⟨Ω⟩, no con ⟨ΕΙ⟩ y ⟨ΟΥ⟩
-                (Bartoněk 2015: 144-146).</>, <>The Doric dialects of the corpus are divided between Doric <i>sensu lato</i>, the majority, and Northwest Doric, proper
+                (Bartoněk 2015: 144-146).</>, <>The Doric dialects of the corpus are divided between General Doric, the majority, and Northwest Doric, proper
                 to Epirus and the neighbouring regions, both with <i>mitior</i> vocalism (Filos 2018a: 241-242). Against this background,
                 a small group of inscriptions shows the vocalism of the <b style={{ color: C.severior }}><i>Doris severior</i></b>: the
                 secondary long mid vowels kept the degree of aperture of the inherited ones and were written ⟨Η⟩ and ⟨Ω⟩, not ⟨ΕΙ⟩ and
