@@ -89,7 +89,7 @@ LUGARES = [
      "El jonio Esquilino pregunta si le conviene navegar hacia el Adriático, en los años en que Dionisio el Viejo refundaba el emporio de Adria."),
     ("escione", "Escíone", "Σκιώνη", 23.445, 39.940, (0.10, 0.18), "Calcídica",
      [("DVC 3156B", "Σκιώνην", T, False)],
-     "Solo si Σκιώνην es un topónimo y no un antropónimo; en ese caso, es el objeto de la pregunta (para Lhôte y Carbon en CIOD, la de Cleón o un emisario suyo) y no la patria del consultante."),
+     "Solo si Σκιώνην es un topónimo y no un antropónimo; en ese caso, es el objeto de la pregunta (para Lhôte en CIOD, la de Cleón o un emisario suyo) y no la patria del consultante."),
     ("cime", "Cime", "Κύμη", 24.100, 38.630, (-0.12, 0.10), "Eubea o Italia (identificación discutida)",
      [("DVC 35A", "Κυμαῖος", E, False)],
      "Porino, el Κυμαῖος de una consulta con mezcla dialectal, procede según Méndez Dosuna (2018a: 266 n. 4, 279) de la Cime de Eubea o, con más probabilidad, de la colonia eubea de Italia; Lhôte (2017b: 43) la sitúa en Eolia."),
