@@ -63,6 +63,7 @@ import { EN } from "../i18n/index.js";
 // Fila 260, 30/12/2026: 186A, 187A y 190B (beocias) y 307A (tesalia), de seguras a dudosas, porque su alfabeto es objeto de desacuerdo: beocio 16 (5/9/2), tesalio 80 (46/33/1); global 1.513 (1.093/358/62).
 // Fila 261, 30/12/2026: 799B, no jónico-ática, de segura a dudosa (τύχας sin contexto): NO JON-ÁT 879 (764/81/34); global 1.513 (1.092/359/62).
 // Fila 262, 30/12/2026 (formas en -ας sin contexto): 1735B, 2146B, 2258A, 2357B y 2797A, de seguras a dudosas; 423B (segura) y 747B (dudosa) entran en NO JON-ÁT y 3604B queda sin clasificar: NO JON-ÁT 880 (759/87/34); global 1.514 (1.087/365/62).
+// Fila 263, 2/1/2027: 150A (tesalia), de dudosa a segura (alfabeto confirmado por la autopsia): tesalio 80 (47/32/1); global 1.514 (1.088/364/62).
 export const TOTAL_CORPUS = 1514;
 
 // Inscripciones de cada capítulo.
